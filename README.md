@@ -11,11 +11,7 @@ phone exactly as it does in training, the network sees the same inputs live as i
 > players' matches and can get an account banned. Prefer the simulator: Champions Gym plays games between its
 > players without a phone. Credits and licenses: [NOTICE.md](NOTICE.md).
 
-## Demo
-
-[![The dashboard after a ranked win: the phone mirror at Master Ball rank 2, the decision matrix, the win rate and rating, both teams and the battle log](docs/images/demo-poster.jpg)](https://youtu.be/HRtaAFm2W8o "Watch the demo on YouTube")
-
-*The dashboard (`pcsa watch`) during a ranked session at Master Ball rank 2. The image links to the demo video.*
+## Achievement
 
 ![Single Battle result after a ranked game: Master Ball tier, rank 2, placement No. 2,489, rating 1,966.634](docs/images/master-ball-2489.jpg)
 
