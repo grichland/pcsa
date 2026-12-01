@@ -310,6 +310,7 @@ class Searcher:
             out["belief_moves"][r].softmax(-1).cpu().numpy(),
             out["belief_item"][r].softmax(-1).cpu().numpy(),
             out["belief_ability"][r].softmax(-1).cpu().numpy(),
+            self._rates if self.cfg.preview_rates else None,
         )
 
     def roots(self, r: int, slot: int, b: dict, out: dict, battle: Any, rng: np.random.Generator, note: dict) -> list:

@@ -102,6 +102,8 @@ Champions Gym and the player it runs (pcsa.cg)
 | `cg.preview_search.threads` | `8` | Champions Gym threads |
 | `cg.preview_search.seed` | `0` |  |
 | `cg.preview_search.worlds_mode` | `builds` | their sets: whole known builds (legacy: part by part) |
+| `cg.preview_search.preview_rates` | `null` | weigh their 60 picks by live bring and lead rates (a JSON file; null: all equal) |
+| `cg.preview_search.rates_power` | `0.6` | the rates' weights raised to this (0: all equal, 1: as counted) |
 
 ## `device`
 

@@ -51,6 +51,32 @@ def test_a_race_from_open_picks_plays_only_those_and_the_head() -> None:
     assert (race.Race(N, HEAD, [2]).cell == np.arange(N)).all()
 
 
+def test_their_likelier_picks_count_for_more() -> None:
+    from pcsa.network import worlds
+
+    table = {"lead": {"brought_rate": 0.9, "lead_rate": 0.6}, "bench": {"brought_rate": 0.1, "lead_rate": 0.02}}
+    rates = worlds.Rates(table, {"brought_rate": 0.5, "lead_rate": 1 / 6}, {})
+    species = ["lead", "bench", "a", "b", "c", "d"]
+    w = rates.pick_weights(species, 1.0)
+    combos = L.preview_combos()
+    assert w.shape == (P,) and w.sum() == pytest.approx(1.0)
+    assert combos[int(w.argmax())][0] == 0 and 1 not in combos[int(w.argmax())]  # "lead" leads, "bench" stays out
+    assert rates.pick_weights(species, 0.0) == pytest.approx(np.full(P, 1 / P))
+    soft = rates.pick_weights(species, 0.5)
+    assert soft.max() < w.max() and int(soft.argmax()) == int(w.argmax())
+    T = np.full((P, P), 0.5)
+    likely, rare = int(w.argmax()), int(w.argmin())
+    T[3, likely], T[4, rare] = 1.0, 1.0  # row 3 wins against their likely pick, row 4 against a rare one
+    rows = np.array([3, 4, HEAD])
+    assert race.score(T, rows, "mean")[0] == pytest.approx(race.score(T, rows, "mean")[1])
+    assert race.score(T, rows, "mean", w)[0] > race.score(T, rows, "mean", w)[1]
+    assert race.score(T, rows, "maximin", w) == pytest.approx(race.score(T, rows, "maximin"))
+    assert race.choose(T, rows, HEAD, "mean", 0.0, w)[0] == 3
+    r = race.Race(N, HEAD, [1], rows, w)
+    r.cut(T, 1.0)
+    assert list(r.rows) == [3, HEAD]
+
+
 def test_the_head_is_kept_unless_beaten_by_the_margin() -> None:
     T = np.full((P, P), 0.5)
     T[GOOD], T[HEAD] = 0.6, 0.58
@@ -153,7 +179,8 @@ def test_the_same_cuts_and_choice_as_the_reference(reference, monkeypatch) -> No
     monkeypatch.setattr(previewing, "model", SimpleNamespace(Memory=lambda *a: SimpleNamespace(reset=lambda s: None),
                                                              INPUTS=previewing.model.INPUTS))  # fmt: skip
     cfg = PreviewSearch(enabled=True, budget_s=budget, guesses=3, race=[20, 6, 2], prior_games=2.0, choose="mean",
-                        keep_head_margin=margin, device="cpu", threads=1, seed=0, worlds_mode="legacy")  # fmt: skip
+                        keep_head_margin=margin, device="cpu", threads=1, seed=0, worlds_mode="legacy",
+                        preview_rates=None, rates_power=0.6)  # fmt: skip
     p = previewing.Previewer.__new__(previewing.Previewer)
     p.policy, p.cfg = SimpleNamespace(rule_cfg=None, layout=None, choice=None, calibration=None), cfg
     p.net = SimpleNamespace(act=lambda b, kind, **k: fake_out(N))

@@ -23,18 +23,23 @@ def table(a_sum: np.ndarray, a_cnt: np.ndarray, wins: np.ndarray, games: np.ndar
     return ((wins + prior_games * a) / (games + prior_games)).reshape(P, P)
 
 
-def score(T: np.ndarray, rows: np.ndarray, rule: str) -> np.ndarray:
-    """Each row's value over their P picks: the mean, or the worst cell (maximin)."""
-    return T[rows].min(1) if rule == "maximin" else T[rows].mean(1)
+def score(T: np.ndarray, rows: np.ndarray, rule: str, weights: np.ndarray | None = None) -> np.ndarray:
+    """Each row's value over their P picks: the mean (by `weights`, how likely each of their picks is, when given),
+    or the worst cell (maximin)."""
+    if rule == "maximin":
+        return T[rows].min(1)
+    return T[rows].mean(1) if weights is None else T[rows] @ weights
 
 
 class Race:
     """Our picks still in the race and the cell each game slot plays. `head`: the preview head's pick, always kept.
     `sizes`: the rows kept at the cuts, made at 1/4, 1/2, 3/4 ... of the budget (len(sizes) + 1 parts).
-    `rows`: our picks open at the start (default all P)."""
+    `rows`: our picks open at the start (default all P). `weights`: how likely each of their picks is (default
+    equal)."""
 
-    def __init__(self, n_slots: int, head: int, sizes: Sequence[int], rows: Sequence[int] | None = None) -> None:
-        self.head, self.sizes = int(head), [int(s) for s in sizes]
+    def __init__(self, n_slots: int, head: int, sizes: Sequence[int], rows: Sequence[int] | None = None,
+                 weights: np.ndarray | None = None) -> None:  # fmt: skip
+        self.head, self.sizes, self.weights = int(head), [int(s) for s in sizes], weights
         self.rows = np.arange(P) if rows is None else np.array(sorted({*map(int, rows), self.head}))
         self.cuts: list[dict] = []
         self.ptr = 0
@@ -48,9 +53,9 @@ class Race:
     def cut(self, T: np.ndarray, elapsed: float) -> None:
         """Keep the best rows by mean over their picks, plus the head's pick."""
         size = self.sizes[len(self.cuts)]
-        keep = list(self.rows[np.argsort(-T[self.rows].mean(1))][:size])
+        keep = list(self.rows[np.argsort(-score(T, self.rows, "mean", self.weights))][:size])
         self.rows = np.array(sorted(set(keep) | {self.head}))
-        means = T[self.rows].mean(1)
+        means = score(T, self.rows, "mean", self.weights)
         self.cuts.append({"after_s": round(elapsed, 2), "size": size, "rows": [int(r) for r in self.rows],
                           "means": [round(float(m), 4) for m in means]})  # fmt: skip
 
@@ -61,11 +66,12 @@ class Race:
         self.ptr += len(ended)
 
 
-def choose(T: np.ndarray, rows: np.ndarray, head: int, rule: str, margin: float) -> tuple[int, dict]:
+def choose(T: np.ndarray, rows: np.ndarray, head: int, rule: str, margin: float,
+           weights: np.ndarray | None = None) -> tuple[int, dict]:  # fmt: skip
     """The best row in the race by `rule`; the head's pick unless the best beats it by at least `margin`."""
-    values = score(T, rows, rule)
+    values = score(T, rows, rule, weights)
     best = int(rows[int(values.argmax())])
     best_v = float(values.max())
-    head_v = float(score(T, np.array([head]), rule)[0])
+    head_v = float(score(T, np.array([head]), rule, weights)[0])
     pick = best if best_v - head_v >= margin else int(head)
     return pick, {"best": best, "best_value": round(best_v, 4), "head_value": round(head_v, 4)}

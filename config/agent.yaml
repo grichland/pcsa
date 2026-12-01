@@ -84,6 +84,8 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
     threads: 8            # Champions Gym threads
     seed: 0
     worlds_mode: builds   # their sets: whole known builds (legacy: part by part)
+    preview_rates: null   # weigh their 60 picks by live bring and lead rates (a JSON file; null: all equal)
+    rates_power: 0.6      # the rates' weights raised to this (0: all equal, 1: as counted)
 
 device:
   serial: null            # null: the single authorized device

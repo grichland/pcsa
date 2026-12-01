@@ -6,6 +6,7 @@ changes after one repair is dropped.
 
 from __future__ import annotations
 
+import itertools
 import json
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -51,22 +52,60 @@ def common_sets(builds: dict | None) -> dict[str, dict]:
 @dataclass
 class Rates:
     """Their bring and lead rates per species from recorded live previews (assets/sets/opponent_preview_rates.json):
-    a species is looked up by its form, then its base species, else the table's default."""
+    a species is looked up by its form, then its base species, else the table's default. `mega_picks`: how much
+    likelier three with 0, 1, or 2 and more usual Mega stone holders are than the bring rates alone say."""
 
     species: dict[str, dict]
     default: dict
     base: dict[str, str]
+    mega_picks: dict[int, float] = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: str) -> Rates:
         table = json.loads(Path(path).read_text(encoding="utf-8"))
         dex = json.loads((assets_dir() / "game" / "cg" / "species.json").read_text(encoding="utf-8"))["species"]
         base = {sid: to_id(s.get("baseSpecies") or sid) for sid, s in dex.items()}
-        return cls(table.get("species") or {}, table.get("default") or {"brought_rate": 0.5}, base)
+        mega = {int(k): float(v) for k, v in (table.get("mega_picks") or {}).items()}
+        return cls(table.get("species") or {}, table.get("default") or {"brought_rate": 0.5}, base, mega)
+
+    def _of(self, species: str | None) -> dict:
+        return self.species.get(species or "") or self.species.get(self.base.get(species or "", "")) or self.default
 
     def brought(self, species: str | None) -> float:
-        found = self.species.get(species or "") or self.species.get(self.base.get(species or "", ""))
-        return float((found or self.default).get("brought_rate", 0.5))
+        return float(self._of(species).get("brought_rate", 0.5))
+
+    def lead(self, species: str | None) -> float:
+        return float(self._of(species).get("lead_rate", 1 / 6))
+
+    def holder(self, species: str | None) -> bool:
+        """Whether the species usually holds a Mega stone."""
+        return bool(self._of(species).get("mega_holder"))
+
+    def trio_weight(self, species: Sequence[str | None], trio: Sequence[int],
+                    known: dict[int, bool] | None = None) -> float:  # fmt: skip
+        """How likely they bring exactly `trio` (preview slots): the bring rates of the three in and the others
+        out, times the Mega factor of the holders among the three (`known`: slots the battle has settled)."""
+        b = np.clip([self.brought(s) for s in species], 0.01, 0.99)
+        inside = np.isin(np.arange(len(b)), list(trio))
+        holders = sum((known or {}).get(i, self.holder(species[i])) for i in trio)
+        return float(np.where(inside, b, 1 - b).prod()) * self.mega_picks.get(min(int(holders), 2), 1.0)
+
+    def pick_weights(self, species: Sequence[str | None], power: float) -> np.ndarray:
+        """How likely each of their preview picks is, [PREVIEW_ACTIONS] summing to 1: the three's weight times the
+        lead's share of the three's lead rates, raised to `power` (0: all equal)."""
+        lead = np.maximum([self.lead(s) for s in species], 1e-3)
+        w = np.empty(L.PREVIEW_ACTIONS)
+        for a, trio in enumerate(L.preview_combos()):
+            w[a] = self.trio_weight(species, trio) * lead[trio[0]] / lead[list(trio)].sum()
+        w = w**power
+        return w / w.sum()
+
+    def draw_rest(self, species: Sequence[str | None], seen: Sequence[int], hidden: Sequence[int], need: int,
+                  rng: np.random.Generator, known: dict[int, bool] | None = None) -> list[int]:  # fmt: skip
+        """`need` of the `hidden` preview slots to go with the ones `seen`, drawn by the weight of the whole three."""
+        combos = list(itertools.combinations(hidden, need))
+        w = np.array([self.trio_weight(species, [*seen, *c], known) for c in combos])
+        return list(combos[int(rng.choice(len(combos), p=w / w.sum()))])
 
 
 @dataclass
@@ -78,6 +117,7 @@ class Belief:
     moves: np.ndarray  # [6, moves]
     item: np.ndarray  # [6, items]
     ability: np.ndarray  # [6, abilities]
+    rates: Rates | None = None  # with them, their unseen members are drawn by the weight of the whole three
 
     def row(self, names: Sequence[str | None]) -> int | None:
         wanted = [n for n in names if n]
@@ -167,13 +207,28 @@ def guess_set(p: Any, slot: int, species: str, belief: Belief, tables: Tables, r
     return out
 
 
+def _holders(team: Sequence[Any], seen: Sequence[int]) -> dict[int, bool]:
+    """The seen slots whose Mega stone the battle has settled: Mega Evolved or a stone shown, or another item."""
+    stones, out = set(vocab.mega_stones()), {}
+    for i in seen:
+        item = getattr(team[i], "item", None)
+        if "mega" in to_id(getattr(team[i], "form", "") or "") or (item and to_id(item) in stones):
+            out[i] = True
+        elif item is not None:
+            out[i] = False
+    return out
+
+
 def pick_three(battle: Any, belief: Belief, rng: np.random.Generator, lead: str | None) -> list[int]:
     """Their three by preview slot, lead first: the ones seen, the rest drawn by the belief's `brought`."""
     preview = [str(s) for s in battle.opponent_preview]
     team = list(battle.opponent_team)
     seen = [i for i, p in enumerate(team) if p.revealed][: L.OWN_PICKS]
     hidden = [i for i, p in enumerate(team) if not p.revealed and i < len(preview)]
-    if len(seen) < L.OWN_PICKS and hidden:
+    if len(seen) < L.OWN_PICKS <= len(seen) + len(hidden) and belief.rates is not None:
+        seen = seen + belief.rates.draw_rest(preview, seen, hidden, L.OWN_PICKS - len(seen), rng,
+                                             _holders(team, seen))  # fmt: skip
+    elif len(seen) < L.OWN_PICKS and hidden:
         weight = []
         for i in hidden:
             row = belief.row([preview[i]])

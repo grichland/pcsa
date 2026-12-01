@@ -190,3 +190,25 @@ def test_live_bring_rates_pick_their_unseen_members(tmp_path) -> None:
         picks.append(three)
     share = lambda i: sum(i in t for t in picks) / len(picks)  # noqa: E731
     assert share(0) > 0.6 and share(1) < 0.05
+
+
+def test_with_their_mega_out_a_second_stone_holder_is_rarely_brought() -> None:
+    species = {s: {"brought_rate": 0.5, "lead_rate": 1 / 6} for s in ("charizard", "scizor", "snorlax", "rotom")}
+    species["charizard"]["mega_holder"] = species["scizor"]["mega_holder"] = True
+    rates = worlds.Rates(species, {"brought_rate": 0.5, "lead_rate": 1 / 6}, {}, {0: 0.7, 1: 1.3, 2: 0.1})
+    preview = ["charizard", "scizor", "snorlax", "rotom", "gholdengo", "primarina"]
+
+    def share(lead_form: str, item: str | None) -> float:
+        team = [SimpleNamespace(species=s, form=lead_form if i == 0 else s, item=item if i == 0 else None,
+                                revealed=i == 0, active=i == 0) for i, s in enumerate(preview)]  # fmt: skip
+        battle = SimpleNamespace(opponent_preview=preview, opponent_team=team)
+        belief = worlds.Belief(preview, np.full(6, 0.5), np.zeros((6, 1)), np.zeros((6, 1)), np.zeros((6, 1)), rates)
+        rng = np.random.default_rng(0)
+        picks = [worlds.pick_three(battle, belief, rng, "charizard") for _ in range(600)]
+        assert all(t[0] == 0 and len(set(t)) == 3 for t in picks)
+        return sum(1 in t for t in picks) / len(picks)
+
+    mega, plain = share("charizardmegay", "charizarditey"), share("charizard", "lifeorb")
+    assert mega < 0.1  # Charizard Mega Evolved: Scizor, the other holder, comes with it rarely
+    assert plain > 0.5  # Charizard showed another item: one holder among the three is the likely case
+    assert rates.pick_weights(preview, 1.0).sum() == pytest.approx(1.0)

@@ -105,6 +105,8 @@ class PreviewSearch(_Strict):
     threads: int = Field(gt=0)  # Champions Gym threads
     seed: int
     worlds_mode: Literal["builds", "legacy"]  # their sets: whole known builds, or part by part
+    preview_rates: str | None  # their picks weighed by these live bring and lead rates (a JSON file); None: equal
+    rates_power: float = Field(ge=0)  # the rates' weights raised to this (0: all equal)
 
     def args(self) -> dict | None:
         """The policy's `preview_search` argument; None when off."""

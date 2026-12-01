@@ -8,7 +8,8 @@
    plays the greedy policy without our masks.
 3. Stage A: at our first turn, the win chance (calibrated value + 1) / 2. Cell value (wins + prior_games * A) /
    (games + prior_games).
-4. The race (preview_race.py) cuts our picks to `race` sizes; the head's pick always stays in.
+4. The race (preview_race.py) cuts our picks to `race` sizes; the head's pick always stays in. A row's mean is over
+   their 60 picks, all equal, or with `preview_rates` weighed by how often each species is brought and leads.
 5. The best row is played when it beats the head's pick by `keep_head_margin`; otherwise, on an error, or with no
    finished game, the head's pick.
 
@@ -30,7 +31,7 @@ import torch
 
 from pcsa.common.clock import precise_now
 from pcsa.common.config_cg import PreviewSearch
-from pcsa.common.paths import assets_dir
+from pcsa.common.paths import assets_dir, repo_root
 
 from . import builds, cg_adapter, choosing, model, worlds
 from . import checkpoint as ckpt
@@ -83,6 +84,7 @@ class Previewer:
         self.own_team: list[dict] | None = None  # set by pcsa.cg.serve from each battle_start
         self._tables: worlds.Tables | None = None
         self._guesser: builds.Guesser | None = None
+        self._rates: worlds.Rates | None = None
         try:
             if cfg.device.startswith("cuda") and not torch.cuda.is_available():
                 raise RuntimeError("CUDA is not available to this process")
@@ -118,13 +120,18 @@ class Previewer:
             note |= {"seed": seed, "guesses": teams, "refused": refused}
             if not teams:
                 raise RuntimeError("no guess of their team passed CG's check")
-            found = self.play([own, *teams], head, stop, seed, np.flatnonzero(b["preview_mask"][r].cpu().numpy()))
+            weights = self.pick_weights(self.their_species(r, b))
+            if weights is not None:
+                note["pick_weights"] = [round(float(w), 4) for w in weights]
+            found = self.play([own, *teams], head, stop, seed, np.flatnonzero(b["preview_mask"][r].cpu().numpy()),
+                              weights)  # fmt: skip
             note |= found
             if found["games"] == 0:
                 raise RuntimeError("no game finished before the deadline")
             c = {k: np.asarray(v, float) for k, v in found["cells"].items()}
             T = table(c["a_sum"], c["a_cnt"], c["wins"], c["games"], self.cfg.prior_games)
-            pick, why = choose(T, np.asarray(found["rows"]), head, self.cfg.choose, self.cfg.keep_head_margin)
+            pick, why = choose(T, np.asarray(found["rows"]), head, self.cfg.choose, self.cfg.keep_head_margin,
+                               weights)  # fmt: skip
             note |= {**why, "chosen": pick}
         except Exception as error:
             where = traceback.extract_tb(error.__traceback__)[-1]
@@ -132,10 +139,21 @@ class Previewer:
         note["seconds"] = round(precise_now() - t0, 2)
         return note
 
+    def their_species(self, r: int, b: dict) -> list[str | None]:
+        ids = b["row_ids"][r].long()
+        return [self.policy._species(ids, L.OPP_ROWS.start + j) for j in range(L.ROWS - L.OPP_ROWS.start)]
+
+    def pick_weights(self, species: list[str | None]) -> np.ndarray | None:
+        """How likely each of their 60 picks is by the live rates; None (all equal) without `preview_rates`."""
+        if not self.cfg.preview_rates:
+            return None
+        if self._rates is None:
+            self._rates = worlds.Rates.load(str(repo_root() / self.cfg.preview_rates))
+        return self._rates.pick_weights(species, self.cfg.rates_power)
+
     def guesses(self, r: int, b: dict, out: dict, own: list[dict], rng: np.random.Generator) -> tuple[list, list]:
         """Up to `cfg.guesses` versions of their team CG accepts, and the reasons of the draws it refused."""
-        ids = b["row_ids"][r].long()
-        species = [self.policy._species(ids, L.OPP_ROWS.start + j) for j in range(L.ROWS - L.OPP_ROWS.start)]
+        species = self.their_species(r, b)
         soft = lambda k: out[k][r].softmax(-1).cpu().numpy()  # noqa: E731
         brought = out["belief_brought"][r].sigmoid().cpu().numpy()
         belief = worlds.Belief(species, brought, soft("belief_moves"), soft("belief_item"), soft("belief_ability"))
@@ -159,12 +177,13 @@ class Previewer:
                 refused.append(problems)
         return teams, refused
 
-    def play(self, teams: list[list[dict]], head: int, stop: float, seed: int, rows: Any = None) -> dict:
+    def play(self, teams: list[list[dict]], head: int, stop: float, seed: int, rows: Any = None,
+             weights: np.ndarray | None = None) -> dict:  # fmt: skip
         """The playouts of our open picks `rows` (default all) until `stop`: per-cell sums, the race's cuts and final
-        rows, games and steps."""
+        rows, games and steps. `weights`: how likely each of their picks is (default equal)."""
         n, dev = SLOTS, self.cfg.device
         env = open_env(teams, n, seed, self.cfg.threads)
-        mem, state = model.Memory(self.net, 2 * n, dev), self.start(n, head, rows)
+        mem, state = model.Memory(self.net, 2 * n, dev), self.start(n, head, rows, weights)
         t_start, steps = precise_now(), 0
         while precise_now() < stop:
             self._step(env, mem, state)
@@ -175,12 +194,13 @@ class Previewer:
         return {"cells": cells, "cuts": race.cuts, "rows": [int(x) for x in race.rows],
                 "games": int(state["games"].sum()), "steps": steps, "play_seconds": round(precise_now() - t_start, 2)}
 
-    def start(self, n: int, head: int, rows: Any = None) -> dict:
+    def start(self, n: int, head: int, rows: Any = None, weights: np.ndarray | None = None) -> dict:
         """The playouts' state: our seat's rule masks, the race, per-cell sums, whether a slot's turn 1 was scored."""
         cfg = self.policy.rule_cfg
         rules = None if cfg is None else masks.Rules(cfg, self.policy.layout, n)
         sums = {k: np.zeros(P * P) for k in ("a_sum", "a_cnt", "wins", "games")}  # per cell
-        return {"rules": rules, "race": Race(n, head, self.cfg.race, rows), "scored": np.zeros(n, bool), **sums}
+        race = Race(n, head, self.cfg.race, rows, weights)
+        return {"rules": rules, "race": race, "scored": np.zeros(n, bool), **sums}
 
     @torch.no_grad()
     def _step(self, env: Any, mem: model.Memory, state: dict) -> None:

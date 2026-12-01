@@ -121,7 +121,8 @@ At team preview the pick comes from playouts, not from the preview head
 3. Each cell scores `(wins + 2 * A) / (games + 2)`, A being the win chance at our first turn: (calibrated value +
    1) / 2.
 4. A race over our picks: at 1/4, 1/2 and 3/4 of the budget the best 20, 6 and 2 rows by mean stay in (the head's
-   pick always stays); finished games move to the next cell of the rows still in.
+   pick always stays); finished games move to the next cell of the rows still in. The mean is over their 60 picks,
+   all equal, or with `preview_rates` weighed by how likely each is (below), softened by `rates_power`.
 5. The best row is played when its mean beats the head's pick by `keep_head_margin` (0.03); otherwise, on any
    error, or with no finished game, the head's pick is played and the record says why.
 
@@ -146,7 +147,8 @@ ours.
 With `worlds_mode: builds` (also `cg.preview_search.worlds_mode`) each hidden Pokémon's set is one whole build from
 assets/sets/seen_builds.json and top_builds.json, plus an "other" candidate drawn part by part from the belief
 head. Candidates that contradict what the battle showed (moves, an item even after it was used or knocked off, the
-ability, a Mega Evolution) or have an ability the species cannot have are left out. The rest are weighted by
+ability) or have an ability the species cannot have are left out; once a Pokémon has Mega Evolved, the builds
+holding its Mega stone stay and the ability, now the Mega form's, is not compared. The rest are weighted by
 sightings x the belief head's probabilities of the build's item, ability and hidden moves x this battle's turn
 orders (pcsa.network.evidence: a build whose speed contradicts an order keeps 5%), and a team is drawn build by
 build under Item Clause. pcsa.cg.serve feeds the controller's events to the evidence and writes, at each battle's
@@ -159,6 +161,14 @@ Both tables are rebuilt from the recorded runs after a session: `tools/seen_buil
 revealed into seen_builds.json, and `tools/preview_rates.py` counts the bring and lead rates per species into
 assets/sets/opponent_preview_rates.json (read when `preview_rates` names it). Both leave out every battle
 pcsa-benchmark uses.
+
+The rates say which three they bring. A three's weight is the bring rates of the three in and the three left
+behind, times `mega_picks`: opponents mostly bring exactly one Pokémon that usually holds a Mega stone, so three
+with one such holder count for more, and three with none or with two for less (a species is a holder when Mega
+stone builds are at least 70% of its known builds). With `cg.search.preview_rates` the turn search draws their
+unseen members by that weight of the whole three, counting a Pokémon that Mega Evolved or showed another item as
+settled. With `cg.preview_search.preview_rates` the preview search weighs their 60 picks by it, times the lead's
+share of the three's lead rates.
 
 With `calibrate` the network's value, matrix cells and row scores go through `value_calibration` before the search
 uses them, so they sit on the scale of a finished game (+1 a win, -1 a loss) like the tree's terminal positions.
