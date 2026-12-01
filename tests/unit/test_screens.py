@@ -134,3 +134,29 @@ def test_trainer_cards_on_a_split_screen_are_a_transition() -> None:
     obs = classify(boxes, image, 0.8)
     assert obs.screen == Screen.TRANSITION and obs.reason == "trainer cards split screen"
     assert classify(boxes, frame(), 0.8).screen == Screen.UNKNOWN
+
+
+def move_rows(mega: str | None) -> list[TextBox]:
+    """A move screen as OCR read it (Garchomp, battle 28 of 28 Nov), with the Mega button's label as given."""
+    boxes = [
+        TextBox("Draco Meteor", 1.0, (1811, 542, 1978, 581)),
+        TextBox("/8", 0.992, (2144, 567, 2179, 597)),
+        TextBox("12", 1.0, (2103, 650, 2176, 703)),
+        TextBox("Earth Power", 0.998, (1813, 671, 1954, 709)),
+        TextBox("/12", 0.990, (2138, 694, 2196, 728)),
+        TextBox("20", 0.999, (2101, 781, 2174, 832)),
+        TextBox("Power Gem", 1.0, (1811, 799, 1950, 840)),
+        TextBox("/20", 0.997, (2139, 824, 2195, 857)),
+        TextBox("16", 1.0, (2102, 907, 2177, 962)),
+        TextBox("Flamethrower", 1.0, (1812, 928, 1973, 971)),
+        TextBox("/16", 0.995, (2138, 952, 2196, 986)),
+        TextBox("Back", 1.0, (2044, 1038, 2108, 1075)),
+    ]
+    return boxes + ([TextBox(mega, 0.969, (1372, 903, 1593, 946))] if mega else [])
+
+
+def test_the_mega_button_reads_with_any_separator() -> None:
+    for label in ("MEGA EVOLVE", "MEGA.EVOLVE", "MEGAEVOLVE", "MEGA-EVOLVE."):
+        obs = classify(move_rows(label), frame(), 0.8)
+        assert obs.screen == Screen.MOVES and obs.fields["mega_available"], label
+    assert not classify(move_rows(None), frame(), 0.8).fields["mega_available"]

@@ -55,7 +55,7 @@ def move_list(t: Texts, image: np.ndarray, line: Callable | None) -> dict | None
         "disabled_unknown_slots": unknown,
         "focused_row": next((m.slot for m in moves if m.focused), None),
         "info_open": t.has(r"close", (850, 740, 1200, 900)) or t.has(r"category", (250, 180, 1150, 400)),
-        "mega_available": t.has(r"mega\s*evolve", (1250, 860, 1700, 980)),
+        "mega_available": t.has(r"mega\W*evolve\W*", (1250, 860, 1700, 980)),  # OCR reads "MEGA.EVOLVE" too
     }
 
 
