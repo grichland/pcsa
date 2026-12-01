@@ -3,7 +3,8 @@ build from the builds we know (assets/sets/seen_builds.json and top_builds.json)
 and stat points come together, plus one "other" candidate drawn part by part from the belief head.
 
 - candidates are filtered by what the battle showed (moves, the item even once consumed or knocked off, the
-  ability, Mega Evolution) and by the species' legal abilities; when none is left, only "other" stays.
+  ability) and by the species' legal abilities; when none is left, only "other" stays. Once it has Mega Evolved
+  the builds holding its Mega stone stay: the ability shown is then the Mega form's, so it is not compared.
 - weight = prior (sightings, plus one sighting's worth for the top builds together) x belief (the head's
   probabilities of the build's item, ability and hidden moves) x evidence (turn order seen this battle, floored).
 - a team is drawn build by build under Item Clause, never repeating a teammate's shown item. Several Mega stones
@@ -55,6 +56,7 @@ class Dex:
     natures: dict[str, tuple[str | None, str | None]] = field(default_factory=dict)
     nature_names: dict[str, str] = field(default_factory=dict)
     priority: dict[str, int] = field(default_factory=dict)
+    stones: dict[str, str] = field(default_factory=dict)  # Mega form -> the stone it needs
 
     @classmethod
     def load(cls) -> Dex:
@@ -64,6 +66,8 @@ class Dex:
         for sid, s in read("species").items():
             dex.base[sid] = dict(s.get("baseStats") or {})
             dex.abilities[sid] = {to_id(a) for a in (s.get("abilities") or {}).values()}
+            if s.get("requiredItem") and "mega" in to_id(s.get("forme") or ""):
+                dex.stones[sid] = to_id(s["requiredItem"])
         for n in read("natures"):
             dex.natures[n["id"]] = (n.get("plus"), n.get("minus"))
             dex.nature_names[n["id"]] = n["name"]
@@ -121,21 +125,26 @@ class Facts:
     item: str | None  # None: not known (an item that is gone counts as not known unless an event named it)
     ability: str | None
     mega: bool  # it Mega Evolved, so it holds a Mega stone
+    stone: str | None = None  # ... this one: its Mega form's, else the stone it showed
 
 
-def facts_of(p: Any, had_item: str | None) -> Facts:
+def facts_of(p: Any, had_item: str | None, stones: dict[str, str] | None = None) -> Facts:
     item = had_item or (to_id(p.item) if p.item else None)
-    mega = "mega" in to_id(getattr(p, "form", "") or "")
-    return Facts({to_id(m) for m, _ in (p.moves or ())}, item, to_id(p.ability) or None, mega)
+    form = to_id(getattr(p, "form", "") or "")
+    mega = "mega" in form
+    stone = ((stones or {}).get(form) or (item if item in set(vocab.mega_stones()) else None)) if mega else None
+    return Facts({to_id(m) for m, _ in (p.moves or ())}, item, to_id(p.ability) or None, mega, stone)
 
 
 def fits(b: Build, f: Facts, legal: set[str] | None) -> bool:
     """Whether build `b` agrees with every shown fact and with the species' legal abilities."""
-    if not f.moves <= set(b.moves) or (f.item is not None and b.item != f.item):
+    if not f.moves <= set(b.moves):
         return False
-    if f.mega and b.item not in set(vocab.mega_stones()):
-        return False
-    if f.ability and b.ability != f.ability:
+    if f.mega:  # the ability it shows is the Mega form's: its stone decides
+        held = b.item == f.stone if f.stone else b.item in set(vocab.mega_stones())
+        if not held:
+            return False
+    elif (f.item is not None and b.item != f.item) or (f.ability and b.ability != f.ability):
         return False
     return not (legal and b.ability and b.ability not in legal)
 
@@ -159,17 +168,20 @@ class Guesser:
         i = ix.get(key)
         return max(float(probs[i]), BELIEF_FLOOR) if i is not None and i < len(probs) else BELIEF_FLOOR
 
-    def belief_loglik(self, b: Build, belief: worlds.Belief, row: int | None, shown: set[str]) -> float:
+    def belief_loglik(self, b: Build, belief: worlds.Belief, row: int | None, shown: set[str],
+                      ability: bool = True) -> float:  # fmt: skip
+        """`ability` off for a Mega: the head then names the Mega form's ability, which no build carries."""
         if row is None:
             return 0.0
         total = np.log(self._p(belief.item[row], self.item_ix, b.item or "nothing"))
-        total += np.log(self._p(belief.ability[row], self.ability_ix, b.ability))
+        if ability:
+            total += np.log(self._p(belief.ability[row], self.ability_ix, b.ability))
         for m in b.moves:
             if m not in shown:
                 total += np.log(self._p(belief.moves[row], self.tables.move_id, m))
         return float(total)
 
-    def other_loglik(self, belief: worlds.Belief, row: int | None, shown: set[str]) -> float:
+    def other_loglik(self, belief: worlds.Belief, row: int | None, shown: set[str], ability: bool = True) -> float:
         """'other' is drawn from the head part by part: weigh it as the head's likeliest such build."""
         if row is None:
             return 0.0
@@ -178,7 +190,7 @@ class Guesser:
         drop = [i for m in shown if (i := self.tables.move_id.get(m, len(probs))) < len(probs)]
         top = np.sort(np.delete(probs, drop))[::-1][:hidden]
         return float(np.log(max(belief.item[row][1:].max(), BELIEF_FLOOR))
-                     + np.log(max(belief.ability[row][1:].max(), BELIEF_FLOOR))
+                     + (np.log(max(belief.ability[row][1:].max(), BELIEF_FLOOR)) if ability else 0.0)
                      + np.log(np.maximum(top, BELIEF_FLOOR)).sum())  # fmt: skip
 
     def weigh(self, p: Any, name: str, belief: worlds.Belief, tracker: Tracker | None
@@ -186,14 +198,14 @@ class Guesser:
         """Candidates (None = other) and their normalised weights; the number of known builds that fit."""
         species = to_id(p.species) or name
         mon = to_id(getattr(p, "species", "") or name)
-        facts = facts_of(p, tracker.had_item.get(mon) if tracker else None)
+        facts = facts_of(p, tracker.had_item.get(mon) if tracker else None, self.dex.stones)
         legal = self.dex.abilities.get(species) or self.dex.abilities.get(name)
         builds = self.catalog.get(species) or self.catalog.get(name) or []
         kept = [b for b in builds if fits(b, facts, legal)]
         row = belief.row([getattr(p, "form", None), p.species, name])
-        logw = [np.log(b.prior) + self.belief_loglik(b, belief, row, facts.moves)
+        logw = [np.log(b.prior) + self.belief_loglik(b, belief, row, facts.moves, not facts.mega)
                 + (tracker.order_loglik(species, b) if tracker else 0.0) for b in kept]  # fmt: skip
-        logw.append(self.other_loglik(belief, row, facts.moves))  # one sighting's worth
+        logw.append(self.other_loglik(belief, row, facts.moves, not facts.mega))  # one sighting's worth
         w = np.exp(np.array(logw) - max(logw))
         return [*kept, None], w / w.sum(), len(kept)
 

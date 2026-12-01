@@ -97,6 +97,32 @@ def test_only_legal_abilities_appear(guesser) -> None:
     assert out["ability"] in legal
 
 
+def test_after_mega_evolution_the_builds_holding_its_stone_stay(guesser) -> None:
+    def build(item: str, moves: list[str], count: int) -> dict:
+        return {"count": count, "item": item, "ability": "Blaze", "nature": "Timid", "points": {"spe": 32},
+                "moves": moves}  # fmt: skip
+
+    seen = {"species": {"charizard": [build("Charizardite Y", ["Flamethrower", "Solar Beam"], 5),
+                                      build("Charizardite Y", ["Flamethrower", "Air Slash"], 2),
+                                      build("Charizardite X", ["Flare Blitz", "Dragon Dance"], 4),
+                                      build("Focus Sash", ["Flamethrower", "Solar Beam"], 9)]}}  # fmt: skip
+    g = builds.Guesser(guesser.tables, guesser.dex, builds.load_catalog(seen, {}))
+    belief = flat_belief(g, ["charizard"])
+    belief.ability[0][:] = 0.0
+    belief.ability[0][g.ability_ix["drought"]] = 1.0  # the head names the Mega form's ability
+    mega_y = mon("charizard", moves=["flamethrower"], ability="drought", form="charizardmegay")  # stone not named
+    cands, w, n = g.weigh(mega_y, "charizard", belief, None)
+    assert n == 2 and all(c is None or c.item == "charizarditey" for c in cands)
+    assert w[-1] < 0.2  # the known builds keep the weight, not "other"
+    shown = mon("charizard", moves=["solarbeam"], item="charizarditey", ability="drought", form="charizardmegay")
+    assert g.weigh(shown, "charizard", belief, None)[2] == 1  # shown moves still narrow them
+    mega_x = mon("charizard", ability="toughclaws", form="charizardmegax")
+    assert [c.item for c in g.weigh(mega_x, "charizard", belief, None)[0] if c] == ["charizarditex"]
+    before = mon("charizard", ability="blaze")  # not Mega Evolved: the ability is compared as before
+    assert g.weigh(before, "charizard", flat_belief(g, ["charizard"]), None)[2] == 4
+    assert g.weigh(mon("charizard", ability="solarpower"), "charizard", belief, None)[2] == 0
+
+
 def test_turn_order_moves_the_weight_to_faster_builds(guesser) -> None:
     fast = builds.Build("choicescarf", "roughskin", "jolly", (0, 0, 0, 0, 0, 32), ("outrage",), 1.0, "t")
     slow = builds.Build("leftovers", "roughskin", "brave", (0, 0, 0, 0, 0, 0), ("outrage",), 1.0, "t")
