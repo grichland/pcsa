@@ -5,8 +5,12 @@ and stat points come together, plus one "other" candidate drawn part by part fro
 - candidates are filtered by what the battle showed (moves, the item even once consumed or knocked off, the
   ability) and by the species' legal abilities; when none is left, only "other" stays. Once it has Mega Evolved
   the builds holding its Mega stone stay: the ability shown is then the Mega form's, so it is not compared.
-- weight = prior (sightings, plus one sighting's worth for the top builds together) x belief (the head's
-  probabilities of the build's item, ability and hidden moves) x evidence (turn order seen this battle, floored).
+- weight, in two steps. Which item: the sightings of the fitting builds holding it (plus one sighting's worth
+  for the top builds together) x evidence (turn order seen this battle, floored) x the head's probability of
+  the item, tempered (ITEM_POWER). Which build with that item: sightings x evidence x the head's probabilities
+  of its ability and hidden moves, tempered (PARTS_POWER). So the head's moves and ability never move weight
+  between items: multiplied out untempered, they turned a 60/40 split of sightings between two Mega stones
+  into a 95% call that was wrong one time in five.
 - a team is drawn build by build under Item Clause, never repeating a teammate's shown item. Several Mega stones
   on one team are allowed (77% of the live teams in pcsa-former's pool hold two or more; only one can Mega Evolve,
   which the engine enforces).
@@ -29,6 +33,8 @@ from . import vocab, worlds
 from .evidence import STATS, Tracker, points_of, stat_from_points, to_id
 
 BELIEF_FLOOR = 1e-4  # the belief head's probability of a build part never counts as less than this
+ITEM_POWER = 0.25  # the head's probability of an item, raised to this, weighs the builds holding it
+PARTS_POWER = 0.25  # ... and of a build's ability and hidden moves, among the builds with the same item
 OTHER = "other"
 
 
@@ -168,30 +174,29 @@ class Guesser:
         i = ix.get(key)
         return max(float(probs[i]), BELIEF_FLOOR) if i is not None and i < len(probs) else BELIEF_FLOOR
 
-    def belief_loglik(self, b: Build, belief: worlds.Belief, row: int | None, shown: set[str],
-                      ability: bool = True) -> float:  # fmt: skip
-        """`ability` off for a Mega: the head then names the Mega form's ability, which no build carries."""
+    def item_loglik(self, item: str, belief: worlds.Belief, row: int | None) -> float:
+        """The head's log-probability that it holds `item`."""
         if row is None:
             return 0.0
-        total = np.log(self._p(belief.item[row], self.item_ix, b.item or "nothing"))
-        if ability:
-            total += np.log(self._p(belief.ability[row], self.ability_ix, b.ability))
+        return float(np.log(self._p(belief.item[row], self.item_ix, item or "nothing")))
+
+    def parts_loglik(self, b: Build, belief: worlds.Belief, row: int | None, shown: set[str],
+                     ability: bool = True) -> float:  # fmt: skip
+        """The head's log-probability of the build's ability and hidden moves. `ability` off for a Mega: the head
+        then names the Mega form's ability, which no build carries."""
+        if row is None:
+            return 0.0
+        total = np.log(self._p(belief.ability[row], self.ability_ix, b.ability)) if ability else 0.0
         for m in b.moves:
             if m not in shown:
                 total += np.log(self._p(belief.moves[row], self.tables.move_id, m))
         return float(total)
 
-    def other_loglik(self, belief: worlds.Belief, row: int | None, shown: set[str], ability: bool = True) -> float:
-        """'other' is drawn from the head part by part: weigh it as the head's likeliest such build."""
+    def other_loglik(self, belief: worlds.Belief, row: int | None) -> float:
+        """'other' is drawn from the head part by part: weigh it as the head's likeliest item."""
         if row is None:
             return 0.0
-        hidden = max(0, 4 - len(shown))
-        probs = belief.moves[row]
-        drop = [i for m in shown if (i := self.tables.move_id.get(m, len(probs))) < len(probs)]
-        top = np.sort(np.delete(probs, drop))[::-1][:hidden]
-        return float(np.log(max(belief.item[row][1:].max(), BELIEF_FLOOR))
-                     + (np.log(max(belief.ability[row][1:].max(), BELIEF_FLOOR)) if ability else 0.0)
-                     + np.log(np.maximum(top, BELIEF_FLOOR)).sum())  # fmt: skip
+        return float(np.log(max(belief.item[row][1:].max(), BELIEF_FLOOR)))
 
     def weigh(self, p: Any, name: str, belief: worlds.Belief, tracker: Tracker | None
               ) -> tuple[list[Build | None], np.ndarray, int]:  # fmt: skip
@@ -203,10 +208,15 @@ class Guesser:
         builds = self.catalog.get(species) or self.catalog.get(name) or []
         kept = [b for b in builds if fits(b, facts, legal)]
         row = belief.row([getattr(p, "form", None), p.species, name])
-        logw = [np.log(b.prior) + self.belief_loglik(b, belief, row, facts.moves, not facts.mega)
-                + (tracker.order_loglik(species, b) if tracker else 0.0) for b in kept]  # fmt: skip
-        logw.append(self.other_loglik(belief, row, facts.moves, not facts.mega))  # one sighting's worth
-        w = np.exp(np.array(logw) - max(logw))
+        seen = np.array([np.log(b.prior) + (tracker.order_loglik(species, b) if tracker else 0.0) for b in kept])
+        parts = np.array([self.parts_loglik(b, belief, row, facts.moves, not facts.mega) for b in kept])
+        within, logw = seen + PARTS_POWER * parts, np.empty(len(kept) + 1)
+        for item in {b.item for b in kept}:
+            ix = [i for i, b in enumerate(kept) if b.item == item]
+            share = within[ix] - np.logaddexp.reduce(within[ix])  # of the builds holding this item
+            logw[ix] = np.logaddexp.reduce(seen[ix]) + ITEM_POWER * self.item_loglik(item, belief, row) + share
+        logw[-1] = ITEM_POWER * self.other_loglik(belief, row)  # one sighting's worth
+        w = np.exp(logw - logw.max())
         return [*kept, None], w / w.sum(), len(kept)
 
     def guess_team(self, team: Sequence[tuple[int, Any, str]], belief: worlds.Belief, tracker: Tracker | None,

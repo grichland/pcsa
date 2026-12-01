@@ -148,10 +148,13 @@ With `worlds_mode: builds` (also `cg.preview_search.worlds_mode`) each hidden Po
 assets/sets/seen_builds.json and top_builds.json, plus an "other" candidate drawn part by part from the belief
 head. Candidates that contradict what the battle showed (moves, an item even after it was used or knocked off, the
 ability) or have an ability the species cannot have are left out; once a Pokémon has Mega Evolved, the builds
-holding its Mega stone stay and the ability, now the Mega form's, is not compared. The rest are weighted by
-sightings x the belief head's probabilities of the build's item, ability and hidden moves x this battle's turn
-orders (pcsa.network.evidence: a build whose speed contradicts an order keeps 5%), and a team is drawn build by
-build under Item Clause. pcsa.cg.serve feeds the controller's events to the evidence and writes, at each battle's
+holding its Mega stone stay and the ability, now the Mega form's, is not compared. The rest are weighted in two
+steps. Which item: the sightings of the builds holding it x this battle's turn orders (pcsa.network.evidence: a
+build whose speed contradicts an order keeps 5%) x the belief head's probability of the item, raised to 0.25.
+Which build with that item: sightings x turn orders x the head's probabilities of its ability and hidden moves,
+raised to 0.25. The head's moves so never move weight between items; multiplied out untempered they turned a
+60/40 split of sightings between two Mega stones into a 95% call that was wrong one time in five (368 recorded
+battles, 26 to 30 Nov). A team is drawn build by build under Item Clause. pcsa.cg.serve feeds the controller's events to the evidence and writes, at each battle's
 end, the rank of the build that fits what was shown to `cg/builds-<battle>.json`; each searched turn's note has
 `builds` (candidates per Pokémon, the top three with weights, the build drawn per world). Damage is not used yet:
 Champions Gym has no damage calculation in its Python API. `legacy` draws item, ability and moves separately with

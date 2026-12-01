@@ -123,6 +123,47 @@ def test_after_mega_evolution_the_builds_holding_its_stone_stay(guesser) -> None
     assert g.weigh(mon("charizard", ability="solarpower"), "charizard", belief, None)[2] == 0
 
 
+def charizard_guesser(guesser, sets: list[tuple[str, list[str], int]]) -> builds.Guesser:
+    seen = {"species": {"charizard": [
+        {"count": count, "item": item, "ability": "Blaze", "nature": "Timid", "points": {"spe": 32}, "moves": moves}
+        for item, moves, count in sets]}}  # fmt: skip
+    return builds.Guesser(guesser.tables, guesser.dex, builds.load_catalog(seen, {"species": {}}))
+
+
+def leaning_belief(g: builds.Guesser, item: dict[str, float], moves: dict[str, float]) -> worlds.Belief:
+    belief = flat_belief(g, ["charizard"])
+    belief.item[:], belief.moves[:] = 0.01, 0.01
+    for name, p in item.items():
+        belief.item[0, g.item_ix[name]] = p
+    for name, p in moves.items():
+        belief.moves[0, g.tables.move_id[name]] = p
+    return belief
+
+
+def test_the_heads_moves_do_not_overturn_the_sightings_between_two_mega_stones(guesser) -> None:
+    y_moves, x_moves = ["Flamethrower", "Solar Beam", "Air Slash", "Roost"], ["Flare Blitz", "Dragon Claw",
+                                                                              "Dragon Dance", "Earthquake"]  # fmt: skip
+    g = charizard_guesser(guesser, [("Charizardite Y", y_moves, 6), ("Charizardite X", x_moves, 4)])
+    lean = {**dict.fromkeys(map(builds.to_id, x_moves), 0.7), **dict.fromkeys(map(builds.to_id, y_moves), 0.3)}
+    belief = leaning_belief(g, {"charizarditex": 0.7, "charizarditey": 0.3}, lean)
+    cands, w, n = g.weigh(mon("charizard"), "charizard", belief, None)
+    share = {c.item: float(p) for c, p in zip(cands, w, strict=True) if c is not None}
+    # multiplied out, the head's five parts made X a 98% call against 6 to 4 sightings for Y
+    assert n == 2 and 0.3 < share["charizarditex"] < 0.55 and share["charizarditey"] > 0.3
+
+
+def test_the_heads_moves_choose_among_the_builds_with_one_item(guesser) -> None:
+    common = ["Flamethrower", "Solar Beam", "Air Slash"]
+    g = charizard_guesser(guesser, [("Charizardite Y", [*common, "Roost"], 3),
+                                    ("Charizardite Y", [*common, "Weather Ball"], 3)])  # fmt: skip
+    belief = leaning_belief(g, {"charizarditey": 0.9}, {"flamethrower": 0.9, "solarbeam": 0.9, "airslash": 0.9,
+                                                        "weatherball": 0.8, "roost": 0.05})  # fmt: skip
+    cands, w, _ = g.weigh(mon("charizard"), "charizard", belief, None)
+    share = {("weatherball" if "weatherball" in c.moves else "roost"): float(p)
+             for c, p in zip(cands, w, strict=True) if c is not None}  # fmt: skip
+    assert share["weatherball"] > share["roost"] > 0.0
+
+
 def test_turn_order_moves_the_weight_to_faster_builds(guesser) -> None:
     fast = builds.Build("choicescarf", "roughskin", "jolly", (0, 0, 0, 0, 0, 32), ("outrage",), 1.0, "t")
     slow = builds.Build("leftovers", "roughskin", "brave", (0, 0, 0, 0, 0, 0), ("outrage",), 1.0, "t")
