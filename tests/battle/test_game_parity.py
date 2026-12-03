@@ -16,6 +16,8 @@ NOW_COMPLETE = {
     "Inferno",
     "Roar",
 }  # Soulblaze, Feint Attack, Inferno Overdrive, Roar of Time
+# Reg M-D's balance patch (applies to every regulation): accuracies the reference recorded before it
+BALANCE_PATCH = {"frostbreath": 100, "metalsound": 100, "rockslide": 95, "screech": 100, "steelwing": 100}
 NOW_KNOWN_ITEMS = {
     "Shed Shell",
     "shed shell",
@@ -65,7 +67,9 @@ def test_items_where_pcsa_answered_with_a_legal_item_or_nothing(ref) -> None:
 
 def test_moves(ref) -> None:
     mv = ref["moves"]
-    assert [k for k, v in mv["base_data"].items() if moves.base_data(k) != v] == []
+    changed = [k for k, v in mv["base_data"].items() if moves.base_data(k) != v]
+    assert sorted(changed) == sorted(BALANCE_PATCH)
+    assert all(moves.base_data(k) == {**mv["base_data"][k], "accuracy": a} for k, a in BALANCE_PATCH.items())
     assert [k for k, v in mv["max_pp"].items() if moves.max_pp(k) != v] == []
     names = moves.move_names()
     changed = {k for k, v in mv["complete_move_name"].items() if k in names and moves.complete_move_name(k) != v}

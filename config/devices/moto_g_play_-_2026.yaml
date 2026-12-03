@@ -1,0 +1,29 @@
+model: moto g play - 2026
+frame_size:
+- 1604
+- 720
+viewport:
+  x: 22
+  y: 0
+  w: 1560
+  h: 720
+calibrated_at: '2026-12-02T21:53:03+00:00'
+note: letterboxed to the reference aspect; from saved lobby screenshot 20261202-133957-780.png
+  (phone-control/games), not a live capture
+# Measured on this phone's screenshots (2 Dec 2026, docs/reg-md.md): the battle HUD is anchored to the screen's
+# edges, so these controls are not where the centred viewport puts screen.yaml's regions.
+regions:
+  fight: {x: 0.9030, y: 0.5833, w: 0.0427, h: 0.0833}      # label 68 px right; phone-control taps (1463, 450)
+  pokemon: {x: 0.8673, y: 0.7806, w: 0.0406, h: 0.0833}    # the button's circle on the action frames
+  log_back: {x: 0.7291, y: 0.9435, w: 0.0855, h: 0.0259}   # the log's Back label 18 px lower
+  move_back: {x: 0.8440, y: 0.9500, w: 0.0897, h: 0.0278}  # the move list's Back label 15 px higher
+  mega: {x: 0.6282, y: 0.7847, w: 0.0385, h: 0.0972}       # the Mega Evolve icon at native (1032, 600), above its label
+  move_rows:                                               # PP rows 17 px higher; phone-control taps y 365-620
+    - {x: 0.7692, y: 0.4862, w: 0.1453, h: 0.0343}
+    - {x: 0.7692, y: 0.6056, w: 0.1453, h: 0.0343}
+    - {x: 0.7692, y: 0.7250, w: 0.1453, h: 0.0343}
+    - {x: 0.7692, y: 0.8445, w: 0.1453, h: 0.0343}
+forbidden:
+  - {x: 0.0968, y: 0.0556, r: 0.0300, battle_only: true}  # the battle exit icon at native (172, 40); the menus put Back there
+# The battle log's scrollbar thumb stops at reference y 150 at the page top (the strip starts at 134)
+log_track_top: 16

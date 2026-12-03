@@ -10,7 +10,7 @@ import numpy as np
 
 from pcsa.common.types import MoveInfo, PartyMember
 from pcsa.phone.ocr import TextBox
-from pcsa.phone.texts import Rect, Texts, fraction, lime_fraction, name_in, pp_from_crop, red_fraction
+from pcsa.phone.texts import LINE_LETTERS, Rect, Texts, fraction, lime_fraction, name_in, pp_from_crop, red_fraction
 
 MOVE_ROW_TOPS = (500, 628, 756, 884)  # move list rows, 128 px apart
 PARTY_ROW_CENTERS = (287, 412, 538)
@@ -18,6 +18,7 @@ TEAM_ROW_TOP = 150  # team selection rows, 126 px apart
 TEAM_ROW_PITCH = 126
 TEAM_ROWS = 6
 FOCUS_FRACTION = 0.25
+ROW_RAISED = 25  # the moto g play's move rows sit this much higher (run 20261203-033051-tower): both are looked at
 PARTY_FOCUS_FRACTION = 0.30
 RED_BADGE_FRACTION = 0.2
 MIN_PP_ROWS = 2
@@ -26,18 +27,36 @@ MIN_PARTY_HP = 1
 TEAM_MENU: Rect = (600, 170, 2100, 1000)
 
 
+# The move list's Mega Evolve label: measured on the reference phone (1250-1700); reaches right to the move rows'
+# start on the moto g play (1745), whose battle controls sit further right (docs/reg-md.md)
+MEGA_BUTTON = (1200, 840, 1740, 1040)
+
+
 def target(name: str, box: TextBox) -> dict:
     return {"name": name, "center": tuple(round(v) for v in box.center), "box": tuple(round(v) for v in box.bounds)}
+
+
+# Version 1.3.0 writes how the move fares against the opposing active under its name ("Super effective")
+EFFECTIVENESS = re.compile(
+    r"^\W*(?:\w\s+)?(?:super effective|not very effective|effective|has no effect|no effect)\W*$"
+)
+
+
+def move_name(t: Texts, region: Rect) -> str | None:
+    """A move row's name: the effectiveness label under it is never the name."""
+    names = [b for b in t.any_text(region) if LINE_LETTERS.search(b.text) and not EFFECTIVENESS.match(b.norm)]
+    return max(names, key=lambda b: b.confidence).text.strip() if names else None
 
 
 def move_list(t: Texts, image: np.ndarray, line: Callable | None) -> dict | None:
     """The move screen's rows, or None when the frame is not a settled move list."""
     moves = []
     for slot, top in enumerate(MOVE_ROW_TOPS):
-        name = name_in(t, (1740, top, 2060, top + 95))
+        name = move_name(t, (1740, top, 2060, top + 95))
         pp = fraction(t, (2060, top, 2235, top + 115))
         if name or pp:
-            focused = lime_fraction(image, (1700, top + 15, 2190, top + 100)) > FOCUS_FRACTION
+            lime = max(lime_fraction(image, (1700, y + 15, 2190, y + 100)) for y in (top, top - ROW_RAISED))
+            focused = lime > FOCUS_FRACTION
             moves.append(MoveInfo(slot, name, pp, False, focused))
     shell = t.has(r"move info", (1850, 390, 2280, 500)) or t.has(r"back", (1900, 1000, 2280, 1080))
     if not shell or (
@@ -50,12 +69,14 @@ def move_list(t: Texts, image: np.ndarray, line: Callable | None) -> dict | None
     ]
     # No visual marker for a disabled row is known; a row with name and PP read is judged available.
     unknown = tuple(m.slot for m in moves if m.name is None or m.pp is None)
+    mega = t.find(r"mega\W*evolve\W*", MEGA_BUTTON)  # OCR reads "MEGA.EVOLVE" too
     return {
         "moves": tuple(moves),
         "disabled_unknown_slots": unknown,
         "focused_row": next((m.slot for m in moves if m.focused), None),
         "info_open": t.has(r"close", (850, 740, 1200, 900)) or t.has(r"category", (250, 180, 1150, 400)),
-        "mega_available": t.has(r"mega\W*evolve\W*", (1250, 860, 1700, 980)),  # OCR reads "MEGA.EVOLVE" too
+        "mega_available": bool(mega),
+        "mega_target": target("mega", mega[0]) if mega else None,  # tapped where it was read (live/taps.plan_move)
     }
 
 
@@ -96,10 +117,11 @@ def team_select(t: Texts) -> dict | None:
     )
     if not confirmed:
         return None
-    roster, markers = [], {}
+    roster, items, markers = [], [], {}
     for row in range(TEAM_ROWS):
         top = TEAM_ROW_TOP + TEAM_ROW_PITCH * row
         roster.append(name_in(t, (320, top + 5, 560, top + 72)))
+        items.append(t.joined((380, top + 72, 760, top + 128)) or None)  # the held item under the name
         digits = t.find(r"[1-3]", (285, top + 25, 345, top + 110))
         if digits:
             markers[row] = int(digits[0].norm)
@@ -107,6 +129,7 @@ def team_select(t: Texts) -> dict | None:
     return {
         "selected_count": int(counter[0].norm[0]) if counter else None,
         "roster": tuple(roster),
+        "items": tuple(items),
         "markers": markers,
         "timer": timer[0].norm if timer else None,
     }
@@ -181,6 +204,12 @@ def team_page(t: Texts) -> str | None:
     return None
 
 
+# Android's own sheets and screens over the game (moto g play, 2 Dec 2026: "Select USB mode" in landscape, "System
+# update / Please restart now" in portrait). Never tapped: a tap there changes the phone's settings.
+SYSTEM_TEXT = (
+    r".*(?:select usb mode|usb charging|use usb for|file transfer|photo & video transfer|system update"
+    r"|security update|please restart now|restart now|install now|android system).*"
+)
 SAFE_CONTROL = r"ok|close|cancel|not now|(?:maybe )?later|no,? thanks|back|done"
 UNSAFE_CONTROL = r".*(?:rate|submit|post|review|buy|purchase|confirm purchase|forfeit|quit|edit team|delete|double).*"
 
@@ -202,8 +231,12 @@ def battle_message(t: Texts) -> dict | None:
     if not message or not any(re.search(r"[a-z]{3,}.*[!.]$", b.norm) for b in message):
         return None
     text = " ".join(b.text for b in message)
-    joined = " ".join(b.norm for b in message)
-    hint = (
-        "win" if re.search(r"\byou defeated\b", joined) else "loss" if re.search(r"\byou lost to\b", joined) else None
-    )
-    return {"message": text, "outcome_hint": hint}
+    return {"message": text, "outcome_hint": battle_message_outcome(" ".join(b.norm for b in message))}
+
+
+def battle_message_outcome(text: str) -> str | None:
+    """"You defeated X!" is a win and "You lost to X!" a loss; any other message, None."""
+    lower = text.lower()
+    if re.search(r"\byou defeated\b", lower):
+        return "win"
+    return "loss" if re.search(r"\byou lost to\b", lower) else None

@@ -15,7 +15,7 @@ showed it, and the config key or code that handles it. Add here; do not scatter 
 | Screencap returns a buffer whose length does not match its header | run 20261029-201042 | `phone/adb.py` raises `Transient`; `phone/retry.py` retries |
 | "Communication was interrupted" returns the game to the title screen mid-battle | run 20261029-193300 | `handlers.on_interruption` walks back to the lobby; `live/reconnect.py` rides out a disconnect while a battle is in progress (see below) |
 | An opponent forfeit during the move peek: the forfeit message shows only to the peek and the next poll is already the post-battle options screen, so the battle closed as `unknown` | run 20261103-151749 battle 1 | `TurnPipeline.peek` records `opponent_forfeit` when it sees the message |
-| The battle log never shows a critical hit: no "critical hit" row in the recorded battles ([battle-log.md](battle-log.md)), and the Turn 9 frame of the Play Rough that fainted Gholdengo has none | run 20261102-104355 battle 8 (visit10-0) | not readable; no event carries a crit (`events/live_check.py` rejects the field) |
+| Before version 1.3.0 the battle log never showed a critical hit (no row in the recorded battles, [battle-log.md](battle-log.md); none in the Turn 9 frame of the Play Rough that fainted Gholdengo). Since 1.3.0 (Reg M-D) it writes "A critical hit!" after the hit | run 20261102-104355 battle 8 (visit10-0); run 20261202-190258 battle 1 turn 3 (Flame Charge on Steelix) | LIVE has no event for a crit (contracts/LIVE.md 5.17, "the log has no row for them"): `events/live.py` sends the row as `unread`, category "critical hit: no LIVE event", until Champions Gym adds one |
 | A miss is logged only as "The opposing Glaceon avoided the attack!" (never "...'s attack missed!") | runs 20261102-160125 battle 1 turn 4, 20261102-104355 battle 7 turn 15 | sent as a `miss` event naming the Pokémon that avoided it (`events/live.py`); the attacker is not named by the row and is not added |
 | "The Pokémon was hit N times!" names no one | run 20261102-220602 battle 20 turn 1 | sent as a `hits` event with the count only; Champions Gym links it to the move before it |
 | The climb toward a turn's start ran out of budget and its last capture, never compared with a second one, was discarded with the rows only it showed (our Mega Evolution, Drought, the sun) | runs 20261103-015542 battle 14 visit 2, 20261102-220602 battle 20 visit 2 | `LogCollector.collect` keeps it as `unsettled`; `phone/log_views.usable_views` merges it only when its rows join the settled views with a verified overlap |
@@ -34,7 +34,7 @@ lifted.
 
 | # | limit | cause (from the frames) | status |
 |---|---|---|---|
-| 1 | Critical hits are never known | the game's log panel has no critical-hit line: none in the recorded rows, none in the Turn 9 frame of `20261102-104355-run/battle-8` (Play Rough faints Gholdengo from more HP than a non-critical hit can take) | not readable from the log; a turn with a critical hit shows more damage than its move can deal |
+| 1 | Critical hits are not sent | before version 1.3.0 the log panel had no critical-hit line (`20261102-104355-run/battle-8`); since 1.3.0 it shows "A critical hit!" (run 20261202-190258, battle 1 turn 3) | readable now, but LIVE has no event for it: sent as `unread` ("critical hit: no LIVE event") until Champions Gym adds one |
 | 2 | A miss names only the Pokémon that avoided the attack | the game logs a miss only as "X avoided the attack!" | sent as `miss`; the attacker is not in the row |
 | 3 | Our own Mega Evolution can be missing from a turn | the climb toward the turn's start ran out of budget before reaching its rows, or a MOVE TIME warning covered them | the collector keeps and merges the last capture (table above); rows still not captured are reported to Champions Gym as a `gap` event. Nothing is inferred from a row's sprite |
 | 4 | Own-team stats: Rotom's Attack implied by its logged damage (76) differs from the team export (63) | not found | open |
@@ -74,9 +74,10 @@ unrevealed scarf is not known and is not inferred from the order of moving.
 After Hydreigon (Choice Scarf) used Dark Pulse, the move list still offered all four moves; Draco Meteor was
 chosen, the tap could not take, the turn was retried and the game sent Dark Pulse. Champions Gym decides what is
 legal from the Battle. On the phone side `battle/hints.py` works out the lock from the log as advice for the
-request (`choice_locked`: our member's last move since it was sent out, while it holds a Choice Scarf by the
-team sheet and the log has not shown the item removed), alongside Encore, Taunt and trapping. It looks at the
-Scarf only, not at a Choice Band or Choice Specs.
+request (`choice_locked`: our member's last move since it was sent out, while it holds a Choice item by the
+team sheet and the log has not shown the item removed), alongside Encore, Taunt and trapping. Choice Band and
+Choice Specs (legal from Reg M-D, 2 Dec 2026) count like the Scarf (`hints.CHOICE_ITEMS`); that Band and Specs
+are never written in the log either is assumed from the Scarf, not yet seen in a recording.
 
 ## A disconnect mid-battle stalled the run or restarted the session (2 Nov 2026)
 When the game lost its connection during a battle, the phone showed "Communication was interrupted", a

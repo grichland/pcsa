@@ -111,7 +111,26 @@ def mega_form_for_stone(species: str, stone: str) -> str | None:
     ]
     if len(matches) > 1 and entry.get("gender") in ("M", "F"):
         matches = [v for v in matches if v.get("gender") == entry["gender"]]
+    matches = fit_form(species, matches)
     return matches[0]["name"] if len(matches) == 1 else None
+
+
+def fit_form(species: str, megas: list[dict]) -> list[dict]:
+    """Of several Megas, the one made from this form when Megas are per form ("Droopy-Mega" from Tatsugiri-Droopy;
+    the base form, Curly, has the plain id). Megas not named after a form (Mega X / Y) are left as they are."""
+    if len(megas) <= 1 or not all((v.get("forme") or "").endswith("-Mega") for v in megas):
+        return megas
+    entry = species_entry(species)
+    own = "" if is_mega(species) else entry.get("forme") or ""
+    base = to_id(entry.get("baseSpecies") or species)
+    others = {
+        v.get("forme") or ""
+        for v in dex().values()
+        if to_id(v.get("baseSpecies") or "") == base and not is_mega(to_id(v.get("name") or ""))
+    } - {own}
+    return [
+        v for v in megas if v["forme"].removesuffix("-Mega") == own or (not own and v["forme"][:-5] not in others)
+    ]
 
 
 def mega_form_for_ability(species: str, ability: str) -> tuple[str, str] | None:
@@ -176,6 +195,22 @@ def canonical_item(value: str) -> str | None:
     if ident in item_ids():
         return value
     return _closest(ident, {i: i for i in item_ids()}, ITEM_MATCH_FLOOR)
+
+
+MOVE_TAIL = 1  # a character a reading may carry past a move's name
+
+
+@lru_cache(maxsize=2048)
+def canonical_move(value: str) -> str | None:
+    """The move's own name for a reading of it; a reading with one stray character after the name (the team
+    card's big slot number: "U-turn" read as "U-turnZ", run 20261203-120526-tower) gives the name; else None."""
+    moves = cg_table("moves")
+    text = value.strip()
+    for cut in range(MOVE_TAIL + 1):
+        head = text[: len(text) - cut].rstrip()
+        if head and to_id(head) in moves:
+            return moves[to_id(head)]["name"]
+    return None
 
 
 @lru_cache(maxsize=1)

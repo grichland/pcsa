@@ -40,6 +40,7 @@ class Screen(StrEnum):
     RATING_DIALOG = "rating_dialog"
     DIALOG = "dialog"
     COMM_ERROR = "comm_error"  # communication interrupted / returned to title
+    FOREIGN = "foreign"  # another app in front of the game (Android's update screen): never tapped
     UNKNOWN = "unknown"
 
 

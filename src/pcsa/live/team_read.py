@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import json
 import re
+from dataclasses import replace
+from pathlib import Path
 
 from pcsa.battle import game
 from pcsa.battle.ids import to_id
 from pcsa.battle.names import showdown_species
 from pcsa.battle.stats import nature_name, solve_points
 from pcsa.battle.teams import OwnMember, Team, export_text, teambuilder_team
-from pcsa.common import log
+from pcsa.common import log, paths
 from pcsa.common.clock import Deadline
 from pcsa.common.errors import Recoverable
 from pcsa.common.types import Observation, Screen
@@ -19,6 +22,8 @@ from pcsa.phone.adb import Frame
 from pcsa.phone.screens import to_reference
 from pcsa.phone.team_sheet import RosterMember, TeamReader, TeamSheet
 from pcsa.phone.texts import Texts
+
+TEAM_SIZE = 6
 
 TEAM_LABEL_REGION = (1400, 450, 1900, 720)
 TEAM_HEADER_REGION = (330, 120, 2100, 210)
@@ -151,7 +156,12 @@ class TeamReadSession:
         if sheet is None:
             raise Recoverable("the team details page could not be read")
         self._tap_label(obs, r"stats", STATS_TAB_REGION, "stats_tab")
-        obs, frame, _ = self._capture({"stats"})
+        try:
+            obs, frame, _ = self._capture({"stats"})
+        except Recoverable:  # a tap as the page slides in is ignored (seen with scrcpy's immediate frames)
+            obs, _, _ = self._capture({"details"})
+            self._tap_label(obs, r"stats", STATS_TAB_REGION, "stats_tab")
+            obs, frame, _ = self._capture({"stats"})
         with_stats = self.reader.read_stats(
             to_reference(frame.image, self.phone.profile.viewport), list(obs.texts), sheet, base_stats_of
         )
@@ -164,7 +174,73 @@ class TeamReadSession:
             issues=list(sheet.issues),
             stats_issues=list(sheet.stats_issues),
         )
-        return sheet, from_sheet(sheet)
+        team = from_sheet(sheet)
+        return sheet, fill_from_previous(team, paths.runs_dir()) if sheet.completeness < 1 else team
 
     def _back_to_lobby(self) -> None:
         self.phone.navigator.reach(Screen.LOBBY, Deadline.after(self.phone.clock, READ_BUDGET_S))
+
+
+def previous_team(runs: Path, roster: tuple, items: tuple) -> tuple[Team, Path] | None:
+    """The team sheet an earlier run read, when team selection shows the same six Pokémon holding the same six items.
+    A run that starts after a battle (Continue Battling) never passes the lobby, where the sheet is read."""
+    if len(roster) != TEAM_SIZE or len(items) != TEAM_SIZE or not all(roster) or not all(items):
+        return None
+    for path in sorted(runs.glob("*/own_team.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+        record = json.loads(path.read_text(encoding="utf-8")).get("team") or {}
+        members = tuple(OwnMember(**m) for m in record.get("members", []))
+        if any(None in m.moves for m in members):
+            continue  # an incomplete read is never the one taken
+        same = len(members) == TEAM_SIZE and all(
+            to_id(m.name) == to_id(name) and to_id(m.item or "") == to_id(game.canonical_item(item) or item)
+            for m, name, item in zip(members, roster, items, strict=True)
+        )
+        if same:
+            return Team(record.get("name"), members), path
+    return None
+
+
+def fill_from_previous(team: Team, runs: Path) -> Team:
+    """An incomplete read's unread moves taken from an earlier complete read of the same team (same six, same
+    items), where every move read now is in that sheet (moto g play, 2 Dec 2026: Drampa's Draco Meteor unread)."""
+    found = previous_team(runs, team.names, tuple(m.item or "" for m in team.members))
+    if found is None:
+        return team
+    members = []
+    for now, before in zip(team.members, found[0].members, strict=True):
+        read = {to_id(m) for m in now.moves if m}
+        earlier = [m for m in before.moves if m]
+        if None in now.moves and len(earlier) == len(now.moves) and read <= {to_id(m) for m in earlier}:
+            log.event("team_moves_from_previous_run", member=now.name, moves=earlier, source=str(found[1]))
+            now = replace(now, moves=tuple(earlier))
+        members.append(now)
+    return Team(team.name, tuple(members))
+
+
+ROSTER_WAIT_UNTIL_S = 60  # selection seconds left below which a lineup is chosen even without our names
+
+
+def roster_unread(s, obs: Observation, seconds_left: int | None) -> bool:
+    """True: none of our six names reads and no sheet is held, so the lineup would be chosen blind; wait for
+    another frame while the selection timer allows (run 20261202-210150-tower: Android dimmed the game while its
+    update dialog came up, and the lineup went out with no team for CG)."""
+    if s.team is not None or any(obs.fields.get("roster") or ()):
+        return False
+    previous = s.previous.screen if s.previous is not None else None
+    if seconds_left is None and previous == Screen.TEAM_SELECT:
+        return False  # no timer read twice: do not wait blind
+    if seconds_left is not None and seconds_left <= ROSTER_WAIT_UNTIL_S:
+        return False
+    log.warning("team_select_roster_unread", timer=obs.fields.get("timer"), frame=obs.frame_id)
+    return True
+
+
+def adopt_previous_team(s, obs: Observation) -> None:
+    """No sheet read yet (the run began after a battle): an earlier run's, when names and items all match."""
+    if s.team is not None:
+        return
+    found = previous_team(paths.runs_dir(), tuple(obs.fields.get("roster", ())), tuple(obs.fields.get("items", ())))
+    if found is not None:
+        s.team, source = found
+        s.state.team_record = s.team.record()
+        log.event("team_from_previous_run", source=str(source), names=list(s.team.names))

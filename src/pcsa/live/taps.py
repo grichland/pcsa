@@ -20,7 +20,10 @@ from pcsa.phone.texts import Texts
 
 FORBIDDEN_TEXT = r".*(?:forfeit|quit|edit team|rate|submit|review|purchase|buy|double battle|shop).*"
 # A blind tap (screen centre during a disconnect) has no known control under it: wider forbidden words and margin.
-BLIND_FORBIDDEN_TEXT = r".*(?:forfeit|quit|edit team|rat(?:e|ing)|submit|review|purchase|buy|double|shop|delete).*"
+BLIND_FORBIDDEN_TEXT = (
+    r".*(?:forfeit|quit|edit team|rat(?:e|ing)|submit|review|purchase|buy|double|shop|delete"
+    r"|usb|transfer|charging|update|restart|install|settings).*"  # Android's sheets over the game
+)
 TEXT_MARGIN = 20
 BLIND_TEXT_MARGIN = 60
 MAX_PARTY_ROW = 2
@@ -73,19 +76,50 @@ class ExecResult:
         return asdict(self)
 
 
+# Menus with a Back arrow at the top left: the screens where a `battle_only` forbidden circle is not checked. On the
+# moto g play the arrow and the battle's exit icon are 30 reference px apart.
+MENU_SCREENS = frozenset(
+    {Screen.TITLE, Screen.HOME, Screen.BATTLE_MODES, Screen.RANKED_FORMATS, Screen.LOBBY, Screen.TEAM_LIST,
+     Screen.TEAM_MENU, Screen.TEAM_DETAILS, Screen.TEAM_STATS}
+)  # fmt: skip
+
+
 class TapPolicy:
     """Refuses any tap a handler has no business sending."""
 
     def __init__(self, screen: ScreenConfig) -> None:
-        self.forbidden = [(c.x * REFERENCE[0], c.y * REFERENCE[1], c.r * REFERENCE[0]) for c in screen.forbidden]
+        self.forbidden = [
+            (c.x * REFERENCE[0], c.y * REFERENCE[1], c.r * REFERENCE[0], c.battle_only) for c in screen.forbidden
+        ]
 
     def check(self, screen: Screen, name: str, rx: float, ry: float, texts: Texts | None = None) -> None:
         allowed = ALLOWED.get(screen, frozenset())
         if name not in allowed:
             raise SafetyStop(f"tap {name!r} is not allowed on screen {screen}")
-        reason = self.blocked(name, rx, ry, texts)
+        reason = self.in_circle(name, rx, ry, menu=screen in MENU_SCREENS) or self.on_text(name, rx, ry, texts)
         if reason is not None:
             raise SafetyStop(reason)
+
+    def in_circle(self, name: str, rx: float, ry: float, menu: bool = False) -> str | None:
+        """A forbidden circle (the battle's exit icon). A `battle_only` circle is left out on the menus: on the moto g
+        play the menus' Back arrow sits on the exit icon's spot. Every other circle holds on every screen."""
+        for fx, fy, radius, battle_only in self.forbidden:
+            if battle_only and menu:
+                continue
+            if (rx - fx) ** 2 + (ry - fy) ** 2 <= radius**2:
+                return f"tap {name!r} at ({rx:.0f},{ry:.0f}) is inside a forbidden area"
+        return None
+
+    def on_text(
+        self, name: str, rx: float, ry: float, texts: Texts | None, pattern: str = FORBIDDEN_TEXT,
+        margin: float = TEXT_MARGIN,
+    ) -> str | None:  # fmt: skip
+        if texts is not None:
+            for box in texts.find(pattern):
+                left, top, right, bottom = box.bounds
+                if left - margin <= rx <= right + margin and top - margin <= ry <= bottom + margin:
+                    return f"tap {name!r} would land on {box.text!r}"
+        return None
 
     def blocked(
         self,
@@ -97,15 +131,7 @@ class TapPolicy:
         margin: float = TEXT_MARGIN,
     ) -> str | None:
         """Why a tap at this reference point would hit a forbidden area or forbidden text; None if it would not."""
-        for fx, fy, radius in self.forbidden:
-            if (rx - fx) ** 2 + (ry - fy) ** 2 <= radius**2:
-                return f"tap {name!r} at ({rx:.0f},{ry:.0f}) is inside a forbidden area"
-        if texts is not None:
-            for box in texts.find(pattern):
-                left, top, right, bottom = box.bounds
-                if left - margin <= rx <= right + margin and top - margin <= ry <= bottom + margin:
-                    return f"tap {name!r} would land on {box.text!r}"
-        return None
+        return self.in_circle(name, rx, ry) or self.on_text(name, rx, ry, texts, pattern, margin)
 
 
 class Executor:
@@ -155,10 +181,18 @@ class Executor:
         return self.point_in("switch_in", rect)
 
     # Plans ------------------------------------------------------------------------------------------
-    def plan_move(self, move: int, mega: bool, focused_row: int | None) -> list[Tap]:
+    def mega_icon(self, label: tuple[float, float, float, float]) -> Tap:
+        """The Mega Evolve icon above its label (moto g play, 3 Dec 2026: label at reference y 971-1011)."""
+        left, top, right, bottom = label
+        cx, h = (left + right) / 2, bottom - top
+        icon = Rect(x1=round(cx - h / 2), y1=round(top - 3 * h), x2=round(cx + h / 2), y2=round(top - h))
+        return self.point_in("mega", icon)
+
+    def plan_move(self, move: int, mega: bool, focused_row: int | None, mega_at: dict | None = None) -> list[Tap]:
+        """`mega_at`: where the move list showed Mega Evolve (fields.moves' mega_target); else the configured spot."""
         taps = [self.point("fight")]
         if mega:
-            taps.append(self.point("mega"))
+            taps.append(self.mega_icon(mega_at["box"]) if mega_at else self.point("mega"))
         count = self.counts.focused_move_taps if focused_row == move else self.counts.unfocused_move_taps
         taps += [self.point("move_rows", move, f"move_rows{move}" + ("_confirm" if i else "")) for i in range(count)]
         return taps

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from pcsa.battle.log_patterns import APOS
+from pcsa.battle.log_patterns import APOS, STAT_IDS
 from pcsa.battle.log_rows import Event, RawRow, parse_row, split_category
 from pcsa.events.live_ids import (
     ALREADY,
@@ -28,6 +28,7 @@ from pcsa.events.live_ids import (
 )
 from pcsa.events.live_more import special
 from pcsa.events.live_more import who as _who
+from pcsa.phone.log_vocab import STAT_SPLIT
 
 SIDES = {"p1": "own", "p2": "opp"}
 
@@ -83,6 +84,10 @@ class Converter:
     def _special(self, msg: str, text: str) -> dict | None:  # noqa: C901, PLR0911, PLR0912
         if (out := special(self, msg, text)) is not None:
             return out
+        if msg == "A critical hit!":  # shown since version 1.3.0; LIVE has no event for it (contracts/LIVE.md, 5.17)
+            return {"k": "unread", "text": text, "category": "critical hit: no LIVE event"}
+        if msg.endswith(" cut its own HP and maximized its Attack!"):  # Belly Drum: a stage set, not a change
+            return {"k": "unread", "text": text, "category": "stat maximized: no LIVE event"}
         if m := re.fullmatch(r"(.+?) lost (\d+) PP from (.+?)!", msg):  # Spite, Eerie Spell
             if move_id(m[3]) not in legal("moves"):
                 raise Unreadable(m[3])
@@ -120,7 +125,7 @@ class Converter:
         if m := re.fullmatch(r"(.+?) is preparing to tell a chillingly bad joke!", msg):
             return {"k": "once", **self._mon(*_who(m[1])), "effect": "chillyreception"}
         if m := re.fullmatch(rf"(.+?){APOS}s (.+?) (?:cured its \w+|woke it up|defrosted it)!", msg):
-            status = {"poisoning": "psn", "paralysis": "par", "burn": "brn"}.get(msg.rsplit(" ", 1)[-1].rstrip("!"))
+            status = {"poisoning": "psn", "poison": "psn", "paralysis": "par", "burn": "brn"}.get(msg.rsplit(" ", 1)[-1].rstrip("!"))
             out = {"k": "cure", **self._mon(*_who(m[1])), "item": self._item(m[2], text)}
             if "woke" in msg:
                 status = "slp"
@@ -157,10 +162,38 @@ class Converter:
         d, text = e.data, e.row.text
         mon = self._mon(side, e.name) if e.name else {}
         kind = e.kind
-        for group in (self._switch_move, self._hp_status, self._boost_ability_item, self._form_field):
+        for group in (self._hand, self._switch_move, self._hp_status, self._boost_ability_item, self._form_field):
             if (out := group(e, msg, kind, side, d, mon, text)) is not None:
                 return out
         return None  # unknown, overlay and anything unmapped -> unread
+
+    def _hand(self, e: Event, msg: str, kind: str, side: str | None, d: dict, mon: dict, text: str) -> dict | None:
+        """battle/showdown_events.py: `live` carries the LIVE event's fields; `unread` its reason."""
+        if kind == "unread":
+            return {"k": "unread", "text": text, "category": d["category"]}
+        if kind != "live":
+            return None
+        out = {"k": d["k"], **mon}
+        for key, value in d.items():
+            if key == "k":
+                continue
+            if key == "item":
+                out[key] = self._item(value, text)
+            elif key == "ability":
+                out[key] = self._ability(value, mon.get("mon"), text)
+            elif key in ("move", "detail") and not str(value).isdigit():
+                out[key] = move_id(value)
+            elif key == "effect" and str(value).startswith("item:"):
+                out[key] = self._item(value[len("item:"):], text)
+            elif key == "of":
+                out[key] = self._mon(*_who(value))
+            elif key == "team":
+                out["side"] = "opp" if "opposing" in value.lower() else "own"
+            elif key == "stats":
+                out[key] = [STAT_IDS[s] for s in STAT_SPLIT.split(value)]
+            else:
+                out[key] = int(value) if key in ("lost", "detail") else value
+        return out
 
     def _switch_move(self, e: Event, msg: str, kind: str, side: str | None, d: dict, mon: dict, text: str) -> dict | None:  # noqa: C901, PLR0911, PLR0912
         if kind == "send_out":
@@ -297,7 +330,7 @@ class Converter:
             return {"k": "mega_stone", **mon, "stone": self._item(d["stone"], text)}
         if kind == "mega":
             out = {"k": "mega", **mon}
-            form = mega_form(d["mega"], e.name) if e.name else None
+            form = mega_form(d["mega"], mon.get("mon") or e.name) if e.name else None
             return {**out, "form": form} if form else out
         return None
 

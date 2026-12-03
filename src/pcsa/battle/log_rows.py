@@ -23,11 +23,13 @@ from pcsa.battle.log_patterns import (
     WEATHER,
 )
 from pcsa.battle.moves import complete_move_name
+from pcsa.battle.names import untitled
 
 STAT_RE = "(?:" + "|".join(re.escape(s) for s in STAT_IDS) + ")"
 CATEGORY_RE = re.compile(
     r"^(?:Move(?:\s.*)?|HP Lost|HP Restored|Held Item|Ability Changed|Ability|Fainted|Mega Evolution)$"
 )
+MAX_SUBJECT_WORDS = 5  # "The opposing Mega Charizard X": a longer subject is not a Pokémon using a move
 PRIORITY_RE = re.compile(r"^Move\s*([+\-—–])\s*(\d+)\s*Priority$")
 # Champions writes some items with a quantity ("obtained a serving of Leftovers", "harvested a Sitrus Berry").
 ITEM_ARTICLE_RE = re.compile(
@@ -75,9 +77,8 @@ def split_category(text: str) -> tuple[str, str]:
 
 
 def who(text: str) -> tuple[str, str]:
-    text = text.strip()
-    match = re.match(r"^[Tt]he opposing (.+)$", text)
-    return ("p2", match[1].strip()) if match else ("p1", text)
+    match = re.match(r"^[Tt]he opposing (.+)$", text.strip())
+    return ("p2", untitled(match[1])) if match else ("p1", untitled(text))
 
 
 def parse_stats(text: str) -> list[str] | None:
@@ -127,7 +128,7 @@ def _category_rows(category: str, msg: str, ev: Maker) -> Event | None:
 
 def _switch_rows(msg: str, ev: Maker) -> Event | None:
     if m := re.fullmatch(r"Go!\s*(.+)!", msg):  # OCR can drop the space ("Go!Gholdengo!")
-        return ev("send_out", "p1", m[1].strip(), trainer=None, title=None)
+        return ev("send_out", "p1", untitled(m[1]), trainer=None, title=None)  # "Go! Empoleon the Sleepy!"
     if m := re.fullmatch(r"(.*?)\s*sent out (.+?)!?", msg):
         name, title = m[2].strip(), None
         # ribbon title: "Mimikyu the Sociable"; OCR can drop the space before it ("Mimikyuthe Sociable")
@@ -163,6 +164,8 @@ def _move_rows(category: str, msg: str, ev: Maker) -> Event | None:
         m = re.fullmatch(r"(.+?) used (.+)", msg)  # OCR merges "!" into a final "l"
         if m and not complete_move_name(m[2].strip()):
             m = None
+    if m and not category and (len(m[1].split()) > MAX_SUBJECT_WORDS or not complete_move_name(m[2].strip())):
+        return None  # "X used the ITEM to get pumped!", "X can no longer escape because it used No Retreat!"
     if not m:
         return None
     side, name = who(m[1])
@@ -179,7 +182,7 @@ def _boost_rows(msg: str, ev: Maker) -> Event | None:
         rf"(rose|fell|fel|won{APOS}t go any (?:higher|lower))( sharply| drastically| harshly| severely)?[!.]*",
         msg,
     )
-    if boost:
+    if boost and len(boost[1].split()) <= MAX_SUBJECT_WORDS:  # not "The Teal Mask worn by X shone ..., and X"
         side, name = who(boost[1])
         verb, mod = boost[4], (boost[3] or boost[5] or "").strip()
         if verb.startswith("won"):
@@ -250,7 +253,8 @@ def _form_rows(msg: str, ev: Maker) -> Event | None:
     if m := re.fullmatch(r"(.+?) transformed into the (.+?) type!", msg):  # Protean / Libero
         side, name = who(m[1])
         return ev("typechange", side, name, type=m[2].strip())
-    if m := re.fullmatch(r"(.+?) transformed into (.+?)!", msg):  # Transform / Imposter
+    m = re.fullmatch(r"(.+?) transformed into (.+?)!", msg)  # Transform / Imposter (Power Construct: a template)
+    if m and m[2] != "its Complete Forme":
         side, name = who(m[1])
         target_side, target = who(m[2])
         opposing = m[2].strip().lower().startswith("the opposing")
@@ -313,8 +317,17 @@ def _subject_rows(msg: str, ev: Maker) -> Event | None:
     return None
 
 
+SIDE_WORDS = re.compile(r"^(?:the opposing|your) (?:side|team)$", re.IGNORECASE)
+
+
+def _fits(groups: dict) -> bool:
+    """A {TEAM} hole holds a side's words and a Pokémon's hole never does ("Quick Guard protected X!")."""
+    holes = ("TEAM", "POKEMON", "SOURCE", "TARGET")
+    return all(bool(SIDE_WORDS.match(v)) == (k == "TEAM") for k, v in groups.items() if k in holes)
+
+
 def _template_rows(msg: str, ev: Maker) -> Event | None:
-    matches = battle_text.lookup(msg)
+    matches = [m for m in battle_text.lookup(msg) if _fits(m.groups)]
     if not matches:
         return None
     unsupported = sorted({f"{m.name} ({m.key})" for m in matches if (m.effect, m.key) not in TEMPLATE_EVENTS})
@@ -324,8 +337,9 @@ def _template_rows(msg: str, ev: Maker) -> Event | None:
     for match in matches:
         kind, data = TEMPLATE_EVENTS[(match.effect, match.key)]
         data = dict(data)
-        subject = match.groups.get("POKEMON") or match.groups.get("NICKNAME")
-        side, name = who(subject) if subject else (None, None)
+        named, group = data.pop("named", True), data.pop("who", None)  # battle/showdown_events.py
+        subject = match.groups.get(group) if group else match.groups.get("POKEMON") or match.groups.get("NICKNAME")
+        side, name = who(subject) if subject and named else (None, None)
         if kind == "hazard":
             side, name = ("p2" if "opposing" in match.groups["TEAM"].lower() else "p1"), None
         if kind in ("item", "item_reveal", "cure") and "ITEM" in match.groups:

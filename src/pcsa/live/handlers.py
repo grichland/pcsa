@@ -15,7 +15,9 @@ from pcsa.common.types import Observation, Screen, jsonable
 from pcsa.decide.api import OUTCOMES, TeamPreviewRequest
 from pcsa.live.decision_record import preview_cg
 from pcsa.live.log_save import write_log
-from pcsa.live.team_read import TeamReadSession, own_team
+from pcsa.live.midturn import outcome_since
+from pcsa.live.move_confirm import finish_move
+from pcsa.live.team_read import TeamReadSession, adopt_previous_team, own_team, roster_unread
 from pcsa.phone.log_merge import BattleLog
 from pcsa.run.battle_state import BattleRecord, reconcile_roster
 
@@ -35,6 +37,9 @@ def on_lobby(s, obs: Observation) -> None:
         finalize(s, None)  # the battle ended while we were away
     drop_pending(s)
     if s.team is None:
+        if s.previous is not None and s.previous.screen in (Screen.OPTIONS, Screen.MATCHMAKING):
+            s.pause()  # Continue Battling started matchmaking: no menu taps; a second lobby poll is a real lobby
+            return
         sheet, team = TeamReadSession(s.phone, s.agent.timing.team_menu_settle_s).read()
         s.team = team
         s.state.team_record = team.record()
@@ -88,6 +93,7 @@ def new_battle(s, roster: tuple[str | None, ...]) -> BattleRecord:
         started_at=f"{datetime.now():%Y-%m-%d %H:%M:%S}",
         rank_before=s.latest_rank,
     )
+    b.clock_started = s.clock.now()  # the mid-turn messages of this battle are the ones read after it
     s.battle = b
     s.begin_taps = 0
     s.continue_taps = 0
@@ -125,6 +131,9 @@ def on_team_select(s, obs: Observation, frame, t0: float) -> None:
             same_match=repairing,
         )
     if not repairing:
+        if roster_unread(s, obs, _selection_seconds(obs)):
+            return  # a frame dimmed under a system dialog: decide on a readable one
+        adopt_previous_team(s, obs)
         new_battle(s, tuple(obs.fields.get("roster", ())))
     b = s.battle
     assert b is not None
@@ -204,6 +213,14 @@ def repair_team_selection(s, obs: Observation, b: BattleRecord) -> None:
     markers = obs.fields.get("markers", {})
     current = [row for row, _ in sorted(markers.items(), key=lambda kv: kv[1])]
     assert b.requested is not None
+    count = obs.fields.get("selected_count")
+    if count is not None and len(markers) < count:  # a marker was not read: re-tapping a row would deselect it
+        log.warning("team_repair_unread_markers", battle=b.index, markers=markers, selected=count)
+        if count == len(b.requested):
+            s.execute(s.phone.executor.plan_team([]), Screen.TEAM_SELECT, obs)  # the lineup is full: Done only
+        else:
+            s.pause()
+        return
     if current == b.requested:
         plan = s.phone.executor.plan_team([])
     elif current == b.requested[: len(current)]:
@@ -223,6 +240,8 @@ def finalize(s, outcome: str | None) -> None:
     b = s.battle
     if b is None or b.finished:
         return
+    if not outcome and b.outcome is None and not b.outcome_hint:
+        b.outcome_hint = outcome_since(getattr(getattr(s, "turns", None), "midturn", None), b.clock_started)
     _settle_outcome(b, outcome)
     if b.outcome is None:
         b.outcome, b.outcome_source = "unknown", "battle ended without a readable result"
@@ -372,5 +391,7 @@ def on_stray(s, obs: Observation) -> None:
         log.event("party_without_back", focused_row=obs.fields.get("focused_row"))
         s.pause()
         return
+    if finish_move(s, obs):
+        return  # the confirming tap of our move did not register (live/move_confirm.py)
     log.warning("stray_surface", screen=str(obs.screen))
     s.phone.navigator.back_out(obs)

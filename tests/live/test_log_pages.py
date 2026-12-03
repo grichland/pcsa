@@ -192,3 +192,13 @@ def test_a_heading_that_keeps_skipping_is_never_accepted(config, tmp_path, ocr) 
     assert [(s["expected"], s["heading"]) for s in steps[:2]] == [(5, 4), (5, 6)]
     assert info.paging == "arrow_failed" and info.back_paged == []
     assert not {4, 5} & set(rig.battle.log.turns) and rig.notes("no_own_action_screen") == [4, 5]
+
+
+def test_a_view_log_tap_that_does_not_open_the_log_is_tapped_once_more(config, tmp_path, ocr) -> None:
+    """Run 20261203-132455-tower: the tap showed Battle Info, then the action screen; the turn went unread."""
+    log_book = book(FakeClock(), 6, 6)
+    log_book.missed_opens = 1
+    rig = Rig(config, tmp_path, ocr, log_book, last_turn=5)
+    info = rig.visit()
+    assert rig.book.taps == ["view_log", "view_log", "log_back"]
+    assert info.turn == 6 and info.complete and same_rows(rig.battle.log, 6)

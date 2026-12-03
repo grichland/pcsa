@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from pcsa.common.clock import Clock, Deadline
-from pcsa.common.config import DragConfig, LogCollectConfig, TimingConfig
+from pcsa.common.config import DragConfig, LogCollectConfig, TimingConfig, Viewport
 from pcsa.common.types import Screen
 from pcsa.live.device import InputDevice as Device
 from pcsa.live.taps import Executor
@@ -40,21 +40,23 @@ class Collected:
 
 
 class LogCollector:
-    def __init__(
+    def __init__(  # noqa: PLR0913 (the phone, its clock and settings, and the profile's viewport and log track)
         self,
         executor: Executor,
         device: Device,
         clock: Clock,
         timing: TimingConfig,
         config: LogCollectConfig,
-        viewport_size: tuple[int, int],
+        viewport: Viewport | None,
+        track_top: int = 0,
     ) -> None:
         self.executor = executor
         self.device = device
         self.clock = clock
         self.timing = timing
         self.config = config
-        self.size = viewport_size
+        self.viewport = viewport  # the device profile's: a frame is cropped to it before reading
+        self.track_top = track_top  # the device profile's log_track_top
         self._on_settled: Callable[[int, Frame], None] | None = None
 
     def _drag_pixels(self, drag: DragConfig) -> tuple[int, int, int]:
@@ -110,7 +112,7 @@ class LogCollector:
             frame = self.device.capture()
             out.frames.append(frame)
             index = len(out.frames) - 1
-            normalized = to_reference(frame.image)
+            normalized = to_reference(frame.image, self.viewport)
             if not self._panel_ok(normalized, index, state, out):
                 if out.stop_reason:
                     break
@@ -159,35 +161,37 @@ class LogCollector:
 
     def _step(self, normalized: np.ndarray, index: int, state: _Climb, out: Collected) -> bool:
         """Advance the bottom/climb/top state machine; True when collection is finished."""
+        thumb = None
         try:
-            position, _, at_top, at_bottom, present = lp.scrollbar(normalized)
+            position, thumb, at_top, at_bottom, present = lp.scrollbar(normalized, self.track_top)
             out.last_scroll = position
         except ValueError as error:
             at_top, at_bottom, present = False, False, False
             out.events.append({"capture": index, "scrollbar_error": str(error)})
+        # A thumb that does not move between captures is a page that does not move: after a drag, the end of the
+        # page. The thumb's track does not reach the strip's ends on every phone (the moto g play's top is 16 px
+        # lower), and the arena animates through the panel, so a still page does not always compare as the same.
+        still = present and thumb is not None and _same_thumb(state.thumb, thumb) and _near_end(thumb, state.down)
+        state.thumb = thumb if present else None
+        if state.name == "climb" and still:
+            at_top, at_bottom = (False, True) if state.down else (True, False)
         if state.name == "bottom" and state.may_descend and present and at_top and not at_bottom:
             state.down = True  # the page opened at its top: collect it downwards
         edge = at_bottom if state.down else at_top
         same = state.previous is not None and lp.same_viewport(state.previous, normalized)
         out.events.append(
-            {"capture": index, "state": state.name, "scrollbar": present, "at_top": at_top, "same_as_prev": same}
-        )
+            {"capture": index, "state": state.name, "scrollbar": present, "at_top": at_top, "same_as_prev": same,
+             "thumb_still": still}
+        )  # fmt: skip
         if state.name in ("bottom", "page", "top"):
-            if not same:
-                if state.previous_index is not None and state.previous_index not in out.rejected:
-                    out.rejected.append(state.previous_index)
-                state.previous, state.previous_index = normalized, index
-                return False
-            out.rejected.append(index)  # a duplicate of a settled frame
-            if self._on_settled is not None and state.previous_index is not None:
-                self._on_settled(state.previous_index, out.frames[state.previous_index])
-            if state.name == "top" or not present or edge:
-                end = "bottom_confirmed" if state.down else "top_confirmed"
-                out.stop_reason = end if present else "settled_no_scrollbar"
-                return True
-            state.name = "climb"
-            state.previous, state.previous_index = normalized, None
+            return self._settle(normalized, index, state, out, same or (state.name == "top" and still), edge, present)
+        if still and self._overlay_wait(normalized, None, index, state, out):
             return False
+        if still:  # the drag moved nothing: this view is the edge of the page
+            if self._on_settled is not None:
+                self._on_settled(index, out.frames[index])
+            out.stop_reason = "bottom_confirmed" if state.down else "top_confirmed"
+            return True
         if same:
             out.rejected.append(index)  # the drag had no effect: retry it
             out.events.append({"capture": index, "no_movement": True})
@@ -195,6 +199,69 @@ class LogCollector:
         state.name = "top" if edge else "page"
         state.previous, state.previous_index = normalized, index
         return False
+
+    def _settle(  # noqa: PLR0913 (one capture: the view, where, the state, the record, and what the step measured)
+        self,
+        normalized: np.ndarray,
+        index: int,
+        state: _Climb,
+        out: Collected,
+        settled: bool,
+        edge: bool,
+        present: bool,
+    ) -> bool:
+        """A view that settles (the same twice) is read; True when it was the last one to collect."""
+        if not settled:
+            if state.previous_index is not None and state.previous_index not in out.rejected:
+                out.rejected.append(state.previous_index)
+            state.previous, state.previous_index = normalized, index
+            return False
+        if self._overlay_wait(normalized, state.previous, index, state, out):
+            return False
+        out.rejected.append(index)  # a duplicate of a settled frame
+        if self._on_settled is not None and state.previous_index is not None:
+            self._on_settled(state.previous_index, out.frames[state.previous_index])
+        if state.name == "top" or not present or edge:
+            end = "bottom_confirmed" if state.down else "top_confirmed"
+            out.stop_reason = end if present else "settled_no_scrollbar"
+            return True
+        state.name = "climb"
+        state.previous, state.previous_index = normalized, None
+        return False
+
+    @staticmethod
+    def _overlay_wait(
+        normalized: np.ndarray, previous: np.ndarray | None, index: int, state: _Climb, out: Collected
+    ) -> bool:
+        """True while a timer box (or an Android notification, waited out longer) covers rows of a view about to be
+        taken: capture again (a few times) instead,
+        so a page read once (a back-paged turn, a short log) is not read through the box. The box goes in ~1 s."""
+        frames = [normalized] if previous is None else [normalized, previous]
+        notice = any(lp.has_notice(f) for f in frames)
+        shown = notice or any(lp.has_overlay(f) for f in frames)
+        if not shown or state.overlay_waits >= (NOTICE_WAITS if notice else OVERLAY_WAITS):
+            return False
+        state.overlay_waits += 1
+        if state.previous_index is not None and state.previous_index not in out.rejected:
+            out.rejected.append(state.previous_index)
+        state.previous, state.previous_index = normalized, index
+        out.events.append({"capture": index, "overlay_wait": state.overlay_waits})
+        return True
+
+
+OVERLAY_WAITS = 4  # captures a settling view may wait for a timer box to go
+NOTICE_WAITS = 10  # an Android notification stays ~5 s (run 20261203-092229-tower: "Update complete" over a row)
+THUMB_STILL_PX = 2
+THUMB_END_PX = 30  # a thumb this close to its track's end may be at it (the moto g play's top is 16 px short)
+
+
+def _near_end(thumb: tuple[int, int], down: bool) -> bool:
+    """A still thumb ends the page only near the end it climbs to; elsewhere the drag did not take and is retried."""
+    return lp.SCROLLBAR[3] - thumb[1] <= THUMB_END_PX if down else thumb[0] - lp.SCROLLBAR[1] <= THUMB_END_PX
+
+
+def _same_thumb(before: tuple[int, int] | None, after: tuple[int, int]) -> bool:
+    return before is not None and all(abs(a - b) <= THUMB_STILL_PX for a, b in zip(before, after, strict=True))
 
 
 @dataclass
@@ -205,3 +272,5 @@ class _Climb:
     missing_panel: int = 0
     may_descend: bool = False
     down: bool = False
+    thumb: tuple[int, int] | None = None  # the scrollbar thumb at the last capture
+    overlay_waits: int = 0

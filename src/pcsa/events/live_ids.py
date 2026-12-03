@@ -97,7 +97,7 @@ def preview_id(name: str) -> str:
     the log's rows leave out. A Mega or another form taken only in battle is its base species."""
     ident = species_id(name)
     entry = game.species_entry(ident) if ident in game.dex() else {}
-    in_battle = str(entry.get("forme") or "").startswith("Mega") or entry.get("battleOnly")
+    in_battle = "Mega" in str(entry.get("forme") or "") or entry.get("battleOnly")  # "Droopy-Mega" too
     return ident if entry and not in_battle else base_id(name)
 
 
@@ -142,8 +142,12 @@ def repair_species(ident: str, teams: Teams) -> str | None:
 
 def mega_form(shown: str, base: str) -> str | None:
     """The Mega's species id when the shown name fits one Mega of the species; None when it fits several
-    (Mega Charizard X/Y, Mega Garchomp / Garchomp Z): the row alone does not say which."""
+    (Mega Charizard X/Y, Mega Garchomp / Garchomp Z): the row alone does not say which. `base` may carry the form
+    (tatsugiridroopy), which picks among Megas made per form (Reg M-D's Tatsugiri: one stone, three Megas)."""
     forms = game.megas()[0].get(base_id(base), [])
+    if len(forms) > 1 and game.species_entry(base).get("forme"):  # a plain id may be an unread form: CG decides
+        fitting = game.fit_form(to_id(base), [game.species_entry(f) for f in forms])
+        forms = [to_id(v["name"]) for v in fitting]
     return forms[0] if len(forms) == 1 else None
 
 

@@ -1,6 +1,10 @@
-"""Hints from LIVE events: PP counted, Mega used, Scarf lock, Encore, Taunt, first turn, trapped. Advice only."""
+"""Hints from LIVE events: PP counted, Mega used, Choice lock, Encore, Taunt, first turn, trapped. Advice only."""
 
 from __future__ import annotations
+
+import dataclasses
+
+import pytest
 
 from pcsa.battle import hints
 from tests.live.turn_rig import TEAM
@@ -39,6 +43,14 @@ def test_choice_scarf_lock_resets_on_entry_and_ignores_struggle() -> None:
         {"k": "item", "side": "own", "mon": "gholdengo", "item": "choicescarf", "what": "removed"},
     ]
     assert hints.build(knocked, "gholdengo", GHOLDENGO).choice_locked is None
+
+
+@pytest.mark.parametrize("item", ["Choice Band", "Choice Specs"])
+def test_band_and_specs_lock_like_the_scarf(item: str) -> None:
+    holder = dataclasses.replace(GHOLDENGO, item=item)
+    events = [own("enter", "gholdengo"), own("move", "gholdengo", move="shadowball")]
+    assert hints.build(events, "gholdengo", holder).choice_locked == "shadowball"
+    assert hints.build(events, "gholdengo", dataclasses.replace(GHOLDENGO, item="Leftovers")).choice_locked is None
 
 
 def test_encore_taunt_first_turn_and_trapped() -> None:

@@ -213,6 +213,12 @@ STRAY = (Screen.MOVES, Screen.LOG, Screen.PARTY, Screen.SWITCH_POPUP)
 AFTER_BATTLE = (Screen.REWARDS, Screen.RANK_UP, Screen.RATING_DIALOG, Screen.DIALOG)
 MENUS = (Screen.HOME, Screen.BATTLE_MODES, Screen.RANKED_FORMATS, Screen.TITLE)
 TEAM_PAGES = (Screen.TEAM_LIST, Screen.TEAM_MENU, Screen.TEAM_DETAILS, Screen.TEAM_STATS)
+def _on_foreign(s: Session, obs: Observation) -> None:
+    """Another app is in front of the game: nothing is tapped (it could be Android's own screens)."""
+    log.warning("foreign_app", reason=obs.reason, frame=obs.frame_id)
+    s.pause()
+
+
 SIMPLE_HANDLERS = {
     Screen.LOBBY: handlers.on_lobby,
     Screen.RESULT: handlers.on_result,
@@ -220,6 +226,7 @@ SIMPLE_HANDLERS = {
     Screen.OPTIONS: handlers.on_options,
     Screen.COMM_ERROR: handlers.on_interruption,
     **dict.fromkeys(STRAY, handlers.on_stray),
+    Screen.FOREIGN: lambda s, obs: _on_foreign(s, obs),
     **dict.fromkeys(AFTER_BATTLE + MENUS + TEAM_PAGES, handlers.on_rank_change),
 }
 

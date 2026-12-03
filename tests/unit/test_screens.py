@@ -160,3 +160,86 @@ def test_the_mega_button_reads_with_any_separator() -> None:
         obs = classify(move_rows(label), frame(), 0.8)
         assert obs.screen == Screen.MOVES and obs.fields["mega_available"], label
     assert not classify(move_rows(None), frame(), 0.8).fields["mega_available"]
+
+
+def test_selection_support_pages_are_not_team_selection() -> None:
+    """Version 1.3.0's tutorial over the lobby (new phone, 2 Dec 2026): a picture of team selection inside it."""
+    boxes = [box("10,000 VP", 1880, 42, w=160), box("Selection Support", 1170, 151, w=261),
+             box("Ranked Bat", 1126, 239, w=50), box("Double Batth", 1212, 239, w=57),
+             box("Select 4 Pokémon", 1118, 310, w=80), box("to send into battle", 1124, 328, w=96),
+             box("4/4", 990, 560, w=30), box("Done", 1100, 560, w=40),
+             box("An upward arrow indicates that you have an advantage over", 1150, 720, w=840),
+             box("2/4", 1170, 933, w=66)]  # fmt: skip
+    obs = classify(boxes, frame(), 0.8)
+    assert obs.screen == Screen.DIALOG and obs.reason == "tutorial pages"
+    assert obs.fields["tutorial"] == "Selection Support" and obs.fields["page"] == [2, 4]
+    assert obs.fields["dismiss"]["name"] == "next page" and obs.fields["dismiss"]["center"] == (1310, 933)
+
+
+def test_the_last_tutorial_page_is_closed() -> None:
+    boxes = [box("Ranked Battles", 1170, 148, w=200), box("Check the News for more information", 1170, 740, w=700),
+             box("5/5", 1170, 933, w=66), box("Close", 1724, 1025, w=110)]  # fmt: skip
+    obs = classify(boxes, frame(), 0.8)
+    assert obs.reason == "tutorial pages" and obs.fields["page"] == [5, 5]
+    assert obs.fields["dismiss"]["name"] == "close"
+
+
+def test_the_move_list_skips_the_effectiveness_label_under_a_name() -> None:
+    """Version 1.3.0 writes "Super effective" under each move; it outscored the name and was read as one."""
+    boxes = [box("Heavy Slam", 1880, 530, w=200, conf=0.91), box("Super effective", 1880, 575, w=200, conf=0.99),
+             box("12/12", 2150, 545, w=110), box("Earthquake", 1880, 660, w=200),
+             box("Has no effect", 1880, 705, w=200, conf=0.99), box("8/12", 2150, 675, w=110),
+             box("Move Info", 2050, 445, w=150), box("Back", 2080, 1040, w=100)]  # fmt: skip
+    obs = classify(boxes, frame(), 0.8)
+    assert obs.screen == Screen.MOVES
+    assert [m.name for m in obs.fields["moves"]] == ["Heavy Slam", "Earthquake"]
+
+
+def test_another_app_in_front_is_never_read_as_the_game() -> None:
+    """Android's "Security update: Please restart now" opened over a battle (moto g play, 2 Dec 2026), in portrait."""
+    from pcsa.common.config import Viewport
+    from pcsa.phone.screens import Perception
+
+    class Reader:
+        min_confidence = 0.8
+
+        def read(self, frame):
+            return [box("will restart automatically on December 2 at 10:23", 1170, 500, w=900)]
+
+        def line(self, crop):
+            return None
+
+    perception = Perception(Reader(), None, Viewport(x=22, y=0, w=1560, h=720))  # type: ignore[arg-type]
+    obs = perception.observe(np.zeros((1604, 720, 3), np.uint8))
+    assert obs.screen == Screen.FOREIGN and "another app" in obs.reason
+    assert Flag.AUTO_NOTICE not in classify([box("will restart automatically on December 2", 1170, 500, w=900)],
+                                            frame(), 0.8).flags  # fmt: skip
+    notice = "The server did not receive your input, so a move was automatically chosen for you."
+    assert Flag.AUTO_NOTICE in classify([box(notice, 1170, 120, w=900)], frame(), 0.8).flags
+
+
+def test_the_version_1_3_0_title_names_its_start_control() -> None:
+    boxes = [box("START", 1170, 885, w=120), box("Ver. 1.3.0", 330, 982, w=110),
+             box("Support ID: W44F65TLJF2F38HW", 470, 1025, w=400)]  # fmt: skip
+    obs = classify(boxes, frame(), 0.8)
+    assert obs.screen == Screen.TITLE and obs.fields["target"]["name"] == "start"
+
+
+def test_android_sheets_over_the_game_are_never_the_game() -> None:
+    """moto g play, 2 Dec 2026: "Select USB mode" slid up over a battle in landscape; a centre tap changed the mode."""
+    boxes = [box("8:04", 170, 30, w=80), box("Select USB mode", 420, 505, w=500), box("File Transfer", 460, 658, w=260),
+             box("Photo & video transfer", 560, 815, w=500), box("USB charging is on", 1200, 1008, w=330)]  # fmt: skip
+    obs = classify(boxes, frame(), 0.8)
+    assert obs.screen == Screen.FOREIGN and obs.fields["system_text"] == "Select USB mode"
+
+
+def test_a_fainted_active_row_is_a_forced_replacement_even_with_back_up() -> None:
+    """Run 20261202-213827-tower: the forced screen showed Back for a moment, with Drampa at 0/185 on top."""
+    from pcsa.common.types import PartyMember
+    from pcsa.phone.screens import _refine
+
+    fainted_top = (PartyMember(0, "Drampa", (0, 185), True), PartyMember(1, "Steelix", (182, 182)))
+    fainted_bench = (PartyMember(0, "Steelix", (182, 182)), PartyMember(1, "Drampa", (0, 185), True))
+    assert _refine(Screen.PARTY, {"party": fainted_top, "no_back": False}) == Screen.FORCED
+    assert _refine(Screen.PARTY, {"party": fainted_bench, "no_back": False}) == Screen.PARTY  # a voluntary switch
+    assert _refine(Screen.PARTY, {"party": fainted_bench, "no_back": True}) == Screen.FORCED

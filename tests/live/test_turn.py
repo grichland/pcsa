@@ -238,3 +238,36 @@ def test_the_log_read_leaves_the_search_its_time() -> None:
 
     assert reserve(False, 5000.0) == 3.0 and reserve(True, 1500.0) == 3.0
     assert reserve(True, 5000.0) == 5.0 + SEARCH_OVERHEAD_S
+
+
+def test_a_forfeit_seen_by_the_peek_ends_the_turn(config: Config, tmp_path: Path, rigs) -> None:
+    """Run 20261202-211741-tower: the peek met the forfeit message, then a battle message; the turn was still
+    decided and tapped, and the outcome came out unknown."""
+    steps = [
+        Step(Screen.ACTION, accept=("fight",)),
+        Step(Screen.FORFEIT_MSG),
+        Step(Screen.WAIT),
+    ]
+    used = ["Move: Mamoswine used Earthquake!"] * 8
+    player = Choose(Order.move(1))
+    rig = make(rigs, config, tmp_path, steps, [{1: ["Go! Mamoswine!", *used]}], player, move_peek="when_needed")
+    rig.battle.last_turn = None
+    rig.pipeline.action(rig.battle, action_obs(), rig.clock.now())
+    assert rig.battle.outcome == "opponent_forfeit"
+    assert player.seen == [] and rig.records() == []
+    assert rig.taps() == ["fight"]
+
+
+def test_a_forfeit_read_mid_turn_ends_the_turn_before_any_tap(config: Config, tmp_path: Path, rigs) -> None:
+    """Run 20261203-142038-tower: the forfeit message came while the log was open; the peek's Fight tap followed."""
+    from pcsa.live.midturn import Message
+
+    steps = [Step(Screen.ACTION), Step(Screen.WAIT)]
+    used = ["Move: Mamoswine used Earthquake!"] * 8
+    player = Choose(Order.move(1))
+    rig = make(rigs, config, tmp_path, steps, [{1: ["Go! Mamoswine!", *used]}], player, move_peek="when_needed")
+    rig.battle.last_turn = None
+    rig.pipeline.midturn.messages.append(Message(rig.clock.now() + 1, "The battle has ended due to a forfeit.", 0.99))
+    rig.pipeline.action(rig.battle, action_obs(), rig.clock.now())
+    assert rig.battle.outcome == "opponent_forfeit"
+    assert player.seen == [] and rig.records() == [] and "fight" not in rig.taps()

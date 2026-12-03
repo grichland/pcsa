@@ -31,7 +31,7 @@ def same_name(a: str | None, b: str | None) -> bool:
 def same_name_in(row: str, name: str | None) -> bool:
     if not name:
         return False
-    return any(same_name(word, name) for word in re.findall(r"[A-Za-z][A-Za-z.\-’']+", row))
+    return any(same_name(word, name) for word in re.findall(r"[A-Za-z][A-Za-z.\-â€™']+", row))
 
 
 def reconcile_roster(
@@ -74,6 +74,7 @@ class BattleRecord:
     turns: list[dict] = field(default_factory=list)
     outcome: str | None = None
     outcome_hint: str | None = None
+    clock_started: float = float("-inf")  # the session clock at the start: the battle's mid-turn messages follow it
     outcome_source: str | None = None
     observed: dict = field(default_factory=dict)
     failures: list[str] = field(default_factory=list)

@@ -15,6 +15,7 @@ from pcsa.phone.ocr import REFERENCE, TextReader
 from pcsa.phone.sprites import match_log_row
 
 HEADER = (1080, 40, 1260, 105)
+HEADER_TALL = (1080, 35, 1260, 120)
 CONTENT = (550, 118, 1885, 979)
 SEPARATORS = (390, 118, 1880, 979)
 SCROLLBAR = (1933, 134, 1941, 959)
@@ -89,8 +90,10 @@ def row_bounds(frame: np.ndarray) -> list[tuple[int, int]]:
     return [(a + 5, b - 5) for a, b in zip(edges, edges[1:], strict=False) if b - a > 35]
 
 
-def scrollbar(frame: np.ndarray) -> tuple[float, tuple[int, int], bool, bool, bool]:
-    """(position, thumb, at_top, at_bottom, present). A short log has no scrollbar: top and bottom at once."""
+def scrollbar(frame: np.ndarray, track_top: int = 0) -> tuple[float, tuple[int, int], bool, bool, bool]:
+    """(position, thumb, at_top, at_bottom, present). A short log has no scrollbar: top and bottom at once.
+    `track_top`: how far below the strip's top the thumb's track starts on this phone (the device profile's
+    log_track_top; the moto g play's thumb stops 16 px short of the reference phone's)."""
     strip = crop(frame, SCROLLBAR)
     bright = np.median(np.min(strip, axis=2), axis=1) > 210
     candidates = [(a, b) for a, b in runs(np.flatnonzero(bright)) if b - a >= 10]
@@ -99,10 +102,12 @@ def scrollbar(frame: np.ndarray) -> tuple[float, tuple[int, int], bool, bool, bo
     if len(candidates) != 1:
         raise ValueError(f"expected at most one scrollbar thumb; found {len(candidates)}")
     start, end = candidates[0]
-    travel = len(strip) - (end - start + 1)
+    thumb = (start + SCROLLBAR[1], end + SCROLLBAR[1])
+    travel = len(strip) - track_top - (end - start + 1)
     if travel <= 0:
-        return 0.0, (start + SCROLLBAR[1], end + SCROLLBAR[1]), True, True, False
-    return start / travel, (start + SCROLLBAR[1], end + SCROLLBAR[1]), start <= 5, travel - start <= 5, True
+        return 0.0, thumb, True, True, False
+    offset = start - track_top
+    return min(1.0, max(0.0, offset / travel)), thumb, offset <= 5, travel - offset <= 5, True
 
 
 def text_mask(frame: np.ndarray) -> np.ndarray:
@@ -134,6 +139,28 @@ def has_timer_overlay(frame: np.ndarray) -> bool:
     return is_log_panel(frame) and timer_overlay_ratio(frame) < TIMER_OVERLAY_RATIO
 
 
+def has_overlay(frame: np.ndarray) -> bool:
+    """A timer box (MOVE TIME or Until Battle Ends) is shown over the log: the rows under it read as garbage."""
+    return is_log_panel(frame) and bool(rr.overlay_boxes(frame))
+
+
+NOTICE_TOP = 400  # an Android heads-up notification drops from the top of the screen
+NOTICE_FILL = 0.35  # share of a pixel row that is light grey: log text never reaches 0.19 (2762 frames)
+NOTICE_ROWS = 40  # the "Update complete" pill was 136 rows of it (run 20261203-092229-tower)
+
+
+def has_notice(frame: np.ndarray) -> bool:
+    """An Android notification over the top of the log: a solid light-grey pill, which log text never is."""
+    region = frame[:NOTICE_TOP, 300:1850].astype(np.int16)
+    low, high = region.min(axis=2), region.max(axis=2)
+    filled = ((low > 200) & (high - low < 30)).mean(axis=1) >= NOTICE_FILL
+    run = best = 0
+    for row in filled:
+        run = run + 1 if row else 0
+        best = max(best, run)
+    return best >= NOTICE_ROWS
+
+
 def same_viewport(previous: np.ndarray, current: np.ndarray, *, text_tolerance: float = 0.4) -> bool:
     if not is_log_panel(previous) or not is_log_panel(current):
         return False
@@ -157,12 +184,31 @@ normalize = rr.normalize
 
 
 def read_turn(frame: np.ndarray, reader: TextReader) -> int | None:
-    header = crop(frame, HEADER)
-    for image in (header, cv2.copyMakeBorder(header, 12, 12, 40, 40, cv2.BORDER_REPLICATE)):
-        result = reader.line(image)
-        match = re.fullmatch(r"Turn\s*(\d+)", (result[0] if result else "").strip(), re.IGNORECASE)
+    """The heading's turn; the taller box when the first reads "Turn" alone (the moto g play's heading sits lower:
+    run 20261203-031741-tower lost a "1" at the bottom edge)."""
+    for box in (HEADER, HEADER_TALL):
+        header = crop(frame, box)
+        for image in (header, cv2.copyMakeBorder(header, 12, 12, 40, 40, cv2.BORDER_REPLICATE)):
+            result = reader.line(image)
+            match = re.fullmatch(r"Turn\s*(\d+)", (result[0] if result else "").strip(), re.IGNORECASE)
+            if match:
+                return int(match[1])
+    return _turn_from_white(crop(frame, HEADER_TALL), reader)
+
+
+DIGIT_LOOKALIKES = str.maketrans("IlL|!OoZzSs", "11111002255")
+
+
+def _turn_from_white(header: np.ndarray, reader: TextReader) -> int | None:
+    """The heading's white text alone, black on white: a thin "1" the plain reads drop comes back, sometimes as
+    "I" (run 20261203-042707-tower: "Turn" read alone, "Turn I" from the white pixels)."""
+    for threshold in (200, 170):
+        mask = (np.min(header, axis=2) > threshold).astype(np.uint8) * 255
+        mask = cv2.copyMakeBorder(mask, 20, 20, 60, 60, cv2.BORDER_CONSTANT, value=0)
+        result = reader.line(cv2.cvtColor(255 - mask, cv2.COLOR_GRAY2BGR))
+        match = re.fullmatch(r"Tu\w{0,2}n\s*([0-9IlL|!OoZzSs]{1,2})", (result[0] if result else "").strip())
         if match:
-            return int(match[1])
+            return int(match[1].translate(DIGIT_LOOKALIKES))
     return None
 
 
@@ -172,7 +218,9 @@ def chosen_text(readings: list[dict]) -> str:
     return valid[0]["canonical"] if valid else readings[0]["text"]
 
 
-def read_view(frame: np.ndarray, reader: TextReader, source: str = "<array>", *, sprites: bool = True) -> View:
+def read_view(
+    frame: np.ndarray, reader: TextReader, source: str = "<array>", *, sprites: bool = True, track_top: int = 0
+) -> View:
     """Read one settled reference-size log frame. Raises ValueError when it is not a readable panel."""
     if (frame.shape[1], frame.shape[0]) != REFERENCE:
         frame = cv2.resize(frame, REFERENCE, interpolation=cv2.INTER_AREA)
@@ -180,7 +228,7 @@ def read_view(frame: np.ndarray, reader: TextReader, source: str = "<array>", *,
     turn = read_turn(frame, reader)
     if turn is None:
         raise ValueError(f"cannot read the turn header in {source}")
-    scroll, thumb, at_top, at_bottom, present = scrollbar(frame)
+    scroll, thumb, at_top, at_bottom, present = scrollbar(frame, track_top)
     warnings: list[str] = []
     boxes = rr.overlay_boxes(frame)
     pixels = rr.text_pixels(frame, boxes)
@@ -192,6 +240,7 @@ def read_view(frame: np.ndarray, reader: TextReader, source: str = "<array>", *,
         areas = ((CONTENT[0], top, LABEL_RIGHT, bottom), (MESSAGE_LEFT, top, CONTENT[2], bottom))
         segments, readings, problems = rr.read_row(frame, pixels, reader, areas, edges, boxes)
         warnings.extend(problems)
+        readings = [r for r in readings if r["text"].strip()]  # blank panel under a timer box reads as ""
         if not readings:
             if segments:
                 warnings.append(f"row has a category but no message at y={top}:{bottom}")

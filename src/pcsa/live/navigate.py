@@ -52,6 +52,7 @@ WAITING = frozenset(
     {
         Screen.TRANSITION,
         Screen.WAIT,
+        Screen.FOREIGN,  # another app in front: wait for the game, never tap
         Screen.MATCHMAKING,
         Screen.PREP,
         Screen.REWARDS,

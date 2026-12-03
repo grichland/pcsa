@@ -31,7 +31,7 @@ Champions Gym and the player it runs (pcsa.cg)
 | `cg.player` | `champions_gym.neural:load` | the Session's player; a built-in such as tower needs no player_args |
 | `cg.player_args` |  | passed to the player as given; never set allow_mismatch or allow_contract |
 | `cg.player_args.policy` | `pcsa.network.policy:Policy` |  |
-| `cg.player_args.checkpoint` | `assets/models/finetune-20261127-pool3-iter-00050.pt` | relative: the repo root |
+| `cg.player_args.checkpoint` | `assets/models/default.pt` | relative: the repo root |
 | `cg.player_args.device` | `cpu` |  |
 | `cg.player_args.policy_args` | `{threads: 4}` | plus rules, search and choice below |
 | `cg.player_args.fallback` | `tower` | the shell's player when the network fails or is too slow |
@@ -42,6 +42,7 @@ Champions Gym and the player it runs (pcsa.cg)
 | `cg.run_log_dir` | `cg` | CG's log folder inside the run folder; null: none |
 | `cg.timeout_s` | `8.0` | per call, and never past the decision's deadline less the tap reserve |
 | `cg.start_timeout_s` | `60.0` | CG is made and its status checked before the first battle |
+| `cg.mid_turn_events` | `false` | on: a replacement's events include the battle messages read mid-turn (live/midturn.py). Off until Champions Gym can take them: LIVE wants a turn's rows in the game's order after a replacement's answer, and early events put the log's earlier rows behind them |
 | `cg.rules` |  | training's rule masks (pcsa.network.rules); set them as the checkpoint was trained |
 | `cg.rules.enabled` | `true` |  |
 | `cg.rules.max_same_move` | `3` | the same move at most this many turns in a row (0: no limit) |
@@ -58,7 +59,7 @@ Champions Gym and the player it runs (pcsa.cg)
 | `cg.rules.always_mega` | `true` | not training's: close plain moves while their Mega copy is open, so we always Mega Evolve |
 | `cg.rules.one_mega_lineup` | `true` | not training's: close team-preview picks that bring two or more Mega stone holders |
 | `cg.search` |  | decision-time search at turn requests (pcsa.network.search) |
-| `cg.search.enabled` | `false` | needs Champions Gym 0.5.0 or later (0.7.1 is pinned) |
+| `cg.search.enabled` | `false` | needs Champions Gym 0.5.0 or later (0.9.0.dev0 is pinned) |
 | `cg.search.ms` | `1500` | time per turn request; never past the request's deadline less the tap reserve |
 | `cg.search.worlds` | `6` | sampled completions of the opponent's hidden team, one tree each |
 | `cg.search.depth` | `3` | turns looked ahead |
@@ -113,6 +114,8 @@ Champions Gym and the player it runs (pcsa.cg)
 | `device.serial` | `null` | null: the single authorized device |
 | `device.timeout_s` | `15` |  |
 | `device.stay_awake` | `true` | svc power stayon usb during runs; previous value restored on exit |
+| `device.capture` | `scrcpy` | scrcpy: frames from scrcpy's video stream (milliseconds); screencap: adb screencap (0.6-2 s) |
+| `device.stream_fps` | `15` | scrcpy: frames a second at most (the phone sends one only when the screen changes) |
 | `device.retry` |  |  |
 | `device.retry.attempts` | `4` | per ADB call before the session is restarted |
 | `device.retry.base_s` | `0.5` | exponential backoff: base, 2*base, 4*base ... up to max_s |
@@ -184,7 +187,7 @@ in-game battle log collection, per turn
 
 | Key | Value | Meaning |
 |---|---|---|
-| `log.captures_max` | `10` |  |
+| `log.captures_max` | `16` | with scrcpy a capture is free; seconds_max bounds the time (18-row pages needed more than 10) |
 | `log.seconds_max` | `12.0` | stop scrolling after this; act on what was read |
 | `log.drag` |  | drag toward older entries; start and end drawn at random inside these ranges |
 | `log.drag.x` | `[0.513, 0.684]` |  |

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from pcsa.battle.log_patterns import APOS
 from pcsa.battle.log_rows import item_name
+from pcsa.battle.names import untitled
 from pcsa.events.live_ids import legal, move_id
 
 if TYPE_CHECKING:
@@ -33,7 +34,7 @@ TYPE_IDS = frozenset("normal fire water electric grass ice fighting poison groun
 
 def who(text: str) -> tuple[str, str]:
     m = re.match(r"^[Tt]he opposing (.+)$", text.strip())
-    return ("opp", m[1].strip()) if m else ("own", text.strip())
+    return ("opp", untitled(m[1])) if m else ("own", untitled(text))
 
 
 def special(conv: Converter, msg: str, text: str) -> dict | None:  # noqa: PLR0911

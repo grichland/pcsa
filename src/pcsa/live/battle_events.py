@@ -7,8 +7,10 @@ corrected when an opposing Pokémon outside its six names enters (the player's s
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
+from pcsa.battle import game
 from pcsa.battle.ids import to_id
 from pcsa.battle.log_rows import RawRow, parse_row, split_category
 from pcsa.battle.teams import OwnMember, Team
@@ -85,6 +87,9 @@ class BattleEvents:
     late_rows: int = 0  # rows of a turn older than the last `turn` event
     preview_fixes: list[dict] = field(default_factory=list)  # preview slots renamed by an entering Pokémon
     from_screen: int = 0  # events added from the screen for rows the log read lost
+    screen_pending: dict[int, list[dict]] = field(default_factory=dict)  # turn -> mid-turn events not yet in its log
+    screen_read: dict[int, int] = field(default_factory=dict)  # turn -> battle messages already looked at
+    screen_given: dict[int, list[dict]] = field(default_factory=dict)  # turn -> every mid-turn event sent
     _kinds: dict[tuple[int, int, str], str | None] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -144,8 +149,8 @@ class BattleEvents:
             self.events += gaps_by_turn.pop(turn, [])
             for index in range(start, len(rows)):
                 event = self._event(b, turn, index)
-                if turn < self.turn and _own(event, "enter") and event.get("mon") == self.own_active():
-                    continue  # an old row of an entry the screen already gave
+                if self._already_given(turn, event):
+                    continue
                 self._fix_preview(event)
                 self._fix_form(event)
                 self.events += self.opp.step(event, late=turn < self.turn)
@@ -166,9 +171,55 @@ class BattleEvents:
             added.append({"k": "enter", "side": "own", "mon": mon})
         if mon and mega and not any(_own(e, "mega") for e in self.events):
             added.append({"k": "mega", "side": "own", "mon": mon})
+        # the log's own row for these, read later this turn, is skipped (run 20261203-031741-tower: "Go! Charizard!"
+        # after the first read failed and the screen gave the lead)
+        self.screen_pending.setdefault(self.turn, []).extend(added)
         self.events += added
         self.from_screen += len(added)
         return added
+
+    def from_messages(self, b: BattleRecord, turn: int, texts: list[str]) -> list[dict]:
+        """Events for the battle messages read during `turn` before its log page (live/midturn.py): a switch-in, a
+        faint, a withdrawal. Sent at once, so a replacement is decided knowing them; the log's own rows for them are
+        skipped when the page is read. Messages already looked at for the turn are not read again."""
+        added: list[dict] = []
+        if turn > self.turn:
+            self.to_turn(turn, b)
+        for index in range(self.screen_read.get(turn, 0), len(texts)):
+            raw = RawRow(f"S{turn}#{index}", turn, index, texts[index], "", texts[index])
+            event = self.converter.row(raw, None)
+            if event.get("k") in MID_TURN_KINDS and not any(_same(event, e) for e in self._this_turn()):
+                added.append(event)
+        self.screen_read[turn] = len(texts)
+        self.screen_pending.setdefault(turn, []).extend(added)
+        self.screen_given.setdefault(turn, []).extend(added)
+        self.events += added
+        self.from_screen += len(added)
+        return added
+
+    def _this_turn(self) -> list[dict]:
+        out: list[dict] = []
+        for e in reversed(self.events):
+            if e.get("k") == "turn":
+                break
+            out.append(e)
+        return out
+
+    def _already_given(self, turn: int, event: dict) -> bool:
+        """A row whose event the screen already gave: an old row of our active's entry, or a row the battle-message
+        box gave before the log page could be read."""
+        if turn < self.turn and _own(event, "enter") and event.get("mon") == self.own_active():
+            return True
+        if event.get("k") == "hp" and any(
+            e["k"] == "faint" and _same({**e, "k": "hp"}, event) for e in self.screen_given.get(turn, [])
+        ):
+            return True  # the faint went out mid-turn: the HP it fell by, read later, would come after it
+        pending = self.screen_pending.get(turn, [])
+        for i, e in enumerate(pending):
+            if _same(event, e):
+                del pending[i]
+                return True
+        return False
 
     def to_turn(self, n: int, b: BattleRecord) -> None:
         """`turn` events up to n; a turn that closes with no row read gets a `gap` first."""
@@ -231,6 +282,9 @@ class BattleEvents:
     def _event(self, b: BattleRecord, turn: int, index: int) -> dict:
         rec = row_record(b.log, turn, index)
         if rec.get("read") == "unread":  # the reader flagged it: sent as unread with its reason
+            named = named_by_screen(rec, self.opp.active)
+            if named is not None:
+                return self.converter.row(_raw(turn, index, named, rec.get("sprite")), rec.get("side"))
             return {"k": "unread", "text": rec["text"], **({"category": rec["reason"]} if rec.get("reason") else {})}
         return self.converter.row(_raw(turn, index, rec["text"], rec.get("sprite")), rec.get("side"))
 
@@ -244,6 +298,46 @@ class BattleEvents:
         if member is None:
             return None
         return mon_id(member.species, "own", self.converter.teams)
+
+
+NICKNAME_SPRITE_SCORE = 0.9
+
+
+def named_by_screen(rec: dict, opp_active: str | None) -> str | None:
+    """A row whose only fault is a name the OCR could not read (a nickname in Japanese, "シャイナー", read as "-"),
+    with the species the screen shows: the row's own sprite, matched at NICKNAME_SPRITE_SCORE; else, for "The
+    opposing ..." in a singles battle, the opposing active. None: the row stays unread."""
+    reason, text = rec.get("reason") or "", rec["text"]
+    sprite = rec.get("sprite") or {}
+    seen = sprite.get("base_name") if (sprite.get("score") or 0) >= NICKNAME_SPRITE_SCORE else None
+    seen = seen if sprite.get("status") == "matched" else None
+    category, message = split_category(text)
+    if category == "Ability" and seen and reason == "no known wording":  # a nickname lost entirely
+        return f"Ability: {seen}'s {message.lstrip(chr(39) + chr(8217) + ' -—').strip()}"
+    names = re.findall(r"MON='([^']*)'", reason)
+    holes = re.findall(r"(\w+)='", reason)
+    if not reason.startswith("not a legal name: ") or not names or any(h != "MON" for h in holes):
+        return None
+    opposing = all(n.lower().startswith("the opposing") for n in names)
+    active = (game.species_entry(base_id(opp_active)) or {}).get("name") if opp_active and opposing else None
+    species = seen or active
+    if not species:
+        return None
+    for name in names:
+        at = text.find(name)
+        if at < 0:
+            return None
+        after = text[at + len(name) : at + len(name) + 1]
+        named = ("The opposing " if name.lower().startswith("the opposing") else "") + species
+        text = text[:at] + named + (" " if after.isalpha() else "") + text[at + len(name) :]
+    return text
+
+
+MID_TURN_KINDS = frozenset({"enter", "faint", "withdraw"})
+
+
+def _same(a: dict, b: dict) -> bool:
+    return all(a.get(k) == b.get(k) for k in ("k", "side", "mon"))
 
 
 def _own(event: dict, kind: str) -> bool:

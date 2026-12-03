@@ -6,6 +6,7 @@ ends the run.
 
 from __future__ import annotations
 
+import atexit
 import struct
 import subprocess
 from collections.abc import Callable
@@ -16,11 +17,12 @@ from typing import Any, Protocol
 import cv2
 import numpy as np
 
-from pcsa.common import log
+from pcsa.common import log, paths
 from pcsa.common.clock import Clock
 from pcsa.common.config import DeviceConfig
 from pcsa.common.errors import ConfigError, Transient
 from pcsa.phone.retry import with_retry
+from pcsa.phone.scrcpy import RESTART_S, ScrcpyStream, StreamFrame
 
 RAW_HEADER = 16
 RGBA = 1
@@ -81,6 +83,8 @@ class AdbDevice:
         self.clock = clock
         self.runner = runner
         self.serial = self._resolve(config.serial)
+        self.stream: ScrcpyStream | None = None
+        self.stream_tried = -1e9
 
     # Transport -----------------------------------------------------------------------------------
     def _raw(self, arguments: list[str], timeout: float | None = None) -> bytes:
@@ -131,8 +135,38 @@ class AdbDevice:
     # Operations ----------------------------------------------------------------------------------
     def capture(self) -> Frame:
         started = self.clock.now()
+        if self.config.capture == "scrcpy":
+            streamed = self._streamed()
+            if streamed is not None:
+                return Frame(streamed.image, (streamed.image.shape[1], streamed.image.shape[0]), started, 0.0)
         image = self._guarded("screencap", lambda: decode_raw(self._device(["exec-out", "screencap"])))
         return Frame(image, (image.shape[1], image.shape[0]), started, self.clock.now() - started)
+
+    def _streamed(self) -> StreamFrame | None:
+        """The newest frame of the scrcpy stream, starting it (again) when it is down; None: use screencap."""
+        if self.stream is not None and not self.stream.alive:
+            log.warning("scrcpy_down", error=self.stream.error)
+            self.stream.stop()
+            self.stream = None
+        if self.stream is None:
+            if self.clock.now() - self.stream_tried < RESTART_S:
+                return None
+            self.stream_tried = self.clock.now()
+            stream = ScrcpyStream(self.adb, self.serial, self.clock, self.config.stream_fps)
+            try:
+                stream.start(paths.tool("scrcpy") / "scrcpy-server")
+            except (Transient, OSError, subprocess.SubprocessError) as error:
+                log.warning("scrcpy_start_failed", reason=str(error))
+                stream.stop()
+                return None
+            atexit.register(stream.stop)
+            self.stream = stream
+        return self.stream.latest()
+
+    def close(self) -> None:
+        if self.stream is not None:
+            self.stream.stop()
+            self.stream = None
 
     def shell(self, *arguments: str) -> str:
         return self._guarded("shell", lambda: self._device(["shell", *arguments]).decode("utf-8", "replace").strip())

@@ -225,3 +225,55 @@ def test_a_pokemon_outside_the_preview_takes_the_weakest_unseen_slot() -> None:
     assert events.all()[0]["opp_preview"] == ["glimmora", "skeledirge", "garchomp"]
     assert events.preview_fixes == [{"slot": 1, "was": "lucario", "now": "skeledirge"}]
     assert events.opp.active == "skeledirge"
+
+
+def test_mid_turn_messages_are_sent_once_and_their_log_rows_skipped() -> None:
+    """A replacement decided before turn 2's page is read: the battle-message box's faint and switch-in go first."""
+    b, events = battle(), BattleEvents("b-1", TEAM, PREVIEW)
+    read(b, 1, ["Go! Mamoswine!", "U- sent out Glimmora!"])
+    events.update(b)
+    messages = ["The opposing Glimmora used Power Gem!", "Mamoswine fainted!"]
+    mid = events.from_messages(b, 2, messages)
+    assert [e["k"] for e in events.events[-2:]] == ["turn", "faint"] and mid == [events.events[-1]]
+    assert mid[0]["side"] == "own" and mid[0]["mon"] == "mamoswine"
+    assert events.from_messages(b, 2, messages) == []  # the same messages again: nothing new
+    later = events.from_messages(b, 2, [*messages, "U- sent out Lucario!"])  # a message read after the first call
+    assert later == [{"k": "enter", "side": "opp", "mon": "lucario"}]
+    read(b, 2, ["Move: The opposing Glimmora used Power Gem!", "HP Lost: Mamoswine’s HP: 107 → 0",
+                "Fainted: Mamoswine fainted!", "U- sent out Lucario!"])  # fmt: skip
+    new = events.update(b)
+    assert [e["k"] for e in new] == ["move"]  # the faint, its HP and the switch-in were given mid-turn
+    assert not [p for e in events.events for p in problems(e)]
+
+
+def test_a_nickname_the_ocr_cannot_read_is_named_by_the_screen() -> None:
+    """moto g play, 2 Dec 2026: an opposing Hippowdon nicknamed "シャイナー", read as "-" or "—" by the OCR."""
+    from pcsa.live.battle_events import named_by_screen
+
+    sprite = {"status": "matched", "name": "Hippowdon", "base_name": "Hippowdon", "score": 0.985}
+    hp = {"text": "HP Lost: -'s HP: 100% → 63%", "reason": "not a legal name: MON='-'", "sprite": sprite}
+    assert named_by_screen(hp, None) == "HP Lost: Hippowdon's HP: 100% → 63%"
+    move = {"text": "Move: The opposing -used Ice Fang!", "reason": "not a legal name: MON='The opposing -'",
+            "sprite": sprite}  # fmt: skip
+    assert named_by_screen(move, None) == "Move: The opposing Hippowdon used Ice Fang!"
+    no_sprite = {"text": "The opposing—'s Earthquake was disabled!", "reason": "not a legal name: MON='The opposing—'"}
+    assert named_by_screen(no_sprite, "hippowdon") == "The opposing Hippowdon's Earthquake was disabled!"
+    assert named_by_screen(no_sprite, None) is None  # nothing on the screen says who it is
+    ability = {"text": "Ability: ' Sand Stream", "reason": "no known wording", "sprite": sprite}
+    assert named_by_screen(ability, None) == "Ability: Hippowdon's Sand Stream"
+    weak = {**hp, "sprite": {**sprite, "score": 0.6}}
+    assert named_by_screen(weak, None) is None
+
+
+def test_a_lead_the_screen_gave_is_not_sent_again_by_the_same_turns_row() -> None:
+    """Run 20261203-031741-tower: the first log read failed, the screen gave our lead; the next read of turn 1 held
+    "Go! Charizard!", which went out a second time ("own charizard enters while on the field")."""
+    b, events = battle(), BattleEvents("b-1", TEAM, PREVIEW)
+    events.to_turn(1, b)
+    assert events.screen_shows("mamoswine") == [{"k": "enter", "side": "own", "mon": "mamoswine"}]
+    read(b, 1, ["Go! Mamoswine!", "U- sent out Glimmora!"])
+    new = events.update(b)
+    assert [(e["k"], e.get("side")) for e in new] == [("enter", "opp")]
+    assert [e for e in events.events if e.get("k") == "enter" and e.get("side") == "own"] == [
+        {"k": "enter", "side": "own", "mon": "mamoswine"}
+    ]

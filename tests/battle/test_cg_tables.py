@@ -9,7 +9,8 @@ import pytest
 from pcsa.battle import game, moves
 from pcsa.common import paths
 
-KINDS = {"species": 392, "moves": 515, "items": 166, "abilities": 318, "natures": 25, "typechart": 18}
+KINDS = {"species": 424, "moves": 525, "items": 178, "abilities": 319,  # M-C plus the Reg M-D rows
+         "natures": 25, "typechart": 18}
 
 
 @pytest.mark.parametrize("kind,count", KINDS.items())

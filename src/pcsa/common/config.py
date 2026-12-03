@@ -40,6 +40,8 @@ class DeviceConfig(Strict):
     serial: str | None  # None: the single authorized device
     timeout_s: float
     stay_awake: bool
+    capture: Literal["screencap", "scrcpy"]
+    stream_fps: int = Field(gt=0, le=60)
     retry: RetryConfig
 
 
@@ -152,6 +154,7 @@ class CGConfig(Strict):
     run_log_dir: str | None  # a folder inside the run folder for CG's logs
     timeout_s: float = Field(gt=0)  # per call; also capped by the decision's deadline
     start_timeout_s: float = Field(gt=0)
+    mid_turn_events: bool  # the battle messages read mid-turn sent as events (off: see agent.yaml)
     rules: RuleSettings
     search: CGSearch
     choice: ChoiceSettings
@@ -264,6 +267,7 @@ class Circle(Strict):
     x: float
     y: float
     r: float
+    battle_only: bool = False  # checked on battle screens only: a menu control shares the spot (moto g play)
 
 
 class Viewport(Strict):

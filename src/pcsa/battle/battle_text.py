@@ -20,6 +20,9 @@ PLACEHOLDERS = {
 }
 APOSTROPHES = "[’']"
 MIN_LITERAL_LETTERS = 8  # "{NICKNAME}" alone would match any row
+# Templates with few literal letters still looked up: Thunder Cage's own "{SOURCE} trapped {POKEMON}!" (Reg M-D),
+# "{POKEMON} lost its {ITEM}!" and "{POKEMON} traced {SOURCE}'s {ABILITY}!" (docs/showdown-wordings.md)
+SHORT_TEMPLATES = {("thundercage", "start"), ("default", "removeItem"), ("trace", "changeAbility")}
 NAME_FORMATS = {"pokemon", "opposingPokemon", "fullName", "team", "opposingTeam", "party", "opposingParty"}
 # Champions wordings that differ from Showdown's, as templates of the same effect and key.
 CHAMPIONS_TEXT = [
@@ -64,7 +67,8 @@ def compiled() -> tuple:
         if entry["section"] == "default" and entry["key"] in NAME_FORMATS:
             continue
         literal = len(re.sub(r"[^A-Za-z]", "", re.sub(r"\{[A-Z0-9]+\}", "", entry["template"])))
-        if literal >= MIN_LITERAL_LETTERS and (regex := pattern(entry["template"])) is not None:
+        short_ok = (entry["effect"], entry["key"]) in SHORT_TEMPLATES
+        if (literal >= MIN_LITERAL_LETTERS or short_ok) and (regex := pattern(entry["template"])) is not None:
             out.append((literal, regex, entry))
     return tuple(sorted(out, key=lambda item: -item[0]))
 

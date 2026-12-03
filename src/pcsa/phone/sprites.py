@@ -25,6 +25,24 @@ STREAK_HUE, STREAK_SAT = 8, 120
 DIM_LEVEL, CARD_LEVEL = 70, 135
 MIN_PIXELS = 30
 MIN_SPECK = 12
+# A log sprite scoring under the calibrated minimum is still taken when no other species comes near: on the moto g
+# play (720 px, a dimmed top row) the right species scored 0.697 at the lowest and another species 0.551 at the most
+# (2 Dec 2026, 81 rows); no roster or shiny-palette query is taken wrongly by it (docs/reg-md.md).
+CLEAR_MIN_SCORE, CLEAR_MARGIN = 0.65, 0.15
+# Mega Latias and Mega Latios are one sprite but for the eye: yellow / red (shiny: grey-teal / orange). Lab of a
+# window at EYE_AT of the silhouette's box, measured on the menu sprites drawn at log size; read only on a sprite at
+# least EYE_MIN_WIDTH reference px wide, and only when one species is clearly nearer (324 synthetic renders at log
+# size, 70-110 native px, offsets of 0-2 px, both palettes: 324 right, 0 wrong; docs/reg-md.md).
+TWIN_EYES = {
+    "Latias-Mega": ((136.0, 134.4, 124.6), (141.2, 112.8, 145.0)),
+    "Latios-Mega": ((121.8, 144.8, 118.2), (133.4, 120.1, 153.0)),
+}
+# EYE_MARGIN: the eye is read through the translucent log panel, so the backdrop tints it: over 45 saved Mega Latias /
+# Latios rows it chose wrongly 10 times, at ratios from 0.29 to 0.88 (run 20261203-093959-tower: Mega Latias as Latios
+# at 0.80 and 0.84), and never below 0.2. Above it the sprite stays both twins; the row's text names the species.
+EYE_AT, EYE_MIN_WIDTH, EYE_MARGIN, EYE_RADIUS = (0.203, 0.309), 100, 0.2, 0.012
+TWIN_BLOCK = 512
+TWIN_COSINE = 0.999  # two species' references this close are one picture (Mega Latias / Mega Latios: 0.9998)
 
 
 @dataclass(frozen=True)
@@ -142,6 +160,23 @@ class NetScorer:
         refs = net.references[domain]
         self.names, self.base_names, self.vectors = refs.names, refs.base_names, refs.vectors
 
+    @property
+    def twins(self) -> dict[str, frozenset[str]]:
+        """Base species -> the other species with a reference that is the same picture (no matcher can split them)."""
+        if not hasattr(self, "_twins"):
+            out: dict[str, set[str]] = {}
+            pairs = []
+            for start in range(0, len(self.vectors), TWIN_BLOCK):  # in blocks: thousands of views
+                block = self.vectors[start : start + TWIN_BLOCK] @ self.vectors.T
+                pairs += [(start + i, j) for i, j in np.argwhere(block >= TWIN_COSINE) if start + i < j]
+            for i, j in pairs:
+                a, b = self.base_names[self.names[i]], self.base_names[self.names[j]]
+                if a != b:
+                    out.setdefault(a, set()).add(b)
+                    out.setdefault(b, set()).add(a)
+            self._twins = {k: frozenset(v) for k, v in out.items()}
+        return self._twins
+
     def score(self, features: list[Feature]) -> np.ndarray:
         if not features:
             return np.zeros((0, len(self.names)), np.float32)
@@ -184,7 +219,17 @@ def preview_matches(features: list[Feature | None], lib: Scorer, k: int = 3) -> 
 
 
 def match_team_preview(reference: np.ndarray, k: int = 3, lib: Scorer | None = None) -> list[SlotMatch]:
-    return preview_matches(preview_features(reference), lib or scorer("preview"), k)
+    """Each card read with and without the light-streak filter, keeping the read whose best match is stronger: the
+    filter strips pixels of the card's own hue, which is a red sprite's body (a Krookodile read as Houndoom at 0.51
+    with it, Krookodile at 0.81 without; moto g play, 2 Dec 2026)."""
+    lib = lib or scorer("preview")
+    filtered = preview_matches(preview_features(reference), lib, k)
+    plain = preview_matches(
+        [feature(undim(reference[b[1] : b[3], b[0] : b[2]])) for b in OPPONENT_BOXES], lib, k
+    )
+    return [
+        p if p.top and (not f.top or p.top[0][1] > f.top[0][1]) else f for f, p in zip(filtered, plain, strict=True)
+    ]
 
 
 # Battle log ---------------------------------------------------------------------------------------
@@ -222,10 +267,55 @@ def log_decision(
     candidates = top(lib, scores, 3)
     name, score = candidates[0]
     margin = score - candidates[1][1] if len(candidates) > 1 else score
+    species = top(lib, scores, 2, species=True)  # by base species: forms of one species do not compete
+    species_margin = score - species[1][1] if len(species) > 1 else score
     result.update(candidates=candidates, score=score, margin=round(margin, 4))
-    if score >= min_score and margin >= min_margin:
-        result.update(status="matched", name=name, base_name=lib.base_names[name])
+    if _accepted(score, species_margin, min_score, min_margin):
+        # a shiny Alcremie is white in every cream, the three Mega Tatsugiri share one sprite: the species is
+        # certain, the form only when it also clears the margin over the other forms
+        certain = _accepted(score, margin, min_score, min_margin)
+        result.update(status="matched", name=name, base_name=lib.base_names[name], form_certain=certain)
+        return result
+    twins = getattr(lib, "twins", {}).get(lib.base_names[name], frozenset())
+    if twins and species[1][0] in twins:  # the runner-up shares this sprite: say both, claim neither
+        rest = [v for b, v in top(lib, scores, len(twins) + 2, species=True) if b != species[0][0] and b not in twins]
+        if _accepted(score, score - (rest[0] if rest else 0.0), min_score, min_margin):
+            group = sorted({lib.base_names[name], *twins})
+            result.update(status="twin", reason="same_sprite", twins=group)
     return result
+
+
+def _accepted(score: float, margin: float, min_score: float, min_margin: float) -> bool:
+    return (score >= min_score and margin >= min_margin) or (score >= CLEAR_MIN_SCORE and margin >= CLEAR_MARGIN)
+
+
+def _eye(crop: np.ndarray) -> np.ndarray | None:
+    ys, xs = np.nonzero(segment(crop))
+    if not len(xs) or xs.max() + 1 - xs.min() < EYE_MIN_WIDTH:
+        return None
+    x1, x2, y1, y2 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    cx, cy = round(x1 + EYE_AT[0] * (x2 - x1)), round(y1 + EYE_AT[1] * (y2 - y1))
+    r = max(1, round(EYE_RADIUS * (x2 - x1)))
+    window = np.ascontiguousarray(crop[cy - r : cy + r + 1, cx - r : cx + r + 1])
+    return cv2.cvtColor(window, cv2.COLOR_BGR2LAB).reshape(-1, 3).astype(np.float32).mean(axis=0)
+
+
+def by_eye(crop: np.ndarray, result: dict) -> dict:
+    """A twin answer (Mega Latias / Mega Latios) settled by the eye's colour when it is clear; else unchanged."""
+    names = [n for n in TWIN_EYES if n.split("-")[0] in result.get("twins", ())]
+    colour = _eye(crop) if len(names) == len(TWIN_EYES) else None
+    if colour is None:
+        return result
+
+    def distance(lab: tuple) -> float:
+        return float(np.linalg.norm(colour[1:] - np.asarray(lab[1:])) + 0.3 * abs(colour[0] - lab[0]))
+
+    near = {n: min(distance(t) for t in TWIN_EYES[n]) for n in names}
+    best = min(near, key=lambda n: near[n])
+    if near[best] >= EYE_MARGIN * min(v for n, v in near.items() if n != best):
+        return result
+    return {**result, "status": "matched", "name": best, "base_name": best.split("-")[0], "form_certain": True,
+            "settled_by": "eye"}  # fmt: skip
 
 
 def needs_cleaning(raw: dict) -> bool:
@@ -255,7 +345,8 @@ def match_log_row(
     def decide(crop: np.ndarray) -> dict:
         variant = log_variant(crop)
         scores = lib.score([variant])[0] if isinstance(variant, Feature) else None
-        return log_decision(variant, scores, lib, box, min_score, min_margin)
+        result = log_decision(variant, scores, lib, box, min_score, min_margin)
+        return by_eye(crop, result) if result["status"] == "twin" else result
 
     raw = decide(image)
     return pick(raw, decide(without_panel(image))) if needs_cleaning(raw) else raw

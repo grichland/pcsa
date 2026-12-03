@@ -62,7 +62,7 @@ SAVED_ROWS = [
     ("Garchomp’s Attack rose sharply!", "boost", "p1", {"stats": ["atk"], "amount": 2, "sign": 1}),
 ]
 UNSUPPORTED_ROWS = [
-    ("The opposing Inteleon is getting pumped!", "Focus Energy"),
+    ("The opposing Inteleon's attack continues!", "Bind"),  # Gen 1's sentence, left out (docs/showdown-wordings.md)
 ]
 
 

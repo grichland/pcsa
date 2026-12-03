@@ -8,7 +8,28 @@
   "values": [
    "generated.rs display names"
   ],
-  "schema": "pcsa-controller-cg-items/stopgap-1"
+  "schema": "pcsa-controller-cg-items/stopgap-1",
+  "appended": [
+   {
+    "showdown_commit": null,
+    "source": "Champions Gym data/ids.json append (Reg M-D)",
+    "rows": [
+     "adrenalineorb",
+     "assaultvest",
+     "choiceband",
+     "choicespecs",
+     "flameorb",
+     "heatranite",
+     "latiasite",
+     "latiosite",
+     "mirrorherb",
+     "tatsugirinite",
+     "toxicorb",
+     "weaknesspolicy"
+    ],
+    "updated": []
+   }
+  ]
  },
  "items": {
   "abomasite": {
@@ -508,6 +529,42 @@
   },
   "zoomlens": {
    "name": "Zoom Lens"
+  },
+  "adrenalineorb": {
+   "name": "Adrenaline Orb"
+  },
+  "assaultvest": {
+   "name": "Assault Vest"
+  },
+  "choiceband": {
+   "name": "Choice Band"
+  },
+  "choicespecs": {
+   "name": "Choice Specs"
+  },
+  "flameorb": {
+   "name": "Flame Orb"
+  },
+  "heatranite": {
+   "name": "Heatranite"
+  },
+  "latiasite": {
+   "name": "Latiasite"
+  },
+  "latiosite": {
+   "name": "Latiosite"
+  },
+  "mirrorherb": {
+   "name": "Mirror Herb"
+  },
+  "tatsugirinite": {
+   "name": "Tatsugirinite"
+  },
+  "toxicorb": {
+   "name": "Toxic Orb"
+  },
+  "weaknesspolicy": {
+   "name": "Weakness Policy"
   }
  }
 }

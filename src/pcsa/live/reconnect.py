@@ -25,6 +25,9 @@ POST_BATTLE = frozenset(
 CONTROL = r"ok|close|continue|cancel|not now"
 CONTROL_REGION = (300, 150, 2040, 1000)
 BLIND_MIN_CONFIDENCE = 0.5  # a doubtful "Forfeit" still counts
+# Seconds an unknown screen mid-battle is waited out before it counts as a disconnect and the screen is tapped (run
+# 20261203-045833-tower: item and ability banners read as unknown and the centre was tapped)
+UNKNOWN_GRACE_S = 8.0
 
 
 def applies(s, obs: Observation) -> bool:
@@ -33,6 +36,8 @@ def applies(s, obs: Observation) -> bool:
         return False
     if obs.screen == Screen.TRANSITION:  # a black or loading frame is normal for a while
         return s.clock.now() - s.screen_since >= s.agent.navigator.disconnect_blank_s
+    if obs.screen == Screen.UNKNOWN:  # an animation's banner can read as nothing for a frame or two
+        return s.clock.now() - s.screen_since >= UNKNOWN_GRACE_S
     return obs.screen in DISMISSABLE
 
 

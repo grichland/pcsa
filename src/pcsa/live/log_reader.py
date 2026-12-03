@@ -53,7 +53,8 @@ class LogReader:
         self.cfg = config
         self.clock = clock
         self.collector = LogCollector(
-            phone.executor, phone.device, clock, config.timing, config.log, phone.profile.frame_size
+            phone.executor, phone.device, clock, config.timing, config.log, phone.profile.viewport,
+            phone.profile.log_track_top,
         )
         self._worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pcsa-log-read")
         self.pager = Pager(self.collector, phone.reader, phone.profile.viewport, recorder, clock, config.log.paging)
@@ -67,6 +68,11 @@ class LogReader:
             early[index] = self._worker.submit(self._read, frame, f"{prefix}-{index}.png")
 
         collected = self.collector.collect(deadline, close=False, on_settled=settled)
+        if collected.stop_reason == "panel_not_open" and not collected.kept() and not deadline.expired():
+            # run 20261203-132455-tower: the View Log tap showed Battle Info, then the action screen; tap it again
+            log.warning("log_panel_retry", battle=b.index, visit=visit)
+            early.clear()
+            collected = self.collector.collect(deadline, close=False, on_settled=settled)
         paging = None
         try:
             views, errors, frames = self._read_views(prefix, collected, early)
@@ -106,7 +112,13 @@ class LogReader:
         return info
 
     def _read(self, frame, source: str):
-        return read_view(to_reference(frame.image, self.phone.profile.viewport), self.phone.reader, source)
+        return self._view(frame, source)
+
+    def _view(self, frame, source: str):
+        profile = self.phone.profile
+        return read_view(
+            to_reference(frame.image, profile.viewport), self.phone.reader, source, track_top=profile.log_track_top
+        )
 
     def _read_views(
         self, prefix: str, collected: Collected, early: dict[int, Future] | None = None
@@ -190,7 +202,7 @@ class LogReader:
             path = self.rec.save_frame(f"{prefix}-recovery{attempt + 1:02d}.png", frame.image, png=True)
             frames.append(path)
             try:
-                bridge = read_view(to_reference(frame.image, self.phone.profile.viewport), self.phone.reader, path)
+                bridge = self._view(frame, path)
             except ValueError as error:
                 errors.append(f"{path}: {error}")
                 return

@@ -149,3 +149,27 @@ def test_a_pending_battle_from_a_resumed_run_is_dropped(config: Config, tmp_path
     assert played.state.outcomes == ["unknown", "win"] and played.state.played == 2
     assert (played.recorder.dir / "battle-1" / "not_adopted.json").is_file()
     assert played.battle(2)["outcome"] == "win"
+
+
+def test_a_full_lineup_with_an_unread_marker_is_confirmed_not_retapped(config: Config, tmp_path: Path, monkeypatch) -> None:
+    """The moto g play's italic "1" and "3" markers went unread: re-tapping those rows would deselect them."""
+    from tests.live.session_harness import TEAM_FIELDS
+
+    full = {**TEAM_FIELDS, "markers": {1: 2}, "selected_count": 3}
+    steps = lobby_to_team_select()[:3]
+    steps[2] = Step(Screen.TEAM_SELECT, TEAM_FIELDS, accept=("team_rows", "team_done"), advance_on=("team_done",))
+    steps += [Step(Screen.TEAM_SELECT, full, accept=("team_rows", "team_done"), advance_on=("team_done",)),
+              Step(Screen.TRANSITION, after_s=2), *turn(), *end_of_battle("win")]  # fmt: skip
+    played = run_script(config, steps, tmp_path, monkeypatch)
+    assert played.state.outcomes == ["win"]
+    assert [name for i, name in played.device.taps if i == 3] == ["team_done"]
+    assert any(e["event"] == "team_repair_unread_markers" for e in played.events())
+
+
+def test_another_app_in_front_mid_battle_is_waited_out_untouched(config: Config, tmp_path: Path, monkeypatch) -> None:
+    foreign = Step(Screen.FOREIGN, after_s=40)  # Android's update screen over the battle; then the game returns
+    steps = lobby_to_team_select() + [foreign] + turn() + end_of_battle("win")
+    played = run_script(config, steps, tmp_path, monkeypatch)
+    assert played.state.outcomes == ["win"]
+    assert [name for i, name in played.device.taps if i == len(lobby_to_team_select())] == []
+    assert any(e["event"] == "foreign_app" for e in played.events())

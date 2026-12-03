@@ -102,6 +102,11 @@ The table below is from the first training of the network, on runs recorded befo
 Recorded runs include shiny opponents (a white Corviknight, a recoloured Mega Lucario Z); an earlier
 version of the network without the palette augmentations misread them.
 
+## Reg M-D's species (2 Dec 2026)
+
+The M-D species and Megas were appended to the shipped references without retraining, embedded by the shipped
+network; measurements and the sprites no matcher can tell apart are in [reg-md.md](reg-md.md).
+
 ## Adding a sprite
 
 A new Pokémon or form needs a reference view in the local source indexes, then `pcsa train sprites

@@ -150,3 +150,107 @@ def test_values_are_checked() -> None:
     assert problems({"k": "fail", "reason": "hpfull"}) == []
     assert problems({"k": "types", "side": "own", "mon": "x", "add": "grass"}) == []
     assert problems({"k": "item", "item": "x", "what": "received", "of": "garchomp"}) == ["value:of"]
+
+def test_version_1_3_0_rows_meteor_beam_charge_and_a_critical_hit() -> None:
+    """Seen on the moto g play, 2 Dec 2026: Meteor Beam's charge turn, and the log now writing critical hits."""
+    from pcsa.battle.log_rows import RawRow
+    from pcsa.events.live import Converter
+    from pcsa.events.live_ids import Teams
+
+    convert = Converter(Teams(("Steelix",), ("Aggron", "Arcanine")))
+    charge = "The opposing Aggron is overflowing with space power!"
+    assert convert.row(RawRow("T1#0", 1, 0, charge, "", charge)) == {"k": "prepare", "side": "opp", "mon": "aggron"}
+    crit = convert.row(RawRow("T3#3", 3, 3, "A critical hit!", "", "A critical hit!"))
+    assert crit == {"k": "unread", "text": "A critical hit!", "category": "critical hit: no LIVE event"}
+
+
+def test_thunder_cage_traps_its_target() -> None:
+    """Reg M-D, moto g play 2 Dec 2026: "The opposing Regieleki trapped Drampa!" (a template of 7 literal letters)."""
+    from pcsa.battle.log_rows import RawRow
+    from pcsa.events.live import Converter
+    from pcsa.events.live_ids import Teams
+
+    text = "The opposing Regieleki trapped Drampa!"
+    event = Converter(Teams(("Drampa",), ("Regieleki",))).row(RawRow("T2#1", 2, 1, text, "", text))
+    assert event == {"k": "volatile", "side": "own", "mon": "drampa", "effect": "thundercage"}
+
+
+@pytest.mark.parametrize(
+    ("text", "event"),
+    [
+        ("Charizard was subjected to torment!", {"k": "volatile", "side": "own", "mon": "charizard", "effect": "torment"}),
+        (
+            "Charizard’s Lum Berry snapped it out of its confusion!",
+            {"k": "volatile_end", "side": "own", "mon": "charizard", "effect": "confusion"},
+        ),
+    ],
+)
+def test_torment_and_a_berry_curing_confusion(text: str, event: dict) -> None:
+    """Moto g play, 2 Dec 2026 (run 20261202-202826-tower): the game's own rows, recorded as MD-005 and MD-006."""
+    from pcsa.battle.log_rows import RawRow
+    from pcsa.events.live import Converter
+    from pcsa.events.live_ids import Teams
+    from pcsa.phone.log_wording import check
+
+    assert check("", text).valid
+    assert Converter(Teams(("Charizard",), ("Kingambit",))).row(RawRow("T1#5", 1, 5, text, "", text)) == event
+
+
+def test_belly_drum_is_read_and_left_to_cg() -> None:
+    """Moto g play, 2 Dec 2026 (run 20261202-204844-tower): the row is the only record of the +6; LIVE's `boost`
+    is a change of stage, so the row is sent unread with its reason (docs/cg-requests.md, C)."""
+    from pcsa.battle.log_rows import RawRow
+    from pcsa.events.live import Converter
+    from pcsa.events.live_ids import Teams
+    from pcsa.phone.log_wording import check
+
+    text = "Azumarill cut its own HP and maximized its Attack!"
+    assert check("", text).valid
+    event = Converter(Teams(("Azumarill",), ("Venusaur",))).row(RawRow("T9#6", 9, 6, text, "", text))
+    assert event == {"k": "unread", "text": text, "category": "stat maximized: no LIVE event"}
+
+
+def test_safeguard_in_the_games_own_wording() -> None:
+    """Moto g play, 2 Dec 2026 (run 20261202-221946-tower): "became cloaked", where Showdown writes "cloaked itself"."""
+    from pcsa.battle.log_rows import RawRow
+    from pcsa.events.live import Converter
+    from pcsa.events.live_ids import Teams
+    from pcsa.phone.log_wording import check
+
+    text = "The opposing side became cloaked in a mystical veil!"
+    assert check("", text).valid
+    event = Converter(Teams(("Charizard",), ("Kingambit",))).row(RawRow("T2#4", 2, 4, text, "", text))
+    assert event == {"k": "side", "side": "opp", "effect": "safeguard", "what": "start"}
+
+
+def test_magnet_rise() -> None:
+    """Moto g play, 2 Dec 2026 (run 20261202-224216-tower), as Showdown writes it."""
+    from pcsa.battle.log_rows import RawRow
+    from pcsa.events.live import Converter
+    from pcsa.events.live_ids import Teams
+    from pcsa.phone.log_wording import check
+
+    text = "The opposing Vanilluxe levitated with electromagnetism!"
+    assert check("", text).valid
+    event = Converter(Teams(("Azumarill",), ("Vanilluxe",))).row(RawRow("T2#2", 2, 2, text, "", text))
+    assert event == {"k": "volatile", "side": "opp", "mon": "vanilluxe", "effect": "magnetrise"}
+
+
+@pytest.mark.parametrize(
+    ("text", "event"),
+    [
+        ("Go! Empoleon the Sleepy!", {"k": "enter", "side": "own", "mon": "empoleon"}),
+        ("The opposing Garchomp the Peckish used Earthquake!", {"k": "move", "side": "opp", "mon": "garchomp",
+                                                               "move": "earthquake"}),
+    ],
+)
+def test_a_title_after_the_name_is_not_part_of_it(text: str, event: dict) -> None:
+    """Moto g play, 3 Dec 2026 (run 20261203-020659-tower): "Go! Empoleon the Sleepy!"."""
+    from pcsa.battle.log_rows import RawRow
+    from pcsa.events.live import Converter
+    from pcsa.events.live_ids import Teams
+    from pcsa.phone.log_wording import check
+
+    category = "Move" if " used " in text else ""
+    assert check(category, text).valid
+    assert Converter(Teams(("Empoleon",), ("Garchomp",))).row(RawRow("T1#0", 1, 0, text, "", text)) == event

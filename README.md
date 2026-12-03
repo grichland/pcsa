@@ -72,6 +72,7 @@ it starts. The full list is in [docs/configuration.md](docs/configuration.md).
 | Sprite recognition and its trainer | [docs/sprites.md](docs/sprites.md) |
 | Checks, tests and tools | [docs/development.md](docs/development.md) |
 | How the game behaves on the phone; everything its battle log has shown | [docs/reference/](docs/reference/) |
+| Regulation M-D, the moto g play, and what waits for Champions Gym's M-D wheel | [docs/reg-md.md](docs/reg-md.md) |
 
 ## Scope
 

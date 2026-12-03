@@ -170,3 +170,17 @@ def refused_moves(last: dict, turn: int, same_turn: bool, repeated: bool) -> tup
     if not again or "move" not in label:
         return ()
     return (*last.get("refused", ()), int(label.rsplit("move", 1)[1]))
+
+
+def log_rows(b: BattleRecord, turn: int | None) -> int:
+    return len(b.log.turns.get(turn, [])) if turn is not None else 0
+
+
+def same_turn(b: BattleRecord, last: dict, log_info) -> bool:
+    """No row since our last tap (not since the last visit: a restart may have read the log untapped)."""
+    return (
+        bool(last)
+        and log_info.turn is not None
+        and log_info.turn == last.get("log_turn")
+        and log_rows(b, log_info.turn) == last.get("log_rows", log_rows(b, log_info.turn) - log_info.appended)
+    )

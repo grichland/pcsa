@@ -27,9 +27,8 @@ def build_live_phone(config: Config, clock: Clock | None = None, *, seed: int | 
     clock = clock or SystemClock()
     device = LiveDevice(paths.tool("adb") / "adb.exe", config.agent.device, clock)
     profile, reader, perception = perception_for(config, device)
-    executor = Executor(
-        config.screen, profile.viewport, config.agent.taps, TapPolicy(config.screen), random.Random(seed)
-    )
+    screen = profile.screen(config.screen)  # this phone's measured regions and forbidden circles
+    executor = Executor(screen, profile.viewport, config.agent.taps, TapPolicy(screen), random.Random(seed))
     phone = LivePhone(device, reader, profile, perception, clock, executor=executor, navigator=None)  # type: ignore[arg-type]
     phone.navigator = Navigator(
         phone.observe, executor, device, clock, config.agent.navigator, config.agent.timing.poll_interval_s

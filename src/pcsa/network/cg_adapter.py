@@ -44,10 +44,13 @@ def layout() -> L.Layout:
     shapes = {k: int(cg.SHAPES[k][-1]) for k in BLOCKS}
     if shapes != out.widths:
         raise RuntimeError(f"array widths: champions_gym has {shapes}, its feature list gives {out.widths}")
-    if (cg.KIND_PREVIEW, cg.KIND_TURN, cg.KIND_REPLACE, cg.PREVIEW0, cg.N_ACTIONS) != (
+    preview0, picks = getattr(cg, "PREVIEW0", None), getattr(cg, "preview_picks", None)
+    if preview0 is None or picks is None:  # contract 0.7 (CG 0.9.0.dev0) has no preview actions
+        raise RuntimeError(f"this network is MODEL contract {L.CONTRACT}; champions_gym has no preview actions (0.7)")
+    if (cg.KIND_PREVIEW, cg.KIND_TURN, cg.KIND_REPLACE, preview0, cg.N_ACTIONS) != (
         L.KIND_PREVIEW, L.KIND_TURN, L.KIND_REPLACE, L.PREVIEW_OFFSET, L.PREVIEW_OFFSET + L.PREVIEW_ACTIONS):  # fmt: skip
         raise RuntimeError("request kinds or action numbering differ from the contract")
-    combos = [tuple(cg.preview_picks(L.PREVIEW_OFFSET + a)) for a in range(L.PREVIEW_ACTIONS)]
+    combos = [tuple(picks(L.PREVIEW_OFFSET + a)) for a in range(L.PREVIEW_ACTIONS)]
     if combos != L.preview_combos():
         raise RuntimeError("preview action numbering differs from layout.preview_combos")
     out.cg = contract()

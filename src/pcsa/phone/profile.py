@@ -6,10 +6,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
-from pydantic import ValidationError
+from pydantic import Field, ValidationError
 
 from pcsa.common import paths
-from pcsa.common.config import Strict, Viewport
+from pcsa.common.config import Circle, Region, ScreenConfig, Strict, Viewport
 from pcsa.common.errors import ConfigError
 
 
@@ -19,6 +19,21 @@ class DeviceProfile(Strict):
     viewport: Viewport
     calibrated_at: str = ""
     note: str = ""
+    # Measured on this phone where the game anchors a control to the screen's edge, so screen.yaml's place for it
+    # (viewport fractions, measured on the reference phone) is off: replaces those regions and the forbidden circles
+    regions: dict[str, Region | list[Region]] = Field(default_factory=dict)
+    forbidden: list[Circle] | None = None
+    # Reference px between the battle log's scrollbar strip top and where this phone's thumb stops at the page top
+    log_track_top: int = 0
+
+    def screen(self, base: ScreenConfig) -> ScreenConfig:
+        """screen.yaml with this phone's measured regions and forbidden circles in place."""
+        return base.model_copy(
+            update={
+                "regions": {**base.regions, **self.regions},
+                "forbidden": base.forbidden if self.forbidden is None else self.forbidden,
+            }
+        )
 
     @classmethod
     def full_frame(cls, model: str, width: int, height: int, note: str = "") -> DeviceProfile:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pcsa.battle.showdown_events import SHOWDOWN_EVENTS
+
 APOS = "[’']"
 BOOST_WORDS = {"": 1, "sharply": 2, "harshly": 2, "drastically": 3, "severely": 3}
 STAT_IDS = {
@@ -49,6 +51,8 @@ HAZARD_START = [
     ),
     (r"^A tailwind started blowing on (the opposing side|your side|the opposing team|your team)!$", "move: Tailwind"),
     (rf"^(?:{SCREENS}) made (the opposing side|the opposing team|your side|your team) stronger.*$", None),
+    # Champions' own Safeguard wording (Showdown: "{TEAM} cloaked itself in a mystical veil!"), moto g play 2 Dec 2026
+    (r"^(The opposing side|Your side|The opposing team|Your team) became cloaked in a mystical veil!$", "Safeguard"),
 ]
 HAZARD_END = [
     (r"^The pointed stones disappeared from (the opposing side|your side)!$", "move: Stealth Rock"),
@@ -91,6 +95,7 @@ SUBJECT_PATTERNS = [
     (r"had its HP restored\.", "trailing", {"what": "hp_restored"}),
     (r"vanished instantly!", "prepare", {}),
     (r"absorbed light!", "prepare", {}),
+    (r"is overflowing with space power!", "prepare", {}),  # Meteor Beam
     (r"flew up high!", "prepare", {}),
     (r"burrowed its way under the ground!", "prepare", {}),
     (r"avoided the attack!", "miss", {}),
@@ -135,6 +140,9 @@ TEMPLATE_EVENTS = {
     ("default", "activateWeaken"): ("item", {}),
     ("default", "eatItemWeaken"): ("item", {}),
     ("slp", "endFromItem"): ("cure", {"status": "slp"}),
+    ("confusion", "endFromItem"): ("volatile_end", {"effect": "confusion"}),  # Lum Berry (Reg M-D, 2 Dec 2026)
+    ("torment", "start"): ("volatile", {"effect": "move: Torment"}),
+    ("magnetrise", "start"): ("volatile", {"effect": "move: Magnet Rise"}),  # Vanilluxe, 2 Dec 2026
     ("meteorbeam", "prepare"): ("prepare", {}),
     ("bounce", "prepare"): ("prepare", {}),
     ("substitute", "start"): ("volatile", {"effect": "Substitute"}),
@@ -171,6 +179,7 @@ TEMPLATE_EVENTS = {
     ("firespin", "start"): ("volatile", {"effect": "move: Fire Spin"}),
     ("whirlpool", "start"): ("volatile", {"effect": "move: Whirlpool"}),
     ("magmastorm", "start"): ("volatile", {"effect": "move: Magma Storm"}),
+    ("thundercage", "start"): ("volatile", {"effect": "move: Thunder Cage"}),  # "{SOURCE} trapped {POKEMON}!"
     ("bind", "start"): ("volatile", {"effect": "move: Bind"}),
     ("wrap", "start"): ("volatile", {"effect": "move: Wrap"}),
     ("snaptrap", "start"): ("volatile", {"effect": "move: Snap Trap"}),
@@ -199,5 +208,7 @@ EVENT_KINDS = frozenset(
     "boost_blocked effectiveness fail miss status cant cure volatile prepare hitcount knock_off weather hazard cause "
     "trailing copyboost item_reveal item_end typechange transform form_change field steal_eat volatile_end "
     "volatile_active confusion_damage illusion_end revive field_activate single activate full_heal clearallboost "
-    "overlay unknown".split()
+    "overlay unknown live unread".split()
 )
+# Showdown's messages of the Reg M-D pool, mapped by hand before the game showed them; the entries above win.
+TEMPLATE_EVENTS.update({k: v for k, v in SHOWDOWN_EVENTS.items() if k not in TEMPLATE_EVENTS})

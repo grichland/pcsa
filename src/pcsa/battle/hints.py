@@ -10,7 +10,7 @@ from pcsa.battle.moves import max_pp
 from pcsa.battle.teams import OwnMember
 from pcsa.decide.api import Hints
 
-CHOICE_SCARF = "choicescarf"
+CHOICE_ITEMS = frozenset({"choicescarf", "choiceband", "choicespecs"})  # Band and Specs: Reg M-D
 NOT_LOCKING = frozenset({"struggle", "recharge"})
 TRAPS = frozenset(
     {"bind", "wrap", "snaptrap", "trapped", "firespin", "whirlpool", "magmastorm", "sandtomb", "infestation",
@@ -109,11 +109,11 @@ def build(
         return Hints(mega_used=mega, refused=refused)
     recent = since_entry(events, mon)
     last = last_move(recent, mon)
-    scarf = held_item(events, mon, member.item) == CHOICE_SCARF
+    choice = held_item(events, mon, member.item) in CHOICE_ITEMS
     return Hints(
         pp_counted=pp_counted(events, mon, member.moves, offsets or {}),
         mega_used=mega,
-        choice_locked=last if scarf else None,
+        choice_locked=last if choice else None,
         encore=last if under(recent, mon, "encore") else None,
         taunted=under(recent, mon, "taunt"),
         first_turn_over=any(e.get("k") in ("move", "cant") and _own(e, mon) for e in recent),

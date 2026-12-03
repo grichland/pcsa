@@ -9,6 +9,7 @@ from functools import cache
 from pcsa.battle import game, names
 from pcsa.battle.ids import to_id
 from pcsa.battle.log_patterns import STAT_IDS
+from pcsa.battle.names import untitled
 
 TYPES = frozenset(
     "Normal Fire Water Electric Grass Ice Fighting Poison Ground Flying Psychic Bug Rock Ghost Dragon Dark Steel "
@@ -75,7 +76,7 @@ def valid_stats(text: str) -> bool:
 def valid(kind: str, text: str) -> bool:
     """One hole's reading is a legal value (MON may carry the side words)."""
     if kind == "MON":
-        return valid_name("MON", split_side(text)[1])
+        return valid_name("MON", untitled(split_side(text)[1]))
     if kind in ("MOVE", "ITEM", "ABILITY"):
         return valid_name(kind, text)
     checks = {

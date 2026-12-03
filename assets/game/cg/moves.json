@@ -9,7 +9,32 @@
    "pcsa moves.base_data (vocab.json champions_moves, else poke-env gen9 + rules.json PP)",
    "poke-env 0.16.1 gen9 name/priority/flags/target"
   ],
-  "schema": "pcsa-controller-cg-moves/stopgap-1"
+  "schema": "pcsa-controller-cg-moves/stopgap-1",
+  "appended": [
+   {
+    "showdown_commit": null,
+    "source": "Champions Gym data/ids.json append (Reg M-D)",
+    "rows": [
+     "conversion",
+     "conversion2",
+     "crushgrip",
+     "doodle",
+     "dragonenergy",
+     "lusterpurge",
+     "magmastorm",
+     "mistball",
+     "orderup",
+     "thundercage"
+    ],
+    "updated": [
+     "frostbreath",
+     "metalsound",
+     "rockslide",
+     "screech",
+     "steelwing"
+    ]
+   }
+  ]
  },
  "moves": {
   "accelerock": {
@@ -3035,7 +3060,7 @@
    "type": "ice",
    "category": "special",
    "basePower": 60,
-   "accuracy": 90,
+   "accuracy": 100,
    "pp": 12,
    "priority": 0,
    "flags": [
@@ -4634,7 +4659,7 @@
    "type": "steel",
    "category": "status",
    "basePower": null,
-   "accuracy": 85,
+   "accuracy": 100,
    "pp": 20,
    "priority": 0,
    "flags": [
@@ -6077,7 +6102,7 @@
    "type": "rock",
    "category": "physical",
    "basePower": 75,
-   "accuracy": 90,
+   "accuracy": 95,
    "pp": 12,
    "priority": 0,
    "flags": [
@@ -6324,7 +6349,7 @@
    "type": "normal",
    "category": "status",
    "basePower": null,
-   "accuracy": 85,
+   "accuracy": 100,
    "pp": 20,
    "priority": 0,
    "flags": [
@@ -7151,7 +7176,7 @@
    "type": "steel",
    "category": "physical",
    "basePower": 70,
-   "accuracy": 90,
+   "accuracy": 100,
    "pp": 20,
    "priority": 0,
    "flags": [
@@ -8677,6 +8702,158 @@
    "flags": [
     "contact",
     "metronome",
+    "mirror",
+    "protect"
+   ],
+   "target": "normal",
+   "champions_table": true
+  },
+  "conversion": {
+   "name": "Conversion",
+   "type": "normal",
+   "category": "status",
+   "basePower": null,
+   "accuracy": 101,
+   "pp": 20,
+   "priority": 0,
+   "flags": [
+    "metronome",
+    "snatch"
+   ],
+   "target": "self",
+   "champions_table": true
+  },
+  "conversion2": {
+   "name": "Conversion 2",
+   "type": "normal",
+   "category": "status",
+   "basePower": null,
+   "accuracy": 101,
+   "pp": 20,
+   "priority": 0,
+   "flags": [
+    "bypasssub",
+    "metronome"
+   ],
+   "target": "normal",
+   "champions_table": true
+  },
+  "crushgrip": {
+   "name": "Crush Grip",
+   "type": "normal",
+   "category": "physical",
+   "basePower": 1,
+   "accuracy": 100,
+   "pp": 8,
+   "priority": 0,
+   "flags": [
+    "contact",
+    "metronome",
+    "mirror",
+    "protect"
+   ],
+   "target": "normal",
+   "champions_table": true
+  },
+  "doodle": {
+   "name": "Doodle",
+   "type": "normal",
+   "category": "status",
+   "basePower": null,
+   "accuracy": 100,
+   "pp": 12,
+   "priority": 0,
+   "flags": [],
+   "target": "adjacentFoe",
+   "champions_table": true
+  },
+  "dragonenergy": {
+   "name": "Dragon Energy",
+   "type": "dragon",
+   "category": "special",
+   "basePower": 150,
+   "accuracy": 100,
+   "pp": 8,
+   "priority": 0,
+   "flags": [
+    "mirror",
+    "protect"
+   ],
+   "target": "allAdjacentFoes",
+   "champions_table": true
+  },
+  "lusterpurge": {
+   "name": "Luster Purge",
+   "type": "psychic",
+   "category": "special",
+   "basePower": 95,
+   "accuracy": 100,
+   "pp": 8,
+   "priority": 0,
+   "flags": [
+    "metronome",
+    "mirror",
+    "protect"
+   ],
+   "target": "normal",
+   "champions_table": true
+  },
+  "magmastorm": {
+   "name": "Magma Storm",
+   "type": "fire",
+   "category": "special",
+   "basePower": 100,
+   "accuracy": 75,
+   "pp": 8,
+   "priority": 0,
+   "flags": [
+    "metronome",
+    "mirror",
+    "protect"
+   ],
+   "target": "normal",
+   "champions_table": true
+  },
+  "mistball": {
+   "name": "Mist Ball",
+   "type": "psychic",
+   "category": "special",
+   "basePower": 95,
+   "accuracy": 100,
+   "pp": 8,
+   "priority": 0,
+   "flags": [
+    "bullet",
+    "metronome",
+    "mirror",
+    "protect"
+   ],
+   "target": "normal",
+   "champions_table": true
+  },
+  "orderup": {
+   "name": "Order Up",
+   "type": "dragon",
+   "category": "physical",
+   "basePower": 80,
+   "accuracy": 100,
+   "pp": 12,
+   "priority": 0,
+   "flags": [
+    "protect"
+   ],
+   "target": "normal",
+   "champions_table": true
+  },
+  "thundercage": {
+   "name": "Thunder Cage",
+   "type": "electric",
+   "category": "special",
+   "basePower": 80,
+   "accuracy": 90,
+   "pp": 16,
+   "priority": 0,
+   "flags": [
     "mirror",
     "protect"
    ],

@@ -1,0 +1,66 @@
+# Team from the box (3 Dec 2026), each member a real build from Champions Gym 0.9.0.dev1's teams.json
+# ("xN" = how many teams in teams.json carry that exact set). Stat points: 66 in all, 32 at most per stat.
+# The user's lineup: Empoleon, Gliscor, Mimikyu, Dragonite, Zangoose and Charizard. Two Mega Stones (Dragonite, Charizard).
+# Items to get: Life Orb, Dragoninite, Air Balloon, Toxic Orb, Choice Band, Charizardite Y.
+
+Empoleon @ Air Balloon
+# x7: the most common Empoleon set; ours has Torrent, train it to Competitive
+Ability: Competitive
+Stat Points: 32 HP / 29 SpA / 4 SpD / 1 Spe
+Modest Nature
+- Flash Cannon
+- Ice Beam
+- Surf
+- Vacuum Wave
+
+Gliscor @ Toxic Orb
+# Poison Heal stall: teams.json's set (x1) is Earthquake / Knock Off / Protect / Toxic; Substitute in place of Knock Off
+# is the usual version. Ours has Hyper Cutter: train it to Poison Heal
+Ability: Poison Heal
+Stat Points: 32 HP / 32 Def / 2 SpD
+Impish Nature
+- Earthquake
+- Protect
+- Substitute
+- Toxic
+
+Mimikyu @ Life Orb
+# x40: the most common Mimikyu set
+Ability: Disguise
+Stat Points: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Play Rough
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+Dragonite @ Dragoninite
+# x29: the most common Dragonite set
+Ability: Multiscale
+Stat Points: 1 HP / 1 Def / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Pulse
+- Extreme Speed
+- Flamethrower
+- Thunderbolt
+
+Zangoose @ Choice Band
+# x2: the Choice Band set (Toxic Orb is Gliscor's); ours has Toxic Boost: train it to Immunity
+Ability: Immunity
+Stat Points: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Close Combat
+- Double-Edge
+- Knock Off
+- Quick Attack
+
+Charizard @ Charizardite Y
+# x25: the most common Charizard set (sixth member: resists Ice, which Gliscor and Dragonite take 4x); Charizardite Y is
+# sold in the Frontier Shop. Two Mega Stones on the team: only one Mega Evolves per battle
+Ability: Blaze
+Stat Points: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Air Slash
+- Flamethrower
+- Solar Beam
+- Weather Ball

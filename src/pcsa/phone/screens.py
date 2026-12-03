@@ -20,7 +20,7 @@ from pcsa.phone.ocr import REFERENCE, TextBox, TextReader
 from pcsa.phone.rank import read_rank
 from pcsa.phone.texts import Texts, mean_brightness, skip_button, split_screen, yellow_fraction
 
-AUTO_PATTERN = r".*(?:automatically chosen|automatically|server did not receive).*"
+AUTO_PATTERN = r".*(?:automatically chosen|server did not receive).*"  # not Android's "restart automatically"
 RATING_PATTERN = r".*(?:google play|rate this app|rate the app|rate us|rate pokemon champions).*"
 RESULT_LEFT, RESULT_RIGHT = (380, 520, 920, 780), (1420, 520, 1960, 780)
 SPARSE_BOXES = 6
@@ -72,6 +72,12 @@ def flags_of(t: Texts) -> tuple[set[Flag], dict]:
 
 
 # Rule tests -----------------------------------------------------------------------------------------
+def _system(c: Ctx) -> dict | None:
+    """Android's own sheet or screen over the game (fields.SYSTEM_TEXT): never tapped."""
+    found = c.t.find(f.SYSTEM_TEXT)
+    return {"system_text": found[0].text} if found else None
+
+
 def _interruption(c: Ctx) -> dict | None:
     if Flag.DATE_CHANGED in c.flags or Flag.COMM_ERROR in c.flags:
         control = f.safe_control(c.t, (500, 500, 1850, 1000)) or {}
@@ -91,6 +97,27 @@ def _rating(c: Ctx) -> dict | None:
     if not c.t.has(RATING_PATTERN):
         return None
     return {"provisional": True, **(f.safe_control(c.t, (300, 200, 2040, 1000)) or {"dismiss": None, "unsafe": ()})}
+
+
+PAGER = (1000, 880, 1340, 990)  # the "N/M" counter of a tutorial's pages (new phone, 2 Dec 2026)
+PAGER_NEXT_DX = 140  # the next-page arrow sits this far right of the counter's centre
+
+
+def _tutorial(c: Ctx) -> dict | None:
+    """A tutorial's pages over a menu ("Ranked Battles 1/5", version 1.3.0's "Selection Support 1/4"): a heading and
+    an N/M counter. Before the last page the control is the arrow beside the counter, on it the Close button. The
+    Selection Support pages picture team selection ("Select 4 Pokémon", "4/4", "Done"), so this rule comes first."""
+    counter = c.t.find(r"(\d)\s*/\s*(\d)", PAGER)
+    heading = c.t.any_text((700, 100, 1650, 200))
+    if len(counter) != 1 or not heading:
+        return None
+    page, pages = (int(v) for v in re.findall(r"\d", counter[0].norm)[:2])
+    fields = {"tutorial": heading[0].text.strip(), "page": [page, pages]}
+    if page < pages:
+        cx, cy = counter[0].center
+        arrow = TextBox("next page", 1.0, (cx + PAGER_NEXT_DX - 20, cy - 25, cx + PAGER_NEXT_DX + 20, cy + 25))
+        return {**fields, "dismiss": f.target("next page", arrow), "unsafe": ()}
+    return {**fields, **(f.safe_control(c.t, (300, 150, 2040, 1060)) or {"dismiss": None})}
 
 
 def _rank_up(c: Ctx) -> dict | None:
@@ -192,7 +219,13 @@ def _team_page(page: str) -> Test:
     return lambda c: {} if f.team_page(c.t) == page else None
 
 
+TITLE_START = (850, 800, 1500, 960)  # version 1.3.0's title: START under the logo, "Ver. 1.3.0" at the bottom left
+
+
 def _title(c: Ctx) -> dict | None:
+    start = c.t.find(r"start", TITLE_START)
+    if len(start) == 1 and (c.t.has(r"ver\.?\s*\d.*") or c.t.has(r"support id.*")):
+        return {"provisional": True, "target": f.target("start", start[0])}
     return {"provisional": True} if c.t.has(r"(?:tap|touch|press)\s.*(?:start|screen|button).*") else None
 
 
@@ -258,11 +291,13 @@ def _sparse(c: Ctx) -> dict | None:
 
 
 RULES: tuple[Rule, ...] = (
+    Rule("Android over the game", Screen.FOREIGN, _system),
     Rule("interruption dialog", Screen.COMM_ERROR, _interruption),
     Rule("black frame", Screen.TRANSITION, _black),
     Rule("forfeit message", Screen.FORFEIT_MSG, _forfeit),
     Rule("WON/LOST banner", Screen.RESULT, lambda c: f.result_banner(c.t)),
     Rule("rating dialog", Screen.RATING_DIALOG, _rating),
+    Rule("tutorial pages", Screen.DIALOG, _tutorial),
     Rule("rank-up popup or cutscene", Screen.RANK_UP, _rank_up),
     Rule("gold banner in one half", Screen.RESULT, _result_banner),
     Rule("post-battle options", Screen.OPTIONS, _options),
@@ -318,8 +353,10 @@ def classify(
 
 
 def _refine(screen: Screen, found: dict) -> Screen:
-    """Party rows without Back and a fainted member are a forced replacement."""
-    if screen == Screen.PARTY and found.get("no_back") and any(p.fainted for p in found["party"]):
+    """Party rows without Back and a fainted member are a forced replacement; so is a fainted first row (our
+    active), which the forced screen shows for a moment with Back still up (run 20261202-213827-tower)."""
+    party = found.get("party", ()) if screen == Screen.PARTY else ()
+    if any(p.fainted for p in party) and (found.get("no_back") or any(p.row == 0 and p.fainted for p in party)):
         return Screen.FORCED
     return screen
 
@@ -350,6 +387,11 @@ class Perception:
         self.viewport = viewport
 
     def observe(self, image: np.ndarray, frame_id: str = "") -> Observation:
+        size = (image.shape[1], image.shape[0])
+        if self.viewport is not None and (size[0] < size[1]) != (self.viewport.w < self.viewport.h):
+            # the game draws landscape: a portrait frame is another app in front (Android's update screen)
+            return Observation(Screen.FOREIGN, size, frozenset(), {}, f"another app in front ({size[0]}x{size[1]})",
+                               (), frame_id)  # fmt: skip
         reference = to_reference(image, self.viewport)
         obs = classify(self.reader.read(reference), reference, self.reader.min_confidence, self.reader.line)
         return Observation(

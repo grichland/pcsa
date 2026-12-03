@@ -104,6 +104,10 @@ FORMS.update(
         "Furfrou Dandy Trim": "Furfrou-Dandy",
         "Vivillon Meadow Pattern": "Vivillon",
         "Vivillon High Plains Pattern": "Vivillon-High Plains",
+        # Reg M-D. The sprite references use these names; the game's own wording is not yet recorded
+        "Tatsugiri Curly Form": "Tatsugiri",
+        "Tatsugiri Droopy Form": "Tatsugiri-Droopy",
+        "Tatsugiri Stretchy Form": "Tatsugiri-Stretchy",
         "Nidoran♀": "Nidoran-F",
         "Nidoran♂": "Nidoran-M",
     }
@@ -158,3 +162,13 @@ def showdown_species(display: str) -> NameResult:
             display, name, "base", tuple(FORMES_OF[name]), [f"'{name}' also has formes {', '.join(FORMES_OF[name])}"]
         )
     return NameResult(display, name, "base")
+
+
+TITLED = re.compile(r"^(.+?) the ([A-Z][\w’'-]*(?: [A-Za-z][\w’'-]*){0,3})$")
+
+
+def untitled(name: str) -> str:
+    """A Pokémon's name without the title the game writes after it ("Go! Empoleon the Sleepy!", moto g play
+    3 Dec 2026): no Pokémon name holds " the "."""
+    m = TITLED.match(name.strip())
+    return m[1] if m else name.strip()

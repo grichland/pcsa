@@ -62,7 +62,7 @@ class Hints:
 
     pp_counted: dict[str, tuple[int, int]] = field(default_factory=dict)  # move id -> (left, max) by the log
     mega_used: bool = False
-    choice_locked: str | None = None  # Choice Scarf and the last move since entry
+    choice_locked: str | None = None  # a Choice item (Scarf, Band, Specs) and the last move since entry
     encore: str | None = None
     taunted: bool = False
     first_turn_over: bool = False  # past the first turn: Fake Out, First Impression and Mat Block fail

@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 import cv2
 import numpy as np
 
+from pcsa.battle import game
 from pcsa.battle.stats import POINTS_MAX, POINTS_TOTAL, hp_value, stat_value
 from pcsa.phone import fields as f
 from pcsa.phone.ocr import TextBox, TextReader, normalize_text
@@ -170,6 +171,14 @@ def _offset(origin: tuple[int, int], rect: tuple[int, int, int, int]) -> tuple[i
     return (rect[0] + x, rect[1] + y, rect[2] + x, rect[3] + y)
 
 
+def move_field(read: ReadField) -> ReadField:
+    """A move reading as the game's move name; one that names no move is unknown, never sent as it reads."""
+    if read.status != "known" or read.value is None:
+        return read
+    name = game.canonical_move(read.value)
+    return replace(read, value=name) if name else replace(read, value=None, status="unknown")
+
+
 class TeamReader:
     def __init__(self, reader: TextReader) -> None:
         self.reader = reader
@@ -205,7 +214,7 @@ class TeamReader:
                 self._field(frame, origin, FIELD_OFFSETS["name"]),
                 self._field(frame, origin, FIELD_OFFSETS["ability"]),
                 self._field(frame, origin, FIELD_OFFSETS["item"], True, item_slot=True),
-                tuple(self._field(frame, origin, rect, True) for rect in FIELD_OFFSETS["moves"]),
+                tuple(move_field(self._field(frame, origin, rect, True)) for rect in FIELD_OFFSETS["moves"]),
             )
             for i, origin in enumerate(CARD_ORIGINS)
         )

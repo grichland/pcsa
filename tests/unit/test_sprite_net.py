@@ -118,3 +118,66 @@ def test_the_exported_network_matches_torch() -> None:
         theirs = net(x, a).numpy()
     ours = sprite_net.forward(net.export(), x.numpy(), a.numpy())
     assert np.abs(theirs - ours).max() < 1e-4
+
+
+class _Lib:
+    """A scorer over fixed names: base species from the name before the first hyphen."""
+
+    def __init__(self, names: list[str], twins: dict | None = None) -> None:
+        self.names = names
+        self.base_names = {n: n.split("-")[0] for n in names}
+        self.twins = twins or {}
+
+
+def _decide(lib: _Lib, scores: list[float]) -> dict:
+    from pcsa.phone import sprites
+
+    return sprites.log_decision("feature", np.array(scores, np.float32), lib, [0, 0, 0, 0], 0.76, 0.02)  # type: ignore[arg-type]
+
+
+def test_a_low_score_far_ahead_of_every_other_species_is_taken() -> None:
+    lib = _Lib(["Quaquaval", "Scizor-Mega", "Pelipper"])
+    assert _decide(lib, [0.697, 0.48, 0.41])["status"] == "matched"  # the moto g play's dimmed top row
+    assert _decide(lib, [0.697, 0.60, 0.41])["status"] == "unknown"
+
+
+def test_forms_of_one_species_tie_but_the_species_is_matched() -> None:
+    lib = _Lib(["Alcremie-Ruby-Cream", "Alcremie-Mint-Cream", "Gengar"])
+    got = _decide(lib, [0.93, 0.925, 0.40])
+    assert got["status"] == "matched" and got["base_name"] == "Alcremie" and got["form_certain"] is False
+    assert _decide(lib, [0.93, 0.80, 0.40])["form_certain"] is True
+
+
+def test_two_species_with_one_sprite_are_named_together_and_neither_is_claimed() -> None:
+    lib = _Lib(["Latias-Mega", "Latios-Mega", "Latias"], twins={"Latias": frozenset({"Latios"}),
+                                                                 "Latios": frozenset({"Latias"})})  # fmt: skip
+    got = _decide(lib, [0.95, 0.95, 0.60])
+    assert got["status"] == "twin" and got["twins"] == ["Latias", "Latios"] and got["name"] is None
+
+
+def _lati(eye_lab: tuple, width: int = 120) -> np.ndarray:
+    """A synthetic wide silhouette on a log-panel colour with an eye patch where Mega Latias / Latios have it."""
+    import cv2
+
+    from pcsa.phone import sprites
+
+    crop = np.zeros((90, width + 30, 3), np.uint8)
+    crop[:] = (150, 60, 70)
+    h = width // 2
+    crop[15 : 15 + h, 15 : 15 + width] = (200, 190, 230)
+    eye = cv2.cvtColor(np.uint8([[eye_lab]]), cv2.COLOR_LAB2BGR)[0, 0]
+    cx, cy = 15 + round(sprites.EYE_AT[0] * width), 15 + round(sprites.EYE_AT[1] * h)
+    crop[cy - 2 : cy + 3, cx - 2 : cx + 3] = eye
+    return crop
+
+
+def test_the_eye_settles_mega_latias_and_mega_latios() -> None:
+    from pcsa.phone import sprites
+
+    twin = {"status": "twin", "twins": ["Latias", "Latios"], "name": None}
+    for name, (normal, shiny) in sprites.TWIN_EYES.items():
+        for lab in (normal, shiny):
+            got = sprites.by_eye(_lati(tuple(round(v) for v in lab)), twin)
+            assert got["status"] == "matched" and got["name"] == name and got["settled_by"] == "eye"
+    small = _lati(tuple(round(v) for v in sprites.TWIN_EYES["Latias-Mega"][0]), width=60)
+    assert sprites.by_eye(small, twin) == twin  # too small to read the eye: still both

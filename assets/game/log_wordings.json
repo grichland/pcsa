@@ -925,6 +925,1500 @@
    "id": "SD-026",
    "category": "-",
    "text": "The mist disappeared from the battlefield."
+  },
+  {
+   "id": "MD-001",
+   "category": "-",
+   "text": "{MON} is overflowing with space power!",
+   "seen": "moto g play, 2 Dec 2026 (Reg M-D, version 1.3.0)"
+  },
+  {
+   "id": "MD-002",
+   "category": "-",
+   "text": "A critical hit!",
+   "seen": "moto g play, 2 Dec 2026 (Reg M-D, version 1.3.0)"
+  },
+  {
+   "id": "MD-003",
+   "category": "-",
+   "text": "{MON} trapped {MON}!",
+   "seen": "moto g play, 2 Dec 2026: Thunder Cage (Regieleki)"
+  },
+  {
+   "id": "MD-004",
+   "category": "-",
+   "text": "{MON} became trapped by swirling magma!",
+   "seen": "moto g play, 2 Dec 2026: Magma Storm (Heatran)"
+  },
+  {
+   "id": "MD-005",
+   "category": "-",
+   "text": "{MON} was subjected to torment!",
+   "seen": "moto g play, 2 Dec 2026: Torment (Kingambit)"
+  },
+  {
+   "id": "MD-006",
+   "category": "-",
+   "text": "{MON}'s {ITEM} snapped it out of its confusion!",
+   "seen": "moto g play, 2 Dec 2026: Lum Berry after Outrage's fatigue"
+  },
+  {
+   "id": "MD-007",
+   "category": "-",
+   "text": "{MON} cut its own HP and maximized its Attack!",
+   "seen": "moto g play, 2 Dec 2026: Belly Drum (Azumarill), with no Attack row after it"
+  },
+  {
+   "id": "MD-008",
+   "category": "-",
+   "text": "{SIDE} became cloaked in a mystical veil!",
+   "seen": "moto g play, 2 Dec 2026: Safeguard ('The opposing side became cloaked in a mystical veil!'); Showdown writes 'cloaked itself'"
+  },
+  {
+   "id": "MD-009",
+   "category": "-",
+   "text": "{MON} levitated with electromagnetism!",
+   "seen": "moto g play, 2 Dec 2026: Magnet Rise (Vanilluxe)"
+  },
+  {
+   "id": "SW-001",
+   "category": "-",
+   "text": "{MON} is already burned!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-002",
+   "category": "-",
+   "text": "{MON}'s burn was healed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-003",
+   "category": "-",
+   "text": "{MON}'s {ITEM} healed its burn!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-004",
+   "category": "-",
+   "text": "{MON} was burned by the {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-005",
+   "category": "-",
+   "text": "{MON} is already confused!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-006",
+   "category": "-",
+   "text": "{MON} obtained {ITEM}.",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-007",
+   "category": "-",
+   "text": "The {ITEM} sharply raised {MON}'s {STATS}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-008",
+   "category": "-",
+   "text": "The {ITEM} drastically raised {MON}'s {STATS}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-009",
+   "category": "-",
+   "text": "The {ITEM} raised {MON}'s {STATS}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-010",
+   "category": "-",
+   "text": "{MON} cannot use {MOVE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-011",
+   "category": "-",
+   "text": "{MON} can't move!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-012",
+   "category": "-",
+   "text": "{MON} acquired {ABILITY}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-013",
+   "category": "-",
+   "text": "{MON}'s stat changes were removed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-014",
+   "category": "-",
+   "text": "{MON} copied {MON}'s stat changes!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-015",
+   "category": "-",
+   "text": "{MON} was hurt by its {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-016",
+   "category": "-",
+   "text": "{MON} was hurt by {MON}'s {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-017",
+   "category": "-",
+   "text": "But it had no effect!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-018",
+   "category": "-",
+   "text": "{MON} is unaffected!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-019",
+   "category": "-",
+   "text": "All stat changes on {MON} were inverted!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-020",
+   "category": "-",
+   "text": "{MON}'s {ITEM} is reacting to the Key Stone!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-021",
+   "category": "-",
+   "text": "{MON}'s attack missed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-022",
+   "category": "-",
+   "text": "But there was no target...",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-023",
+   "category": "-",
+   "text": "{MON} lost its {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-024",
+   "category": "-",
+   "text": "{MON} switched stat changes with its target!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-025",
+   "category": "-",
+   "text": "{MON} switched all changes to its Defense and Sp. Def with its target!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-026",
+   "category": "-",
+   "text": "{MON} switched all changes to its Attack and Sp. Atk with its target!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-027",
+   "category": "-",
+   "text": "{MON} stole {MON}'s {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-028",
+   "category": "-",
+   "text": "{MON} transformed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-029",
+   "category": "-",
+   "text": "{TYPE} type was added to {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-030",
+   "category": "-",
+   "text": "{MON}'s {STATS} won't go any lower!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-031",
+   "category": "-",
+   "text": "The {ITEM} harshly lowered {MON}'s {STATS}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-032",
+   "category": "-",
+   "text": "{MON}'s {STATS} severely fell!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-033",
+   "category": "-",
+   "text": "The {ITEM} drastically lowered {MON}'s {STATS}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-034",
+   "category": "-",
+   "text": "The {ITEM} lowered {MON}'s {STATS}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-035",
+   "category": "-",
+   "text": "{ITEM} strengthened {MOVE}'s power!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-036",
+   "category": "-",
+   "text": "The mysterious strong winds weakened the attack!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-037",
+   "category": "-",
+   "text": "The mysterious strong winds blow on regardless!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-038",
+   "category": "-",
+   "text": "The mysterious strong winds have dissipated!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-039",
+   "category": "-",
+   "text": "Mysterious strong winds are protecting Flying-type Pok\u00e9mon!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-040",
+   "category": "-",
+   "text": "The extremely harsh sunlight was not lessened at all!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-041",
+   "category": "-",
+   "text": "The Water-type attack evaporated in the harsh sunlight!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-042",
+   "category": "-",
+   "text": "The extremely harsh sunlight faded.",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-043",
+   "category": "-",
+   "text": "The sunlight turned extremely harsh!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-044",
+   "category": "-",
+   "text": "{MON} is protected by the Electric Terrain!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-045",
+   "category": "-",
+   "text": "{MON} is already frozen solid!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-046",
+   "category": "-",
+   "text": "{MON}'s {MOVE} melted the ice!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-047",
+   "category": "-",
+   "text": "{MON}'s HP was restored.",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-048",
+   "category": "-",
+   "text": "{MON} fell from the sky due to the gravity!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-049",
+   "category": "-",
+   "text": "{MON} can't use {MOVE} because of gravity!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-050",
+   "category": "-",
+   "text": "Gravity returned to normal!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-051",
+   "category": "-",
+   "text": "Gravity intensified!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-052",
+   "category": "-",
+   "text": "Magic Room wore off, and held items' effects returned to normal!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-053",
+   "category": "-",
+   "text": "It created a bizarre area in which Pok\u00e9mon's held items lose their effects!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-054",
+   "category": "-",
+   "text": "{MON} surrounds itself with a protective mist!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-055",
+   "category": "-",
+   "text": "{MON} is already paralyzed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-056",
+   "category": "-",
+   "text": "{MON} is paralyzed! It can't move!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-057",
+   "category": "-",
+   "text": "{MON} was cured of paralysis!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-058",
+   "category": "-",
+   "text": "{MON}'s {ITEM} cured its paralysis!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-059",
+   "category": "-",
+   "text": "There is no relief from this heavy rain!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-060",
+   "category": "-",
+   "text": "The Fire-type attack fizzled out in the heavy rain!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-061",
+   "category": "-",
+   "text": "The heavy rain has lifted!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-062",
+   "category": "-",
+   "text": "A heavy rain began to fall!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-063",
+   "category": "-",
+   "text": "{MON} was hurt by poison!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-064",
+   "category": "-",
+   "text": "{MON} was cured of its poisoning!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-065",
+   "category": "-",
+   "text": "{MON}'s {ITEM} cured its poison!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-066",
+   "category": "-",
+   "text": "{MON} is already asleep!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-067",
+   "category": "-",
+   "text": "{MON} slept and became healthy!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-068",
+   "category": "-",
+   "text": "{MON} has no moves left!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-069",
+   "category": "-",
+   "text": "{MON} was badly poisoned by the {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-070",
+   "category": "-",
+   "text": "{MON} can no longer escape!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-071",
+   "category": "-",
+   "text": "Wonder Room wore off, and Defense and Sp. Def stats returned to normal!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-072",
+   "category": "-",
+   "text": "It created a bizarre area in which Defense and Sp. Def stats are swapped!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-073",
+   "category": "-",
+   "text": "{MON} took the kind offer!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-074",
+   "category": "-",
+   "text": "A veil of water restored {MON}'s HP!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-075",
+   "category": "-",
+   "text": "{MON} surrounded itself with a veil of water!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-076",
+   "category": "-",
+   "text": "{MON} is in love with {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-077",
+   "category": "-",
+   "text": "{MON} is immobilized by love!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-078",
+   "category": "-",
+   "text": "{MON} got over its infatuation!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-079",
+   "category": "-",
+   "text": "{MON} cured its infatuation using its {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-080",
+   "category": "-",
+   "text": "{MON} fell in love!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-081",
+   "category": "-",
+   "text": "{MON} fell in love because of the {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-082",
+   "category": "-",
+   "text": "{MON} was squeezed by {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-083",
+   "category": "-",
+   "text": "{MON} sprang up!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-084",
+   "category": "-",
+   "text": "{MON} shattered {SIDE}'s protections!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-085",
+   "category": "-",
+   "text": "{MON} stole and ate its target's {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-086",
+   "category": "-",
+   "text": "Converted type to {MON}'s!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-087",
+   "category": "-",
+   "text": "But it failed to affect {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-088",
+   "category": "-",
+   "text": "{MON} corroded {MON}'s {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-089",
+   "category": "-",
+   "text": "{MON} swapped the battle effects affecting each side of the field!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-090",
+   "category": "-",
+   "text": "{MON} burrowed its way under the ground!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-091",
+   "category": "-",
+   "text": "{MON}'s {MOVE} is disabled!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-092",
+   "category": "-",
+   "text": "{MON}'s move is no longer disabled!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-093",
+   "category": "-",
+   "text": "{MON} hid underwater!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-094",
+   "category": "-",
+   "text": "{MON} is getting pumped!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-095",
+   "category": "-",
+   "text": "It reduced the PP of {MON}'s {MOVE} by {N}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-096",
+   "category": "-",
+   "text": "{MON}'s moves have been electrified!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-097",
+   "category": "-",
+   "text": "{MON}'s encore ended!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-098",
+   "category": "-",
+   "text": "No one will be able to run away during the next turn!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-099",
+   "category": "-",
+   "text": "{MON} fell for the feint!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-100",
+   "category": "-",
+   "text": "{MON} is going all out for this attack!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-101",
+   "category": "-",
+   "text": "{MON} flung its {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-102",
+   "category": "-",
+   "text": "{MON} flew up high!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-103",
+   "category": "-",
+   "text": "{MON} used the {ITEM} to get pumped!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-104",
+   "category": "-",
+   "text": "{MON} lost its focus and couldn't move!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-105",
+   "category": "-",
+   "text": "{MON} is tightening its focus!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-106",
+   "category": "-",
+   "text": "{MON} became the center of attention!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-107",
+   "category": "-",
+   "text": "{MON} took the Future Sight attack!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-108",
+   "category": "-",
+   "text": "{MON} foresaw an attack!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-109",
+   "category": "-",
+   "text": "{MON}'s Ability was suppressed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-110",
+   "category": "-",
+   "text": "{MON} shared its guard with the target!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-111",
+   "category": "-",
+   "text": "A bell chimed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-112",
+   "category": "-",
+   "text": "{MON} is ready to help {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-113",
+   "category": "-",
+   "text": "{MON} can't use its sealed {MOVE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-114",
+   "category": "-",
+   "text": "{MON} sealed any moves its target shares with it!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-115",
+   "category": "-",
+   "text": "{MON} is anchored in place with its roots!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-116",
+   "category": "-",
+   "text": "{MON} absorbed nutrients with its roots!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-117",
+   "category": "-",
+   "text": "{MON} planted its roots!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-118",
+   "category": "-",
+   "text": "{MON} followed {MON}'s instructions!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-119",
+   "category": "-",
+   "text": "{MON} took aim at {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-120",
+   "category": "-",
+   "text": "{MON}'s electromagnetism wore off!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-121",
+   "category": "-",
+   "text": "Coins were scattered everywhere!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-122",
+   "category": "-",
+   "text": "{MON} can no longer escape because it used No Retreat!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-123",
+   "category": "-",
+   "text": "{MON} can no longer escape because of Octolock!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-124",
+   "category": "-",
+   "text": "It broke through {MON}'s protection!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-125",
+   "category": "-",
+   "text": "{MON} swapped its offensive stats with its defensive stats!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-126",
+   "category": "-",
+   "text": "{MON} shared its power with the target!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-127",
+   "category": "-",
+   "text": "{MON} switched its Attack and Defense!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-128",
+   "category": "-",
+   "text": "{MON}'s move was postponed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-129",
+   "category": "-",
+   "text": "Quick Guard protected {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-130",
+   "category": "-",
+   "text": "Quick Guard protected {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-131",
+   "category": "-",
+   "text": "{MON} found one {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-132",
+   "category": "-",
+   "text": "{MON}'s type became the same as {MON}'s type!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-133",
+   "category": "-",
+   "text": "{MON} copied {MON}'s {ABILITY} Ability!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-134",
+   "category": "-",
+   "text": "{MON} is protected by Safeguard!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-135",
+   "category": "-",
+   "text": "{SIDE} is no longer protected by Safeguard!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-136",
+   "category": "-",
+   "text": "{SIDE} cloaked itself in a mystical veil!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-137",
+   "category": "-",
+   "text": "{MON} is being salt cured!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-138",
+   "category": "-",
+   "text": "{MON} became trapped by the quicksand!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-139",
+   "category": "-",
+   "text": "But it does not have enough HP left to make a substitute!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-140",
+   "category": "-",
+   "text": "{MON} swapped Abilities with its target!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-141",
+   "category": "-",
+   "text": "{MON} became cloaked in a harsh light!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-142",
+   "category": "-",
+   "text": "{MON} got trapped by a snap trap!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-143",
+   "category": "-",
+   "text": "{MON} switched Speed with its target!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-144",
+   "category": "-",
+   "text": "The spikes disappeared from the ground around {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-145",
+   "category": "-",
+   "text": "The pointed stones disappeared from around {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-146",
+   "category": "-",
+   "text": "Pointed stones float in the air around {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-147",
+   "category": "-",
+   "text": "The sticky web has disappeared from the ground around {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-148",
+   "category": "-",
+   "text": "A sticky web has been laid out on the ground around {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-149",
+   "category": "-",
+   "text": "{MON}'s stockpiled effect wore off!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-150",
+   "category": "-",
+   "text": "{MON} stockpiled {N}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-151",
+   "category": "-",
+   "text": "{MON} got covered in sticky candy syrup!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-152",
+   "category": "-",
+   "text": "{SIDE}'s Tailwind petered out!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-153",
+   "category": "-",
+   "text": "The Tailwind blew from behind {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-154",
+   "category": "-",
+   "text": "It's teatime! Everyone dug in to their Berries!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-155",
+   "category": "-",
+   "text": "But nothing happened!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-156",
+   "category": "-",
+   "text": "The effects of Throat Chop prevent {MON} from using certain moves!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-157",
+   "category": "-",
+   "text": "Tidying up complete!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-158",
+   "category": "-",
+   "text": "{MON} is no longer tormented!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-159",
+   "category": "-",
+   "text": "The poison spikes disappeared from the ground around {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-160",
+   "category": "-",
+   "text": "Poison spikes were scattered on the ground all around {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-161",
+   "category": "-",
+   "text": "But the uproar kept {MON} awake!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-162",
+   "category": "-",
+   "text": "But {MON} can't sleep in an uproar!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-163",
+   "category": "-",
+   "text": "{MON} calmed down.",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-164",
+   "category": "-",
+   "text": "{MON} caused an uproar!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-165",
+   "category": "-",
+   "text": "{MON} is making an uproar!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-166",
+   "category": "-",
+   "text": "{MON} became trapped in the vortex!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-167",
+   "category": "-",
+   "text": "Wide Guard protected {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-168",
+   "category": "-",
+   "text": "Wide Guard protected {SIDE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-169",
+   "category": "-",
+   "text": "{MON} was wrapped by {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-170",
+   "category": "-",
+   "text": "The effects of the weather disappeared.",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-171",
+   "category": "-",
+   "text": "{MON} maxed its Attack!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-172",
+   "category": "-",
+   "text": "{MON} shuddered!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-173",
+   "category": "-",
+   "text": "{MON} is protected by an aromatic veil!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-174",
+   "category": "-",
+   "text": "{MON} reversed all other Pok\u00e9mon's auras!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-175",
+   "category": "-",
+   "text": "{MON} is tormented!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-176",
+   "category": "-",
+   "text": "{MON} became fully charged due to its bond with its Trainer!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-177",
+   "category": "-",
+   "text": "{MON} became Ash-Greninja!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-178",
+   "category": "-",
+   "text": "{MON}'s Beads of Ruin weakened the Sp. Def of all surrounding Pok\u00e9mon!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-179",
+   "category": "-",
+   "text": "{MON} is drowsing!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-180",
+   "category": "-",
+   "text": "{MON} is radiating a dark aura!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-181",
+   "category": "-",
+   "text": "Its disguise served it as a decoy!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-182",
+   "category": "-",
+   "text": "Being hit by {MOVE} charged {MON} with power!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-183",
+   "category": "-",
+   "text": "The Cornerstone Mask worn by {MON} shone brilliantly, and {MON}'s Defense rose!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-184",
+   "category": "-",
+   "text": "The Hearthflame Mask worn by {MON} shone brilliantly, and {MON}'s Attack rose!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-185",
+   "category": "-",
+   "text": "The Teal Mask worn by {MON} shone brilliantly, and {MON}'s Speed rose!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-186",
+   "category": "-",
+   "text": "The Wellspring Mask worn by {MON} shone brilliantly, and {MON}'s Sp. Def rose!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-187",
+   "category": "-",
+   "text": "{MON} surrounded itself with a veil of petals!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-188",
+   "category": "-",
+   "text": "{MON}'s {MOVE} was revealed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-189",
+   "category": "-",
+   "text": "{MON}'s Forewarn alerted it to {MOVE}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-190",
+   "category": "-",
+   "text": "{MON} frisked its target and found one {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-191",
+   "category": "-",
+   "text": "{MON} used the Electric Terrain to energize its futuristic engine!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-192",
+   "category": "-",
+   "text": "{MON} turned the ground into Electric Terrain, energizing its futuristic engine!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-193",
+   "category": "-",
+   "text": "{MON} harvested one {ITEM}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-194",
+   "category": "-",
+   "text": "{MON} drank down all the matcha that {MON} made!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-195",
+   "category": "-",
+   "text": "{MON} took the attack!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-196",
+   "category": "-",
+   "text": "A lingering aroma clings to {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-197",
+   "category": "-",
+   "text": "{MON} sucked up the liquid ooze!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-198",
+   "category": "-",
+   "text": "{MON} bounced the {MOVE} back!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-199",
+   "category": "-",
+   "text": "{MON} returned to its original type!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-200",
+   "category": "-",
+   "text": "{MON}'s Ability became Mummy!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-201",
+   "category": "-",
+   "text": "The effects of the neutralizing gas wore off!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-202",
+   "category": "-",
+   "text": "Neutralizing gas filled the area!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-203",
+   "category": "-",
+   "text": "{MON} basked in the sunlight, sending its ancient pulse into a frenzy!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-204",
+   "category": "-",
+   "text": "{MON} turned the sunlight harsh, sending its ancient pulse into a frenzy!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-205",
+   "category": "-",
+   "text": "Both Pok\u00e9mon will faint in three turns!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-206",
+   "category": "-",
+   "text": "You sense the presence of many!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-207",
+   "category": "-",
+   "text": "{MON} transformed into its Complete Forme!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-208",
+   "category": "-",
+   "text": "The harsh sunlight activated {MON}'s Protosynthesis!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-209",
+   "category": "-",
+   "text": "{MON} used its Booster Energy to activate Protosynthesis!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-210",
+   "category": "-",
+   "text": "The effects of {MON}'s Protosynthesis wore off!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-211",
+   "category": "-",
+   "text": "{MON}'s {STATS} was heightened!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-212",
+   "category": "-",
+   "text": "The Electric Terrain activated {MON}'s Quark Drive!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-213",
+   "category": "-",
+   "text": "{MON} used its Booster Energy to activate its Quark Drive!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-214",
+   "category": "-",
+   "text": "The effects of {MON}'s Quark Drive wore off!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-215",
+   "category": "-",
+   "text": "{MON} formed a school!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-216",
+   "category": "-",
+   "text": "{MON} stopped schooling!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-217",
+   "category": "-",
+   "text": "{MON} finally got its act together!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-218",
+   "category": "-",
+   "text": "{MON} can't get it going!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-219",
+   "category": "-",
+   "text": "Changed to Blade Forme!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-220",
+   "category": "-",
+   "text": "Changed to Shield Forme!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-221",
+   "category": "-",
+   "text": "{MON}'s item cannot be removed!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-222",
+   "category": "-",
+   "text": "{MON} is anchored in place with its suction cups!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-223",
+   "category": "-",
+   "text": "A supersweet aroma is wafting from the syrup covering {MON}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-224",
+   "category": "-",
+   "text": "{MON} can't fall asleep due to a veil of sweetness!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-225",
+   "category": "-",
+   "text": "{MON}'s Sword of Ruin weakened the Defense of all surrounding Pok\u00e9mon!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-226",
+   "category": "-",
+   "text": "{MON}'s Tablets of Ruin weakened the Attack of all surrounding Pok\u00e9mon!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-227",
+   "category": "-",
+   "text": "{MON} made its shell gleam! It's distorting type matchups!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-228",
+   "category": "-",
+   "text": "{MON} is radiating a bursting aura!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-229",
+   "category": "-",
+   "text": "{MON} traced {MON}'s {ABILITY}!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-230",
+   "category": "-",
+   "text": "{MON} is loafing around!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-231",
+   "category": "-",
+   "text": "{MON} is radiating a blazing aura!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-232",
+   "category": "-",
+   "text": "{SIDE} is too nervous to eat Berries!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-233",
+   "category": "-",
+   "text": "{MON}'s Vessel of Ruin weakened the Sp. Atk of all surrounding Pok\u00e9mon!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-234",
+   "category": "-",
+   "text": "Zen Mode triggered!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-235",
+   "category": "-",
+   "text": "Zen Mode ended!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-236",
+   "category": "-",
+   "text": "{MON} restored a little HP using its Leftovers!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-237",
+   "category": "-",
+   "text": "{MON} restored PP to its move {MOVE} using its Leppa Berry!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-238",
+   "category": "-",
+   "text": "{MON} used its Mirror Herb to mirror its opponent's stat changes!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-239",
+   "category": "-",
+   "text": "{MON} was hurt by the Rocky Helmet!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
+  },
+  {
+   "id": "SW-240",
+   "category": "-",
+   "text": "{MON} restored a little HP using its Shell Bell!",
+   "seen": "not seen: Showdown's wording, mapped by hand before the game showed it (2 Dec 2026)"
   }
  ]
 }

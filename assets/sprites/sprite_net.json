@@ -7,11 +7,11 @@
  "references": {
   "preview": {
    "file": "preview_refs.npz",
-   "sha256": "d40512cca7b18b38fecf720df91b15018f61d43957ce304dadff00a1d0ed5407"
+   "sha256": "f4ca226642ec6badddc1c78373f98f86d99136dcf95f5389da2bc61bbde7dd62"
   },
   "log": {
    "file": "log_refs.npz",
-   "sha256": "5ad91e8c69954dab28bd257063717d3f48ea810662d902859626023a846d3009"
+   "sha256": "a4c216116812da1bf9cc14d3c24c210f861967ee28e76630fb5523bcbc3a0b20"
   }
  },
  "log_thresholds": {
@@ -58,5 +58,21 @@
    }
   },
   "references_rebuilt": true
+ },
+ "references_added": {
+  "at": "2026-12-02",
+  "what": "shipped views + Champions menu sprites (Bulbagarden archive) for every form and their shiny palettes + the new phone's roster crops; network unchanged",
+  "measured_on_roster_crops_left_out": {
+   "preview": {
+    "cells": 456,
+    "species": 456,
+    "form": 456
+   },
+   "log": {
+    "cells": 456,
+    "species": 456,
+    "form": 456
+   }
+  }
  }
 }

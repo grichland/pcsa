@@ -33,6 +33,9 @@ from pcsa.live.orders import blind_actions, screen_actions
 Source = Literal["player", "builtin", "screen", "blind", "automatic"]
 
 
+CLOSE_WAIT_S = 10.0  # real seconds a closing run waits for the Player's queued calls
+
+
 @dataclass(frozen=True)
 class Decision:
     request_id: int
@@ -71,6 +74,8 @@ class Runner:
         self.worker.submit("battle_end", lambda: end(battle_tag, outcome, events=events, history=history), None)
 
     def close(self) -> None:
+        """Let the queued calls (the last battle_end) reach the Player before the run closes its process."""
+        self.worker.idle(CLOSE_WAIT_S)
         self.worker.close()
 
     def decide(self, request: Request) -> Decision:

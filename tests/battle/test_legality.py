@@ -9,7 +9,7 @@ import ast
 import re
 from collections.abc import Iterable
 
-from pcsa.battle import battle_text, game, log_patterns, names
+from pcsa.battle import battle_text, game, hints, log_patterns, names
 from pcsa.battle.ids import to_id
 from pcsa.common import paths
 from pcsa.live import action_check
@@ -20,21 +20,21 @@ from pcsa.run import battle_state
 GAME_ID_SUFFIX = re.compile(r"_(ITEMS|ABILITIES|MOVES|SPECIES)$")
 NOT_MOVES = {"recharge"}  # Showdown's pseudo-choice, never a move
 NOT_GAME_IDS = {"VOCAB_ITEMS"}  # scout.py: names of screens to scout, not items
-TEXT_SECTIONS = {"default", "par", "slp", "frz", "heal", "unboost", "trapped"}  # battle_text keys, not game ids
+TEXT_SECTIONS = {"default", "par", "slp", "frz", "heal", "unboost", "trapped", "confusion", "brn", "psn", "tox"}  # battle_text keys, not game ids
 # Illegal names that are known and allowed, listed exactly so a new one fails. The display tables in names.py also
 # cover species outside Champions; the game never shows them. The other three are candidates for removal.
 KNOWN_ILLEGAL = {
     "run.battle_state.PIVOT_MOVES": ["Teleport"],
-    "log_patterns effects": ["Heal Block", "Magma Storm"],
-    "log_patterns template effects": ["healblock", "magmastorm"],
-    "names.MEGA": [
-        "Crucibelle-Mega", "Darkrai-Mega", "Diancie-Mega", "Heatran-Mega", "Latias-Mega", "Latios-Mega",
-        "Mewtwo-Mega-X", "Mewtwo-Mega-Y", "Rayquaza-Mega", "Zeraora-Mega", "Zygarde-Mega",
+    "log_patterns effects": ["Heal Block"],  # Magma Storm: legal from Reg M-D
+    "log_patterns template effects": [  # battle/showdown_events.py: effects sharing a sentence with one of the pool
+        "gmaxchistrike", "healblock", "hyperspacefury", "hyperspacehole", "magiccoat", "mindreader", "payday",
+        "rebound", "shadowforce", "splash", "spotlight",
     ],
-    "names.AMBIGUOUS": [
-        "Magearna-Mega", "Magearna-Original-Mega", "Tatsugiri-Curly-Mega", "Tatsugiri-Droopy-Mega",
-        "Tatsugiri-Stretchy-Mega",
+    "names.MEGA": [  # Mega Heatran, Latias and Latios: legal from Reg M-D
+        "Crucibelle-Mega", "Darkrai-Mega", "Diancie-Mega", "Mewtwo-Mega-X", "Mewtwo-Mega-Y", "Rayquaza-Mega",
+        "Zeraora-Mega", "Zygarde-Mega",
     ],
+    "names.AMBIGUOUS": ["Magearna-Mega", "Magearna-Original-Mega"],  # the Tatsugiri Megas: legal from Reg M-D
     "names.FORMS": [
         "Articuno-Galar", "Braviary-Hisui", "Corsola-Galar", "Darmanitan-Galar", "Dugtrio-Alola", "Electrode-Hisui",
         "Exeggutor-Alola", "Golem-Alola", "Lilligant-Hisui", "Marowak-Alola", "Moltres-Galar", "Muk-Alola",
@@ -86,6 +86,7 @@ CONSTANTS: dict[str, tuple[str, list[str]]] = {
         "any",
         [row[1] for row in battle_text.CHAMPIONS_TEXT if row[1] not in TEXT_SECTIONS],
     ),
+    "battle.hints.CHOICE_ITEMS": ("items", sorted(hints.CHOICE_ITEMS)),
     "network.evidence.ORDER_ITEMS": ("items", sorted(evidence.ORDER_ITEMS)),
     "network.evidence.SPEED_ITEMS": ("items", sorted(evidence.SPEED_ITEMS)),
     "network.evidence.ORDER_ABILITIES": ("abilities", sorted(evidence.ORDER_ABILITIES)),

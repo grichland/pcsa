@@ -69,3 +69,20 @@ def test_relative_region_needs_an_origin(config: Config) -> None:
 def test_environment_overrides_survive_windows_upper_casing_the_names() -> None:
     environ = {"PCSA__RUN__BATTLES": "3", "PCSA__timing__max_turn_s": "30"}
     assert overrides_from_environ(environ) == ["run.battles=3", "timing.max_turn_s=30"]
+
+
+def test_a_device_profile_replaces_only_the_regions_it_measured() -> None:
+    from pcsa.common import paths
+    from pcsa.common.config import Circle, Region, Viewport
+    from pcsa.phone.profile import DeviceProfile
+
+    base = load_config(paths.config_dir() / "agent.yaml").screen
+    profile = DeviceProfile(
+        model="test", frame_size=(1604, 720), viewport=Viewport(x=22, y=0, w=1560, h=720),
+        regions={"fight": Region(x=0.9, y=0.58, w=0.04, h=0.08)}, forbidden=[Circle(x=0.1, y=0.05, r=0.03)],
+    )  # fmt: skip
+    screen = profile.screen(base)
+    assert screen.region("fight").x == 0.9 and screen.region("pokemon") == base.region("pokemon")
+    assert screen.forbidden == [Circle(x=0.1, y=0.05, r=0.03)]
+    plain = DeviceProfile(model="old", frame_size=(2340, 1080), viewport=Viewport(w=2340, h=1080))
+    assert plain.screen(base) == base
