@@ -165,6 +165,36 @@ def test_a_switch_is_tapped_by_name_on_the_party_screen(config: Config, tmp_path
     assert rig.battle.visible_order[0] == 1
 
 
+OPENING = (PartyMember(0, "Mamoswine", (99, 195)), PartyMember(1, "Garchomp", (135, 180)),
+           PartyMember(2, "Golisopod", (0, 160), fainted=True))  # fmt: skip
+
+
+def test_a_party_screen_still_opening_is_read_again_before_the_row_tap(config: Config, tmp_path: Path, rigs) -> None:
+    """Run 20261204-162114-run battle 4 frame 00651: the party screen sliding in (no Back yet, a fainted member)
+    read as forced; the switch tapped nothing and was booked as taken."""
+    steps = [
+        Step(Screen.ACTION, accept=("pokemon",)),
+        Step(Screen.FORCED, {"party": OPENING}, after_s=1.5),
+        Step(Screen.PARTY, {"party": OPENING}, accept=("party_rows", "switch_in"), advance_on=("switch_in",)),
+        Step(Screen.WAIT),
+    ]
+    rig = make(rigs, config, tmp_path, steps, [START], Choose(Order.switch("Garchomp")), move_peek="when_needed",
+               party_settle_s=0.9)  # fmt: skip
+    rig.pipeline.action(rig.battle, action_obs(), rig.clock.now())
+    assert rig.taps() == ["pokemon", "party_rows1", "party_rows1", "switch_in"]
+    assert rig.battle.visible_order == [1, 0, 2]
+
+
+def test_a_party_screen_that_never_settles_is_not_booked_as_a_switch(config: Config, tmp_path: Path, rigs) -> None:
+    steps = [Step(Screen.ACTION, accept=("pokemon",)), Step(Screen.FORCED, {"party": OPENING})]
+    rig = make(rigs, config, tmp_path, steps, [START], Choose(Order.switch("Garchomp")), move_peek="when_needed",
+               party_settle_s=0.9)  # fmt: skip
+    rig.pipeline.action(rig.battle, action_obs(), rig.clock.now())
+    assert rig.taps() == ["pokemon"]
+    assert rig.battle.visible_order == [0, 1, 2]
+    assert "[not taken" in rig.battle.actions[1][0]
+
+
 def test_a_forced_replacement_after_a_faint(config: Config, tmp_path: Path, rigs) -> None:
     party = (PartyMember(0, "Mamoswine", (0, 195), fainted=True), PartyMember(1, "Garchomp", (180, 180)),
              PartyMember(2, "Golisopod", (160, 160)))  # fmt: skip

@@ -42,21 +42,24 @@ LEAVES = 3  # leaves checked per world and call
 
 
 class Recorder:
-    """A scorer that hands every batch to the Scorer and keeps a copy of it and of the answer."""
+    """A scorer that hands every batch to the Scorer and keeps a copy of it and of the answer: the tuple of SCORER.md
+    0.3 (Champions Gym 0.9.0.dev4) or the dict of 0.4 (0.9.0.dev5, its `ours` kept too), returned as it came."""
 
     def __init__(self, scorer: Scorer) -> None:
         self.scorer, self.scale, self.info, self.history = scorer, scorer.scale, scorer.info, scorer.history
         self.calls: list[dict[str, Any]] = []
 
-    def score(self, b: Any) -> tuple[np.ndarray, np.ndarray, dict]:
-        values, odds, notes = self.scorer.score(b)
+    def score(self, b: Any) -> Any:
+        answer = self.scorer.score(b)
+        dict_answer = isinstance(answer, dict)
+        values, odds, notes = (answer["values"], answer["odds"], answer["notes"]) if dict_answer else answer
         self.calls.append({
             "positions": {k: np.array(getattr(b, k)) for k in ("world", "root", "root_index", "history", "after", "prev")},
             "between": np.array(b.between).astype(bool),
             "obs": {k: np.array(getattr(b.obs, k)) for k in INPUTS}, "values": values.copy(), "odds": odds.copy(),
-            "notes": notes,
+            "notes": notes, "ours": answer["ours"].copy() if dict_answer else None,
         })  # fmt: skip
-        return values, odds, notes
+        return answer
 
 
 def fresh(net: model.Net, obs: dict[str, np.ndarray], windows: list[list[int]]) -> tuple[np.ndarray, np.ndarray]:
@@ -119,7 +122,10 @@ def test_lookahead_games_with_the_scorer_match_a_fresh_pass() -> None:
         assert np.abs(call["values"][rows] - values).max() < TOL
         at_roots = root[rows]
         assert np.abs(call["odds"][rows][at_roots] - odds[at_roots]).max() < TOL
-        assert not call["odds"][rows][~at_roots].any()
+        if call["ours"] is None:  # 0.3: their odds at the roots only
+            assert not call["odds"][rows][~at_roots].any()
+        else:  # 0.4: at the leaves too
+            assert np.abs(call["odds"][rows] - odds).max() < TOL
         checked += len(rows)
         assert not call["values"][entry].any() and not call["odds"][entry].any()
         assert not call["values"][between].any() and not call["odds"][between].any()  # our replace requests in lines

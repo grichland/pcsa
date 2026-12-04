@@ -16,6 +16,12 @@ leaf), and the leaf. Leaves and between positions are stepped over kept keys and
 (windows.py). The earlier requests are the history entries Champions Gym puts in the batch (`history`, by default the
 window less one). With `history` 0 they come from the scorer's own store of the roots it was shown (history.py),
 which misses every request lookahead answered without a search.
+
+SCORER.md 0.4 (Champions Gym 0.9.0.dev5, a batch with `call`): the answer is a dict with `values`, `odds`, `ours` and
+`notes`; the opponent's odds and our own (`ours`, the network's policy, 0 off the mask) are given at every root and
+leaf, as a search deeper than one turn reads them at the positions it searches further. Its calls 2 and up hold the
+leaves one turn further, each naming its parent in an earlier call; their windows are rebuilt from the calls kept for
+the decision (deeper.py). A batch of 0.3 (no `call`, Champions Gym 0.9.0.dev4) gets the tuple, odds at the roots only.
 """
 
 from __future__ import annotations
@@ -28,15 +34,15 @@ from typing import Any
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 from torch import Tensor
 
 from pcsa.common.clock import precise_now
 
 from . import checkpoint as ckpt
-from . import contract, decide, model
+from . import contract, heads, model
 from .batch import Batch
-from .contract import ACTIONS, INPUTS, OPP_ACTIVE, OWN_ROWS, REAL_ACTIONS, ROWS
+from .contract import ACTIONS, INPUTS
+from .deeper import Decision
 from .history import SAME_REQUEST, History
 from .windows import Windows
 
@@ -48,13 +54,15 @@ NO_CHOICE = 3  # obs kind of a leaf where we have no choice (SCORER.md section 6
 def call_notes(last: dict[str, Any]) -> dict[str, Any]:
     """A call's notes from `Scorer.last`, plain ints and floats: its leaves, those reached through a played
     replacement (`after`) and those where we have no choice (`no_choice`), its between positions, the shortest and
-    longest history of its worlds, and the ms embedding the positions and in the network after that."""
+    longest history of its worlds, and the ms embedding the positions and in the network after that; with SCORER.md
+    0.4 also the call of the decision (`call`)."""
     lengths = list(last.get("history", {}).values()) or [0]
     net_ms = last.get("history_ms", 0.0) + last.get("transformer_ms", 0.0)
     return {"leaves": int(last.get("leaves", 0)), "after": int(last.get("leaves_after", 0)),
             "no_choice": int(last.get("leaves_no_choice", 0)), "between": int(last.get("between", 0)),
             "history": [int(min(lengths)), int(max(lengths))],
-            "embed_ms": round(float(last.get("embed_ms", 0.0)), 2), "net_ms": round(float(net_ms), 2)}  # fmt: skip
+            "embed_ms": round(float(last.get("embed_ms", 0.0)), 2), "net_ms": round(float(net_ms), 2),
+            **({"call": int(last["call_of_decision"])} if last.get("call_of_decision") else {})}  # fmt: skip
 
 
 class Scorer:
@@ -81,6 +89,7 @@ class Scorer:
         self.scale = (-1.0, 1.0)
         self.history = self.window - 1 if history is None else int(history)
         self.memory = History(keep=self.window)  # one more than a root reads: a request asked again replaces one
+        self.decision = Decision(self.window)  # the calls of the decision under way (SCORER.md 0.4)
         self.lock = threading.Lock()
         self.counts: Counter = Counter()
         self.last: dict[str, Any] = {}
@@ -94,26 +103,52 @@ class Scorer:
 
     # Calls -------------------------------------------------------------------------------------------------------
     @torch.no_grad()
-    def score(self, batch: Any) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    def score(self, batch: Any) -> Any:  # the 0.3 tuple (values, odds, notes) or the 0.4 dict
         """Every position's value on `scale` (a value that is not finite stays so; 0 at history entries and between
-        positions), at the roots the odds of their 14 actions (zeros elsewhere), and the call's notes
-        (`call_notes`)."""
+        positions), the odds of their 14 actions (at the roots; with SCORER.md 0.4 at the leaves too; zeros elsewhere)
+        and the call's notes (`call_notes`). With 0.4 a dict that also has `ours`, our 14 actions' odds."""
         with self.lock:
             b = Batch.read(batch)
-            if not len(b.root):
-                return np.zeros(0, np.float32), np.zeros((0, ACTIONS), np.float32), call_notes({})
-            at = [precise_now()]
-            x, moves = self.net.embed(self._inputs(b.obs))
-            at.append(precise_now())
-            hist = self._histories(b, x)
-            at.append(precise_now())
-            values, odds = self._evaluate(b, x, moves, hist)
-            at.append(precise_now())
-            self._count(b, hist, "calls", at)
+            values, odds, ours = self._score(b) if len(b.root) else self._nothing(b)
         lo, hi = self.scale
         values = np.where(np.isfinite(values), np.clip(values, lo, hi), values).astype(np.float32)
         values[b.entry | b.between] = 0.0  # not read
-        return values, odds.astype(np.float32), call_notes(self.last)
+        notes = call_notes(self.last if len(b.root) else {})
+        if not b.call:  # SCORER.md 0.3: no `ours`, the tuple
+            return values, odds.astype(np.float32), notes
+        return {"values": values, "odds": odds.astype(np.float32), "ours": ours.astype(np.float32), "notes": notes}
+
+    def _nothing(self, b: Batch) -> tuple[np.ndarray, ...]:
+        """An empty call: nothing to score; a deeper one still counts as the decision's next call."""
+        if b.deeper:
+            self.decision.follows(b)
+            self.decision.later(b, torch.zeros(0, 0))
+        return np.zeros(0, np.float32), np.zeros((0, ACTIONS), np.float32), np.zeros((0, ACTIONS), np.float32)
+
+    def _score(self, b: Batch) -> tuple[np.ndarray, ...]:
+        at = [precise_now()]
+        if b.deeper:
+            self.decision.follows(b)
+        x, moves = self.net.embed(self._inputs(b.obs))
+        at.append(precise_now())
+        if b.deeper:
+            parent = b.parent
+            assert parent is not None  # Batch.check: a deeper call names every position's parent
+            parents = np.unique(parent).tolist()
+            seqs, owner, history = self.decision.sequences(parents), np.searchsorted(parents, parent), None
+        else:
+            history_tokens = self._histories(b, x)
+            seqs, owner = self._root_sequences(b, x, history_tokens), b.world
+            history = {w: len(h) for w, h in zip(b.worlds, history_tokens, strict=True)}
+        at.append(precise_now())
+        values, odds, ours = self._evaluate(b, x, moves, seqs, owner)
+        at.append(precise_now())
+        if b.deeper:
+            self.decision.later(b, x)
+        elif history is not None:
+            self.decision.first(b, x, seqs, history)
+        self._count(b, history if history is not None else self.decision.history, "calls", at)
+        return values, odds, ours
 
     @torch.no_grad()
     def observe(self, batch: Any) -> None:
@@ -128,7 +163,7 @@ class Scorer:
             at.append(precise_now())
             hist = self._histories(b, x)
             at.append(precise_now())
-            self._count(b, hist, "observed", at + at[-1:])
+            self._count(b, {w: len(h) for w, h in zip(b.worlds, hist, strict=True)}, "observed", at + at[-1:])
 
     def _histories(self, b: Batch, x: Tensor) -> list[list[Tensor]]:
         """Each world's earlier requests' tokens, oldest first. The one place that says where history comes from:
@@ -151,12 +186,12 @@ class Scorer:
     def _index(self, rows: np.ndarray) -> Tensor:
         return torch.as_tensor(rows, dtype=torch.long, device=self.device)
 
-    def _count(self, b: Batch, hist: list[list[Tensor]], call: str, at: list[float]) -> None:
+    def _count(self, b: Batch, history: dict[str, int], call: str, at: list[float]) -> None:
         """`at`: the clock before embedding, after it, after the histories, after the transformer and heads. Leaves
         are also counted by how they were reached: `leaves_after` through replacements played on, `leaves_no_choice`
         at a turn where we have no choice (a window training never made: such turns are no request of ours)."""
         ms = [1000 * (t1 - t0) for t0, t1 in zip(at, at[1:], strict=False)]
-        roots, entries = len(b.worlds), int(b.entry.sum())
+        roots, entries = int(b.root.sum()), int(b.entry.sum())
         leaves = b.leaves() if call == "calls" else np.zeros(len(b.root), bool)
         between = int(b.between.sum()) if call == "calls" else 0
         counts = {"positions": roots + entries + between + int(leaves.sum()), "roots": roots,
@@ -164,41 +199,52 @@ class Scorer:
                   "leaves_after": int((leaves & (b.after > 0)).sum()), "history_entries": entries,
                   "leaves_no_choice": int((leaves & (b.kind == NO_CHOICE)).sum())}  # fmt: skip
         self.counts.update({call: 1, **counts})
-        self.last = {"call": call, **counts, "history": {w: len(h) for w, h in zip(b.worlds, hist, strict=True)},
+        self.last = {"call": call, **counts, "history": dict(history), "call_of_decision": b.call,
                      "embed_ms": ms[0], "history_ms": ms[1], "transformer_ms": ms[2]}  # fmt: skip
 
     # The network -------------------------------------------------------------------------------------------------
-    def _evaluate(self, b: Batch, x: Tensor, moves: Tensor, hist: list[list[Tensor]]) -> tuple[np.ndarray, ...]:
-        """Values [N] and odds [N, 14]: each root and leaf read after its window (windows.py)."""
-        n, s, d = x.shape
-        roots = self._index(b.roots())
-        seqs = []
-        for w, earlier in enumerate(hist):
-            h = min(len(earlier), self.window - 1)
-            seqs.append(torch.cat([torch.stack(earlier[len(earlier) - h :]), x[roots[w]][None]]) if h
-                        else x[roots[w]][None])  # fmt: skip
-        leaves = np.flatnonzero(b.leaves())
-        leaves_t = self._index(leaves)
-        chains = [b.chain(row) for row in leaves.tolist()]
-        root_out, leaf_state = self.windows.run(seqs, x[leaves_t], b.world[leaves].tolist(), chains, x, self.chunk)
-        state = torch.zeros(n, d, device=self.device)  # history entries and between positions keep 0: not read
-        state[leaves_t] = leaf_state
-        state[roots] = root_out[:, model.FIELD]
-        values = self.net.value(state)[:, 0]
-        values = torch.tanh(values) if self.net.cfg.bounded else values
-        odds = torch.zeros(n, ACTIONS, device=self.device)
-        prior = self._inputs({"opp_prior": b.obs["opp_prior"][b.roots()]}, ("opp_prior",))["opp_prior"].float()
-        odds[roots] = self._opp_odds(root_out, moves[roots], prior)
-        return values.cpu().numpy(), odds.cpu().numpy()
+    def _root_sequences(self, b: Batch, x: Tensor, hist: list[list[Tensor]]) -> list[Tensor]:
+        """Each world's sequence: its last `window - 1` earlier requests and its root [L, S, d]."""
+        out = []
+        for w, r in enumerate(b.roots().tolist()):
+            h = min(len(hist[w]), self.window - 1)
+            out.append(torch.cat([torch.stack(hist[w][len(hist[w]) - h :]), x[r][None]]) if h else x[r][None])
+        return out
 
-    def _opp_odds(self, out: Tensor, moves: Tensor, prior: Tensor) -> Tensor:
-        """The opponent head of Net.forward on the roots' tokens [W, 8, d] and move slots [W, 6, 4, d]: the odds of
-        their 14 actions, not capped (0 where the prior is 0; even when the prior is all 0)."""
-        net = self.net
-        pokemon, state = out[:, 1 : 1 + ROWS], out[:, model.FIELD]
-        theirs = pokemon[:, OPP_ACTIVE], moves[:, OPP_ACTIVE], pokemon[:, OWN_ROWS:]
-        u_opp = net._action_vectors(*theirs, net.opp_move, net.opp_switch)
-        scale = net.cfg.act**-0.5
-        logits = F.pad((net.opp_query(state)[:, None] * u_opp).sum(-1) * scale, (0, ACTIONS - REAL_ACTIONS))
-        _, logp, _ = decide.opp_distribution(logits, prior, net.cfg.max_prob)
-        return logp.exp()
+    def _evaluate(self, b: Batch, x: Tensor, moves: Tensor, seqs: list[Tensor],
+                  owner: np.ndarray) -> tuple[np.ndarray, ...]:  # fmt: skip
+        """Values [N], their odds [N, 14] and ours [N, 14]: each root and leaf read after its window (windows.py), a
+        leaf after the sequence `owner` names (call 1: its world's; deeper: its parent's). Their odds at the roots
+        only and no odds of ours for a batch of 0.3."""
+        n = len(x)
+        leaves = np.flatnonzero(b.leaves())
+        out = torch.zeros_like(x)
+        if len(leaves) or not b.deeper:
+            chains = [b.chain(row) for row in leaves.tolist()]
+            seq_out, leaf_out = self.windows.run(seqs, x[self._index(leaves)], owner[leaves].tolist(), chains, x,
+                                                 self.chunk)  # fmt: skip
+            out[self._index(leaves)] = leaf_out
+            if not b.deeper:
+                out[self._index(b.roots())] = seq_out
+        read = np.flatnonzero(b.leaves() | b.root)
+        values, odds, ours = (
+            np.zeros(n, np.float32),
+            np.zeros((n, ACTIONS), np.float32),
+            np.zeros((n, ACTIONS), np.float32),
+        )
+        if not len(read):
+            return values, odds, ours
+        tokens = out[self._index(read)]
+        value = self.net.value(tokens[:, model.FIELD])[:, 0]
+        values[read] = (torch.tanh(value) if self.net.cfg.bounded else value).cpu().numpy()
+        arrays = self._inputs(
+            {k: b.obs[k][read] for k in ("rows", "mask", "opp_prior")}, ("rows", "mask", "opp_prior")
+        )
+        prior, at = arrays["opp_prior"].float(), self._index(read)
+        if b.call:
+            theirs, mine = heads.both_odds(self.net, tokens, moves[at], arrays["rows"], arrays["mask"], prior)
+            odds[read], ours[read] = theirs.cpu().numpy(), mine.cpu().numpy()
+        else:  # SCORER.md 0.3 reads their odds at the roots only
+            roots = b.root[read]
+            odds[read[roots]] = heads.opp_odds(self.net, tokens[roots], moves[at][roots], prior[roots]).cpu().numpy()
+        return values, odds, ours

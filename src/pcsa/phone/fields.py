@@ -17,6 +17,7 @@ PARTY_ROW_CENTERS = (287, 412, 538)
 TEAM_ROW_TOP = 150  # team selection rows, 126 px apart
 TEAM_ROW_PITCH = 126
 TEAM_ROWS = 6
+MARKER_CONFIDENCE = 0.8  # a team row's badge read alone (team_marker)
 FOCUS_FRACTION = 0.25
 ROW_RAISED = 25  # the moto g play's move rows sit this much higher (run 20261203-033051-tower): both are looked at
 PARTY_FOCUS_FRACTION = 0.30
@@ -109,7 +110,23 @@ def action_hud(t: Texts) -> dict:
     }
 
 
-def team_select(t: Texts) -> dict | None:
+def team_marker(t: Texts, image: np.ndarray | None, line: Callable | None, top: int) -> int | None:
+    """A team row's order badge (1-3). The detector boxes no badge on the moto g play (italic outlined digits, run
+    20261204-162114-run frame 00026), so the badge's crop is read on its own, digits at 0.89+ there and unpicked
+    rows a letter or a weak guess."""
+    region = (285, top + 25, 345, top + 110)
+    digits = t.find(r"[1-3]", region)
+    if digits:
+        return int(digits[0].norm)
+    read = (
+        line(image[region[1] : region[3], region[0] : region[2]]) if line is not None and image is not None else None
+    )
+    if read is None or read[1] < MARKER_CONFIDENCE or not re.fullmatch(r"[1-3]", read[0]):
+        return None
+    return int(read[0])
+
+
+def team_select(t: Texts, image: np.ndarray | None = None, line: Callable | None = None) -> dict | None:
     counter = t.find(r"(\d)\s*/\s*3", (300, 880, 520, 1010))
     prompt = t.has(r"select \d pokemon", (800, 180, 1300, 330))
     confirmed = (counter and (t.has(r"done", (480, 880, 780, 1010)) or prompt)) or (
@@ -122,9 +139,9 @@ def team_select(t: Texts) -> dict | None:
         top = TEAM_ROW_TOP + TEAM_ROW_PITCH * row
         roster.append(name_in(t, (320, top + 5, 560, top + 72)))
         items.append(t.joined((380, top + 72, 760, top + 128)) or None)  # the held item under the name
-        digits = t.find(r"[1-3]", (285, top + 25, 345, top + 110))
-        if digits:
-            markers[row] = int(digits[0].norm)
+        marker = team_marker(t, image, line, top)
+        if marker is not None:
+            markers[row] = marker
     timer = t.find(r"\d\d:\d\d", (480, 20, 700, 90))
     return {
         "selected_count": int(counter[0].norm[0]) if counter else None,
@@ -235,7 +252,7 @@ def battle_message(t: Texts) -> dict | None:
 
 
 def battle_message_outcome(text: str) -> str | None:
-    """"You defeated X!" is a win and "You lost to X!" a loss; any other message, None."""
+    """ "You defeated X!" is a win and "You lost to X!" a loss; any other message, None."""
     lower = text.lower()
     if re.search(r"\byou defeated\b", lower):
         return "win"

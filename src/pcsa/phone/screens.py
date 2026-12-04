@@ -308,7 +308,7 @@ RULES: tuple[Rule, ...] = (
     Rule("move rows with PP", Screen.MOVES, _moves),
     Rule("party rows", Screen.PARTY, _party_or_forced),
     Rule("Fight and Pokemon", Screen.ACTION, _action),
-    Rule("N/3 counter and Done", Screen.TEAM_SELECT, lambda c: f.team_select(c.t)),
+    Rule("N/3 counter and Done", Screen.TEAM_SELECT, lambda c: f.team_select(c.t, c.image, c.line)),
     Rule("Preparing / Standing By", Screen.PREP, _prep),
     Rule("matchmaking overlay", Screen.MATCHMAKING, _matchmaking),
     Rule("Begin Matchmaking", Screen.LOBBY, _lobby),

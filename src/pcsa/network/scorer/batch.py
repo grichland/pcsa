@@ -6,6 +6,11 @@ as arrays or as one record per position. A batch without `history` has no histor
 replace requests of ours inside lines, one without `prev` no between positions in any leaf's window, one without
 `after` no leaves played on through replacements, one without `kind` no leaves where we have no choice.
 
+SCORER.md 0.4 (Champions Gym 0.9.0.dev5) adds `call` and `offset` to the batch and `level` and `parent` to the
+positions: a decision searched deeper than one turn makes one call per searched turn. A batch without `call` is of
+0.3 (`call` 0 here) and is read as call 1. Calls 2 and up hold leaves and between positions only, each naming its
+`parent`, a position of an earlier call of the decision by its decision index (`offset` + its row in its call).
+
 A leaf's between positions (`chain`) are found by following `prev` from the leaf: our replace requests in its line
 between the root and the leaf. Each must be a between position of the leaf's world placed before the position
 naming it, as the batch's order has it.
@@ -67,6 +72,15 @@ class Batch:
     after: np.ndarray  # [N] replacement steps played on before a leaf
     kind: np.ndarray  # [N] the observation's request kind (3: a leaf where we have no choice)
     prev: np.ndarray  # [N] the last between position before a leaf or a between position in its line, -1 none
+    call: int = 0  # the call of the decision, 1 first (SCORER.md 0.4); 0: a batch of 0.3, without the field
+    offset: int = 0  # the positions of the decision's earlier calls
+    level: np.ndarray | None = None  # [N] the searched turn of the position's line (0.4)
+    parent: np.ndarray | None = None  # [N] the decision index of the position it was reached from, -1 in call 1
+
+    @property
+    def deeper(self) -> bool:
+        """A call after the decision's first: no roots, no history entries."""
+        return self.call > 1
 
     @classmethod
     def read(cls, batch: Any) -> Batch:
@@ -90,21 +104,36 @@ class Batch:
         after = _position_array(batch, "after", required=False)
         prev = _position_array(batch, "prev", required=False)
         prev = np.full(len(root), -1, np.int64) if prev is None else prev.astype(np.int64)
-        kind = _get(source, "kind")
+        kind, call, offset = _get(source, "kind"), _get(batch, "call"), _get(batch, "offset")
+        level, parent = (_position_array(batch, k, required=False) for k in ("level", "parent"))
+        n = len(root)
         b = cls(int(key), int(turn), [str(w) for w in worlds], obs, world.astype(np.int64), root.astype(bool),
-                root_index.astype(np.int64), entry, between, _ints(after, len(root)),
-                _ints(kind, len(root)), prev)  # fmt: skip
+                root_index.astype(np.int64), entry, between, _ints(after, n), _ints(kind, n), prev,
+                0 if call is None else int(call), 0 if offset is None else int(offset),
+                None if level is None else _ints(level, n), None if parent is None else _ints(parent, n))  # fmt: skip
         b.check()
         return b
 
     def check(self) -> None:
         n = len(self.obs["mask"])
         positions = (self.world, self.root, self.root_index, self.entry, self.between, self.after, self.kind)
-        positions += (self.prev,)
+        positions += (self.prev, *(a for a in (self.level, self.parent) if a is not None))
         if any(len(a) != n for a in (*self.obs.values(), *positions)):
             raise ValueError("scorer batch: the arrays and positions differ in length")
         if n and (self.world.min() < 0 or self.world.max() >= len(self.worlds)):
             raise ValueError("scorer batch: a position's world is outside the worlds")
+        if self.deeper:
+            self._check_deeper()
+        else:
+            self._check_first()
+        named = np.flatnonzero((self.leaves() | self.between) & (self.prev >= 0))
+        p = self.prev[named]
+        earlier = (self.prev >= -1).all() and (p < named).all()
+        if not earlier or not (self.between[p] & (self.world[p] == self.world[named])).all():
+            raise ValueError("scorer batch: a prev is not an earlier between position of its world")
+
+    def _check_first(self) -> None:
+        n = len(self.root)
         if sorted(self.world[self.root].tolist()) != list(range(len(self.worlds))):
             raise ValueError("scorer batch: every world needs exactly one root")
         if (self.root & self.entry).any() or ((self.root | self.entry) & self.between).any():
@@ -112,11 +141,14 @@ class Batch:
         ri = self.root_index
         if ((ri < 0) | (ri >= n)).any() or not (self.root[ri] & (self.world[ri] == self.world)).all():
             raise ValueError("scorer batch: a root_index is not its world's root")
-        named = np.flatnonzero((self.leaves() | self.between) & (self.prev >= 0))
-        p = self.prev[named]
-        earlier = (self.prev >= -1).all() and (p < named).all()
-        if not earlier or not (self.between[p] & (self.world[p] == self.world[named])).all():
-            raise ValueError("scorer batch: a prev is not an earlier between position of its world")
+
+    def _check_deeper(self) -> None:
+        """Call 2 and up: leaves and between positions only, each with a parent among the earlier calls' positions."""
+        if self.root.any() or self.entry.any():
+            raise ValueError(f"scorer batch: call {self.call} has a root or a history entry")
+        p = self.parent
+        if p is None or (len(p) and ((p < 0) | (p >= self.offset)).any()):
+            raise ValueError(f"scorer batch: call {self.call} needs each position's parent among the earlier calls")
 
     def roots(self) -> np.ndarray:
         """The row of each world's root, in world order."""

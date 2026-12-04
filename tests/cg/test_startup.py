@@ -120,18 +120,19 @@ def test_the_scorer_checkpoint_is_taken_from_the_repo_root_and_the_config_is_not
     assert other == missing  # another player's arguments of those names are left alone
 
 
-def test_lookahead_with_a_scorer_refuses_a_deeper_search_and_a_history_out_of_range() -> None:
+def test_lookahead_with_a_scorer_takes_depth_1_to_4_and_refuses_the_rest_and_a_history_out_of_range() -> None:
     scorer = {"scorer": "pcsa.network.scorer:Scorer"}
     for name in ("lookahead", "lookahead@worlds=5", "lookahead@depth=1,worlds=5", "lookahead@ depth = 1",
-                 "lookahead@depth=01", "lookahead@depth=+1"):  # fmt: skip
-        assert startup.resolved(cg_config(player=name, player_args=scorer)).player == name  # CG reads all as 1
-    with pytest.raises(ConfigError, match=r"cg.player: lookahead with a scorer searches one turn, depth=2 is refused"):
-        startup.resolved(cg_config(player="lookahead@worlds=5,depth=2", player_args=scorer))
-    for depth in ("abc", "0", "-1", "2.0", "1.0", "", " 3 ", "++1", "١", "010"):  # not a whole 1 to CG
-        with pytest.raises(ConfigError, match=r"searches one turn, depth=.* is refused"):
+                 "lookahead@depth=01", "lookahead@depth=+1", "lookahead@depth=3,worlds=5", "lookahead@depth=4",
+                 "lookahead@depth= 3 "):  # fmt: skip
+        assert startup.resolved(cg_config(player=name, player_args=scorer)).player == name  # CG 0.9.0.dev5: 1 to 4
+    with pytest.raises(ConfigError, match=r"cg.player: lookahead with a scorer searches 1 to 4 turns, depth=5 is refused"):
+        startup.resolved(cg_config(player="lookahead@worlds=5,depth=5", player_args=scorer))
+    for depth in ("abc", "0", "-1", "2.0", "1.0", "", "++1", "١", "010", "5"):  # not a whole 1 to 4 to CG
+        with pytest.raises(ConfigError, match=r"searches 1 to 4 turns, depth=.* is refused"):
             startup.resolved(cg_config(player=f"lookahead@depth={depth}", player_args=scorer))
-    with pytest.raises(ConfigError, match=r"depth=2 is refused"):
-        startup.resolved(cg_config(player="lookahead@Depth=2", player_args=scorer))
+    with pytest.raises(ConfigError, match=r"depth=5 is refused"):
+        startup.resolved(cg_config(player="lookahead@Depth=5", player_args=scorer))
     for history in (0, 15, None):
         args = {**scorer, "scorer_args": {"history": history}}
         assert startup.resolved(cg_config(player="lookahead", player_args=args)).player_args == args
@@ -169,9 +170,9 @@ def test_the_status_of_lookahead_with_a_scorer() -> None:
 
 def test_the_agent_config_starts_lookahead_with_its_brings_rules_and_scorer() -> None:
     """config/agent.yaml: lookahead with the network as its scorer, its files and checkpoint found from the repo root,
-    and the start-up rules for a scorer passed (no stated depth above 1, a history from 0 to 15)."""
+    and the start-up rules for a scorer passed (a stated depth from 1 to 4, a history from 0 to 15)."""
     given = load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg
-    assert given.player == "lookahead@worlds=5,blend=0.2,rules=1,onemega=1,unseen=1" and startup.with_scorer(given)
+    assert given.player == "lookahead@depth=3,worlds=5,blend=0.2,rules=1,onemega=1,unseen=1" and startup.with_scorer(given)
     cfg = startup.resolved(given)  # raises ConfigError on a missing file, a deeper search or a bad history
     args = json.loads(startup.command_line(cfg)[-1])
     assert set(args) == {"brings", "scorer", "scorer_args"} and args["scorer"] == "pcsa.network.scorer:Scorer"

@@ -5,8 +5,10 @@ CG's reply notes under `notes.cg`; they are mapped to the names the page reads (
 A reply of CG's lookahead carries its search (`search`): its matrix comes from watch_search, with no value; with a
 scorer, from watch_scorer, with the scorer's value as v and their reply odds. A lookahead search that failed (max
 damage answered) is a fallback with its reason; one answered without a search (`answered_by` "single": one legal
-choice, or "none") says so as `unsearched`. Older runs' `cg.net` and `cg.model` notes are not shown. Flat notes
-of other players are shown as written. Missing or half-written records are skipped. Read-only.
+choice, or "none") says so as `unsearched`. A same-turn retry CG answered with its earlier answer (`repeated`,
+no search) is `again`; watch_battle fills in the earlier decision's matrix. Older runs' `cg.net` and `cg.model`
+notes are not shown. Flat notes of other players are shown as written. Missing or half-written records are skipped.
+Read-only.
 """
 
 from __future__ import annotations
@@ -96,6 +98,7 @@ def cg_notes_view(notes: dict, record: dict, names: dict[str, str] | None) -> di
         "ms": _number(_dict(search).get("ms")),
         "matrix": matrix,
         "unsearched": None if matrix else _unsearched(cg),
+        "again": {"sequence": None} if cg.get("repeated") and search is None else None,
         "rest": rest,
     }
 
@@ -122,6 +125,7 @@ def notes_view(notes, names: dict[str, str] | None = None, record: dict | None =
         "ms": _number(notes.get("ms")),
         "matrix": None,
         "unsearched": None,
+        "again": None,
         "rest": rest,
     }
 

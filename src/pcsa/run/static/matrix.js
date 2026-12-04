@@ -46,12 +46,19 @@ function mxStats(decision) {
   return stats;
 }
 
-/** The line under the hero on a fallback: who played and why. */
+/** The line under the hero on a same-turn retry CG answered again (the matrix is the earlier decision's), else on a
+    fallback: who played and why. */
 function mxBanner(decision) {
   const n = decision.notes || {};
   const banner = el("mx-banner");
-  banner.hidden = !n.fallback;
-  banner.className = "mx-banner is-fallback";
+  banner.hidden = !n.fallback && !n.again;
+  banner.className = `mx-banner ${n.fallback ? "is-fallback" : "is-again"}`;
+  if (!n.fallback && n.again) {
+    const of = n.again.sequence;
+    banner.replaceChildren(node("b", "", "SAME TURN"), node("span", "", "Same turn again: Champions Gym's earlier answer was played"), node("em", "", isNum(of) ? `matrix of decision #${of}` : "no earlier matrix found"));
+    tip(banner, "The action screen came back in the same turn (the taps may not have gone through), so Champions Gym played its earlier answer again without a new search. The matrix shown is the earlier decision's.");
+    return;
+  }
   if (!n.fallback) return;
   const by = (n.rest || []).filter((r) => r.key === "fallback" || r.key === "fallback_rule").map((r) => r.value).join(" · ");
   banner.replaceChildren(node("b", "", "FALLBACK"), node("span", "", n.why || "the player did not decide; a fallback did"), ...(by ? [node("em", "", `played by ${by}`)] : []));
@@ -280,7 +287,9 @@ function mxAlt(decision, legacy) {
   const alt = el("mx-alt");
   const what = decision.label || decision.order || "the action sent";
   const played = decision.order_kind === "switch" ? `a switch to ${what}` : what;
-  const lead = node("p", "mx-alt-lead", legacy ? "This run's records carry no matrix." : n.unsearched === "single"
+  const lead = node("p", "mx-alt-lead", legacy ? "This run's records carry no matrix." : n.again
+    ? `Same turn again: Champions Gym's earlier answer was played (${played}); no earlier matrix was found.`
+    : n.unsearched === "single"
     ? `One choice: Champions Gym answered without a search and played ${played}.`
     : n.unsearched
     ? `Nothing to search: Champions Gym answered without a search and played ${played}.`

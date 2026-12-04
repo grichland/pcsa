@@ -213,10 +213,10 @@ def repair_team_selection(s, obs: Observation, b: BattleRecord) -> None:
     current = [row for row, _ in sorted(markers.items(), key=lambda kv: kv[1])]
     assert b.requested is not None
     count = obs.fields.get("selected_count")
-    if count is not None and len(markers) < count:  # a marker was not read: re-tapping a row would deselect it
+    if count is not None and sorted(markers.values()) != list(range(1, count + 1)):  # each pick's badge, 1..count
         log.warning("team_repair_unread_markers", battle=b.index, markers=markers, selected=count)
         if count == len(b.requested):
-            s.execute(s.phone.executor.plan_team([]), Screen.TEAM_SELECT, obs)  # the lineup is full: Done only
+            tap_lineup(s, obs, s.phone.executor.plan_team([]))  # the lineup is full: Done only (no re-tap deselects)
         else:
             s.pause()
         return

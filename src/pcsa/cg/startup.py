@@ -30,20 +30,25 @@ def with_scorer(cfg: CGConfig) -> bool:
     return (cfg.player or "").split("@")[0] == LOOKAHEAD and bool((cfg.player_args or {}).get("scorer"))
 
 
-def _depth_one(text: str) -> bool:
-    """The option text is a whole number CG reads as 1 ("1", "01", "+1")."""
+MAX_SCORER_DEPTH = 4  # Champions Gym 0.9.0.dev5 (SCORER.md 0.4): a scorer searches 1 to 4 turns
+
+
+def _depth_ok(text: str) -> bool:
+    """The option text is a whole number CG reads as 1 to MAX_SCORER_DEPTH ("3", "03", "+3")."""
     digits = text.removeprefix("+")
-    return text.isascii() and digits.isdigit() and int(digits) == 1
+    return text.isascii() and digits.isdigit() and 1 <= int(digits) <= MAX_SCORER_DEPTH
 
 
 def _check_scorer(cfg: CGConfig) -> None:
-    """ConfigError for what CG would refuse later or less clearly: a stated depth other than 1 (a scorer searches
-    one turn) and a scorer_args.history that is not an integer from 0 to MAX_HISTORY (null: the scorer's default)."""
+    """ConfigError for what CG would refuse later or less clearly: a stated depth outside 1..MAX_SCORER_DEPTH and a
+    scorer_args.history that is not an integer from 0 to MAX_HISTORY (null: the scorer's default)."""
     options = [o.partition("=") for o in (cfg.player or "").partition("@")[2].split(",")]
     depths = [value.strip() for key, _, value in options if key.strip().lower() == "depth"]
-    bad = next((depth for depth in depths if not _depth_one(depth)), None)
+    bad = next((depth for depth in depths if not _depth_ok(depth)), None)
     if bad is not None:
-        raise ConfigError(f"cg.player: lookahead with a scorer searches one turn, depth={bad} is refused (depth 1)")
+        raise ConfigError(
+            f"cg.player: lookahead with a scorer searches 1 to {MAX_SCORER_DEPTH} turns, depth={bad} is refused"
+        )
     scorer_args = (cfg.player_args or {}).get(SCORER_ARGS)
     history = scorer_args.get("history") if isinstance(scorer_args, dict) else None
     whole = isinstance(history, int) and not isinstance(history, bool)

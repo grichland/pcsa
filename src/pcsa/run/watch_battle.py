@@ -2,7 +2,8 @@
 
 The teams and field come from CG's Battle in the record (`notes.cg.view`), the belief about their builds from the
 builds of CG's lookahead's worlds (`notes.cg.search`, with the worlds of the previous search that are gone and those
-whose id changed); before the first decision the teams come from `team_preview.json` (key `cg`), with no belief. A
+whose id changed); a same-turn retry CG answered with its earlier answer shows the matrix of the earlier decision
+of that turn. Before the first decision the teams come from `team_preview.json` (key `cg`), with no belief. A
 record without a view takes them from the newest one that has it. A record of a decision schema before pcsa-decision/4
 without a view is legacy: its teams, field and matrix stay empty and `legacy` says why.
 """
@@ -13,7 +14,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from pcsa.run.watch_decisions import decision_files, read_json, row_of
+from pcsa.run.watch_decisions import decision_files, notes_view, read_json, row_of
 from pcsa.run.watch_names import names_of
 from pcsa.run.watch_search import replaced_worlds, search_belief, search_of
 from pcsa.run.watch_view import CARD_KEYS, battle_text, view_panels
@@ -75,15 +76,37 @@ def belief_of(data: dict) -> list | None:
     return search_belief(search_of(cg_of(data))) or None
 
 
-def _previous_search(run_dir: Path, battle: int | None) -> dict | None:
-    """The search of the decision before the newest that has one, in the same battle."""
-    records = _records(run_dir, battle)
-    next(records, None)
-    for _, record in zip(range(LOOK_BACK), records, strict=False):
-        found = search_of(cg_of(record.data))
+def _previous_search(run_dir: Path, battle: int | None, shown: Path) -> dict | None:
+    """The search of the newest decision before `shown` (the record whose search the matrix shows) that has one."""
+    for _, record in zip(range(LOOK_BACK), _records(run_dir, battle), strict=False):
+        found = search_of(cg_of(record.data)) if record.path.name < shown.name else None
         if found is not None:
             return found
     return None
+
+
+def _earlier(run_dir: Path, battle: int | None, data: dict) -> Record | None:
+    """The newest earlier decision of the same turn and kind with a search: the answer CG played again on a same-turn
+    retry (run 20261204-162114 battle-4 decision 10, `repeated` with cg_ms 0, after decision 9)."""
+    records = _records(run_dir, battle)
+    next(records, None)
+    for _, record in zip(range(LOOK_BACK), records, strict=False):
+        if record.data.get("turn") != data.get("turn"):
+            return None
+        if record.data.get("kind") == data.get("kind") and search_of(cg_of(record.data)) is not None:
+            return record
+    return None
+
+
+def _again(run_dir: Path, battle: int | None, record: Record, notes: dict) -> Record:
+    """On a same-turn retry answered again (`notes.again`), put the earlier decision's matrix and value into `notes`
+    and name it; the record whose search is shown (the earlier one, else `record`)."""
+    earlier = _earlier(run_dir, battle, record.data) if notes.get("again") and not notes.get("matrix") else None
+    if earlier is None:
+        return record
+    found = notes_view(_dict(earlier.data.get("notes")), names_of(earlier.data), earlier.data) or {}
+    notes.update(matrix=found.get("matrix"), v=found.get("v"), again={"sequence": earlier.data.get("sequence")})
+    return earlier
 
 
 def preview_of(folder: Path | None) -> dict:
@@ -190,9 +213,10 @@ def battle_view(run_dir: Path, battle: dict | None, screen: str | None) -> dict:
     except OSError:
         decision = row_of(data, 0.0)
     decision["source"] = f"{data.get('degrade') or 'unknown'} · {data.get('reason') or ''}".strip(" ·")
+    shown = _again(run_dir, index, record, _dict(decision.get("notes")))
     matrix = _dict(decision.get("notes")).get("matrix")
     if isinstance(matrix, dict) and isinstance(matrix.get("worlds"), dict):
-        gone, changed = replaced_worlds(search_of(cg_of(data)), _previous_search(run_dir, index))
+        gone, changed = replaced_worlds(search_of(cg_of(shown.data)), _previous_search(run_dir, index, shown.path))
         matrix["worlds"]["replaced"] = gone
         if changed:
             matrix["worlds"]["changed"] = changed

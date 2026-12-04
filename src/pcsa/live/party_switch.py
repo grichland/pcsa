@@ -1,7 +1,9 @@
 """A switch from the action screen: open the party, find the member by name on screen, tap it, check it went in.
 
 The row is read from the party screen itself: the game's order differs between the party and replacement screens.
-A party screen still up after Switch In is tried once more.
+A party screen still up after Switch In is tried once more. Right after the Pokemon tap a "forced" reading is the
+party screen still sliding in (rows up, Back not yet drawn; run 20261204-162114-run battle 4 frame 00651): the game
+asks for no replacement between our action screen and our own tap, so the screen is read again.
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ from pcsa.live.turn_sync import resync_party
 from pcsa.run.battle_state import BattleRecord, same_name
 
 SWITCH_ATTEMPTS = 2  # the party taps, and once more when still up after Switch In
+OPENING_POLLS = 3  # reads of a party screen still opening (classified forced: no Back yet)
 
 
 def target_row(b: BattleRecord, party, slot: int) -> int | None:
@@ -29,13 +32,28 @@ def _merge(total: ExecResult, part: ExecResult) -> None:
     total.error = total.error or part.error
 
 
+def _opened(pipeline, b: BattleRecord, slot: int):
+    """The screen after the Pokemon tap, read again while it shows party rows without Back."""
+    obs, _ = pipeline.phone.observe("switch")
+    for _ in range(OPENING_POLLS):
+        if obs.screen != Screen.FORCED:
+            break
+        log.event("party_opening", battle=b.index, slot=slot)
+        pipeline.clock.sleep(pipeline.cfg.timing.party_settle_s)
+        obs, _ = pipeline.phone.observe("switch")
+    return obs
+
+
 def switch(pipeline, b: BattleRecord, slot: int) -> tuple[ExecResult, bool]:
     """Pokémon -> read the party -> the target's row -> Switch In -> the party screen must be gone."""
     phone, clock, timing = pipeline.phone, pipeline.clock, pipeline.cfg.timing
     executor, device = phone.executor, phone.device
     result = executor.execute([executor.point("pokemon")], Screen.ACTION, device, clock, 0.0)
     clock.sleep(timing.party_settle_s)
-    obs, _ = phone.observe("switch")
+    obs = _opened(pipeline, b, slot)
+    if obs.screen == Screen.FORCED:  # never settled: tap nothing, the session reads the screen again
+        log.warning("party_not_settled", battle=b.index, slot=slot)
+        return result, False
     if obs.screen == Screen.ACTION:  # the tap did not take: the blind plan from the tracked order
         log.warning("party_not_opened", battle=b.index, slot=slot)
         blind = executor.plan_switch(b.visible_order.index(slot))

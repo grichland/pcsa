@@ -87,11 +87,12 @@ class Windows:
             chunk: int) -> tuple[Tensor, Tensor]:  # fmt: skip
         """seqs: each world's sequence [L_w, S, d] (L_w <= window); leaves: the leaves' tokens [B, S, d], of these
         worlds, with these chains of between rows into x [N, S, d] (every position's tokens). -> (the roots' tokens
-        after the final norm [W, S, d], the leaves' field tokens after it [B, d])."""
+        after the final norm [W, S, d], the leaves' tokens after it [B, S, d]). From SCORER.md 0.4 a "world" here is
+        any sequence whose last decision is a leaf's ancestor: the parent of a deeper call's leaves (deeper.py)."""
         p = plan([len(s) for s in seqs], world, chains, self.window)
         root_out, store = self._contexts(seqs, p.contexts)
         self._betweens(p, x, store, chunk)
-        out = x.new_empty(len(leaves), x.shape[2])
+        out = x.new_empty(leaves.shape)
         order = sorted(range(len(leaves)), key=lambda i: (len(p.leaf_chain[i]), p.leaf_context[i]))  # fewer pads
         for at in range(0, len(order), chunk):
             part = order[at : at + chunk]
@@ -136,7 +137,7 @@ class Windows:
     def _step(self, x: Tensor, ctx: Tensor, before: Tensor, store: Store,
               read: bool = True) -> tuple[Tensor | None, list[Tensor], list[Tensor]]:  # fmt: skip
         """x [B, S, d], each the newest decision after its context `ctx` [B] and the between instances `before`
-        [B, m] (-1 pads), as Block.step passes it. -> (its field token after the final norm [B, d] when `read`, and
+        [B, m] (-1 pads), as Block.step passes it. -> (its tokens after the final norm [B, S, d] when `read`, and
         its keys and values in every block [B, h, S, c]; without `read` the last block's attention is skipped)."""
         b, s, _ = x.shape
         real = before >= 0
@@ -156,7 +157,7 @@ class Windows:
                 h = block._finish(h, F.scaled_dot_product_attention(q, *kv, attn_mask=allowed))
             out_keys.append(k)
             out_values.append(v)
-        return (self.net.final(h)[:, model.FIELD] if read else None), out_keys, out_values
+        return (self.net.final(h) if read else None), out_keys, out_values
 
     def _pass(self, seq: Tensor, valid: Tensor) -> tuple[Tensor, list[Tensor], list[Tensor]]:
         """A fresh causal pass over seq [G, L, S, d] (oldest first; valid [G, L]: padding is seen by no other
