@@ -34,6 +34,7 @@ from pcsa.events.live_ids import (
     species_id,
 )
 from pcsa.events.start import STATS, battle_start
+from pcsa.events.unread import unread
 from pcsa.phone.log_record import row_record
 from pcsa.run.battle_state import BattleRecord
 
@@ -293,7 +294,7 @@ class BattleEvents:
             named = named_by_screen(rec, self.opp.active)
             if named is not None:
                 return self.converter.row(_raw(turn, index, named, rec.get("sprite")), rec.get("side"))
-            return {"k": "unread", "text": rec["text"], **({"category": rec["reason"]} if rec.get("reason") else {})}
+            return unread(rec["text"], rec.get("reason"), rec.get("side"))
         return self.converter.row(_raw(turn, index, rec["text"], rec.get("sprite")), rec.get("side"))
 
     def _brought(self, b: BattleRecord) -> list[OwnMember]:

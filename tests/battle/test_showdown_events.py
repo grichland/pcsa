@@ -40,7 +40,9 @@ def test_each_decision_gives_its_event(row: dict) -> None:
     event = Converter(Teams(("Garchomp", "Steelix"), ("Kingambit", "Roserade"))).row(RawRow("T1#0", 1, 0, text, "", text))
     kind, data = SHOWDOWN_EVENTS[(row["effect"], row["key"])]
     if kind == "unread":
-        assert event == {"k": "unread", "text": text, "category": data["category"]}
+        side = {"side": "opp"} if text.lower().startswith("the opposing") else {}  # a sure side, from the row
+        assert event == {"k": "unread", "text": text, "category": data["category"], **side}
+        assert problems(event) == []
     else:
         assert event["k"] == data["k"] and problems(event) == []
 

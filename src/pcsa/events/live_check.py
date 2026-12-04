@@ -46,7 +46,7 @@ SCHEMA: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "revive": (MON, ()),
     "pp": ((*MON, "move", "lost"), ()),
     "gap": (("what",), ("n",)),
-    "unread": (("text",), ("category",)),
+    "unread": (("text",), ("category", "label", "side")),  # label: the log's own, e.g. "HP Lost"
 }
 # fields never sent ("from" is allowed only in ability_change); a critical hit is its own `crit` event, never a field
 NEVER = ("crit", "pp", "maxhp", "max_hp", "turns", "turns_left", "setter", "from")
@@ -88,6 +88,8 @@ def problems(event: dict) -> list[str]:
     out += [f"value:{f}" for (k, f), allowed in VALUES.items() if k == kind and f in keys and event[f] not in allowed]
     if "side" in keys and event["side"] not in ("own", "opp"):
         out.append("value:side")
+    if "label" in keys and not (isinstance(event["label"], str) and event["label"].strip()):
+        out.append("value:label")
     if "of" in keys and not (isinstance(event["of"], dict) and event["of"].get("side") in ("own", "opp")):
         out.append("value:of")
     if kind == "hp":

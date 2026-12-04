@@ -19,6 +19,7 @@ from pcsa.events.gaps import final_turn, turn_gaps, visit_gaps
 from pcsa.events.live import Converter
 from pcsa.events.live_ids import VERSION
 from pcsa.events.recorded import Recorded
+from pcsa.events.unread import unread
 
 RESULTS = {"win": "win", "loss": "loss", "opponent_forfeit": "forfeit", "unknown": "unknown"}
 
@@ -151,7 +152,7 @@ class _Builder:
         rid = f"T{r['turn']}#{r['index']}"
         raw = RawRow(rid, r["turn"], r["index"], r["text"], category, message, r.get("sprite"))
         if r.get("read") == "unread":  # the reader flagged it: sent as unread with its reason
-            self.event({"k": "unread", "text": r["text"], **({"category": r["reason"]} if r.get("reason") else {})})
+            self.event(unread(r["text"], r.get("reason"), r.get("side")))
         else:
             self.event(self.conv.row(raw, r.get("side")))  # the pill side, when the row carries one
         self.out.row_ids.append(rid)

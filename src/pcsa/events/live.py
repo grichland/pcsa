@@ -28,6 +28,7 @@ from pcsa.events.live_ids import (
 )
 from pcsa.events.live_more import special
 from pcsa.events.live_more import who as _who
+from pcsa.events.unread import unread
 from pcsa.phone.log_vocab import STAT_SPLIT
 
 SIDES = {"p1": "own", "p2": "opp"}
@@ -153,9 +154,7 @@ class Converter:
             self.errors.append({"text": row.text, "error": repr(error)})
             out = None
         if out is None:
-            out = {"k": "unread", "text": row.text}
-            if row.category:
-                out["category"] = row.category
+            out = unread(row.text, row.category, self._pill)
         return out
 
     def _from_event(self, e: Event, msg: str) -> dict | None:
@@ -171,7 +170,7 @@ class Converter:
     def _hand(self, e: Event, msg: str, kind: str, side: str | None, d: dict, mon: dict, text: str) -> dict | None:
         """battle/showdown_events.py: `live` carries the LIVE event's fields; `unread` its reason."""
         if kind == "unread":
-            return {"k": "unread", "text": text, "category": d["category"]}
+            return unread(text, d["category"], self._pill)
         if kind != "live":
             return None
         out = {"k": d["k"], **mon}
@@ -378,7 +377,7 @@ def convert_rows(rows: list[dict], teams: Teams) -> tuple[list[dict], Converter]
         category, message = split_category(r["text"])
         raw = RawRow(f"T{r['turn']}#{r['index']}", r["turn"], r["index"], r["text"], category, message, r.get("sprite"))
         if r.get("read") == "unread":  # the reader flagged it
-            events.append({"k": "unread", "text": r["text"], **({"category": r["reason"]} if r.get("reason") else {})})
+            events.append(unread(r["text"], r.get("reason"), r.get("side")))
         else:
             events.append(conv.row(raw, r.get("side")))
     return events, conv

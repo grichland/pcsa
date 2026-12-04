@@ -32,6 +32,13 @@ to Champions Gym as an event. The logs are not exact: each item names a recorded
 `battle-N/log-frames/`, the OCR'd rows in `battle-N/log.jsonl`. Update this table whenever a limit is found or
 lifted.
 
+A row that cannot be mapped goes out as `unread` with its text and its `category` (the reason; the row's label where the converter gives
+none), and, only when the
+row is sure of them (`events/unread.py`), `label`, the game's own label of the row exactly as one of its eight
+labels ("HP Lost", "Move", "Fainted", ...; "Move" for a priority move), and `side` (`own` or `opp`) from the wording
+("Go! X!", "X, come back!" are ours; "sent out", "withdrew", "The opposing X ..." theirs) or the pill colour. A sign
+that disagrees with another, or a reason listing readings that disagree, leaves the field out.
+
 | # | limit | cause (from the frames) | status |
 |---|---|---|---|
 | 1 | Critical hits are sent only since version 1.3.0 | before version 1.3.0 the log panel had no critical-hit line (`20261102-104355-run/battle-8`); since 1.3.0 it shows "A critical hit!" (run 20261202-190258, battle 1 turn 3) | sent as the `crit` event since LIVE 0.10; a battle logged before 1.3.0 has none, and none is guessed |
