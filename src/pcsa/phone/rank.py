@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+
+import numpy as np
 
 from pcsa.phone.ocr import TextBox
 
@@ -20,7 +22,13 @@ REWARDS_RANK_X = (1550, 1900)
 REWARDS_RANK_Y = (360, 450)
 
 
-def read_rank(boxes: Sequence[TextBox], *, lobby: bool, min_confidence: float = 0.80) -> dict | None:
+def read_rank(
+    boxes: Sequence[TextBox],
+    lobby: bool,
+    min_confidence: float = 0.80,
+    image: np.ndarray | None = None,
+    line: Callable | None = None,
+) -> dict | None:
     region = LOBBY_REGION if lobby else REWARDS_REGION
     selected = [
         b
@@ -54,11 +62,28 @@ def read_rank(boxes: Sequence[TextBox], *, lobby: bool, min_confidence: float = 
         )
         if bare_rank:
             values["rank"].append(int(text))
+    if not values["rank"] and image is not None and line is not None:
+        values["rank"] += rank_beside_label(selected, image, line, min_confidence)
     result = {key: entries[0] if entries and len(set(entries)) == 1 else None for key, entries in values.items()}
     if not any(value is not None for value in result.values()):
         return None
     result["raw"] = [b.record() for b in selected]
     return result
+
+
+def rank_beside_label(
+    selected: Sequence[TextBox], image: np.ndarray, line: Callable, min_confidence: float
+) -> list[int]:
+    """The rewards/options card's italic rank digit, read beside its RANK label when the detector found no box for it
+    (runs 20261204-151740-run and 20261204-153645-run: every options screen read rank=unknown)."""
+    for label in (b for b in selected if b.norm == "rank"):
+        _, top, right, bottom = (round(v) for v in label.bounds)
+        height = bottom - top
+        crop = image[max(0, top - round(0.6 * height)) : bottom + round(0.15 * height), right : right + 3 * height]
+        result = line(crop) if crop.size else None
+        if result and result[1] >= min_confidence and re.fullmatch(r"\d{1,2}", result[0]):
+            return [int(result[0])]
+    return []
 
 
 def rank_text(rank: dict | None) -> str:

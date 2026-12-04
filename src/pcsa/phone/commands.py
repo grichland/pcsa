@@ -63,7 +63,7 @@ def perception_for(
         profile = DeviceProfile.full_frame(model, *frame.size, note="uncalibrated: full frame assumed")
     reader = RapidOcrReader(config.agent.ocr)
     reader.warm()
-    return profile, reader, Perception(reader, config.screen, profile.viewport)
+    return profile, reader, Perception(reader, config.screen, profile.viewport, device.game_in_front)
 
 
 def build_phone(config: Config, clock: Clock | None = None, *, require_profile: bool = True) -> Phone[AdbDevice]:

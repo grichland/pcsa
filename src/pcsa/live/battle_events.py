@@ -35,6 +35,7 @@ from pcsa.events.live_ids import (
 )
 from pcsa.events.start import STATS, battle_start
 from pcsa.events.unread import unread
+from pcsa.live import screen_fill
 from pcsa.phone.log_record import row_record
 from pcsa.run.battle_state import BattleRecord
 
@@ -162,10 +163,7 @@ class BattleEvents:
 
     def own_active(self) -> str | None:
         """Our Pokémon on the field as the events so far have it."""
-        for e in reversed(self.events):
-            if e.get("side") == "own" and e.get("k") in ("enter", "withdraw"):
-                return e.get("mon") if e["k"] == "enter" else None
-        return None
+        return _own_active(self.events)
 
     def screen_shows(self, mon: str | None, mega: bool = False) -> list[dict]:
         """What the action screen shows and the log read lost: our active's `enter`, our Mega Evolution."""
@@ -194,12 +192,14 @@ class BattleEvents:
             return None
         convert = Converter(self.converter.teams)  # its own counters: these are not log rows
         given = self._this_turn()
-        events: list[dict] = []
+        converted: list[dict] = []
         for index, text in enumerate(texts):
             event = convert.row(RawRow(f"S{turn}#{index}", turn, index, text, "", text), None)
-            if event["k"] in SCREEN_LEFT_OUT:
-                self.screen_left_out.append(event)
-                continue
+            (self.screen_left_out if event["k"] in SCREEN_LEFT_OUT else converted).append(event)
+        converted, dropped = screen_fill.fill(converted, _own_active(self.events[: len(self.events) - len(given)]))
+        self.screen_left_out += dropped  # a send-out message the reader lost (live/screen_fill.py)
+        events: list[dict] = []
+        for event in converted:
             match = next((i for i, e in enumerate(given) if e == event), None)
             if match is None:
                 events.append(event)
@@ -344,6 +344,13 @@ def named_by_screen(rec: dict, opp_active: str | None) -> str | None:
 
 # left out of screen_messages: what CG's copy cannot take, a message that did not convert, and HP (never a message)
 SCREEN_LEFT_OUT = NOT_ON_SCREEN | {"unread", "hp"}
+
+
+def _own_active(events: list[dict]) -> str | None:
+    for e in reversed(events):
+        if e.get("side") == "own" and e.get("k") in ("enter", "withdraw"):
+            return e.get("mon") if e["k"] == "enter" else None
+    return None
 
 
 def _same(a: dict, b: dict) -> bool:

@@ -28,6 +28,9 @@ RAW_HEADER = 16
 RGBA = 1
 MAX_SIDE = 10_000
 DEVICE_FIELDS = 2  # "serial state ..." in `adb devices -l`
+GAME_WINDOW = "pokemonchampions"  # in the focused window's name, as scripts/run_agent.ps1 checks
+FOCUS_QUERY = "dumpsys window | grep mCurrentFocus="
+FOCUS_TIMEOUT_S = 5.0
 
 
 @dataclass(frozen=True)
@@ -170,6 +173,15 @@ class AdbDevice:
 
     def shell(self, *arguments: str) -> str:
         return self._guarded("shell", lambda: self._device(["shell", *arguments]).decode("utf-8", "replace").strip())
+
+    def game_in_front(self) -> bool:
+        """The phone's focused window is the game's: one query, no retries; False when unsure."""
+        try:
+            focus = self._device(["shell", FOCUS_QUERY], timeout=FOCUS_TIMEOUT_S).decode("utf-8", "replace").strip()
+        except Transient as error:
+            log.event("focus_unknown", reason=str(error))
+            return False
+        return GAME_WINDOW in focus
 
     def facts(self) -> dict[str, str]:
         """Model, Android version and screen size, for the run manifest and the device profile."""

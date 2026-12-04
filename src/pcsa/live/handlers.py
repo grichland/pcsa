@@ -17,7 +17,7 @@ from pcsa.live.decision_record import preview_cg
 from pcsa.live.log_save import write_log
 from pcsa.live.midturn import outcome_since
 from pcsa.live.move_confirm import finish_move
-from pcsa.live.team_read import TeamReadSession, adopt_previous_team, own_team, roster_unread
+from pcsa.live.team_read import TeamReadSession, adopt_previous_team, own_team, roster_unread, tap_lineup
 from pcsa.phone.log_merge import BattleLog
 from pcsa.run.battle_state import BattleRecord, reconcile_roster
 
@@ -174,7 +174,7 @@ def submit_team(s, obs: Observation, frame, t0: float, b: BattleRecord) -> None:
         player_ms=decision.player_ms,
         **event_notes(notes),
     )
-    s.execute(s.phone.executor.plan_team(team), Screen.TEAM_SELECT, obs)
+    tap_lineup(s, obs, s.phone.executor.plan_team(team))
 
 
 def _battle_start(s, b: BattleRecord) -> tuple[dict, ...]:
@@ -227,7 +227,7 @@ def repair_team_selection(s, obs: Observation, b: BattleRecord) -> None:
     else:
         plan = s.phone.executor.plan_team(list(reversed(current)))[:-1] + s.phone.executor.plan_team(b.requested)
     log.warning("team_repair", battle=b.index, markers=markers, requested=b.requested)
-    s.execute(plan, Screen.TEAM_SELECT, obs)
+    tap_lineup(s, obs, plan)
 
 
 def _selection_seconds(obs: Observation) -> int | None:

@@ -4,7 +4,8 @@ A record has the choice, order sent, legal orders, degrade rung and the player's
 CG's reply notes under `notes.cg`; they are mapped to the names the page reads (rule, v, ms, fallback, why, matrix).
 A reply of CG's lookahead carries its search (`search`): its matrix comes from watch_search, with no value; with a
 scorer, from watch_scorer, with the scorer's value as v and their reply odds. A lookahead search that failed (max
-damage answered) is a fallback with its reason. Older runs' `cg.net` and `cg.model` notes are not shown. Flat notes
+damage answered) is a fallback with its reason; one answered without a search (`answered_by` "single": one legal
+choice, or "none") says so as `unsearched`. Older runs' `cg.net` and `cg.model` notes are not shown. Flat notes
 of other players are shown as written. Missing or half-written records are skipped. Read-only.
 """
 
@@ -24,6 +25,7 @@ CG_REST = ("cg_ms", "sent", "attempt", "dropped_replies")
 CG_COUNTS = ("anomalies", "corrections")
 CONTROLLER_FALLBACK = ("builtin", "screen", "blind")  # degrade rungs where the controller chose, not the player
 VALUE_WIDTH = 120
+UNSEARCHED = ("single", "none")  # CG answered without a search (SCORER.md section 9)
 LOGS = ("battle_log.txt", "log.txt")  # written when the battle ends; saved after every visit to the log
 
 
@@ -64,6 +66,13 @@ def _controller_fallback(record: dict) -> str | None:
     return None
 
 
+def _unsearched(cg: dict) -> str | None:
+    """How CG answered without a search, "single" (one legal choice: a forced replace with one Pokémon left, run
+    20261204-151740 battle-1 decision 5) or "none", else None."""
+    answered = _dict(cg.get("search")).get("answered_by")
+    return answered if answered in UNSEARCHED else None
+
+
 def cg_notes_view(notes: dict, record: dict, names: dict[str, str] | None) -> dict:
     """The page's view of CG's reply notes (`notes.cg`): lookahead's search and the controller's own keys."""
     cg = notes["cg"]
@@ -86,6 +95,7 @@ def cg_notes_view(notes: dict, record: dict, names: dict[str, str] | None) -> di
         "v": scorer_value(search),
         "ms": _number(_dict(search).get("ms")),
         "matrix": matrix,
+        "unsearched": None if matrix else _unsearched(cg),
         "rest": rest,
     }
 
@@ -111,6 +121,7 @@ def notes_view(notes, names: dict[str, str] | None = None, record: dict | None =
         "v": _number(notes.get("v")),
         "ms": _number(notes.get("ms")),
         "matrix": None,
+        "unsearched": None,
         "rest": rest,
     }
 

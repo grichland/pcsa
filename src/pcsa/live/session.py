@@ -19,6 +19,7 @@ from pcsa.common.errors import Recoverable, SafetyStop, Transient
 from pcsa.common.types import IN_BATTLE, Flag, Observation, Screen
 from pcsa.decide.runner import Runner
 from pcsa.live import handlers, reconnect
+from pcsa.live.log_save import rewrite_rank_after
 from pcsa.live.phone import LivePhone as Phone
 from pcsa.phone.texts import Texts
 from pcsa.run.battle_state import BattleRecord, RunState
@@ -77,15 +78,25 @@ class Session:
                 self.state.rank_history.append(
                     {"screen": str(obs.screen), "battle": self.battle.index if self.battle else None, **snapshot}
                 )
-                if self.battle is not None and obs.screen != Screen.LOBBY:
-                    self.battle.rank_after = snapshot
                 log.event("rank", **snapshot)
+            if self.battle is not None and obs.screen != Screen.LOBBY:
+                self.record_rank_after(self.battle, snapshot)
         if obs.screen == Screen.UNKNOWN:
             self.rec.save_frame(f"unknown/{obs.frame_id}.png", frame.image, png=True)
             self.rec.write_json(
                 f"unknown/{obs.frame_id}.json", {"reason": obs.reason, "boxes": [b.record() for b in obs.texts]}
             )
         return obs, frame
+
+    def record_rank_after(self, b: BattleRecord, snapshot: dict) -> None:
+        """The rank after the battle, also when it equals the rank before it, a field read once kept over a later
+        frame that missed it; a finished battle's files are written again (run 20261204-151740-run)."""
+        merged = {k: v if v is not None else (b.rank_after or {}).get(k) for k, v in snapshot.items()}
+        if merged == b.rank_after:
+            return
+        b.rank_after = merged
+        if b.finished:
+            rewrite_rank_after(self.rec, b, self.team, self.state.seed, self.state.count_forfeits)
 
     def pause(self) -> None:
         """Wait for the next screen check: what is left of the cycle since the last one began."""
@@ -213,6 +224,8 @@ STRAY = (Screen.MOVES, Screen.LOG, Screen.PARTY, Screen.SWITCH_POPUP)
 AFTER_BATTLE = (Screen.REWARDS, Screen.RANK_UP, Screen.RATING_DIALOG, Screen.DIALOG)
 MENUS = (Screen.HOME, Screen.BATTLE_MODES, Screen.RANKED_FORMATS, Screen.TITLE)
 TEAM_PAGES = (Screen.TEAM_LIST, Screen.TEAM_MENU, Screen.TEAM_DETAILS, Screen.TEAM_STATS)
+
+
 def _on_foreign(s: Session, obs: Observation) -> None:
     """Another app is in front of the game: nothing is tapped (it could be Android's own screens)."""
     log.warning("foreign_app", reason=obs.reason, frame=obs.frame_id)

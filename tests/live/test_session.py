@@ -151,7 +151,9 @@ def test_a_pending_battle_from_a_resumed_run_is_dropped(config: Config, tmp_path
     assert played.battle(2)["outcome"] == "win"
 
 
-def test_a_full_lineup_with_an_unread_marker_is_confirmed_not_retapped(config: Config, tmp_path: Path, monkeypatch) -> None:
+def test_a_full_lineup_with_an_unread_marker_is_confirmed_not_retapped(
+    config: Config, tmp_path: Path, monkeypatch
+) -> None:
     """The moto g play's italic "1" and "3" markers went unread: re-tapping those rows would deselect them."""
     from tests.live.session_harness import TEAM_FIELDS
 
@@ -173,3 +175,25 @@ def test_another_app_in_front_mid_battle_is_waited_out_untouched(config: Config,
     assert played.state.outcomes == ["win"]
     assert [name for i, name in played.device.taps if i == len(lobby_to_team_select())] == []
     assert any(e["event"] == "foreign_app" for e in played.events())
+
+
+def test_rank_after_reaches_the_files_written_on_the_result_screen(
+    config: Config, tmp_path: Path, monkeypatch
+) -> None:
+    """finalize writes the files on the result screen; the rank shown after it on rewards/options, the same as before
+    the battle, is written into them too, and an options frame that misses the digit keeps it (run
+    20261204-151740-run)."""
+    before = {"tier": "Master Ball", "rank": 4}
+    lobby = Step(Screen.LOBBY, {"team_label": "Team 1", "own_rank": before}, accept=("begin_matchmaking",))
+    steps = [lobby, *lobby_to_team_select()[1:]]
+    steps += turn() + end_of_battle("win")[:2]
+    steps += [
+        Step(Screen.OPTIONS, {"own_rank": {"tier": "Master Ball", "rank": None}}, accept=("continue_battling",))
+    ]
+    steps += [Step(Screen.LOBBY, {"team_label": "Team 1"})]
+    played = run_script(config, steps, tmp_path, monkeypatch)
+    battle = played.battle(1)
+    assert battle["rank_before"]["rank"] == 4 and battle["rank_after"]["rating"] == 1210.0
+    assert battle["rank_after"]["rank"] == 4 and battle["rank_after"]["tier"] == "Master Ball"
+    text = (played.recorder.dir / "battle-1" / "battle_log.txt").read_text(encoding="utf-8")
+    assert "own_rank_after: tier=Master Ball; rank=4; placement=unknown; rating=1210.0" in text

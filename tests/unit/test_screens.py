@@ -212,10 +212,24 @@ def test_another_app_in_front_is_never_read_as_the_game() -> None:
     perception = Perception(Reader(), None, Viewport(x=22, y=0, w=1560, h=720))  # type: ignore[arg-type]
     obs = perception.observe(np.zeros((1604, 720, 3), np.uint8))
     assert obs.screen == Screen.FOREIGN and "another app" in obs.reason
+    perception.game_in_front = lambda: False  # the phone's focused window is not the game's
+    assert perception.observe(np.zeros((1604, 720, 3), np.uint8)).screen == Screen.FOREIGN
     assert Flag.AUTO_NOTICE not in classify([box("will restart automatically on December 2", 1170, 500, w=900)],
                                             frame(), 0.8).flags  # fmt: skip
     notice = "The server did not receive your input, so a move was automatically chosen for you."
     assert Flag.AUTO_NOTICE in classify([box(notice, 1170, 120, w=900)], frame(), 0.8).flags
+
+
+def test_the_games_own_portrait_frame_is_a_transition_when_the_game_is_focused() -> None:
+    """Run 20261204-150507-run, frame 00050: Greninja's send-out came as one upright 720x1604 frame mid-battle."""
+    from pcsa.common.config import Viewport
+    from pcsa.phone.screens import Perception
+
+    asked = []
+    perception = Perception(None, None, Viewport(x=22, y=0, w=1560, h=720), lambda: asked.append(1) or True)  # type: ignore[arg-type]
+    obs = perception.observe(np.zeros((1604, 720, 3), np.uint8), "00050-poll")
+    assert obs.screen == Screen.TRANSITION and obs.frame_id == "00050-poll" and "portrait" in obs.reason
+    assert asked == [1]
 
 
 def test_the_version_1_3_0_title_names_its_start_control() -> None:

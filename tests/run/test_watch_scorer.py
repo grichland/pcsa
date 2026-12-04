@@ -322,3 +322,31 @@ def test_the_page_shows_the_failed_search_of_the_newest_decision(run: Path) -> N
     newest.write_text(json.dumps(record), encoding="utf-8")
     notes = RunReader(run).state()["decision"]["notes"]
     assert notes["fallback"] is True and notes["matrix"] is None and notes["why"].startswith("the search failed")
+
+
+# A reply answered without a search -----------------------------------------------------------------
+
+
+@pytest.mark.parametrize("answered", ["single", "none"])
+def test_a_reply_answered_without_a_search_says_so_and_is_not_a_fallback(answered: str) -> None:
+    """A forced replace with one Pokémon left: CG answers `single` with no search (run 20261204-151740, battle-1
+    decision 5); the page says so in place of the matrix."""
+    record = record_of(1)
+    record["notes"]["cg"]["search"] = {"answered_by": answered, "reason": None}
+    view = notes_view(record["notes"], None, record)
+    assert view is not None and view["matrix"] is None and view["unsearched"] == answered
+    assert view["fallback"] is False and view["why"] is None
+
+
+def test_a_searched_or_failed_reply_is_not_unsearched() -> None:
+    searched = notes_view(record_of(1)["notes"], None, record_of(1))
+    failed = record_of(1)
+    failed["notes"]["cg"]["search"] = dict(FAILED)
+    assert searched is not None and searched["matrix"] is not None and searched["unsearched"] is None
+    assert notes_view(failed["notes"], None, failed)["unsearched"] is None  # type: ignore[index]
+    assert notes_view({"rule": "attack"})["unsearched"] is None  # type: ignore[index]
+
+
+def test_the_page_names_the_action_played_without_a_search() -> None:
+    script = (paths.repo_root() / "src" / "pcsa" / "run" / "static" / "matrix.js").read_text(encoding="utf-8")
+    assert 'n.unsearched === "single"' in script and "One choice: Champions Gym answered without a search" in script

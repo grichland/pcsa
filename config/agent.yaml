@@ -10,10 +10,10 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   command: ['{python}', -m, pcsa.cg.serve]  # subprocess: {python} is this environment's interpreter
   entry: null             # inprocess: "package.module:name", a handle(message) callable or a class with .handle
   args: {}                # inprocess: keyword arguments for the entry class
-  player: lookahead@worlds=5,blend=0.8,rules=1,onemega=1,unseen=1
+  player: lookahead@worlds=5,blend=0.2,rules=1,onemega=1,unseen=1
   # CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): with a scorer lookahead
   # searches one turn and scores the positions with the network (a stated depth above 1 is refused). worlds=5: at
-  # least one guess of their three and builds per possible three (10 while only their lead is out); blend=0.8: the
+  # least one guess of their three and builds per possible three (10 while only their lead is out); blend=0.2: the
   # reply odds' mean against the worst reply; rules=1: CG's port of the rule masks (limits 3, mirrors=primarina);
   # onemega=1: our three hold exactly one Mega stone, when such a three exists. megaonly stays 0: each move is
   # searched plain and with Mega Evolution. unseen=1: in each world the opponent may switch to its members not yet
@@ -74,6 +74,8 @@ timing:
                           # read lost or doubted rows, the last taps did not go through, a Mega chosen last turn
                           # is not in the log, the battle was picked up midway or could not be tracked.
   team_menu_settle_s: 0.8
+  team_done_settle_s: 1.5 # after the last lineup pick, before Done: a Done tapped 0.5 s after the third pick is
+                          # ignored (moto g play, runs 20261204-151740 and -153645: every battle needed a second Done)
   log_open_settle_s: 1.2
   log_swipe_settle_s: 0.6
   max_turn_s: 40.0        # from the first action-screen capture to the last tap

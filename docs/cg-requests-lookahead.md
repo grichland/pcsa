@@ -252,6 +252,54 @@ against Alolan Ninetales, Rhyperior, Bellibolt, Gyarados, Heatran, Regice). The 
 - **Notes.** The preview reply carries `notes.search` like a turn: our options with their scores, their threes
   with weights, and which was chosen, so pcsa's dashboard and records can show why a three was picked.
 
+## J. A reveal no build has: keep the nearest builds (added 4 Dec 2026)
+
+The owner decided on 4 Dec that lookahead draws their builds from CG's shipped `teams.json` (no `builds=`);
+pcsa's sightings are a collection only. The owner asked for this request after watching the games below.
+
+**Today:** a revealed move removes every build without it. When none is left, every world falls back to the
+fixed fill: the revealed moves, a placeholder per type and a coverage move, no item, Serious, no points. One move
+outside the pool therefore throws away every build at once, however well the rest of them fit.
+
+What it did live (pcsa run `20261204-153645-run`, CG 0.9.0.dev4, `lookahead@worlds=5,blend=0.2,rules=1,onemega=1,
+unseen=1`):
+
+- **Battle 2, Mega Charizard Y.** Turns 1 to 7: real Y builds in every world, nearly all with Solar Beam. By turn 8
+  it had shown Air Slash, Ancient Power and Heat Wave. None of the pool's 34 Charizard builds has Heat Wave (its
+  Fire moves are Flamethrower, Overheat, Fire Blast, Flare Blitz), so all 34 were passed over (`passed_over: 34`,
+  `move: 34`) and every world held only the three revealed moves; the placeholders added nothing, Fire and Flying
+  being covered. Solar Beam was not in any world on turns 8 to 11 and came back only once it was used (turn 12).
+- **Battle 1, Torkoal.** Scorching Sands is in none of the pool's 3 Torkoal builds; from that reveal every world
+  held Scorching Sands and Temper Flare, no item.
+- Species with no build at all in the pool fall back the same way from the start: Rhyperior (seen at a live
+  preview on 4 Dec).
+
+**pcsa proposes:**
+
+- **The owner decided (4 Dec), above everything else in this section: every opposing Pokémon has a complete
+  build in every world at every point of the game**: four moves, an item, an ability, a nature and stat points.
+  A world playing a partial build is, in the owner's words, a huge problem. The points below are how.
+- **The owner decided (4 Dec): a world's build always has four moves**, unless the species really has fewer
+  (Ditto). Charizard with three moves and Torkoal with two are not builds anyone plays; a world must never hold
+  one. This applies to the fixed fill too: where it is still used, it fills to four moves.
+- **The owner's view of what this is for:** a backup for the common case where a player replaces one move of a
+  known build with another that does the same job, perhaps stronger or more reliable (Heat Wave for Flamethrower).
+  The lasting fix for a build that keeps appearing is to add it to CG's pool once pcsa has collected enough
+  sightings of it; the function match covers the games before that.
+- **The owner decided (4 Dec): moves are matched by their function, and simply.** A damaging move counts as a move
+  of its type: Heat Wave is "a Fire attack", so it stands for Flamethrower, Overheat or Fire Blast. A move that
+  deals no damage counts as "a non-damaging move": Encore stands for Will-O-Wisp, Roost or Protect. So a revealed
+  move matches a build when the build holds a move of the same function, not only the same move.
+- **When a reveal leaves a species no build, keep the builds that match by function** instead of the fixed fill:
+  each such build with the revealed move put in place of its move of the same function (Heat Wave in place of the
+  build's Fire attack; Solar Beam and the rest stay), weighted by count as today. A build matches only if every
+  revealed move finds its own move of that function in it, and it agrees with the revealed item, ability and Mega.
+- **Name it in the notes** as `speedfix` repairs are: the world member marked repaired, with the moves swapped, and
+  a count in `reasons`, so pcsa's dashboard can show that a build was repaired rather than seen.
+- **An option** (for example `movefix 0|1`, on by default like the checks) so it can be measured against the
+  fixed fill in simulation, as the checks of E were before they were switched on.
+- The same for item and ability reveals, if the pool has a build with everything else matching.
+
 ## Order, and what pcsa does
 
 Most useful first for pcsa: F and G, then E.1, E.3, E.2, then H, then the rest of E.
@@ -276,3 +324,7 @@ pcsa will:
 5. Where this request says "pcsa proposes", is there a simpler design that gives the owner's nine decisions?
 6. Section I: is one turn-1 value per pairing enough at preview, or should each pairing be searched a turn deep
    as the turn search is? And how long may a preview answer take inside a live Session?
+7. Section J: with moves matched by function (a damaging move by its type, every other move as "non-damaging"),
+   should the function match apply only when no build holds the exact move (as proposed), or always? For a
+   species with no build at all, how should the fixed fill reach four moves? And how should pcsa hand CG a build
+   it has collected enough sightings of, for the pool?

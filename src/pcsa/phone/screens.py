@@ -19,6 +19,7 @@ from pcsa.phone import fields as f
 from pcsa.phone.ocr import REFERENCE, TextBox, TextReader
 from pcsa.phone.rank import read_rank
 from pcsa.phone.texts import Texts, mean_brightness, skip_button, split_screen, yellow_fraction
+from pcsa.phone.turned import turned_frame
 
 AUTO_PATTERN = r".*(?:automatically chosen|server did not receive).*"  # not Android's "restart automatically"
 RATING_PATTERN = r".*(?:google play|rate this app|rate the app|rate us|rate pokemon champions).*"
@@ -347,7 +348,7 @@ def classify(
         screen = _refine(rule.screen, found)
         fields = {**ctx.fields, **found}
         if screen in RANK_SCREENS:
-            fields["own_rank"] = read_rank(t.all, lobby=screen == Screen.LOBBY, min_confidence=min_confidence)
+            fields["own_rank"] = read_rank(t.all, screen == Screen.LOBBY, min_confidence, image, line)
         return Observation(screen, REFERENCE, frozenset(flags), fields, rule.name, tuple(t.all))
     return Observation(Screen.UNKNOWN, REFERENCE, frozenset(flags), ctx.fields, "no rule matched", tuple(t.all))
 
@@ -379,19 +380,19 @@ def to_reference(image: np.ndarray, viewport: Viewport | None = None) -> np.ndar
 
 
 class Perception:
-    """Frame -> Observation, through the device viewport and the text reader."""
+    """Frame -> Observation, through the device viewport, the text reader and the phone's focus (`turned_frame`)."""
 
-    def __init__(self, reader: TextReader, screen: ScreenConfig, viewport: Viewport | None = None) -> None:
+    def __init__(self, reader: TextReader, screen: ScreenConfig, viewport: Viewport | None = None,
+                 game_in_front: Callable[[], bool] | None = None) -> None:  # fmt: skip
         self.reader = reader
         self.screen = screen
         self.viewport = viewport
+        self.game_in_front = game_in_front
 
     def observe(self, image: np.ndarray, frame_id: str = "") -> Observation:
         size = (image.shape[1], image.shape[0])
         if self.viewport is not None and (size[0] < size[1]) != (self.viewport.w < self.viewport.h):
-            # the game draws landscape: a portrait frame is another app in front (Android's update screen)
-            return Observation(Screen.FOREIGN, size, frozenset(), {}, f"another app in front ({size[0]}x{size[1]})",
-                               (), frame_id)  # fmt: skip
+            return turned_frame(size, frame_id, self.game_in_front)
         reference = to_reference(image, self.viewport)
         obs = classify(self.reader.read(reference), reference, self.reader.min_confidence, self.reader.line)
         return Observation(

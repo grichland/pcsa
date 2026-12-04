@@ -63,6 +63,7 @@ class TimingConfig(Strict):
     party_settle_s: float
     move_peek: Literal["always", "when_needed"]
     team_menu_settle_s: float
+    team_done_settle_s: float  # after the last lineup pick, before Done
     log_open_settle_s: float
     log_swipe_settle_s: float
     max_turn_s: float

@@ -1,9 +1,12 @@
 """Battle messages read from the scrcpy stream between action screens ("mid-turn"), for the decisions taken before
 the turn's log page can be read: a replacement after a faint or a pivot move (U-turn, Volt Switch).
 
-A thread watches the stream's new frames, crops the battle-message box, and when the box has changed and then holds
-still for one more frame, reads it with the recognition-only OCR engine (milliseconds, not the full-frame read). The
-messages are kept in order with the time they were read. Only what the game wrote is kept; nothing is inferred.
+A thread watches the stream's new frames, crops the battle-message box, and when the box's TEXT (its white letters)
+has changed and then holds still for one more frame, reads it with the recognition-only OCR engine (milliseconds, not
+the full-frame read). The box is translucent: a send-out animation behind it keeps the whole crop moving, and a reader
+waiting for the crop to settle missed "Go! Greninja!" and "niss sent out Archaludon!" (runs 20261204-150507-run,
+-151740-run, -153645-run). The messages are kept in order with the time they were read. Only what the game wrote is
+kept; nothing is inferred.
 """
 
 from __future__ import annotations
@@ -25,8 +28,8 @@ from pcsa.phone.ocr import REFERENCE
 from pcsa.phone.screens import to_reference
 
 MESSAGE_BOX = (420, 760, 1800, 890)  # reference frame: the "battle message" rule's region (phone/fields.py)
-CHANGED = 8.0  # mean absolute difference (0-255) between two crops that counts as a new message
-STILL = 3.0  # ... and below this the box has settled
+TEXT_STILL = 0.02  # letter pixels that may differ between two frames of one message (a share of the letters) ...
+TEXT_NOISE_PX = 12  # ... or at least this many (the stream's compression around the letters)
 SCAN_S = 0.1
 MIN_CONFIDENCE = 0.93  # live reads at 0.85-0.89 had dropped letters ("damaged b therecoil")
 MIN_LETTERS = 6
@@ -36,14 +39,52 @@ GLYPH_MAX_H, GLYPH_MAX_W, GLYPH_MIN_AREA = 48, 70, 4  # a letter's blob (referen
 PAD_X, PAD_Y = 12, 10
 
 
-def text_crop(box: np.ndarray) -> np.ndarray | None:
-    """The message line cut tightly from the box: the recognition model misreads a wide strip of background."""
+def _glyphs(box: np.ndarray) -> tuple[np.ndarray, np.ndarray, list[int]]:
+    """The white blobs of letter size on the message's line: component labels, their stats, and the letters' labels.
+    Blobs more than a letter's height off the line's middle are background (white dots at the box's top edge in run
+    20261204-153645-run frames 00100 and 00252)."""
     white = (box.min(axis=2) > WHITE).astype(np.uint8)
-    count, _, stats, _ = cv2.connectedComponentsWithStats(white, connectivity=8)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(white, connectivity=8)
     glyphs = [
         i for i in range(1, count)
         if stats[i, 3] <= GLYPH_MAX_H and stats[i, 2] <= GLYPH_MAX_W and stats[i, 4] >= GLYPH_MIN_AREA
     ]  # fmt: skip
+    if glyphs:
+        middle = float(np.median([stats[i, 1] + stats[i, 3] / 2 for i in glyphs]))
+        tall = float(np.median([stats[i, 3] for i in glyphs]))
+        glyphs = [i for i in glyphs if abs(stats[i, 1] + stats[i, 3] / 2 - middle) <= tall]
+    return labels, stats, glyphs
+
+
+def text_letters(box: np.ndarray) -> tuple[np.ndarray, int]:
+    """The box's letters alone (white, letter-sized, on the line), and how many blobs they are: what changes when the
+    message does, and only then."""
+    labels, stats, glyphs = _glyphs(box)
+    letter = np.zeros(len(stats), bool)
+    letter[glyphs] = True
+    return letter[labels], len(glyphs)
+
+
+def text_mask(box: np.ndarray) -> np.ndarray:
+    return text_letters(box)[0]
+
+
+_NEAR = np.ones((3, 3), np.uint8)
+
+
+def text_moved(a: np.ndarray, b: np.ndarray) -> bool:
+    """Two letter masks differ by more than the stream's shimmer: pixels of one more than a pixel away from the
+    other, over TEXT_STILL of the letters and TEXT_NOISE_PX."""
+    near_a = cv2.dilate(a.astype(np.uint8), _NEAR).astype(bool)
+    near_b = cv2.dilate(b.astype(np.uint8), _NEAR).astype(bool)
+    apart = int(np.count_nonzero(a & ~near_b)) + int(np.count_nonzero(b & ~near_a))
+    letters = max(int(np.count_nonzero(a)), int(np.count_nonzero(b)))
+    return apart > max(TEXT_NOISE_PX, TEXT_STILL * letters)
+
+
+def text_crop(box: np.ndarray) -> np.ndarray | None:
+    """The message line cut tightly from the box: the recognition model misreads a wide strip of background."""
+    _, stats, glyphs = _glyphs(box)
     if len(glyphs) < MIN_LETTERS:
         return None
     tall = float(np.median([stats[i, 3] for i in glyphs]))
@@ -88,8 +129,9 @@ class MidTurnReader:
         self.stopped = threading.Event()
         self.thread: threading.Thread | None = None
         self.seen_at = clock.now()
-        self.previous: np.ndarray | None = None
-        self.pending = False  # the box changed and has not been read since
+        self.previous: np.ndarray | None = None  # the last frame's letters
+        self.read_mask: np.ndarray | None = None  # the letters at the last read ...
+        self.read_count = 0  # ... and their blobs: a last "!" or "." is too few pixels to count as moved
 
     def start(self) -> None:
         if self.thread is None:
@@ -121,17 +163,18 @@ class MidTurnReader:
                 log.warning("midturn_error", error=f"{type(error).__name__}: {error}")
 
     def _look(self, box: np.ndarray, at: float, image: np.ndarray) -> None:
-        if self.previous is None:
-            self.previous, self.pending = box, True
+        """Read the box when its letters hold still for a frame and differ from the last read's, in pixels or in
+        number of blobs: the final "!" (45-68 px) or "." (11-13 px) of a typed line is under the pixel threshold, and
+        a line read without it was otherwise never read again (run 20261204-153645-run stills). Text half typed is
+        read again as it grows; the whole message then replaces the part of it kept."""
+        mask, count = text_letters(box)
+        moving = self.previous is None or text_moved(mask, self.previous)
+        self.previous = mask
+        if moving:
             return
-        diff = float(np.mean(cv2.absdiff(box, self.previous)))
-        self.previous = box
-        if diff >= CHANGED:
-            self.pending = True
+        if self.read_mask is not None and count == self.read_count and not text_moved(mask, self.read_mask):
             return
-        if not self.pending or diff > STILL:
-            return
-        self.pending = False
+        self.read_mask, self.read_count = mask, count
         if lp.is_log_panel(to_reference(image, self.viewport)):
             return  # the log panel covers the message box: its rows are read by the log reader
         crop = text_crop(box)
@@ -144,7 +187,10 @@ class MidTurnReader:
         if not text.rstrip().endswith(MESSAGE_END):
             return  # half-drawn, an ability pop-up, or Android over the game ("& video transfer", run 96)
         with self.lock:
-            if self.messages and self.messages[-1].text == text:
+            last = self.messages[-1].text if self.messages else None
+            if last == text:
                 return
+            if last is not None and text.startswith(last):
+                self.messages.pop()  # "Zangoose's Defense and Sp." read while the rest was still being typed
             self.messages.append(Message(at, text, confidence))
         log.event("midturn_message", text=text, confidence=round(confidence, 3))

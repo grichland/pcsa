@@ -235,6 +235,16 @@ def roster_unread(s, obs: Observation, seconds_left: int | None) -> bool:
     return True
 
 
+def tap_lineup(s, obs: Observation, plan: list) -> None:
+    """A lineup plan ending in Done: the row taps, a settle, then Done. A Done 0.5 s after the third pick was
+    ignored and team selection stayed up with 3/3 in every battle of runs 20261204-151740-run and
+    20261204-153645-run (a second Done then went through)."""
+    if len(plan) > 1:
+        s.execute(plan[:-1], Screen.TEAM_SELECT, obs)
+        s.clock.sleep(s.agent.timing.team_done_settle_s)
+    s.execute(plan[-1:], Screen.TEAM_SELECT, obs)
+
+
 def adopt_previous_team(s, obs: Observation) -> None:
     """No sheet read yet (the run began after a battle): an earlier run's, when names and items all match."""
     if s.team is not None:

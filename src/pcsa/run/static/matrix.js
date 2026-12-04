@@ -273,11 +273,18 @@ function renderWorlds(m) {
   el("mx-worlds-body").replaceChildren(...lines);
 }
 
-/** In place of the grid when the decision has no matrix (a fallback, or a player that records none). */
+/** In place of the grid when the decision has no matrix (a fallback, a reply CG answered without a search, or a
+   player that records none). */
 function mxAlt(decision, legacy) {
   const n = decision.notes || {};
   const alt = el("mx-alt");
-  const lead = node("p", "mx-alt-lead", legacy ? "This run's records carry no matrix." : n.fallback && isLookRule(n.rule)
+  const what = decision.label || decision.order || "the action sent";
+  const played = decision.order_kind === "switch" ? `a switch to ${what}` : what;
+  const lead = node("p", "mx-alt-lead", legacy ? "This run's records carry no matrix." : n.unsearched === "single"
+    ? `One choice: Champions Gym answered without a search and played ${played}.`
+    : n.unsearched
+    ? `Nothing to search: Champions Gym answered without a search and played ${played}.`
+    : n.fallback && isLookRule(n.rule)
     ? `No matrix: ${n.why || "lookahead's search failed"}; max damage answered.`
     : n.fallback
     ? `A fallback decided this turn, so there is no matrix${n.why ? `: ${n.why}` : ""}.`
