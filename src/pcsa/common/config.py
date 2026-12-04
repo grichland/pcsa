@@ -140,9 +140,9 @@ class CGConfig(Strict):
 
     `subprocess` runs `command` (JSON lines on stdin and stdout; `{python}` is the interpreter running pcsa);
     `inprocess` loads `entry` ("module:name", a handle(message) callable or a class with .handle) with `args`.
-    `player` and `player_args` are the Session's player for both transports; a relative checkpoint, builds or brings
-    file in `player_args` is taken from the repo root. `rules`, `search`, `choice`, `value_calibration`,
-    `preview_search`: the neural player's."""
+    `player` and `player_args` are the Session's player for both transports; a relative file in `player_args`
+    (checkpoint, builds, brings, scorer_args.checkpoint) is taken from the repo root. `rules`, `search`, `choice`,
+    `value_calibration`, `preview_search`: the neural player's."""
 
     transport: Literal["inprocess", "subprocess"]
     command: list[str] | None

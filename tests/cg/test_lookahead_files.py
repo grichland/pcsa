@@ -86,7 +86,10 @@ def test_a_session_draws_their_builds_from_the_file_and_weighs_the_worlds_by_bri
 
 
 def test_the_tower_config_player_starts_in_a_session() -> None:
+    """The shipped player, the network scoring a one-turn search in every world."""
     cfg = startup.resolved(load_config(repo_root() / "config" / "tower.yaml", environ={}).agent.cg)
     assert cfg.player is not None
     search = _first_turn(cfg.player, cfg.player_args)
-    assert search["depth"] == 4 and search["world_count"] == 10 and "closed" in search
+    assert search["depth"] == 1 and search["world_count"] == 10 and "closed" in search
+    assert search["answered_by"] == "scorer" and search["scorer"]["positions"] > 0
+    assert all(len(w["odds"]) == len(w["theirs"]) == len(w["opp_actions"]) for w in search["worlds"])

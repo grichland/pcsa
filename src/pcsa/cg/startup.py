@@ -2,7 +2,9 @@
 check.
 
 The neural player (`champions_gym.neural:load`) must report a clean contract check, no fallback hand-over and the
-configured checkpoint in `status.player_status`; anything else stops the run before a battle.
+configured checkpoint in `status.player_status`; anything else stops the run before a battle. Lookahead with a scorer
+must report its player_status with no scorer errors, no fallback answers and the configured scorer checkpoint as the
+scorer's model_id.
 """
 
 from __future__ import annotations
@@ -20,6 +22,8 @@ from pcsa.common.paths import repo_root
 NEURAL = "champions_gym.neural:load"
 LOOKAHEAD = "lookahead"  # CG's built-in search; its player_args builds and brings are file paths
 LOOKAHEAD_FILES = ("builds", "brings")
+SCORER_ARGS = "scorer_args"  # lookahead's scorer's keyword arguments; its checkpoint is a file path
+MAX_HISTORY = 15  # the scorer's network reads 16 decisions: at most 15 earlier requests
 STATUS = {"type": "status"}
 PYTHON = "{python}"  # in cg.command: the interpreter running pcsa
 SEARCH_SLOW_S, SEARCH_HARD_S = 1.0, 4.0  # over cg.search.ms: the shell's slow and hard limits
@@ -33,13 +37,40 @@ def checkpoint(cfg: CGConfig) -> str | None:
     return (cfg.player_args or {}).get("checkpoint")
 
 
+def with_scorer(cfg: CGConfig) -> bool:
+    """The player is lookahead with a scorer in player_args."""
+    return (cfg.player or "").split("@")[0] == LOOKAHEAD and bool((cfg.player_args or {}).get("scorer"))
+
+
+def _depth_one(text: str) -> bool:
+    """The option text is a whole number CG reads as 1 ("1", "01", "+1")."""
+    digits = text.removeprefix("+")
+    return text.isascii() and digits.isdigit() and int(digits) == 1
+
+
+def _check_scorer(cfg: CGConfig) -> None:
+    """ConfigError for what CG would refuse later or less clearly: a stated depth other than 1 (a scorer searches
+    one turn) and a scorer_args.history that is not an integer from 0 to MAX_HISTORY (null: the scorer's default)."""
+    options = [o.partition("=") for o in (cfg.player or "").partition("@")[2].split(",")]
+    depths = [value.strip() for key, _, value in options if key.strip().lower() == "depth"]
+    bad = next((depth for depth in depths if not _depth_one(depth)), None)
+    if bad is not None:
+        raise ConfigError(f"cg.player: lookahead with a scorer searches one turn, depth={bad} is refused (depth 1)")
+    scorer_args = (cfg.player_args or {}).get(SCORER_ARGS)
+    history = scorer_args.get("history") if isinstance(scorer_args, dict) else None
+    whole = isinstance(history, int) and not isinstance(history, bool)
+    if history is not None and not (whole and 0 <= history <= MAX_HISTORY):
+        key = f"cg.player_args.{SCORER_ARGS}.history"
+        raise ConfigError(f"{key}: {history!r} is not an integer from 0 to {MAX_HISTORY}")
+
+
 def _from_repo(path: str) -> str:
     return str(Path(path) if Path(path).is_absolute() else (repo_root() / path).resolve())
 
 
 def _lookahead_file(key: str, path: str) -> str:
-    """A lookahead file in player_args, absolute with forward slashes (CG puts it in the player's name); ConfigError
-    when it is missing."""
+    """A lookahead file in player_args (`key` its dotted name there), absolute with forward slashes (CG puts builds
+    and brings in the player's name); ConfigError when it is missing."""
     found = Path(_from_repo(path))
     if not found.is_file():
         raise ConfigError(f"cg.player_args.{key}: no file {found.as_posix()}")
@@ -48,14 +79,22 @@ def _lookahead_file(key: str, path: str) -> str:
 
 def resolved(cfg: CGConfig) -> CGConfig:
     """The config as CG is made from it: `{python}` in cg.command is this interpreter, a relative checkpoint and
-    the lookahead player's relative files (builds, brings) are taken from the repo root, and the neural player's
-    policy_args carry cg.rules, cg.search, cg.choice, cg.value_calibration and cg.preview_search."""
+    the lookahead player's relative files (builds, brings, its scorer's checkpoint) are taken from the repo root,
+    and the neural player's policy_args carry cg.rules, cg.search, cg.choice, cg.value_calibration and
+    cg.preview_search. Lookahead with a scorer is checked first (`_check_scorer`)."""
+    if with_scorer(cfg):
+        _check_scorer(cfg)
     args = dict(cfg.player_args or {})
     if isinstance(args.get("checkpoint"), str):
         args["checkpoint"] = _from_repo(args["checkpoint"])
-    for key in LOOKAHEAD_FILES if (cfg.player or "").split("@")[0] == LOOKAHEAD else ():
-        if isinstance(args.get(key), str):
-            args[key] = _lookahead_file(key, args[key])
+    if (cfg.player or "").split("@")[0] == LOOKAHEAD:
+        for key in LOOKAHEAD_FILES:
+            if isinstance(args.get(key), str):
+                args[key] = _lookahead_file(key, args[key])
+        scorer = args.get(SCORER_ARGS)
+        if isinstance(scorer, dict) and isinstance(scorer.get("checkpoint"), str):
+            path = _lookahead_file(f"{SCORER_ARGS}.checkpoint", scorer["checkpoint"])
+            args[SCORER_ARGS] = {**scorer, "checkpoint": path}
     if cfg.player == NEURAL:
         args["policy_args"] = {**(args.get("policy_args") or {}), **policy_settings(cfg)}
         seconds = max(cfg.search.ms / 1000.0 if cfg.search.enabled else 0.0, cfg.preview_search.wait_s())
@@ -127,6 +166,8 @@ def status_problems(reply: Any, cfg: CGConfig) -> list[str]:
     if not isinstance(status, dict):
         return [f"no status answer: {reply}"]
     found = status.get("player_status")
+    if with_scorer(cfg):
+        return scorer_problems(found, cfg)
     if found is None:
         return ["no player_status: the model player is not in place"] if expects_model(cfg) else []
     if not isinstance(found, dict):
@@ -143,6 +184,22 @@ def status_problems(reply: Any, cfg: CGConfig) -> list[str]:
     wanted = checkpoint(cfg)
     if wanted is not None and not _same_file(found.get("checkpoint"), wanted):
         out.append(f"checkpoint {found.get('checkpoint')} is not the configured {wanted}")
+    return out
+
+
+def scorer_problems(found: Any, cfg: CGConfig) -> list[str]:
+    """Lookahead's player_status with a scorer (SCORER.md 0.3 section 9): present, `scorer_errors` and `fallback`
+    0 (a status without either count is refused too), and, when scorer_args names a checkpoint, the scorer's info
+    naming it as its model_id; a scorer configured without a checkpoint has no model_id checked."""
+    if not isinstance(found, dict):
+        return [f"player_status is {found}: lookahead's scorer is not in place"]
+    out = [f"{key} is {found.get(key)}" for key in ("scorer_errors", "fallback") if found.get(key) != 0]
+    scorer_args = (cfg.player_args or {}).get(SCORER_ARGS)
+    wanted = scorer_args.get("checkpoint") if isinstance(scorer_args, dict) else None
+    info = found.get("info")
+    model = info.get("model_id") if isinstance(info, dict) else None
+    if isinstance(wanted, str) and not _same_file(model, wanted):
+        out.append(f"the scorer's model_id {model} is not the configured {wanted}")
     return out
 
 

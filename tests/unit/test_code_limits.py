@@ -18,6 +18,8 @@ SRC = paths.repo_root() / "src" / "pcsa"
 PRINT_ALLOWED = {"cli.py", "setup.py"}
 # Copied verbatim from pcsa-former and kept diffable with it: no length limits.
 VERBATIM = {SRC / "network" / f"{name}.py" for name in ("model", "layout", "decide", "checkpoint", "cg_adapter", "rules")}
+# Copied byte for byte from pcsa-modeling (tests/network/test_scorer_copies.py).
+VERBATIM |= {SRC / "network" / "scorer" / f"{name}.py" for name in ("model", "decide", "contract")}
 
 
 def source_files() -> list[Path]:

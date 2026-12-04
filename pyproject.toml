@@ -26,7 +26,7 @@ dependencies = [
     "rapidocr>=3.10,<4",
     "onnxruntime>=1.31",
     # Champions Gym: the Battle, the legal choices and the players. Released as a Windows x64 wheel only.
-    "champions-gym==0.9.0.dev3; sys_platform == 'win32'",
+    "champions-gym==0.9.0.dev4; sys_platform == 'win32'",
     "av>=14",
 ]
 
@@ -60,7 +60,7 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [tool.uv.sources]
-champions-gym = { url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev3/champions_gym-0.9.0.dev3-cp312-cp312-win_amd64.whl" }
+champions-gym = { url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev4/champions_gym-0.9.0.dev4-cp312-cp312-win_amd64.whl" }
 torch = [
     { index = "pytorch-cu130", marker = "sys_platform == 'win32'" },
     { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
@@ -125,6 +125,10 @@ max-statements = 50
 "src/pcsa/network/search.py" = ["PLR0913", "C901"]
 "src/pcsa/network/worlds.py" = ["PLR0913", "C901"]
 "src/pcsa/network/searching.py" = ["PLR0913"]
+# pcsa-modeling's network, copied and kept equal to it (tests/network/test_scorer_copies.py).
+"src/pcsa/network/scorer/model.py" = ["E501"]
+"src/pcsa/network/scorer/decide.py" = ["E501", "PLR2004"]
+"src/pcsa/network/scorer/contract.py" = ["E501"]
 "src/pcsa/cli.py" = ["T20"]
 "src/pcsa/common/setup.py" = ["T20"]
 "tests/**" = ["PLR2004", "E501", "PLR0913"]
@@ -135,6 +139,8 @@ max-statements = 50
 pythonVersion = "3.12"
 typeCheckingMode = "basic"
 include = ["src"]
+# pcsa-modeling's network, copied byte for byte: its torch typing is checked in pcsa-modeling, not here.
+ignore = ["src/pcsa/network/scorer/model.py"]
 venvPath = "."
 venv = ".venv"
 

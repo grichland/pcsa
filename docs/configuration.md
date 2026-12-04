@@ -59,7 +59,7 @@ Champions Gym and the player it runs (pcsa.cg)
 | `cg.rules.always_mega` | `true` | not training's: close plain moves while their Mega copy is open, so we always Mega Evolve |
 | `cg.rules.one_mega_lineup` | `true` | not training's: close team-preview picks that bring two or more Mega stone holders |
 | `cg.search` |  | decision-time search at turn requests (pcsa.network.search) |
-| `cg.search.enabled` | `false` | needs Champions Gym 0.5.0 or later (0.9.0.dev3 is pinned) |
+| `cg.search.enabled` | `false` | needs Champions Gym 0.5.0 or later (0.9.0.dev4 is pinned) |
 | `cg.search.ms` | `1500` | time per turn request; never past the request's deadline less the tap reserve |
 | `cg.search.worlds` | `6` | sampled completions of the opponent's hidden team, one tree each |
 | `cg.search.depth` | `3` | turns looked ahead |

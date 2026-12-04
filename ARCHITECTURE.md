@@ -23,7 +23,7 @@ player shell with the policy in `pcsa.network`; it is the only process that load
 | `events` | log rows to Champions Gym's LIVE events, and the whole-battle stream from recordings |
 | `decide` | the one interface to whatever decides: Request, Offer, Order, Player; the runner that asks the Player on a worker thread and falls back so there is always an order |
 | `cg` | the Champions Gym Player: messages, transport (a subprocess speaking JSON lines, or in process), start-up check, the resend after a restart; `serve.py` and `view.py` run inside the player process |
-| `network` | the neural player's network, inference only, copied from the training code (each file names its source), and the policy CG's shell runs |
+| `network` | the neural player's network, inference only, copied from the training code (each file names its source), and the policy CG's shell runs; `network/scorer/`, pcsa-modeling's network as the scorer of CG's `lookahead` |
 | `live` | live play on the phone: device input, taps, navigation, session, turn pipeline, handlers, supervisor |
 | `run` | run records and their read-only view: battle bookkeeping, the recorder, the `pcsa watch` dashboard |
 | `sprite_training` | the sprite network's trainer, `pcsa train sprites` |
@@ -35,7 +35,7 @@ Rules enforced by `import-linter` (`.importlinter`) in CI:
 - `champions_gym` is imported only by `cg/serve.py`, `cg/view.py` and `network`, the code that runs in the
   player process;
 - `cg` is imported only by `decide/load.py`, and only when the `cg` Player is asked for;
-- nothing imports `network`: the player process loads the policy by name;
+- nothing imports `network`: the player process loads the policy, or lookahead's scorer, by name;
 - the `run/watch*` modules import no phone, live, Champions Gym or network code.
 
 `phone` never imports `live`; `battle` never imports `phone`; that boundary is what makes the loop testable
@@ -88,7 +88,7 @@ violation ends a run.
 
 ## Champions Gym
 
-The dependency is the release wheel pinned in `pyproject.toml` and `tools.lock.json` (0.9.0.dev3; LIVE
+The dependency is the release wheel pinned in `pyproject.toml` and `tools.lock.json` (0.9.0.dev4; LIVE
 contract 0.10, the version in `events/live_ids.py`). `cg/adapter.py` speaks LIVE messages: `battle_start`
 with our six sets and their preview, `preview_request`, `events`, `decision_request`, `battle_end`. Before
 the first battle it asks for CG's status and refuses to start if CG speaks an older LIVE contract than pcsa
@@ -102,11 +102,51 @@ no HP rows, nothing unread and nothing the event list already holds. They are ne
 CG answers from a provisional copy of its Battle and drops the copy when the turn's rows arrive. The message
 is kept in the decision record's `live.screen_messages` and sent again in its place after a CG restart.
 
-A built-in player needs no network: `config/tower.yaml` plays `lookahead` with its options in the player's
-name and two files in `player_args`, `builds` (their sets with counts) and `brings` (their bring rates),
+`config/tower.yaml` plays Champions Gym's built-in `lookahead` with its options in the player's name and two
+files in `player_args`, `builds` (their sets with counts) and `brings` (their bring rates),
 both written by `tools/lookahead_files.py` from `assets/sets/`. `startup.resolved` makes the paths absolute
 and stops the start when a file is missing. CG refuses a whole file for one set it cannot read or one
 species it does not know, so the tool checks every set with CG and leaves out what fails.
+
+`network/scorer/` is a scorer for `lookahead` (Champions Gym's scorer contract, `contracts/SCORER.md` in its
+repository): `pcsa.network.scorer:Scorer`, made from a checkpoint (`assets/models/phase-b-w16-iter-00100.pt`), a
+device and a thread count, inside the player process. Lookahead calls it once per searched decision with every
+position of its search as the network's observation arrays: one root per world (a guess of their three and their
+builds), one leaf per line (a pair of our action and their choice, played on to our next turn), and our replace
+requests inside the lines (`between` positions). It returns a value per root and leaf on the scale -1 (a loss) to 1
+(a win) and, at the roots, odds of the opponent's 14 actions; with a scorer lookahead searches one turn and scores
+each action by the reply odds blended with the worst reply. The network reads the last 16 decisions, so the scorer
+asks for a history of 15 (`history`, the default): CG puts each world's 15 earlier requests of ours in the batch,
+observed with that world's current builds. Each root and leaf is read as the newest decision of a fresh causal pass
+over its window, as the network was trained: a root's window is its world's history and the root; a leaf's is the
+last 16 of its world's history, the root, the between positions of its line in order (`prev`) and the leaf
+(`network/scorer/windows.py` keeps the keys and values a world's leaves share). With `history: 0` the scorer keeps
+its own store of the roots it was shown instead, which misses the requests lookahead answered without a search. With
+each answer go the scorer's notes, which CG puts in the reply under `notes.search.scorer.notes` and pcsa keeps in the
+decision record: leaves, those after a played replacement, those where we have no choice, the between positions,
+the shortest and longest history, and the ms embedding and in the network. Every reply while a scorer is set says
+who answered in `notes.search.answered_by` (`scorer`, `single` for one legal action, `fallback`, `none`). When the
+scorer's call fails, max damage answers and the reply's `notes.search` is only
+`{"answered_by": "fallback", "reason": "scorer: ..."}`; the CG Player logs such a reply, on a turn or replace request
+with more than one legal action, as the warning `cg_search_failed` (`adapter.search_failure`), and counts them per
+battle (`search_failed` and `search_reasons` in the battle's `cg-summary.json`) and per run (`search_failed` in
+`summary.json`). Its `model.py`, `decide.py` and `contract.py` are copies of pcsa-modeling's
+(`tests/network/test_scorer_copies.py`). It is switched on: `config/tower.yaml` plays
+`lookahead@worlds=5,blend=0.8,rules=1,onemega=1` with `scorer` and `scorer_args` in `player_args`, through Champions
+Gym's binding (`champions_gym.scorer`, 0.9.0.dev4 on), and `tests/network/test_scorer_play.py` plays through it.
+`startup.resolved` makes `player_args.scorer_args.checkpoint` absolute and stops the start when the file is missing,
+when the player's name states a depth CG would not read as 1, or when `scorer_args.history` is not an integer from 0
+to 15; the start-up check wants the scorer's `player_status` with no scorer errors, no fallback answers and the
+configured checkpoint as its `model_id`. A player process that exits while starting is reported with a pointer to
+the scorer's settings.
+
+The player process starts, loads torch and the checkpoint and answers the status in about 1.6 s on the desktop with
+a warm disk cache; `cg.start_timeout_s` is 60.
+
+The same `lookahead` checks its guessed builds against what the battle showed without a reveal (Champions Gym's
+evidence checks, on by default from 0.9.0.dev4: `choice_lock`, `entry`, `leftovers`, `life_orb`, `rocky_helmet`,
+`speed`, and `speedfix`, which repairs a drawn build's nature and Speed points); `checks=0` in the player's name
+turns them off. After a gap, an unread row or an anomaly CG records no more facts in that battle.
 
 The `cg` section of `config/agent.yaml` names the transport (`command` for a subprocess, `entry` in process) and,
 separately, the Session's `player` and `player_args`. `startup.resolved` takes a relative checkpoint from the repo

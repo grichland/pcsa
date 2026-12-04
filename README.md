@@ -60,7 +60,7 @@ Change one for a single run with `--set section.key=value`, for example
 `uv run pcsa run --set run.battles=25 --set cg.search.enabled=true`. Unknown or missing keys stop the run before
 it starts. The full list is in [docs/configuration.md](docs/configuration.md).
 
-While no network is trained for Regulation M-D, [config/tower.yaml](config/tower.yaml) plays with Champions Gym's built-in `lookahead` search (`uv run pcsa run --config config/tower.yaml`): it guesses the opponent's three and their builds from pcsa's sightings, usage builds and bring rates (`assets/sets/lookahead_builds.json`, `lookahead_brings.json`, written by `tools/lookahead_files.py`), with Champions Gym's port of the rule masks. The dashboard shows what it searched.
+[config/tower.yaml](config/tower.yaml) plays with Champions Gym's built-in `lookahead` search and pcsa's network as its scorer (`uv run pcsa run --config config/tower.yaml`): it guesses the opponent's three and their builds from pcsa's sightings, usage builds and bring rates (`assets/sets/lookahead_builds.json`, `lookahead_brings.json`, written by `tools/lookahead_files.py`), drops guesses that contradict what the battle showed (Champions Gym's evidence checks: Choice lock, entry announcements, Leftovers, Life Orb, Rocky Helmet, turn order), searches one turn in each guess and scores the positions with the network (`assets/models/phase-b-w16-iter-00100.pt`), with Champions Gym's port of the rule masks. The dashboard shows what it searched. Its previous player, `lookahead@depth=4,worlds=2,rules=1,onemega=1` with only `builds` and `brings` in `player_args`, needs no torch.
 
 ## Documentation
 
@@ -74,7 +74,7 @@ While no network is trained for Regulation M-D, [config/tower.yaml](config/tower
 | Sprite recognition and its trainer | [docs/sprites.md](docs/sprites.md) |
 | Checks, tests and tools | [docs/development.md](docs/development.md) |
 | How the game behaves on the phone; everything its battle log has shown | [docs/reference/](docs/reference/) |
-| Regulation M-D, the moto g play, and what waits for Champions Gym's M-D wheel | [docs/reg-md.md](docs/reg-md.md) |
+| Regulation M-D, the moto g play, and the plan for the move to Champions Gym's M-D wheel | [docs/reg-md.md](docs/reg-md.md) |
 
 ## Scope
 

@@ -1,6 +1,6 @@
 {
 "schema": "pcsa-cg-vocab/1",
-"cg_version": "0.9.0.dev3",
+"cg_version": "0.9.0.dev4",
 "showdown_commit": "8a85dddf9860477b66a2fb5f42389b0469ec6599",
 "numbering": "species, items: table index + 1 (items: 1 = holds nothing); moves, abilities: table index; 0 = unknown everywhere",
 "species": [

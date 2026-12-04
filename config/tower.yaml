@@ -1,5 +1,5 @@
-# Built-in player configuration: Champions Gym's `lookahead` player with pcsa's sightings and bring rates, no
-# network, no preview search. For the perception and action work while the model is out of scope:
+# Built-in player configuration: Champions Gym's `lookahead` player with pcsa's sightings and bring rates and the
+# network as its scorer, no preview search:
 # pcsa run --config config/tower.yaml
 # Agent settings: every value pcsa uses is set here, and nowhere else. Override one for a single run with
 # `--set section.key=value` or the environment variable PCSA__section__key. Unknown or missing keys are rejected.
@@ -13,21 +13,33 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   command: ['{python}', -m, pcsa.cg.serve]  # subprocess: {python} is this environment's interpreter
   entry: null             # inprocess: "package.module:name", a handle(message) callable or a class with .handle
   args: {}                # inprocess: keyword arguments for the entry class
-  # CG's built-in search, no torch: depth 4; worlds=2: at least one guess of their three and builds per possible
-  # three (10 while only their lead is out); rules=1: CG's port of the rule masks (limits 3, mirrors=primarina);
-  # onemega=1: our three hold exactly one Mega stone, when such a three exists. megaonly is left at 0: each move is
-  # searched plain and with Mega Evolution. Append ",lead=<species id>" to lead with it when it is brought.
-  # Rerun tools/lookahead_files.py after new sightings or bring rates.
-  player: lookahead@depth=4,worlds=2,rules=1,onemega=1
-  player_args:            # lookahead's files (tools/lookahead_files.py); relative: the repo root
+  # CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): with a scorer lookahead
+  # searches one turn and scores the positions with the network (a stated depth above 1 is refused). worlds=5: at
+  # least one guess of their three and builds per possible three (10 while only their lead is out); blend=0.8: the
+  # reply odds' mean against the worst reply; rules=1: CG's port of the rule masks (limits 3, mirrors=primarina);
+  # onemega=1: our three hold exactly one Mega stone, when such a three exists. megaonly stays 0: each move is
+  # searched plain and with Mega Evolution. The evidence checks (choice_lock, entry, leftovers, life_orb,
+  # rocky_helmet, speed, speedfix) are on by default; ",checks=0" in the name turns them off. Append
+  # ",lead=<species id>" to lead with it when it is brought. history: 15, CG sends each world's 15 earlier requests.
+  # The way back, CG's own reward without torch: "lookahead@depth=4,worlds=2,rules=1,onemega=1" with only builds
+  # and brings in player_args. Rerun tools/lookahead_files.py after new sightings or bring rates.
+  player: lookahead@worlds=5,blend=0.8,rules=1,onemega=1
+  player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     builds: assets/sets/lookahead_builds.json   # their builds: sightings, plus usage builds at one sighting's worth
     brings: assets/sets/lookahead_brings.json   # their bring rates at preview
+    scorer: pcsa.network.scorer:Scorer
+    scorer_args: {checkpoint: assets/models/phase-b-w16-iter-00100.pt, device: cpu, threads: 4, history: 15}
   python_path: []         # directories first on sys.path (inprocess) or in the child's PYTHONPATH; relative: repo root
   env: {}                 # subprocess: extra environment variables (the GPU stays visible for preview_search)
   run_log_dir: cg         # CG's log folder inside the run folder; null: none
   timeout_s: 8.0          # per call, and never past the decision's deadline less the tap reserve
   start_timeout_s: 60.0   # CG is made and its status checked before the first battle
-  mid_turn_events: true   # on: the battle messages read before a replacement (live/midturn.py) go to Champions Gym as a screen_messages message ahead of the request; it answers from a provisional copy, and the turn's log rows follow in their own order. Off: the replacement is decided without them
+  mid_turn_events: true   # on: the battle messages read before a replacement (live/midturn.py) go to Champions
+                          # Gym as a screen_messages message ahead of the request; it answers from a provisional
+                          # copy, and the turn's log rows follow in their own order. Off: the replacement is
+                          # decided without them. With the scorer the replace request's root is built from that
+                          # provisional copy, and in the live order its leaves never get the turn's unread rows
+                          # (Champions Gym's SCORER.md section 11, known gaps 1 and 2)
   rules:                  # the network player's rule masks (pcsa.network.rules). NOT read by lookahead: only the options in its name act
     enabled: true
     max_same_move: 3      # the same move at most this many turns in a row (0: no limit)
@@ -44,7 +56,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
     always_mega: true   # not training's: close plain moves while their Mega copy is open, so we always Mega Evolve
     one_mega_lineup: true   # not training's: close team-preview picks that bring two or more Mega stone holders
   search:                 # decision-time search at turn requests (pcsa.network.search)
-    enabled: false        # needs Champions Gym 0.5.0 or later (0.9.0.dev3 is pinned)
+    enabled: false        # needs Champions Gym 0.5.0 or later (0.9.0.dev4 is pinned)
     ms: 1500              # time per turn request; never past the request's deadline less the tap reserve
     worlds: 6             # sampled completions of the opponent's hidden team, one tree each
     depth: 3              # turns looked ahead

@@ -9,7 +9,9 @@ carries that fallback (Request.history). CG's replies: picks and an order with `
 before (used, the error noted). Errors about other messages are noted as "cg_errors".
 `start` makes CG before any battle and checks its status answer (pcsa/cg/startup.py, and that CG reads the LIVE
 contract version pcsa sends). Per battle the model's
-fallbacks (notes.model) are counted and written with CG's status to the battle's cg-summary.json.
+fallbacks (notes.model) are counted and written with CG's status to the battle's cg-summary.json. With lookahead and a
+scorer, a decision its search did not answer is logged as `cg_search_failed` (`search_failure`) and counted there and
+in the run's summary (`search_failed`).
 """
 
 from __future__ import annotations
@@ -49,6 +51,7 @@ class CGPlayer:
     def __init__(self, config: Any = None, *, clock=None, run_dir: Path | None = None,
                  transport: Transport | None = None) -> None:  # fmt: skip
         self.cfg = startup.resolved(cg_config(config))
+        self.scored = startup.with_scorer(self.cfg)
         degrade = getattr(getattr(config, "agent", config), "degrade", None)
         self.tap_reserve = getattr(degrade, "tap_reserve_s", TAP_RESERVE_S)
         self.clock = clock
@@ -60,6 +63,7 @@ class CGPlayer:
         self.restarts = 0
         self.start_status: dict | None = None
         self.models: dict[str, dict] = {}  # battle tag -> the model's counts so far
+        self.searches: dict[str, dict] = {}  # battle tag -> its scorer searches that failed so far
         self.battles: dict[str, dict] = {}  # battle tag -> the model's counts at its end
         self.written: list[Any] = []  # summaries, when there is no run folder
 
@@ -77,7 +81,8 @@ class CGPlayer:
             )  # fmt: skip
         except Exception as error:  # a bad player, a missing checkpoint, a contract mismatch
             tail = startup.stderr_tail(getattr(self.transport, "stderr_path", None))
-            message = f"CG did not start: {error}" + (f"\n{tail}" if tail else "")
+            cause = f" (look first at lookahead's scorer: cg.player_args.scorer, {startup.SCORER_ARGS})"
+            message = f"CG did not start{cause if self.scored else ''}: {error}" + (f"\n{tail}" if tail else "")
             self._started(None, [message])
             raise CGError(message) from error
         problems = startup.status_problems(reply, self.cfg) + contract_problems(reply)
@@ -92,9 +97,13 @@ class CGPlayer:
         self._write(self.run_dir / "cg-start.json" if self.run_dir else None, self.start_status)
 
     def run_summary(self) -> dict:
-        """For the run's summary.json: the start-up check and each battle's model counts."""
+        """For the run's summary.json: the start-up check and each battle's model counts; with a scorer, the
+        searches that failed in all battles too."""
         total = sum(b.get("fallbacks", 0) for b in self.battles.values())
-        return {"cg": {"start": self.start_status, "model_fallbacks": total, "battles": self.battles}}
+        out = {"start": self.start_status, "model_fallbacks": total, "battles": self.battles}
+        if self.scored:
+            out["search_failed"] = sum(b.get("search_failed", 0) for b in self.battles.values())
+        return {"cg": out}
 
     # Player ----------------------------------------------------------------------------------------
     def battle_start(self, battle_tag: str, team: OwnTeam) -> None:
@@ -209,6 +218,12 @@ class CGPlayer:
             stream.anomalies = anomalies
         if cg.get("screen_offer_barred"):  # listed moves CG bars (Taunt, a Choice lock...): expected, not an anomaly
             log.event("cg_screen_offer_barred", battle=tag, seq=reply.get("seq"), barred=cg["screen_offer_barred"])
+        failed = search_failure(cg) if self.scored and "order" in reply and "error" not in reply else None
+        if failed is not None:  # lookahead's scorer failed: max damage answered
+            log.warning("cg_search_failed", battle=tag, seq=reply.get("seq"), turn=cg.get("turn"), says=failed)
+            searches = self.searches.setdefault(tag, {"failed": 0, "reasons": {}})
+            searches["failed"] += 1
+            searches["reasons"][failed] = searches["reasons"].get(failed, 0) + 1
         model = cg.get("model")
         if not isinstance(model, dict):
             return
@@ -231,13 +246,19 @@ class CGPlayer:
         return reply["status"] if isinstance(reply.get("status"), dict) else {"error": str(reply)}
 
     def _battle_summary(self, tag: str, status: dict) -> None:
-        """The battle's cg-summary.json: the model's fallbacks and times, and CG's status after battle_end."""
+        """The battle's cg-summary.json: the model's fallbacks and times (with a scorer, the searches that failed and
+        what the notes said), and CG's status after battle_end."""
         counts = self.models.pop(tag, None) or {"decisions": 0, "fallbacks": 0, "reasons": {}, "ms": []}
         ms = counts.pop("ms")
         counts.update(ms_median=statistics.median(ms) if ms else None, ms_max=max(ms) if ms else None)
+        searches = self.searches.pop(tag, None) or {"failed": 0, "reasons": {}}
+        if self.scored:
+            counts.update(search_failed=searches["failed"], search_reasons=searches["reasons"])
         self.battles[tag] = counts
         if counts["fallbacks"]:
             log.warning("cg_model_fallbacks", battle=tag, **counts)
+        if searches["failed"]:
+            log.warning("cg_search_failures", battle=tag, failed=searches["failed"], reasons=searches["reasons"])
         path = self.log.path(tag)
         if path is not None:
             named = path.name == "cg-messages.jsonl"
@@ -322,6 +343,30 @@ def contract_problems(reply: Any) -> list[str]:
     if have is None or want is None or have < want:
         return [f"CG speaks LIVE contract {found}, older than pcsa's {VERSION}"]
     return []
+
+
+def search_failure(notes: dict) -> str | None:
+    """What a reply's notes say when lookahead with a scorer did not search a turn or replace request with more than
+    one legal action (the scorer failed and max damage answered); None when it searched or had nothing to search
+    (`answered_by` "single" or "none", SCORER.md 0.3 section 9). CG's notes.search then is missing, or says
+    `answered_by: fallback` with a `reason`, or has no `scorer` block. Only a Champions Gym build older than SCORER.md
+    section 9 gives a searched request no notes.search at all, and pcsa's start-up refuses such a build (it reports no
+    player_status for lookahead with a scorer, `startup.scorer_problems`)."""
+    legal = notes.get("legal")
+    if notes.get("kind") not in ("turn", "replace") or not isinstance(legal, list) or len(legal) <= 1:
+        return None
+    if any(notes.get(k) for k in ("repeated", "replayed", "last_resort")):  # answered without asking the player
+        return None
+    search = notes.get("search")
+    if not isinstance(search, dict):
+        return "no notes.search"
+    if search.get("answered_by") in ("single", "none"):
+        return None
+    if search.get("answered_by") == "fallback":
+        return f"answered_by fallback: {search.get('reason')}"
+    if not isinstance(search.get("scorer"), dict):
+        return "notes.search has no scorer block"
+    return None
 
 
 def _error_about(reply: dict, kind: str) -> bool:

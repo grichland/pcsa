@@ -101,12 +101,83 @@ def test_lookahead_files_are_taken_from_the_repo_root_with_forward_slashes(tmp_p
     assert other == {"brings": "not a path"}  # another player's argument of that name is left alone
 
 
-def test_the_tower_config_starts_lookahead_with_its_files_and_rules() -> None:
-    cfg = startup.resolved(load_config(repo_root() / "config" / "tower.yaml", environ={}).agent.cg)
-    assert cfg.player == "lookahead@depth=4,worlds=2,rules=1,onemega=1"
+def test_the_scorer_checkpoint_is_taken_from_the_repo_root_and_the_config_is_not_changed() -> None:
+    model = "assets/models/phase-b-w16-iter-00100.pt"
+    given = {"scorer": "pcsa.network.scorer:Scorer", "scorer_args": {"checkpoint": model, "device": "cpu", "history": 15}}
+    cfg = cg_config(player="lookahead@worlds=5,blend=0.8", player_args=given)
+    args = startup.resolved(cfg).player_args
+    path = (repo_root() / model).as_posix()
+    assert args == {**given, "scorer_args": {"checkpoint": path, "device": "cpu", "history": 15}}
+    assert cfg.player_args == given and given["scorer_args"]["checkpoint"] == model  # copies, not the config's dicts
+    assert json.loads(startup.command_line(startup.resolved(cfg))[-1]) == args
+    missing = {**given, "scorer_args": {"checkpoint": "assets/models/none.pt"}}
+    with pytest.raises(ConfigError, match="cg.player_args.scorer_args.checkpoint: no file .*/assets/models/none.pt"):
+        startup.resolved(cg_config(player="lookahead", player_args=missing))
+    for odd in ({"scorer_args": "x"}, {"scorer_args": {"checkpoint": 3}}, {"scorer_args": {"device": "cpu"}}):
+        assert startup.resolved(cg_config(player="lookahead", player_args=odd)).player_args == odd
+    other = startup.resolved(cg_config(player="tower", player_args=missing)).player_args
+    assert other == missing  # another player's arguments of those names are left alone
+
+
+def test_lookahead_with_a_scorer_refuses_a_deeper_search_and_a_history_out_of_range() -> None:
+    scorer = {"scorer": "pcsa.network.scorer:Scorer"}
+    for name in ("lookahead", "lookahead@worlds=5", "lookahead@depth=1,worlds=5", "lookahead@ depth = 1",
+                 "lookahead@depth=01", "lookahead@depth=+1"):  # fmt: skip
+        assert startup.resolved(cg_config(player=name, player_args=scorer)).player == name  # CG reads all as 1
+    with pytest.raises(ConfigError, match=r"cg.player: lookahead with a scorer searches one turn, depth=2 is refused"):
+        startup.resolved(cg_config(player="lookahead@worlds=5,depth=2", player_args=scorer))
+    for depth in ("abc", "0", "-1", "2.0", "1.0", "", " 3 ", "++1", "١", "010"):  # not a whole 1 to CG
+        with pytest.raises(ConfigError, match=r"searches one turn, depth=.* is refused"):
+            startup.resolved(cg_config(player=f"lookahead@depth={depth}", player_args=scorer))
+    with pytest.raises(ConfigError, match=r"depth=2 is refused"):
+        startup.resolved(cg_config(player="lookahead@Depth=2", player_args=scorer))
+    for history in (0, 15, None):
+        args = {**scorer, "scorer_args": {"history": history}}
+        assert startup.resolved(cg_config(player="lookahead", player_args=args)).player_args == args
+    for history in (-1, 16, 1.0, True, "15"):
+        args = {**scorer, "scorer_args": {"history": history}}
+        with pytest.raises(ConfigError, match=r"cg.player_args.scorer_args.history: .* not an integer from 0 to 15"):
+            startup.resolved(cg_config(player="lookahead", player_args=args))
+    without = {"scorer_args": {"history": 99}}  # no scorer, or another player: not checked
+    assert startup.resolved(cg_config(player="lookahead@depth=4", player_args=without)).player_args == without
+    assert startup.resolved(cg_config(player="tower", player_args={**scorer, **without})).player == "tower"
+    assert startup.with_scorer(cg_config(player="lookahead@worlds=5", player_args=scorer))
+    assert not startup.with_scorer(cg_config(player="lookahead@worlds=5", player_args={"builds": "x"}))
+
+
+def test_the_status_of_lookahead_with_a_scorer() -> None:
+    """SCORER.md 0.3 section 9: the scorer's player_status, its errors and its model_id against the checkpoint."""
+    model = "assets/models/phase-b-w16-iter-00100.pt"
+    args = {"scorer": "pcsa.network.scorer:Scorer", "scorer_args": {"checkpoint": model}}
+    cfg = startup.resolved(cg_config(player="lookahead@worlds=5", player_args=args))
+    good = {"name": "lookahead@worlds=5", "scorer": "pcsa.network.scorer.scorer.Scorer", "history": 15,
+            "info": {"model_id": str(repo_root() / model)}, "scorer_errors": 0, "fallback": 0}  # fmt: skip
+    assert startup.status_problems({"status": {"player_status": good}}, cfg) == []
+    assert startup.status_problems({"status": {"player_status": None}}, cfg) == [
+        "player_status is None: lookahead's scorer is not in place"]  # fmt: skip
+    bad = {**good, "scorer_errors": 1, "info": {"model_id": "C:/other.pt"}}
+    assert startup.status_problems({"status": {"player_status": bad}}, cfg) == [
+        "scorer_errors is 1", f"the scorer's model_id C:/other.pt is not the configured {(repo_root() / model).as_posix()}"]
+    failed = {**good, "fallback": 1, "last_error": "scorer: RuntimeError: x"}
+    assert startup.status_problems({"status": {"player_status": failed}}, cfg) == ["fallback is 1"]
+    no_count = {k: v for k, v in good.items() if k != "fallback"}
+    assert startup.status_problems({"status": {"player_status": no_count}}, cfg) == ["fallback is None"]
+    no_file = startup.resolved(cg_config(player="lookahead", player_args={"scorer": "x:Y"}))
+    assert startup.status_problems({"status": {"player_status": {**good, "info": None}}}, no_file) == []
+
+
+def test_the_tower_config_starts_lookahead_with_its_files_rules_and_scorer() -> None:
+    """config/tower.yaml: lookahead with the network as its scorer, its files and checkpoint found from the repo root,
+    and the start-up rules for a scorer passed (no stated depth above 1, a history from 0 to 15)."""
+    given = load_config(repo_root() / "config" / "tower.yaml", environ={}).agent.cg
+    assert given.player == "lookahead@worlds=5,blend=0.8,rules=1,onemega=1" and startup.with_scorer(given)
+    cfg = startup.resolved(given)  # raises ConfigError on a missing file, a deeper search or a bad history
     args = json.loads(startup.command_line(cfg)[-1])
-    assert set(args) == {"builds", "brings"} and all(Path(p).is_absolute() and "\\" not in p for p in args.values())
-    assert all(Path(p).is_file() for p in args.values())
+    assert set(args) == {"builds", "brings", "scorer", "scorer_args"} and args["scorer"] == "pcsa.network.scorer:Scorer"
+    files = [args["builds"], args["brings"], args["scorer_args"]["checkpoint"]]
+    assert all(Path(p).is_absolute() and "\\" not in p and Path(p).is_file() for p in files)
+    assert Path(files[2]).name == "phase-b-w16-iter-00100.pt"
+    assert args["scorer_args"]["history"] == startup.MAX_HISTORY and args["scorer_args"]["device"] == "cpu"
 
 
 def test_status_problems() -> None:
