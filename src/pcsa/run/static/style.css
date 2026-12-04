@@ -350,6 +350,15 @@ button[data-tip], summary[data-tip] { cursor: pointer; }
 .mx-mon.is-shown { border-style: solid; font-style: normal; }
 .mx-mon small { color: var(--muted); font-size: 0.68rem; }
 .mx-world.is-gone { flex-wrap: wrap; color: var(--muted); }
+.mx-cnum.is-share { font-size: 0.66rem; font-weight: 500; color: var(--muted); }
+.mx-wwin { flex: none; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+/* Lookahead's evidence checks: a speed-repaired build (never drawn as a sighted one) and dropped facts */
+.mx-mon.is-repaired { border-color: var(--warn); }
+.mx-mon .mx-flag, .card-evidence .mx-flag { color: var(--warn); font-style: normal; font-size: 0.66rem; font-weight: 600; }
+.mx-was { flex: none; color: var(--warn); font-size: 0.7rem; }
+.mx-world.is-why { display: block; color: var(--muted); white-space: normal; }
+.card-evidence { display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; font-size: 0.7rem; color: var(--muted); }
+.mx-wodds { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 0.72rem; }
 
 /* The one-shot animation of a new decision: columns, cells, row bars, then the row played */
 .is-playing .mx-col { animation: mx-rise .3s var(--ease) both; animation-delay: var(--d); }

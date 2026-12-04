@@ -50,6 +50,25 @@ const title = (s) => (s ? String(s).charAt(0).toUpperCase() + String(s).slice(1)
 /* The network's value: +1 a won battle, −1 a lost one; read as a win chance it is (value + 1) / 2. */
 const winChance = (v) => clamp01((v + 1) / 2);
 
+/* ---------------------------------------------------------------- lookahead's exclusions and evidence checks */
+/* The kinds of notes.search `reasons` and `dropped`, as Champions Gym names them, each with a short plain label. */
+const EXCLUDED_BY = {
+  move: "a move it used", item: "its item seen", mega_stone: "its Mega Stone seen", ability: "its ability seen",
+  item_clause: "item clause", choice_lock: "two moves in one stay: no Choice item", entry: "no announcement on entry",
+  leftovers: "no Leftovers heal", life_orb: "no Life Orb recoil", life_orb_sf: "no Life Orb recoil (Sheer Force)",
+  rocky_helmet: "no Rocky Helmet damage", speed: "turn order against our speed",
+};
+/** A kind with its count and label: "leftovers 2 (no Leftovers heal)"; a kind CG adds later shows by its name. */
+const kindText = (kind, n) => `${kind}${isNum(n) ? ` ${n}` : ""}${EXCLUDED_BY[kind] ? ` (${EXCLUDED_BY[kind]})` : ""}`;
+/** A dropped fact: "entry:intimidate (no Intimidate on entry)", "leftovers (no Leftovers heal)". */
+const factText = (f) => `${f.fact} (${f.kind === "entry" && f.what ? `no ${f.what} on entry` : EXCLUDED_BY[f.kind] || "a fact"})`;
+const orQ = (v) => (v === null || v === undefined || v === "" ? "?" : v);
+/** A speed repair: the nature and Speed points before and after, and the stat the points came from. */
+function repairText(r) {
+  const nature = r.nature_before === r.nature_after ? `nature ${orQ(r.nature_after)} kept` : `nature ${orQ(r.nature_before)} → ${orQ(r.nature_after)}`;
+  return `${nature}, Speed points ${orQ(r.spe_before)} → ${orQ(r.spe_after)}${r.donor ? `, taken from ${r.donor}` : ""}`;
+}
+
 function timeLabel(value) {
   if (!value) return "--";
   const date = new Date(value);

@@ -2,7 +2,7 @@
 
 The teams and field come from CG's Battle in the record (`notes.cg.view`), the belief about their builds from the
 network (`notes.cg.net.belief`) or, for CG's lookahead, from the builds of its worlds (`notes.cg.search`, with the
-world ids the previous search had and this one has not); before the first decision both come from
+worlds of the previous search that are gone and those whose id changed); before the first decision both come from
 `team_preview.json` (key `cg`). A record
 without a view takes them from the newest one that has it. A record of a decision schema before pcsa-decision/4
 without a view is legacy: its teams, field and matrix stay empty and `legacy` says why.
@@ -201,7 +201,10 @@ def battle_view(run_dir: Path, battle: dict | None, screen: str | None) -> dict:
     decision["source"] = f"{data.get('degrade') or 'unknown'} · {data.get('reason') or ''}".strip(" ·")
     matrix = _dict(decision.get("notes")).get("matrix")
     if isinstance(matrix, dict) and isinstance(matrix.get("worlds"), dict):
-        matrix["worlds"]["replaced"] = replaced_worlds(search_of(cg_of(data)), _previous_search(run_dir, index))
+        gone, changed = replaced_worlds(search_of(cg_of(data)), _previous_search(run_dir, index))
+        matrix["worlds"]["replaced"] = gone
+        if changed:
+            matrix["worlds"]["changed"] = changed
     warnings = data.get("warnings") or []
     message = "; ".join(str(w) for w in warnings) or str(_dict(data.get("notes")).get("reason") or "")
     turn = data.get("turn") if data.get("turn") is not None else panels["field"]["turn"]

@@ -7,15 +7,16 @@ not win chances and not probabilities: it gives no value of the position and no 
 - matrix: the dict shape watch_matrix.matrix_view gives the page, with `scale` "lookahead". Our rows are the page's
   11 (4 moves, the same 4 with Mega, 3 switches), the actions searched (`actions[].action`, named by `order`) and
   those a rule closed (`closed`, named from the Battle view); a row's score is the action's `score`, the worlds'
-  weighted mean. Their columns are their replies merged over the worlds: a move (its Mega variant folded in) or a
-  switch to a species. A cell is the weighted mean of that reply's cells over the worlds that hold it (weights
-  renormalised over those with a number); `col_share` is the share of world weight that holds the reply, which is
-  not a chance they play it. The page has 4 move columns (revealed moves first, then those held in the most world
-  weight) and 5 switch columns.
+  weighted mean. Their columns are their replies merged over the worlds: a move (its Mega variant folded in, the two
+  averaged plainly) or a switch to a species. A cell is the weighted mean of that reply's cells over the worlds that
+  hold it (weights renormalised over those with a number); `col_share` is the share of world weight that holds the
+  reply, which is not a chance they play it. The page has 4 move columns (revealed moves first, then those held in
+  the most world weight) and 5 switch columns.
 - belief: per opposing species, the worlds' builds in the entry format of watch_belief (brought, item, ability,
   moves as shares of world weight).
 - worlds: each world's id, weight and three, the builds passed over by reason, and which of the previous reply's
-  world ids are gone (a reveal replaced one of their builds).
+  world ids are gone and which changed their id (redrawn or repaired), matched as watch_evidence says; a member
+  repaired or with facts dropped carries them (watch_evidence.member_extras).
 A malformed or partial note gives None or an empty part.
 """
 
@@ -23,6 +24,7 @@ from __future__ import annotations
 
 from math import isfinite
 
+from pcsa.run.watch_evidence import belief_extras, match_worlds, member_extras
 from pcsa.run.watch_matrix import COLS, MEGA_AT, MEGA_SUFFIX, MOVES, ROWS, SWITCH_AT, row_label
 from pcsa.run.watch_names import pretty, species_label, to_id
 
@@ -137,27 +139,47 @@ class _Column:
         return round(self.sums[row] / self.weights[row], ROUND) if self.weights[row] > 0 else None
 
 
-def _world_cells(world: dict, rows: list[int | None]) -> dict[tuple[str, str], list[float | None]] | None:
-    """The world's replies by key, each a cell per page row (a move and its Mega variant averaged); None when the
-    world's matrix does not match its actions and replies."""
+def _reply_weights(world: dict, by_odds: bool) -> list[float]:
+    """Per reply of the world, its weight within a cell: its odds when `by_odds` and they line up with `theirs` (an
+    odd that is not a number or below 0 counts 0), else 1."""
+    theirs, odds = _list(world.get("theirs")), world.get("odds")
+    if not by_odds or not isinstance(odds, list) or len(odds) != len(theirs):
+        return [1.0] * len(theirs)
+    return [p if p is not None and p > 0 else 0.0 for p in map(_number, odds)]
+
+
+def _mean(pairs: list[tuple[float, float]]) -> float:
+    """The mean of (value, weight) pairs by weight; plain when the weights add up to 0."""
+    total = sum(w for _, w in pairs)
+    return sum(v * w for v, w in pairs) / total if total > 0 else sum(v for v, _ in pairs) / len(pairs)
+
+
+Cells = dict[tuple[str, str], list[float | None]]
+
+
+def _world_cells(world: dict, rows: list[int | None], by_odds: bool) -> Cells | None:
+    """The world's replies by key, each a cell per page row: a move and its Mega variant averaged, weighted by the
+    world's odds of each when `by_odds` (a scorer's search); None when the world's matrix does not match its actions
+    and replies."""
     theirs, matrix = _list(world.get("theirs")), world.get("matrix")
     if not isinstance(matrix, list) or len(matrix) != len(rows):
         return None
     if any(not isinstance(line, list) or len(line) != len(theirs) for line in matrix):
         return None
-    out: dict[tuple[str, str], list[float | None]] = {}
+    weights = _reply_weights(world, by_odds)
+    out: Cells = {}
     for key in {k for k in map(reply_key, theirs) if k is not None}:
         js = [j for j, reply in enumerate(theirs) if reply_key(reply) == key]
         cells: list[float | None] = [None] * ROWS
         for i, row in enumerate(rows):
-            values = [v for v in (_number(matrix[i][j]) for j in js) if v is not None]
-            if row is not None and values:
-                cells[row] = sum(values) / len(values)
+            pairs = [(v, weights[j]) for j in js if (v := _number(matrix[i][j])) is not None]
+            if row is not None and pairs:
+                cells[row] = _mean(pairs)
         out[key] = cells
     return out
 
 
-def _columns(search: dict, worlds: list[dict]) -> tuple[dict[tuple[str, str], _Column], float]:
+def _columns(search: dict, worlds: list[dict], by_odds: bool) -> tuple[dict[tuple[str, str], _Column], float]:
     rows = [_row(_dict(a).get("action")) for a in search["actions"]]
     columns: dict[tuple[str, str], _Column] = {}
     total = 0.0
@@ -167,7 +189,7 @@ def _columns(search: dict, worlds: list[dict]) -> tuple[dict[tuple[str, str], _C
         held = {k for k in map(reply_key, _list(world.get("theirs"))) if k is not None}
         for key in held:
             columns.setdefault(key, _Column()).weight += w
-        cells = _world_cells(world, rows)
+        cells = _world_cells(world, rows, by_odds)
         for key, line in (cells or {}).items():
             column = columns[key]
             for row, value in enumerate(line):
@@ -187,8 +209,11 @@ def _revealed_moves(view) -> list[str]:
     return out
 
 
-def _pick(columns: dict, kind: str, first: list[str], room: int) -> list[str]:
-    ranked = sorted((k[1] for k in columns if k[0] == kind), key=lambda x: (-columns[(kind, x)].weight, x))
+def _pick(columns: dict, kind: str, first: list[str], room: int, odds: dict | None = None) -> list[str]:
+    """Up to `room` replies of a kind: those in `first`, then by their odds (when given), then by world weight."""
+    found = odds or {}
+    ranked = sorted((k[1] for k in columns if k[0] == kind),
+                    key=lambda x: (-found.get((kind, x), 0.0), -columns[(kind, x)].weight, x))  # fmt: skip
     chosen = [x for x in first if (kind, x) in columns]
     chosen += [x for x in ranked if x not in chosen]
     return chosen[:room]
@@ -198,32 +223,36 @@ def _pick(columns: dict, kind: str, first: list[str], room: int) -> list[str]:
 
 
 def _our_rows(searched: list[tuple[int, dict]], closed: dict[int, str], view) -> tuple[list[str], list, list[bool]]:
-    """(row ids, scores, legal) of the page's 11 rows: the searched actions and those a rule closed."""
+    """(row ids, scores rounded as the cells are, legal) of the page's 11 rows: the searched actions and those a rule
+    closed."""
     named = _view_rows(view)
     rows = [""] * ROWS
     scores: list[float | None] = [None] * ROWS
     for row, entry in searched:
         rows[row] = _order_row(entry.get("order"), row) or named[row]
-        scores[row] = _number(entry.get("score"))
+        score = _number(entry.get("score"))
+        scores[row] = None if score is None else round(score, ROUND)
     for row in closed:
         rows[row] = rows[row] or named[row]
     legal = [bool(rows[i]) and (i in closed or any(r == i for r, _ in searched)) for i in range(ROWS)]
     return rows, scores, legal
 
 
-def search_matrix(search, view=None, names: dict[str, str] | None = None, action=None) -> dict | None:
+def search_matrix(search, view=None, names: dict[str, str] | None = None, action=None, odds=None) -> dict | None:
     """The page's matrix from lookahead's search note (with the record's Battle `view` for revealed moves and the
-    names of closed rows); None when the note has no actions."""
+    names of closed rows); None when the note has no actions. With `odds` (their replies' odds by reply key, from a
+    scorer) the columns are picked by them, `p_cols` holds them, and within a world a cell weights a move and its
+    Mega variant by the world's odds."""
     if not isinstance(search, dict) or not isinstance(search.get("actions"), list):
         return None
     searched, closed = _actions(search), _closed(search)
     if not searched and not closed:
         return None
     rows, scores, legal = _our_rows(searched, closed, view)
-    columns, total = _columns(search, worlds_of(search))
+    columns, total = _columns(search, worlds_of(search), odds is not None)
     revealed = _revealed_moves(view)
-    moves = _pick(columns, "move", revealed, MOVES)
-    switches = _pick(columns, "switch", [], SWITCHES)
+    moves = _pick(columns, "move", revealed, MOVES, odds)
+    switches = _pick(columns, "switch", [], SWITCHES, odds)
     keys = [("move", m) for m in moves] + [None] * (MOVES - len(moves))
     keys += [("switch", s) for s in switches] + [None] * (SWITCHES - len(switches))
     cols = [k[1] if k else "" for k in keys]
@@ -247,7 +276,7 @@ def search_matrix(search, view=None, names: dict[str, str] | None = None, action
         "believed": [bool(c) and k == "move" and c not in revealed for c, k in zip(cols, kinds, strict=True)],
         "col_legal": [bool(c) for c in cols],
         "col_share": [round(columns[k].weight / total, ROUND) if k and total > 0 else None for k in keys],
-        "p_cols": None,
+        "p_cols": None if odds is None else [round(odds.get(k, 0.0), ROUND) if k else None for k in keys],
         "cells": cells,
         "probs": None,
         "scores": scores,
@@ -292,6 +321,7 @@ def worlds_view(search, names: dict[str, str] | None = None) -> dict:
                 "shown": bool(member.get("shown")),
                 "item": None if item is None else ("No item" if item == "" else pretty(str(item), names)),
                 "given": bool(member.get("given")),
+                **member_extras(member, names),
             })  # fmt: skip
             passed += int(_number(member.get("passed_over")) or 0)
             for reason, count in _dict(member.get("reasons")).items():
@@ -307,13 +337,13 @@ def worlds_view(search, names: dict[str, str] | None = None) -> dict:
             "replaced": None}  # fmt: skip
 
 
-def replaced_worlds(search, previous) -> list[str] | None:
-    """The previous reply's world ids not in this one (a reveal replaced one of their builds, or the three it
-    stood for is no longer possible); None without both."""
+def replaced_worlds(search, previous) -> tuple[list[str] | None, list[dict]]:
+    """(the previous reply's world ids whose `c<three>-d<draw>` is not in this one: the three it stood for is no
+    longer possible or the draw is gone; those kept on that part whose id changed: redrawn or repaired); (None, [])
+    without both."""
     if not isinstance(search, dict) or not isinstance(previous, dict):
-        return None
-    now = set(_world_ids(search))
-    return [i for i in _world_ids(previous) if i not in now]
+        return None, []
+    return match_worlds(_world_ids(search), _world_ids(previous))
 
 
 # The opposing cards ------------------------------------------------------------------------------------
@@ -333,6 +363,7 @@ def search_belief(search) -> list[dict]:
     if total <= 0:
         return []
     acc: dict[str, dict] = {}
+    held: dict[str, list[tuple[dict, float]]] = {}
     for world in worlds:
         w = _weight(world)
         for member in _list(world.get("three")):
@@ -342,6 +373,7 @@ def search_belief(search) -> list[dict]:
                 continue
             entry = acc.setdefault(species, {"weight": 0.0, "item": {}, "ability": {}, "moves": {}})
             entry["weight"] += w
+            held.setdefault(species, []).append((member, w))
             item, ability = member.get("item"), member.get("ability")
             if isinstance(item, str):
                 entry["item"][to_id(item)] = entry["item"].get(to_id(item), 0.0) + w
@@ -358,6 +390,7 @@ def search_belief(search) -> list[dict]:
             "item": _shares(e["item"], e["weight"], TOP_ITEMS),
             "ability": _shares(e["ability"], e["weight"], TOP_ABILITIES),
             "moves": _shares(e["moves"], e["weight"], TOP_MOVES),
+            **belief_extras(held[species], e["weight"]),
         }
         for species, e in sorted(acc.items(), key=lambda kv: (-kv[1]["weight"], kv[0]))
     ]

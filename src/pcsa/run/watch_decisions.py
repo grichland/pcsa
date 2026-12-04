@@ -3,8 +3,10 @@
 A record has the choice, order sent, legal orders, degrade rung and the player's notes. The neural player through
 CG keeps CG's reply notes under `notes.cg` (model value, time, fallback; `net` with the network's outputs); they are
 mapped to the names the page reads (rule, v, ms, p, h, fallback, why, matrix). A reply of CG's lookahead carries its
-search instead (`search`): its matrix comes from watch_search, with no value and no policy. Flat notes of other
-players are shown as written. Missing or half-written records are skipped. Read-only.
+search instead (`search`): its matrix comes from watch_search, with no value and no policy; with a scorer, from
+watch_scorer, with the scorer's value as v and their reply odds. A lookahead search that failed (max damage
+answered) is a fallback with its reason. Flat notes of other players are shown as written. Missing or half-written
+records are skipped. Read-only.
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ from pathlib import Path
 
 from pcsa.run.watch_matrix import matrix_view
 from pcsa.run.watch_names import names_of, order_view
+from pcsa.run.watch_scorer import scorer_matrix, scorer_of, scorer_value, search_failed
 from pcsa.run.watch_search import search_matrix, search_of
 
 NAMED = ("rule", "why", "p", "h", "v", "ms", "matrix", "override", "override_why", "network")
@@ -95,12 +98,15 @@ def cg_notes_view(notes: dict, record: dict, names: dict[str, str] | None, order
     controller = _controller_fallback(record)
     p, h = policy_numbers(net.get("pi"), cg.get("action"))
     value = _number(net.get("value"))
-    search = None if net else search_of(cg)  # lookahead's search: reward sums, no value and no policy
+    search = None if net else search_of(cg)  # lookahead's search: no policy; a value only with a scorer
+    failed = None if net else search_failed(cg)
     if net:
         matrix = matrix_view(net, names, order, cg.get("action"))
     else:
-        matrix = search_matrix(search, cg.get("view"), names, cg.get("action")) if search else None
+        read = scorer_matrix if scorer_of(search) else search_matrix
+        matrix = read(search, cg.get("view"), names, cg.get("action")) if search else None
     why = _plain(model_fallback.get("reason") or "the model did not decide") if model.get("fallback") else controller
+    why = why or failed
     rest = [{"key": k, "value": _plain(notes[k])} for k in CG_REST if notes.get(k) is not None]
     rest += [{"key": k, "value": _plain(model[k])} for k in MODEL_REST if model.get(k) is not None]
     rest += [{"key": k, "value": _plain(cg[k])} for k in CG_COUNTS if cg.get(k)]
@@ -108,13 +114,16 @@ def cg_notes_view(notes: dict, record: dict, names: dict[str, str] | None, order
         rest.append({"key": "fallback", "value": _plain(model_fallback["player"])})
     elif controller:
         rest.append({"key": "fallback_rule", "value": _plain(record.get("degrade") or "controller")})
+    elif failed:
+        rest.append({"key": "fallback", "value": "max damage"})
+    value = value if value is not None else _number(model.get("value"))
     return {
         "rule": _rule(cg.get("player")),
-        "fallback": bool(model.get("fallback")) or controller is not None,
+        "fallback": bool(model.get("fallback")) or controller is not None or failed is not None,
         "why": why,
         "p": p,
         "h": h,
-        "v": value if value is not None else _number(model.get("value")),
+        "v": value if value is not None else scorer_value(search),
         "ms": _number(model.get("ms")) if model.get("ms") is not None else _number(_dict(search).get("ms")),
         "matrix": matrix,
         "override": None,

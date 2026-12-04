@@ -124,6 +124,10 @@ function renderWin(state) {
   el("chance").hidden = series.length === 0;
   if (!series.length) return;
   el("chance-title").textContent = `Win chance · battle ${state.battle?.index ?? "--"}`;
+  const scored = (state.decisions || []).some((d) => isNum(d.notes?.v) && /^lookahead\b/.test(d.notes?.rule || ""));
+  tip(el("chance-title").parentElement, scored
+    ? "The value of the position from lookahead's scorer (the worlds' weighted mean of their roots' values) at each decision of the battle shown, read as a win chance: lost 0%, won 100%. Above the dashed line it expects to win."
+    : "The network's value of the position at each decision of the battle shown, read as a win chance: (value + 1) / 2. Above the dashed line it expects to win.");
   const now = series[series.length - 1].y;
   text("chance-now", pct(now));
   el("chance-now").className = now >= 0.5 ? "up" : "down";
@@ -192,6 +196,21 @@ function oppChips(m) {
   return chips;
 }
 
+/** Lookahead's evidence checks on an opposing card: the share of its worlds whose build was speed-repaired (a
+    build no table holds, so its believed item and moves are not a sighted build there) and the facts set aside. */
+function cardEvidence(belief) {
+  const r = fromWorlds(belief) ? belief.repaired : null;
+  const dropped = fromWorlds(belief) ? belief.dropped || [] : [];
+  if (!r && !dropped.length) return null;
+  const line = node("div", "card-evidence");
+  if (r) {
+    const repairs = (r.repairs || []).map(repairText).join("; ");
+    line.append(tip(node("span", "mx-flag", `speed fixed in ${pct(r.share)} of worlds`), `In ${pct(r.share)} of lookahead's worlds that bring it (by weight) no build in the table fits the turn order seen, so lookahead repaired the drawn build's nature and Speed points: ${repairs || "no detail given"}. A repaired build is lookahead's fix, not a build seen on the ladder.`));
+  }
+  if (dropped.length) line.append(tip(node("span", "mx-flag", `${plural(dropped.length, "fact")} dropped`), `Facts set aside because no build that agrees with its reveals passed them all: ${dropped.map(factText).join(", ")}`));
+  return line;
+}
+
 function monCard(m, side) {
   const card = node("div", `card ${side}${m.active ? " is-active" : ""}${m.fainted ? " is-fainted" : ""}`);
   const top = node("div", "card-top");
@@ -202,6 +221,8 @@ function monCard(m, side) {
   hp.append(hpBar(m.fraction), node("span", "hptext", m.fainted ? "fainted" : m.hp || "?"));
   tip(hp, side === "you" ? `HP ${m.hp || "unknown"}, as Champions Gym tracks it` : `HP ${m.hp || "unknown"} (the game shows their HP as a percentage)`);
   card.append(top, hp, cardFacts(m, side));
+  const evidence = side === "opp" ? cardEvidence(m.belief) : null;
+  if (evidence) card.append(evidence);
   if (m.boosts && !m.fainted) {
     const boosts = node("div", "boosts");
     String(m.boosts).split(/\s+/).filter(Boolean).forEach((b) => boosts.append(node("span", `boost ${b.includes("-") ? "down" : "up"}`, b)));
@@ -249,6 +270,8 @@ function unseenChip(name, belief) {
   const build = belief ? [belief.item?.length ? `@ ${beliefList(belief.item)}` : null, belief.ability?.length ? beliefList(belief.ability) : null,
     belief.moves?.length ? `moves ${belief.moves.slice(0, MOVE_SLOTS).map((mv) => mv.name).join(", ")}` : null].filter(Boolean) : [];
   const who = worlds ? "Lookahead's worlds (shares of their weight, not chances)" : "The network believes";
+  if (worlds && belief.repaired) build.push(`speed-repaired in ${pct(belief.repaired.share)} of worlds (${(belief.repaired.repairs || []).map(repairText).join("; ")}), not a sighted build`);
+  if (worlds && belief.dropped?.length) build.push(`facts dropped: ${belief.dropped.map(factText).join(", ")}`);
   const said = odds.length ? ` ${who}: ${odds.join(", ")}${build.length ? `; ${build.join("; ")}` : ""}.` : "";
   return tip(chip, `${name}: in their team preview, not seen in this battle.${said}`);
 }

@@ -6,6 +6,8 @@ revealed move is never listed again. The head predicts no nature or stat spread.
 
 Entries with `source` "worlds" come from CG's lookahead instead (watch_search.search_belief): each number is a share
 of its worlds' weight, not a network's chance, and a move's share is the share of worlds that give it the move.
+Such an entry keeps `repaired` (the share of those worlds whose build lookahead repaired to fit the turn order, and
+the repairs) and `dropped` (the evidence facts set aside) when it has them.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ from math import isfinite
 from pcsa.run.watch_names import pretty, to_id
 
 NO_ITEM = "No item"  # the belief's "" item: holds nothing
+EVIDENCE = ("repaired", "dropped")  # a worlds entry's speed repairs and dropped facts (watch_evidence.belief_extras)
 
 
 def _p(value) -> float | None:
@@ -59,11 +62,13 @@ def belief_view(entry: dict | None, member: dict | None, names: dict[str, str]) 
     item_known = member.get("item") is not None  # "" is known too: used up or removed
     ability_known = isinstance(member.get("ability"), str) and bool(member.get("ability"))
     moves = [m for m in _pairs(entry.get("moves"), names) if m["id"] not in revealed_moves]
+    worlds = entry.get("source") == "worlds"
     return {
-        "source": "worlds" if entry.get("source") == "worlds" else "network",
+        "source": "worlds" if worlds else "network",
         "brought": _p(entry.get("brought")),
         "lead": _p(entry.get("lead")),
         "item": [] if item_known else _pairs(entry.get("item"), names, item=True),
         "ability": [] if ability_known else _pairs(entry.get("ability"), names),
         "moves": moves,
+        **{key: entry[key] for key in EVIDENCE if worlds and entry.get(key)},
     }
