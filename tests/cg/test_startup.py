@@ -171,7 +171,7 @@ def test_the_agent_config_starts_lookahead_with_its_brings_rules_and_scorer() ->
     """config/agent.yaml: lookahead with the network as its scorer, its files and checkpoint found from the repo root,
     and the start-up rules for a scorer passed (no stated depth above 1, a history from 0 to 15)."""
     given = load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg
-    assert given.player == "lookahead@worlds=5,blend=0.8,rules=1,onemega=1" and startup.with_scorer(given)
+    assert given.player == "lookahead@worlds=5,blend=0.8,rules=1,onemega=1,unseen=1" and startup.with_scorer(given)
     cfg = startup.resolved(given)  # raises ConfigError on a missing file, a deeper search or a bad history
     args = json.loads(startup.command_line(cfg)[-1])
     assert set(args) == {"brings", "scorer", "scorer_args"} and args["scorer"] == "pcsa.network.scorer:Scorer"
