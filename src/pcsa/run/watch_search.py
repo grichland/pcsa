@@ -4,7 +4,7 @@ Lookahead scores our actions against their replies in several worlds: each world
 their builds, with a weight. Its numbers are reward sums (Pokémon standing, HP, plus or minus 100 for the result),
 not win chances and not probabilities: it gives no value of the position and no chance of their replies.
 
-- matrix: the dict shape watch_matrix.matrix_view gives the page, with `scale` "lookahead". Our rows are the page's
+- matrix: the dict the page's matrix reads, with `scale` "lookahead". Our rows are the page's
   11 (4 moves, the same 4 with Mega, 3 switches), the actions searched (`actions[].action`, named by `order`) and
   those a rule closed (`closed`, named from the Battle view); a row's score is the action's `score`, the worlds'
   weighted mean. Their columns are their replies merged over the worlds: a move (its Mega variant folded in, the two
@@ -278,17 +278,9 @@ def search_matrix(search, view=None, names: dict[str, str] | None = None, action
         "col_share": [round(columns[k].weight / total, ROUND) if k and total > 0 else None for k in keys],
         "p_cols": None if odds is None else [round(odds.get(k, 0.0), ROUND) if k else None for k in keys],
         "cells": cells,
-        "probs": None,
         "scores": scores,
         "chosen": chosen,
         "played": chosen,
-        "mega_p": None,
-        "tau": None,
-        "opp_top": None,
-        "opp_temperature": None,
-        "masked": None,
-        "search": None,
-        "choice": None,
         "lookahead": {
             **{key: _number(search.get(key)) for key in ("ms", "steps", "depth", "world_count")},
             "left_out": sum(1 for k in columns if k[1] not in (moves if k[0] == "move" else switches)),
@@ -386,7 +378,6 @@ def search_belief(search) -> list[dict]:
             "species": species,
             "source": "worlds",
             "brought": round(min(1.0, e["weight"] / total), ROUND),
-            "lead": None,
             "item": _shares(e["item"], e["weight"], TOP_ITEMS),
             "ability": _shares(e["ability"], e["weight"], TOP_ABILITIES),
             "moves": _shares(e["moves"], e["weight"], TOP_MOVES),

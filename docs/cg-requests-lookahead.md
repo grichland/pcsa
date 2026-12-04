@@ -12,13 +12,14 @@ Speed points when no known build fits the speed facts (`repaired`; the world's i
 digits). Facts are recorded only until the battle's first gap, unread row or anomaly. From H: the scorer at one
 turn (`contracts/SCORER.md` 0.3): one call per decision for every world's root and leaves, values and the
 opponent's odds, the 0.8 blend, CG sending each world's 15 earlier requests, replacements inside a line played
-on, and `answered_by` on every reply. pcsa plays with it: `config/tower.yaml` names `pcsa.network.scorer:Scorer`.
+on, and `answered_by` on every reply. pcsa plays with it: `config/agent.yaml` names `pcsa.network.scorer:Scorer`, with
+pcsa's bring rates (`brings=`) and, since 4 Dec, no `builds=` file: their builds are CG's shipped pool.
 Still open: E's damage checks (2 and 5; damage they take stays logged only), Black Sludge in E 3, a scorer that
 searches more than one turn (H's depth d; leaves' odds are not used), and the odds each world gave to the action they then took
 (decision 6): CG gives each world's `odds` and `opp_actions`, and the match against the next turn's events is
 left to the reader of the records.
 
-**Status, 3 Dec 2026, Champions Gym 0.9.0.dev3.** Built in CG: F and G (at least one world per possible three, weighted by an optional bring rates file; worlds drawn from the battle's key, so they stay the same through a battle and after a restart; each searched reply carries `notes.search`), optional rule masks on lookahead (`rules=1`) and two team preview options (`onemega`, `lead`). Next in CG: the checks of E, each switched on only once the true build is deleted zero times in simulation, then the scorer of H at depth 1. The owner confirmed two limits on "delete on contradiction": damage they take is logged, not used to delete, and a fact that would delete every candidate of a Pokémon is dropped and reported. Differences from this request: the count in the notes is `world_count`; there is no list of worlds deleted this turn (a world's id changes when a reveal replaces one of its builds, and `reasons` says what excluded the earlier ones); the opponent in the search switches only to members that have entered unless `unseen=1`, which cost 3 to 4 points with the built-in worst-replies rule and is meant for the scorer. Built in pcsa: the builds and bring rates files (`tools/lookahead_files.py`), the options in `config/tower.yaml`, and the dashboard's readers for `notes.search` (`run/watch_search.py`).
+**Status, 3 Dec 2026, Champions Gym 0.9.0.dev3.** Built in CG: F and G (at least one world per possible three, weighted by an optional bring rates file; worlds drawn from the battle's key, so they stay the same through a battle and after a restart; each searched reply carries `notes.search`), optional rule masks on lookahead (`rules=1`) and two team preview options (`onemega`, `lead`). Next in CG: the checks of E, each switched on only once the true build is deleted zero times in simulation, then the scorer of H at depth 1. The owner confirmed two limits on "delete on contradiction": damage they take is logged, not used to delete, and a fact that would delete every candidate of a Pokémon is dropped and reported. Differences from this request: the count in the notes is `world_count`; there is no list of worlds deleted this turn (a world's id changes when a reveal replaces one of its builds, and `reasons` says what excluded the earlier ones); the opponent in the search switches only to members that have entered unless `unseen=1`, which cost 3 to 4 points with the built-in worst-replies rule and is meant for the scorer. Built in pcsa: the builds and bring rates files (`tools/lookahead_files.py`), the options in `config/agent.yaml`, and the dashboard's readers for `notes.search` (`run/watch_search.py`).
 
 Three kinds of statement are kept apart below: **the owner decided** (asked one choice at a time on 3 Dec),
 **pcsa proposes** (mine, open to a better design from CG), and **today** (what the CG source does now, checked
@@ -52,6 +53,7 @@ through it. The owner's words on 3 Dec, in the pcsa session:
    logged; no weight changes from it yet.
 7. **The network plays only through lookahead**, as its scorer. pcsa builds no separate network player.
 8. **Team preview stays as it is** (the three with the best worst-case matchup; no worlds at preview).
+   Reopened by the owner on 4 Dec: see section I.
 9. pcsa-modeling only trains. pcsa writes the adapter that turns its network into the scorer of section H.
 
 ## Today
@@ -211,6 +213,45 @@ the 0.8 / 0.2 blend; the network plays only this way.
   rebuild the decisions it did not answer. The scorer has the same need: after a restart it must be given the
   earlier decisions of each world again.
 
+## I. Team preview with worlds and the scorer (added 4 Dec 2026)
+
+The owner asked on 4 Dec, after the first live game on 0.9.0.dev4, whether the preview "is exploring all possible
+teams like it is supposed to". It does not, and the owner asked for this request.
+
+**Today** (`env/src/lookahead.rs`, `preview`, lines 1546-1605; `bindings/src/scorer.rs` `teampreview` passes the
+preview straight to it, so a scorer changes nothing here):
+
+- our side: every three that `onemega` allows (with one Mega stone holder, the 10 threes that hold it);
+- their side: each of the six shown on its own. Which three they bring is not considered, and the bring rates
+  file (section F) is not read at preview;
+- each pairing is `players::matchup` (a damage and speed estimate), not a search and not the scorer; no worlds,
+  no builds file;
+- choice: the three whose best answer to each of their six is best in the worst case, then on average; the lead
+  is the member of that three with the best worst case.
+
+Live: run `20261204-142900-run`, battle 1, the preview answered in 16 ms (Zangoose lead, Swampert, Greninja
+against Alolan Ninetales, Rhyperior, Bellibolt, Gyarados, Heatran, Regice). The game gives far more time.
+
+**pcsa proposes:**
+
+- **Their threes as worlds.** Each of their 20 possible threes (their lead unknown: each three with each of its
+  members as lead), weighted by the bring rates of section F; per three, builds drawn from the `builds=` table by
+  sighting count as in the turn search. With no rates file every three is equal.
+- **Our options.** Every three `onemega` allows, with each of its members as lead (30 with one stone holder; 60
+  without the option). `lead=` still forces a lead when brought.
+- **Each pairing valued by the scorer** when there is one: the value of the position at the start of turn 1 with
+  our three and lead against that world's three and lead. Without a scorer, today's `matchup` stays as the
+  value. The opening position is the same for every option apart from the two leads and the benches, so all of
+  them go to the scorer in one call (section H's batching).
+- **The choice: the same blend as the turn search (decision 4).** For each of our options, 0.8 x its values
+  weighted by their threes' weights + 0.2 x its value against their worst three. pcsa's own preview search on
+  the old regulation (in git history at commit cc3fc97, `src/pcsa/network/preview_search.py`, removed 4 Dec with
+  the network player) chose by the mean and found it better than maximin.
+- **Time.** A budget option (for example `previewms=`), so the player stays well inside the preview timer; pcsa
+  waits for the answer up to its own deadline less the tap reserve.
+- **Notes.** The preview reply carries `notes.search` like a turn: our options with their scores, their threes
+  with weights, and which was chosen, so pcsa's dashboard and records can show why a three was picked.
+
 ## Order, and what pcsa does
 
 Most useful first for pcsa: F and G, then E.1, E.3, E.2, then H, then the rest of E.
@@ -233,3 +274,5 @@ pcsa will:
 3. Is the list in E missing anything the engine can check cheaply?
 4. With deletion (decision 3), which of the checks in E would you not trust to be exact from the log?
 5. Where this request says "pcsa proposes", is there a simpler design that gives the owner's nine decisions?
+6. Section I: is one turn-1 value per pairing enough at preview, or should each pairing be searched a turn deep
+   as the turn search is? And how long may a preview answer take inside a live Session?

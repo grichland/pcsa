@@ -13,23 +13,9 @@ the run it was started on.
 
 ## Left: the frame and the decision
 
-The newest saved phone frame, and under it the neural player's decision matrix. The opponent's actions run across
-the top (their revealed moves, one column for a move not yet seen, their switches, each with the probability the
-network gives it), our actions down the side, and each cell is shaded and labelled with the score of our action
-against theirs. A bar per row shows our policy. A row's score is its cells weighted by their probabilities, which
-is how the network ranks our actions; a "for them" total per column shows how each of their actions turns out for
-them.
-
-The network scores a move and the same move with Mega Evolution as separate actions of theirs; the page folds them
-into one column and shows the Mega share as "They Mega". Two what-if controls recompute the scores on the page
-only: "All / Top 5 / 3 / 2 / 1" keeps only their likeliest actions, and "trust in the prediction" reweights their
-probabilities at another temperature.
-
-The action played is written large with the win chance (`(v + 1) / 2` from the value, calibrated when
-`cg.value_calibration` is on) and the decision time. A
-decision made by a fallback shows its reason instead of the matrix. When a choice rule changed the pick, a banner
-names the rule and the network's own pick; a searched decision adds the search's figures, a column with the
-search's share per action and a switch that redraws the cells with the search's values.
+The newest saved phone frame, and under it the decision: the action played, written large, with the win chance
+(with a scorer) and the decision time, and the matrix of Champions Gym's `lookahead` search (described below). A
+decision made by a fallback shows its reason instead of the matrix.
 
 ## Right: the run and the battle
 
@@ -41,17 +27,9 @@ search's share per action and a switch that redraws the cells with the search's 
 
 Warnings open from the top bar.
 
-## The network's belief
-
-On an opposing card, an item or ability the battle has not revealed shows the network's top guess dimmed, with
-its probability (the top three in the tooltip), and believed moves fill the empty move slots as dashed chips.
-Members seen at team preview but not yet in battle show "brought N%", and "lead N%" during the preview. A revealed
-fact always replaces the belief. The belief heads predict no nature or stat spread and do not change the
-network's scores; read them as a view into the network, not as scouting.
-
 ## Champions Gym's lookahead player
 
-The panels show the built-in `lookahead` player's search (`notes.cg.search`). `config/tower.yaml` plays it with the network as its scorer, which changes what the numbers mean (see "With a scorer" below). Without a scorer, as in the way-back player (the previous `depth=4` line with no scorer arguments), there is no network:
+The panels show the built-in `lookahead` player's search (`notes.cg.search`). `config/agent.yaml` plays it with the network as its scorer, which changes what the numbers mean (see "With a scorer" below). Without a scorer, as in the way-back player (the previous `depth=4` line with no scorer arguments), there is no network:
 - The matrix rows are our searched actions, plus those a rule mask closed (tagged "closed" with the rule). The columns are their replies merged over lookahead's worlds, each a guess of their three and their builds. A cell is the first turn's score against that reply, averaged by world weight; SCORE is the result of the whole search, so a row's cells and its SCORE can differ in sign. These are lookahead's reward sums (Pokémon standing, HP, the result), not win chances.
 - "in N%" over a column is the share of world weight whose worlds hold that reply, not a chance they play it. Lookahead gives no reply odds and no value of the position, so there is no win-chance line.
 - The opposing cards' dimmed item, ability and moves are the shares of worlds that give them; an unseen member reads "in N% of worlds".

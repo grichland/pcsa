@@ -1,4 +1,7 @@
-"""`pcsa watch` state over a run folder: a fixture cut from a real neural run, then missing and partial files."""
+"""`pcsa watch` state over a run folder: a fixture cut from a real run of the old neural player (its `cg.net` and
+`cg.model` notes are not shown), then missing and partial files. The fixture keeps that run's manifest.json and
+events.jsonl, each battle's battle_log.txt and team_preview.json and a few decision records per battle, written
+compactly; it cannot be cut again now that the player is gone."""
 
 from __future__ import annotations
 
@@ -28,9 +31,6 @@ def test_run_header_record_and_rating(run: Path) -> None:
     state = RunReader(run).state()
     assert state["run_name"] == "20261118-162900-neural-148" and state["player"] == "neural"
     view = state["player_view"]
-    assert view["summary"] == "league-20261118-g-iter-00148.pt · update 148 · argmax"
-    checkpoint = next(p for p in view["params"] if p["key"] == "checkpoint")
-    assert checkpoint["value"] == checkpoint["full"] == "league-20261118-g-iter-00148.pt"
     assert {p["key"] for p in view["params"]} == {"checkpoint", "run", "update", "sampling", "fallback", "cg"}
     assert state["session_record"] == {"wins": 1, "losses": 2, "draws": 0, "forfeits": 0}
     rating = state["rating"]
@@ -63,8 +63,8 @@ def test_battle_panels_of_a_finished_battle(run: Path) -> None:
         and decision["source"] == "player · player answer"
     )
     notes = decision["notes"]
-    assert notes["rule"] == "neural" and notes["fallback"] is False and notes["v"] == -0.951 and notes["ms"] == 9.67
-    assert 0 < notes["p"] <= 1 and 0 <= notes["h"] <= 1 and notes["matrix"]["played"] == 0
+    assert notes["rule"].startswith("neural:") and notes["fallback"] is False
+    assert notes["v"] is None and notes["ms"] is None and notes["matrix"] is None  # the old network's numbers
     assert state["active"] == {"name": "Hippowdon", "hp": "32%", "fraction": 0.3209, "status": "", "boosts": ""}
     assert state["opponent"]["name"] == "Basculegion" and state["opponent"]["hp"] == "30%"
     hippowdon = state["your_team"][0]
@@ -91,17 +91,15 @@ def test_decision_list_has_notes_timing_and_the_preview_pick(run: Path) -> None:
     assert [r["label"] for r in rows] == ["Yawn", "Metagross", "Meteor Mash + Mega", "Primarina"]
     assert rows[1]["kind"] == "forced" and rows[1]["order_kind"] == "switch"
     assert all(r["notes"]["matrix"] is None for r in rows)  # the list stays light
-    assert rows[0]["notes"]["v"] == 0.5272 and rows[0]["notes"]["ms"] == 7.32
     assert rows[0]["timing"] is not None and len(rows[0]["legal"]) == 6 and rows[0]["dropped"] == []
     preview = state["preview"]
     assert preview["names"] == ["Hippowdon", "Metagross", "Primarina"]
-    assert preview["notes"]["v"] == 0.6741 and preview["notes"]["ms"] == 8.61
 
 
 def test_notes_of_other_players_are_shown_as_written() -> None:
-    fallback = notes_view({"rule": "neural:fallback", "why": "checkpoint missing", "fallback": "disciplined"})
-    assert fallback is not None and fallback["fallback"] is True and fallback["why"] == "checkpoint missing"
-    assert fallback["p"] is None and fallback["rest"] == [{"key": "fallback", "value": "disciplined"}]
+    fallback = notes_view({"rule": "scripted:fallback", "why": "no move left", "fallback": "disciplined"})
+    assert fallback is not None and fallback["fallback"] is True and fallback["why"] == "no move left"
+    assert fallback["v"] is None and fallback["rest"] == [{"key": "fallback", "value": "disciplined"}]
     scripted = notes_view({"rule": "attack", "switch_blocked": "threatened: lucario", "mega": "first turn offered"})
     assert scripted is not None and scripted["rule"] == "attack" and scripted["fallback"] is False
     assert [n["key"] for n in scripted["rest"]] == ["switch_blocked", "mega"] and scripted["matrix"] is None
@@ -136,9 +134,9 @@ def test_orders_use_the_written_names() -> None:
 
 def test_player_view_of_a_scripted_player() -> None:
     view = player_view({"player": "disciplined", "player_params": {"stab": 1.5, "nested": {"a": 1}}})
-    assert view["kind"] == "disciplined" and view["summary"] == ""
+    assert view["kind"] == "disciplined"
     assert view["params"][1] == {"key": "nested", "value": '{"a": 1}', "full": '{"a": 1}'}
-    assert player_view({}) == {"kind": None, "params": [], "summary": ""}
+    assert player_view({}) == {"kind": None, "params": []}
 
 
 # Missing and partial files -------------------------------------------------------------------------

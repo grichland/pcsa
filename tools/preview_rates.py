@@ -1,17 +1,14 @@
-"""Count each opposing species' bring and lead rate at team preview from recorded live battles, and write
-assets/sets/opponent_preview_rates.json (search worlds read it with cg.search.preview_rates).
+"""Count each opposing species' bring rate at team preview from recorded live battles, and write
+assets/sets/opponent_preview_rates.json (tools/lookahead_files.py reads it for lookahead_brings.json).
 
     uv run python tools/preview_rates.py [--runs output/runs] [--weight 2] [--dry-run]
 
-rate = (times + prior * weight) / (seen + weight), with the priors 0.5 (brought) and 1/6 (lead).
+rate = (times + 0.5 * weight) / (seen + weight).
 - Champions Gym battles are read from <run>/cg/<battle>.jsonl: the preview and the order their Pokémon entered.
 - Older battles are read from <run>/battle-N/showdown.log.
 A battle's lead and the Pokémon that entered count as brought. With three seen, the other three count as left
-behind; with fewer, they are not counted. The benchmark's battles are left out, as in tools/seen_builds.py.
-
-Mega stones: a species is a `mega_holder` when builds holding a Mega stone are at least 70% of its known builds
-by sightings. `mega_picks` is, for 0, 1, and 2 or more holders among their three, how often that was seen in the
-battles with all three seen over how often the bring rates alone expect it (both with 5 added).
+behind; with fewer, they are not counted. Leads are counted too (lead, lead_seen). The benchmark's battles are left
+out, as in tools/seen_builds.py.
 """
 
 from __future__ import annotations
@@ -20,42 +17,12 @@ import argparse
 import json
 import sys
 from collections import defaultdict
-from itertools import combinations
-from math import prod
 from pathlib import Path
 
 from seen_builds import ROOT, benchmark_battles, read_jsonl, table, to_id
 
-from pcsa.network import builds, vocab
-
 BROUGHT = 3
 PREVIEW = 6
-MEGA_SHARE = 0.7  # of a species' known builds by sightings
-MEGA_SMOOTH = 5.0
-
-
-def mega_holders() -> set[str]:
-    """The species whose known builds mostly hold a Mega stone."""
-    stones, out = set(vocab.mega_stones()), set()
-    for species, known in builds.load_catalog().items():
-        total = sum(b.prior for b in known)
-        if total and sum(b.prior for b in known if b.item in stones) / total >= MEGA_SHARE:
-            out.add(species)
-    return out
-
-
-def mega_picks(full: list[tuple[list[str], set[int]]], rate: dict[str, float], holders: set[str]) -> dict[str, float]:
-    """Seen over expected, for 0, 1, and 2 or more holders among their three."""
-    seen, expected = [0.0] * 3, [0.0] * 3
-    for preview, three in full:
-        b = [min(max(rate.get(s, 0.5), 0.01), 0.99) for s in preview]
-        held = [s in holders for s in preview]
-        weights = {t: prod(b[i] if i in t else 1 - b[i] for i in range(PREVIEW)) for t in combinations(range(PREVIEW), 3)}
-        total = sum(weights.values())
-        for t, w in weights.items():
-            expected[min(sum(held[i] for i in t), 2)] += w / total
-        seen[min(sum(held[i] for i in three), 2)] += 1
-    return {str(k): round((seen[k] + MEGA_SMOOTH) / (expected[k] + MEGA_SMOOTH), 3) for k in range(3)}
 
 
 def from_cg(path: Path) -> tuple[list[str], list[str]] | None:
@@ -127,7 +94,6 @@ def main(argv: list[str] | None = None) -> int:
     found = battles(args.runs)
     c: dict[str, dict] = defaultdict(lambda: {"previews": 0, "brought_seen": 0, "brought": 0, "lead_seen": 0, "lead": 0})
     used: list[str] = []
-    full: list[tuple[list[str], set[int]]] = []  # battles with all three seen
     report: dict = {"found": len(found), "left_out_benchmark": 0, "bad_preview": 0, "unplaced": 0}
     for bid, (preview, entered) in sorted(found.items()):
         if bid in skip:
@@ -144,8 +110,6 @@ def main(argv: list[str] | None = None) -> int:
             report["bad_preview"] += 1
             continue
         used.append(bid)
-        if len(seen) == BROUGHT:
-            full.append((preview, seen))
         lead = slots[0] if slots else None
         for j, name in enumerate(preview):
             e = c[name]
@@ -157,20 +121,12 @@ def main(argv: list[str] | None = None) -> int:
                 e["lead_seen"] += 1
                 e["lead"] += int(lead == j)
     w = args.weight
-    species = {s: {**e, "brought_rate": round((e["brought"] + 0.5 * w) / (e["brought_seen"] + w), 4),
-                   "lead_rate": round((e["lead"] + w / 6) / (e["lead_seen"] + w), 4)} for s, e in sorted(c.items())}  # fmt: skip
-    holders = mega_holders()
-    for s in species:
-        if s in holders:
-            species[s]["mega_holder"] = True
-    picks = mega_picks(full, {s: e["brought_rate"] for s, e in species.items()}, holders)
-    doc = {"what": "opposing species' bring and lead rates at team preview, from recorded live battles",
-           "rule": "rate = (times + prior * weight) / (seen + weight); priors brought 0.5, lead 1/6; species = CG ids",
-           "mega_rule": "mega_picks[n]: three with n usual Mega stone holders (2: two or more), seen over expected",
+    species = {s: {**e, "brought_rate": round((e["brought"] + 0.5 * w) / (e["brought_seen"] + w), 4)}
+               for s, e in sorted(c.items())}  # fmt: skip
+    doc = {"what": "opposing species' bring rates at team preview, from recorded live battles",
+           "rule": "brought_rate = (brought + 0.5 * weight) / (brought_seen + weight); species = CG ids",
            "weight": w, "battles": len(used), "first": used[0] if used else None, "last": used[-1] if used else None,
-           "mega_picks": picks, "default": {"brought_rate": 0.5, "lead_rate": round(1 / 6, 4)},
-           "species": species}  # fmt: skip
-    report["mega_picks"] = picks
+           "default": {"brought_rate": 0.5}, "species": species}  # fmt: skip
     print(json.dumps({**report, **{k: doc[k] for k in ("battles", "first", "last")}, "species": len(species)}))
     if not args.dry_run:
         args.out.write_bytes((json.dumps(doc, indent=1) + "\n").encode("utf-8"))

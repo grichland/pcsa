@@ -168,7 +168,6 @@ def test_the_card_says_how_many_worlds_repaired_its_build_and_which_facts_were_d
     assert shown is not None and shown["repaired"] == entry["repaired"] and "dropped" not in shown
     dropped = next(e for e in search_belief(DROPPED) if "dropped" in e)
     assert belief_view(dropped, None, {})["dropped"][0]["fact"] == "choice_lock"  # type: ignore[index]
-    assert "repaired" not in belief_view({**entry, "source": "network"}, None, {})  # type: ignore[operator]
 
 
 # The page -------------------------------------------------------------------------------------------

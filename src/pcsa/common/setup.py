@@ -156,7 +156,7 @@ class DeviceStep(Step):
 
 
 class ChampionsGymStep(Step):
-    """Champions Gym, the pinned wheel: the Battle, the legal choices and the neural player."""
+    """Champions Gym, the pinned wheel: the Battle, the legal choices and lookahead's scorer contract."""
 
     name = "champions gym"
 
@@ -235,7 +235,7 @@ def _print_footer(groups: set[str], problems: int) -> None:
     ready += ["pcsa train sprites"] if "torch" in groups else []
     print(f"\nready: {', '.join(ready)}")
     if "torch" not in groups:
-        print("optional: pcsa setup --with torch   torch (the neural player's network, pcsa train sprites)")
+        print("optional: pcsa setup --with torch   torch (lookahead's scorer, pcsa train sprites)")
 
 
 def _contracts() -> str:

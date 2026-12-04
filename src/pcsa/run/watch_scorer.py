@@ -5,7 +5,7 @@ the pair values v(i, j) on the scorer's scale (bottom a lost game, top a won one
 the blended scores on that scale, and each world adds `odds` (their reply odds, lined up with `theirs`) and `value`
 (its root's value). On top of watch_search's matrix:
 - `scale` "scorer" and `scorer`: the scorer block (value, scale, blend, the counts and times, its own notes), with
-  the value as `v` on -1..1 (the network's convention, which the page reads as a win chance (v + 1) / 2) and as
+  the value as `v` on -1..1 (which the page reads as a win chance (v + 1) / 2) and as
   `win`, the win chance itself;
 - `p_cols`: a column's odds, the sum over the worlds of world weight times that world's odds of the reply (its
   Mega variant folded in), over the total weight of the worlds with odds; `p_left_out` the odds of replies that

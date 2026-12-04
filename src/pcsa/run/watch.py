@@ -26,7 +26,6 @@ ASSETS = {
 }
 STALE_S = 35
 SETTLE_S = 1.0  # a frame younger than this may still be on its way to disk: the one before it is shown
-SUMMARY_KEYS = ("checkpoint", "update", "sampling")
 VIEW_ERRORS = (AttributeError, IndexError, KeyError, TypeError, ValueError, OSError)
 
 
@@ -69,9 +68,7 @@ def player_view(manifest: dict) -> dict:
         # PureWindowsPath splits on both separators on every OS (a manifest written on Windows read on Linux).
         short = PureWindowsPath(full).name if isinstance(value, str) and ("/" in full or "\\" in full) else full
         params.append({"key": str(key), "value": short, "full": full})
-    by_key = {p["key"]: p["value"] for p in params}
-    parts = [f"update {by_key[k]}" if k == "update" else by_key[k] for k in SUMMARY_KEYS if k in by_key]
-    return {"kind": manifest.get("player"), "params": params, "summary": " · ".join(parts)}
+    return {"kind": manifest.get("player"), "params": params}
 
 
 class RunReader:

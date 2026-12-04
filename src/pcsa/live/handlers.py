@@ -161,7 +161,7 @@ def submit_team(s, obs: Observation, frame, t0: float, b: BattleRecord) -> None:
     team = list(decision.picks)
     b.requested = team
     b.team_submitted = True
-    notes, cg, flat = preview_cg(decision.notes)
+    notes, cg = preview_cg(decision.notes)
     preview = {"request": request, "decision": replace(decision, notes=notes), "frame": obs.frame_id}
     s.rec.write_json(f"{b.dir}/team_preview.json", {**preview, "cg": cg} if cg is not None else preview)
     log.event(
@@ -173,7 +173,6 @@ def submit_team(s, obs: Observation, frame, t0: float, b: BattleRecord) -> None:
         source=decision.source,
         player_ms=decision.player_ms,
         **event_notes(notes),
-        **flat,
     )
     s.execute(s.phone.executor.plan_team(team), Screen.TEAM_SELECT, obs)
 

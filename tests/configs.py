@@ -32,13 +32,3 @@ def cg_config(**changes: Any) -> CGConfig:
     base = _agent().cg.model_dump()
     base.update(command=None, player=None, player_args=None, env={}, run_log_dir=None)
     return CGConfig.model_validate({**base, **changes})
-
-
-def search(**changes: Any) -> dict:
-    """The shipped search settings as the policy's `search` argument, with `changes`."""
-    return {**_agent().cg.search.model_dump(exclude={"enabled"}), **changes}
-
-
-def rules(**changes: Any) -> dict:
-    """The shipped rule masks as the policy's `rules` argument, with `changes`."""
-    return {**_agent().cg.rules.model_dump(exclude={"enabled"}), **changes}

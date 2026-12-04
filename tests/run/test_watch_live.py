@@ -17,6 +17,7 @@ from pcsa.run.watch import RunReader, make_server
 from pcsa.run.watch_events import EventScan
 
 FIXTURE = paths.repo_root() / "tests" / "fixtures" / "watch_run"
+SCORER_RUN = paths.repo_root() / "tests" / "fixtures" / "watch_scorer_run"
 # What app.js, matrix.js and panels.js write to: the top bar, the frame and the four panels.
 PAGE_IDS = (
     "run-status",
@@ -92,8 +93,9 @@ STATE_KEYS = (
     "opponent",
     "legacy",
 )
-MATRIX_KEYS = ("rows", "row_labels", "legal", "cols", "col_labels", "col_kind", "shown", "col_legal", "p_cols")
-MATRIX_KEYS += ("cells", "probs", "chosen", "played", "mega_p", "tau", "opp_temperature", "masked")
+MATRIX_KEYS = ("scale", "rows", "row_labels", "legal", "rule_closed", "closed_rule", "cols", "col_labels", "col_kind")
+MATRIX_KEYS += ("shown", "believed", "col_legal", "col_share", "p_cols", "cells", "scores", "chosen", "played")
+MATRIX_KEYS += ("lookahead", "worlds")
 
 
 def line(**event) -> str:
@@ -154,9 +156,9 @@ def test_state_follows_a_run_as_its_files_appear(tmp_path: Path) -> None:
         shutil.copy(FIXTURE / "manifest.json", run / "manifest.json")
         (run / "battle-1").mkdir()
         shutil.copy(FIXTURE / "battle-1" / "team_preview.json", run / "battle-1" / "team_preview.json")
-        state = reader.state()  # the preview: our team and their six with the belief, no decision yet
+        state = reader.state()  # the preview: our team and their six, no decision yet
         assert state["decision"] is None and len(state["your_team"]) == 3 and state["foes"] == []
-        assert len(state["unseen"]) == 6 and all(u["belief"]["lead"] is not None for u in state["unseen_belief"])
+        assert len(state["unseen"]) == 6 and all(u["belief"] is None for u in state["unseen_belief"])
         decisions = run / "battle-1" / "decisions"
         decisions.mkdir()
         shutil.copy(FIXTURE / "battle-1" / "decisions" / "0000-action.json", decisions / "0000-action.json")
@@ -217,10 +219,8 @@ def test_server_serves_the_page_and_its_data(server: str) -> None:
     assert status == 200 and kind.startswith("application/json")
     assert all(key in state for key in STATE_KEYS)
     assert state["player"] == "neural" and state["battle"]["index"] == 3 and len(state["battles"]) == 3
-    assert state["decision"]["notes"]["rule"] == "neural" and state["frame_id"].startswith("00001-poll-lobby.jpg:")
-    matrix = state["decision"]["notes"]["matrix"]
-    assert all(key in matrix for key in MATRIX_KEYS) and len(matrix["cells"]) == 11 and len(matrix["cells"][0]) == 9
-    assert all("belief" in f for f in state["foes"]) and state["winrate"]["battles"] == 3
+    assert state["frame_id"].startswith("00001-poll-lobby.jpg:") and state["winrate"]["battles"] == 3
+    assert state["decision"]["notes"]["matrix"] is None and all("belief" in f for f in state["foes"])
     pinned = json.loads(get(server + "/api/state?battle=1")[2])
     assert pinned["battle"]["index"] == 1 and pinned["pinned"] == 1 and len(pinned["decisions"]) == 4
     assert json.loads(get(server + "/api/state?battle=abc")[2])["battle"]["index"] == 3
@@ -242,3 +242,10 @@ def test_server_without_frames_answers_404_for_the_frame(tmp_path: Path) -> None
         httpd.shutdown()
         httpd.server_close()
         thread.join(timeout=5)
+
+
+def test_a_lookahead_decision_carries_every_matrix_key_the_page_reads(tmp_path: Path) -> None:
+    run = Path(shutil.copytree(SCORER_RUN, tmp_path / "scorer-run"))
+    matrix = RunReader(run).state()["decision"]["notes"]["matrix"]
+    assert all(key in matrix for key in MATRIX_KEYS) and len(matrix["cells"]) == 11
+    assert all(len(line) == 9 for line in matrix["cells"])

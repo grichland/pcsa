@@ -1,7 +1,7 @@
 """The `pcsa-decision/4` record, one per decision: the fields pcsa's dashboard reads, the Request's rows, events,
 offer and hints, the Player, its time and the visit's gaps, `live`: the LIVE decision_request, the screen_messages
-sent before it and the fallback this decision stands for, and in `notes.cg` CG's reply notes (with `view` and `net`
-from pcsa.cg.serve; `screen_messages` and `screen_offer_barred` when CG gives them)."""
+sent before it and the fallback this decision stands for, and in `notes.cg` CG's reply notes (with `view` from
+pcsa.cg.serve; `screen_messages` and `screen_offer_barred` when CG gives them)."""
 
 from __future__ import annotations
 
@@ -120,16 +120,12 @@ def event_notes(notes: dict) -> dict:
     }
 
 
-def preview_cg(notes: dict) -> tuple[dict, dict | None, dict]:
-    """The preview's notes split: the rest, CG's reply notes (team_preview.json `cg`: view, net, model) and the flat
-    `v` (value) and `ms` the `decision` event of kind team carries."""
+def preview_cg(notes: dict) -> tuple[dict, dict | None]:
+    """The preview's notes split: the rest and CG's reply notes (team_preview.json `cg`: view, search)."""
     cg = notes.get("cg")
     if not isinstance(cg, dict):
-        return notes, None, {}
-    found = cg.get("model")
-    model: dict = found if isinstance(found, dict) else {}
-    flat = {key: model[name] for key, name in (("v", "value"), ("ms", "ms")) if model.get(name) is not None}
-    return {k: v for k, v in notes.items() if k != "cg"}, cg, flat
+        return notes, None
+    return {k: v for k, v in notes.items() if k != "cg"}, cg
 
 
 def record(

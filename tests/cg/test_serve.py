@@ -1,6 +1,6 @@
 """pcsa.cg.serve against real CG: the protocol of `python -m champions_gym.live` (one line out per line in, `null`
 for no answer, exit code 2 when it cannot start), `view` on every decided reply, the Proxy forwarding the
-Session's hooks and `run`/`iteration` in player_status."""
+Session's hooks and the player's own status."""
 
 from __future__ import annotations
 
@@ -46,9 +46,9 @@ def test_serve_speaks_the_live_protocol_with_a_builtin_player(tmp_path) -> None:
     assert len(out) == len(sent)
     started, picks, events, order, status, bad, empty = out
     assert started is None and events is None
-    assert len(picks["picks"]) == 3 and "net" not in picks["notes"]
+    assert len(picks["picks"]) == 3
     assert_view(picks["notes"]["view"], "preview")
-    assert order["seq"] == 0 and order["order"]["kind"] in ("move", "switch") and "net" not in order["notes"]
+    assert order["seq"] == 0 and order["order"]["kind"] in ("move", "switch")
     view = order["notes"]["view"]
     assert_view(view, "turn")
     lead = view["own"][view["picks"][0]]  # the log's lead (CG corrects tower's picks to it)
@@ -70,7 +70,6 @@ class Hooked:
     """A Player object with every hook, recording the calls."""
 
     name = "hooked"
-    info = {"run": "league-test", "iteration": 7}
 
     def __init__(self) -> None:
         self.calls: list[str] = []
@@ -106,7 +105,7 @@ def test_the_proxy_forwards_every_hook_and_keeps_the_battle() -> None:
     assert server.handle(START) is None
     picks = server.handle(PREVIEW)
     assert picks is not None and picks["picks"] == [0, 1, 2] and picks["notes"]["model"]["value"] == 0.5
-    assert picks["notes"]["view"]["kind"] == "preview" and "net" not in picks["notes"]
+    assert picks["notes"]["view"]["kind"] == "preview"
     server.handle(EVENTS)
     order = server.handle(TURN)
     assert order is not None and order["notes"]["view"]["kind"] == "turn"
@@ -115,8 +114,7 @@ def test_the_proxy_forwards_every_hook_and_keeps_the_battle() -> None:
     assert again is not None and again["order"] == order["order"] and "view" not in again["notes"]
     status = server.handle(STATUS)
     assert status is not None
-    assert status["status"]["player_status"] == {"name": "hooked", "checkpoint": "x.pt", "run": "league-test",
-                                                 "iteration": 7}  # fmt: skip
+    assert status["status"]["player_status"] == {"name": "hooked", "checkpoint": "x.pt"}  # as the player gave it
     server.handle({"v": "0.7", "battle": TAG, "type": "battle_end", "result": "win"})
     assert player.calls[:3] == [f"new_battle {TAG} False", "teampreview", "choose_move"]
     assert player.calls[-1] == "battle_end win"

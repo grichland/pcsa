@@ -1,10 +1,9 @@
 """What `pcsa watch` shows about the current battle: read from the newest `battle-N/decisions/` record.
 
 The teams and field come from CG's Battle in the record (`notes.cg.view`), the belief about their builds from the
-network (`notes.cg.net.belief`) or, for CG's lookahead, from the builds of its worlds (`notes.cg.search`, with the
-worlds of the previous search that are gone and those whose id changed); before the first decision both come from
-`team_preview.json` (key `cg`). A record
-without a view takes them from the newest one that has it. A record of a decision schema before pcsa-decision/4
+builds of CG's lookahead's worlds (`notes.cg.search`, with the worlds of the previous search that are gone and those
+whose id changed); before the first decision the teams come from `team_preview.json` (key `cg`), with no belief. A
+record without a view takes them from the newest one that has it. A record of a decision schema before pcsa-decision/4
 without a view is legacy: its teams, field and matrix stay empty and `legacy` says why.
 """
 
@@ -72,14 +71,8 @@ def view_of(data: dict) -> dict | None:
 
 
 def belief_of(data: dict) -> list | None:
-    """The network's belief, else the builds of lookahead's worlds; None when the record has neither."""
-    cg = cg_of(data)
-    belief = _dict(cg.get("net")).get("belief")
-    if isinstance(belief, list) and belief:
-        return belief
-    if "net" in cg:
-        return None
-    return search_belief(search_of(cg)) or None
+    """The builds of lookahead's worlds; None when the record has no search."""
+    return search_belief(search_of(cg_of(data))) or None
 
 
 def _previous_search(run_dir: Path, battle: int | None) -> dict | None:
@@ -156,8 +149,8 @@ def _newest(run_dir: Path, battle: int | None) -> tuple[dict | None, list | None
 
 
 def preview_view(folder: Path | None, battle: dict | None, screen) -> dict:
-    """The teams panel at the team preview, before any decision record: our team and their six with the belief
-    (brought, lead); {} when the preview has no CG view."""
+    """The teams panel at the team preview, before any decision record: our team and their six; {} when the preview
+    has no CG view."""
     preview = preview_of(folder)
     cg = _dict(preview.get("cg"))
     view = cg.get("view")
@@ -167,7 +160,7 @@ def preview_view(folder: Path | None, battle: dict | None, screen) -> dict:
     export = _export(request)
     picks = view.get("picks") if any(type(i) is int for i in view.get("picks") or []) else _picks(preview)
     names = names_of({"own_export": export, "own_names": _dict(request.get("team")).get("names")})
-    panels = _panels({**view, "picks": picks}, export, names, _dict(cg.get("net")).get("belief"))
+    panels = _panels({**view, "picks": picks}, export, names, None)
     try:
         stamp = datetime.fromtimestamp((folder / "team_preview.json").stat().st_mtime, UTC).isoformat()
     except OSError:
@@ -191,8 +184,6 @@ def battle_view(run_dir: Path, battle: dict | None, screen: str | None) -> dict:
     names = names_of(data)
     legacy = view_of(data) is None and data.get("schema") != SCHEMA
     view, belief = (None, None) if legacy else _newest(run_dir, index)
-    if belief is None and not legacy:
-        belief = _dict(_dict(preview_of(record.path.parent.parent).get("cg")).get("net")).get("belief")
     panels = _panels(view, _export(data), names, belief)
     try:
         decision = row_of(data, record.path.stat().st_mtime)

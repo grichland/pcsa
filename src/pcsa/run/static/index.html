@@ -38,7 +38,7 @@
       <span data-tip="The player deciding on the phone (from the run manifest)"><small>Player</small><b id="top-player">--</b></span>
     </div>
     <details class="params drop" id="params" hidden>
-      <summary data-tip="The player's checkpoint and settings from the run manifest. Click for the full list."><span id="params-label"></span></summary>
+      <summary data-tip="The player's settings from the run manifest. Click for the full list."><span id="params-label"></span></summary>
       <ul id="params-list"></ul>
     </details>
     <div class="spacer"></div>
@@ -61,37 +61,14 @@
       <section class="tile t-matrix" id="t-matrix" data-empty="true" aria-labelledby="h-matrix">
         <header class="tile-head">
           <h2 id="h-matrix">Decision matrix</h2>
-          <span class="mx-legend" id="mx-legend" hidden data-tip="Each cell: how good our action (row) is if they answer with that action (column). Hover a cell for the number.">
+          <span class="mx-legend" id="mx-legend" hidden data-tip="Each cell: lookahead's score of our action (row) against their reply (column). Hover a cell for the number.">
             <span>bad for us</span><i class="mx-scale"></i><span>good for us</span>
             <span class="mx-key"><i class="dot-shown"></i>a move they have shown</span>
-            <span class="mx-key" id="mx-key-believed" hidden><span class="is-believed">move</span>&nbsp;<span id="mx-key-believed-what">not shown: the network's belief</span></span>
-            <span class="mx-key" id="mx-key-share" hidden><b>in N%</b>&nbsp;<span id="mx-key-share-what">share of lookahead's worlds that hold the reply, not a chance they play it</span></span>
-            <span class="mx-key" id="mx-key-cells" hidden>cells: the first turn only · SCORE: the whole search, so they can differ in sign</span>
+            <span class="mx-key" id="mx-key-believed" hidden><span class="is-believed">move</span>&nbsp;<span id="mx-key-believed-what">not shown: held in some of lookahead's worlds</span></span>
+            <span class="mx-key" id="mx-key-share"><b>in N%</b>&nbsp;<span id="mx-key-share-what">share of lookahead's worlds that hold the reply, not a chance they play it</span></span>
+            <span class="mx-key" id="mx-key-cells">cells: the first turn only · SCORE: the whole search, so they can differ in sign</span>
           </span>
           <span class="meta" id="mx-meta"></span><span id="mx-badge"></span>
-          <div class="mx-what" id="mx-what" hidden>
-            <span class="mx-what-label" data-tip="How many of their actions the SCORE column weighs: all of them, or only their most likely ones (those probabilities then add up to 100%). It shows what our decision would be if we only answered what they most probably do.">Their actions considered</span>
-            <span class="mx-seg" id="mx-top" role="group" aria-label="Their actions considered">
-              <button type="button" data-top="0" aria-pressed="true" data-tip="Weigh every action they may take, as the network does">All</button>
-              <button type="button" data-top="5" aria-pressed="false" data-tip="Weigh only their 5 most likely actions">Top 5</button>
-              <button type="button" data-top="3" aria-pressed="false" data-tip="Weigh only their 3 most likely actions">Top 3</button>
-              <button type="button" data-top="2" aria-pressed="false" data-tip="Weigh only their 2 most likely actions">Top 2</button>
-              <button type="button" data-top="1" aria-pressed="false" data-tip="Answer only their single most likely action">Top 1</button>
-            </span>
-            <span class="mx-what-label" id="mx-opp-label" data-tip="Temperature on our prediction of their action. Higher = hedge against their less likely actions; lower = trust the favourite more.">Trust in the prediction</span>
-            <span class="mx-seg mx-stepper" id="mx-opp" role="group" aria-label="Trust in the prediction">
-              <button type="button" data-step="-1" aria-label="Lower temperature" data-tip="Lower temperature: trust the favourite more">‹</button>
-              <output class="mx-opp-now is-rec" id="mx-opp-now" data-tip="Their probabilities as the network recorded them">as recorded</output>
-              <button type="button" data-step="1" aria-label="Higher temperature" data-tip="Higher temperature: hedge against their less likely actions">›</button>
-              <button type="button" class="mx-opp-reset" id="mx-opp-reset" data-step="0" hidden aria-label="Back to as recorded" data-tip="Back to their probabilities as recorded">↺</button>
-            </span>
-            <span class="mx-what-label" id="mx-src-label" hidden data-tip="Which numbers the grid shows: the network's own matrix, or what the search found for the same pairs of actions (its Q table, their strategy across the top, our search strategy as the policy).">Cells from</span>
-            <span class="mx-seg" id="mx-src" role="group" aria-label="Cells from" hidden>
-              <button type="button" data-src="net" aria-pressed="true" data-tip="The network's matrix, as it answered before any search">Network</button>
-              <button type="button" data-src="search" aria-pressed="false" data-tip="The search's results at the root, averaged over its samples of their team">Search</button>
-            </span>
-            <span class="mx-pick" id="mx-pick"></span>
-          </div>
         </header>
         <div class="tile-body">
           <div class="mx-hero" id="mx-hero">
@@ -127,7 +104,7 @@
           </div>
           <div class="strip" id="strip" aria-label="Result of each battle, oldest first"></div>
           <div class="chance" id="chance" hidden>
-            <div class="chance-head" data-tip="The network's value of the position at each decision of the battle shown, read as a win chance: (value + 1) / 2. Above the dashed line it expects to win.">
+            <div class="chance-head" data-tip="The scorer's value of the position at each decision of the battle shown, read as a win chance: (value + 1) / 2. Above the dashed line it expects to win.">
               <small id="chance-title">Win chance this battle</small><b id="chance-now">--</b></div>
             <div class="spark is-value" id="vspark"></div>
           </div>
@@ -138,7 +115,7 @@
       <section class="tile t-teams" id="t-teams" data-empty="true" aria-labelledby="h-teams">
         <header class="tile-head"><h2 id="h-teams">Teams</h2>
           <span class="sides-key"><span class="side you">OURS</span><span class="vs">vs</span><span class="side opp">THEIRS</span></span>
-          <span class="belief-key" id="belief-key" hidden data-tip="Their cards: a plain chip is revealed in battle; a dashed chip or a dimmed item or ability with a percentage is what the network believes, or for lookahead the share of its worlds that give it, until it is revealed (no nature or stat spread)"><i></i>revealed<i class="is-believed"></i>believed</span>
+          <span class="belief-key" id="belief-key" hidden data-tip="Their cards: a plain chip is revealed in battle; a dashed chip or a dimmed item or ability with a percentage is the share of lookahead's worlds that give it, until it is revealed (no nature or stat spread)"><i></i>revealed<i class="is-believed"></i>believed</span>
           <span class="meta" id="teams-meta"></span></header>
         <div class="tile-body">
           <div class="side-row ours" id="team-ours"></div>

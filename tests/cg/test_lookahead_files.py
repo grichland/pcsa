@@ -1,6 +1,7 @@
-"""lookahead's files (tools/lookahead_files.py): the committed files are what the tool writes from the committed
-sources, Champions Gym reads them, and a live Session given them draws the opposing builds from the builds file and
-weighs its worlds by the bring rates. Skipped when champions_gym (the installed wheel) is not importable."""
+"""lookahead's brings file (tools/lookahead_files.py): the committed file is what the tool writes from the committed
+rates, Champions Gym reads it, and a live Session given it weighs its worlds by the bring rates and draws the
+opposing builds from Champions Gym's own pool (its shipped teams.json). Skipped when champions_gym (the installed
+wheel) is not importable."""
 
 from __future__ import annotations
 
@@ -22,10 +23,8 @@ from pcsa.common.config import load_config  # noqa: E402
 from pcsa.common.paths import repo_root  # noqa: E402
 from tests.cg.helpers import PREVIEW, START, TAG, TURN1, request  # noqa: E402
 
-SETS = repo_root() / "assets" / "sets"
-BUILDS, BRINGS = SETS / "lookahead_builds.json", SETS / "lookahead_brings.json"
+BRINGS = repo_root() / "assets" / "sets" / "lookahead_brings.json"
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")
-FILES = {"builds": BUILDS.as_posix(), "brings": BRINGS.as_posix()}
 
 
 def _tool():
@@ -34,6 +33,10 @@ def _tool():
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)
     return tool
+
+
+def _id(text: str) -> str:
+    return "".join(c for c in text.lower() if c.isalnum())
 
 
 def _first_turn(player: str, player_args: dict | None) -> dict:
@@ -48,30 +51,32 @@ def _first_turn(player: str, player_args: dict | None) -> dict:
     return reply["notes"]["search"]
 
 
-def test_the_committed_files_are_what_the_tool_writes() -> None:
-    builds, brings, _ = _tool().produce()
-    assert BUILDS.read_text(encoding="utf-8") == builds, "run: python tools/lookahead_files.py"
+def test_the_committed_file_is_what_the_tool_writes() -> None:
+    brings, _ = _tool().produce()
     assert BRINGS.read_text(encoding="utf-8") == brings, "run: python tools/lookahead_files.py"
 
 
-def test_champions_gym_reads_both_files_and_refuses_an_unknown_species(tmp_path: Path) -> None:
-    cg.builtin_player(f"lookahead@depth=2,builds={FILES['builds']},brings={FILES['brings']}")
+def test_champions_gym_reads_the_file_and_refuses_an_unknown_species(tmp_path: Path) -> None:
+    cg.builtin_player(f"lookahead@depth=2,brings={BRINGS.as_posix()}")
     bad = tmp_path / "brings.json"
     bad.write_text('{"notaspecies": 0.5}', encoding="utf-8")
     with pytest.raises(cg.CGError, match="unknown species"):
         cg.builtin_player(f"lookahead@depth=2,brings={bad.as_posix()}")
 
 
-def test_a_session_draws_their_builds_from_the_file_and_weighs_the_worlds_by_bring_rates() -> None:
-    search = _first_turn("lookahead@depth=2", FILES)
-    table = json.loads(BUILDS.read_text(encoding="utf-8"))
-    known = {sp: [(s["item"], s["ability"], s["nature"], [s["evs"][k] for k in STATS], sorted(s["moves"]))
-                  for s in sets] for sp, sets in table.items()}  # fmt: skip
-    assert all(sp in known for sp in PREVIEW)
+def test_a_session_draws_their_builds_from_cgs_pool_and_weighs_the_worlds_by_bring_rates() -> None:
+    search = _first_turn("lookahead@depth=2", {"brings": BRINGS.as_posix()})
+    pool = json.loads(Path(cg.TEAMS).read_text(encoding="utf-8"))
+    known: dict[str, list] = {}
+    for team in pool:
+        for s in team:
+            build = (_id(s["item"]), _id(s["ability"]), _id(s["nature"]), [s["evs"][k] for k in STATS],
+                     sorted(_id(m) for m in s["moves"]))  # fmt: skip
+            known.setdefault(_id(s["species"]), []).append(build)
     for world in search["worlds"]:
         for mon in world["three"]:
             build = (mon["item"], mon["ability"], mon["nature"], mon["points"], sorted(mon["moves"]))
-            assert mon["given"] is False and build in known[mon["mon"]], mon
+            assert mon["given"] is False and build in known.get(mon["mon"], []), mon
     # only their lead is out: one world per choice of two of the other five, weighed by the rates
     rate = json.loads(BRINGS.read_text(encoding="utf-8"))
     unseen = range(1, 6)
@@ -81,13 +86,13 @@ def test_a_session_draws_their_builds_from_the_file_and_weighs_the_worlds_by_bri
     got = {tuple(int(c) for c in w["id"].split("-")[0][1:]): w["weight"] for w in search["worlds"]}
     assert search["world_count"] == 10 and set(got) == set(weight)
     assert all(got[t] == pytest.approx(weight[t] / total, rel=1e-6) for t in weight)
-    plain = _first_turn("lookahead@depth=2", {"builds": FILES["builds"]})
+    plain = _first_turn("lookahead@depth=2", None)
     assert [w["weight"] for w in plain["worlds"]] == pytest.approx([0.1] * 10)
 
 
-def test_the_tower_config_player_starts_in_a_session() -> None:
+def test_the_shipped_player_starts_in_a_session() -> None:
     """The shipped player, the network scoring a one-turn search in every world."""
-    cfg = startup.resolved(load_config(repo_root() / "config" / "tower.yaml", environ={}).agent.cg)
+    cfg = startup.resolved(load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg)
     assert cfg.player is not None
     search = _first_turn(cfg.player, cfg.player_args)
     assert search["depth"] == 1 and search["world_count"] == 10 and "closed" in search

@@ -82,7 +82,7 @@ def test_failed_searches_are_counted_in_the_battle_and_run_summaries(warnings) -
     says = f"answered_by fallback: {FALLBACK['reason']}"
     model = p.written[-1]["model"]
     assert model["search_failed"] == 3 and model["search_reasons"] == {"no notes.search": 1, says: 2}
-    assert model["fallbacks"] == 0 and p.run_summary()["cg"]["search_failed"] == 3
+    assert set(model) == {"search_failed", "search_reasons"} and p.run_summary()["cg"]["search_failed"] == 3
     assert ("cg_search_failures", {"battle": TAG, "failed": 3, "reasons": model["search_reasons"]}) in warnings
     clean = player()
     ask(clean, {0: {**TURN, "search": SEARCHED}})
@@ -91,7 +91,7 @@ def test_failed_searches_are_counted_in_the_battle_and_run_summaries(warnings) -
     other = player("tower", args={})
     ask(other, {0: TURN})
     other.battle_end(TAG, "win", (START, *TURN1, {"k": "end", "result": "win"}))
-    assert "search_failed" not in other.written[-1]["model"] and "search_failed" not in other.run_summary()["cg"]
+    assert other.written[-1]["model"] == {} and "search_failed" not in other.run_summary()["cg"]
 
 
 def test_a_start_failure_with_a_scorer_points_at_the_scorer(tmp_path) -> None:

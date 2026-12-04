@@ -9,7 +9,7 @@ uv run pcsa setup --with torch                    # Python environment, Champion
 ```
 
 `uv run pcsa doctor` repeats the checks without installing anything. Without `--with torch` everything works
-except the neural player and the sprite trainer; `--set decide.player=first` then plays the first legal choice,
+except lookahead's scorer (the shipped player) and the sprite trainer; `--set decide.player=first` then plays the first legal choice,
 which is enough to test the phone side.
 
 Tools are pinned in `tools.lock.json` and installed into `.tools/`. Champions Gym is pinned in `pyproject.toml`.

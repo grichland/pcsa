@@ -3,8 +3,8 @@ scorer that show the evidence checks (Champions Gym LIVE.md "Search notes" 0.10)
 
 The recorded live battle of the other fixtures has no speed repair and no dropped fact, so these come from a
 simulation: lookahead ("lookahead@worlds=5,blend=0.8,rules=1,onemega=1,rowsfirst=1": play_games delivers the rows
-first) with the builds and brings of assets/sets/ and the scorer of make_scorer_fixture.py, against tower, seed
-4411, in up to 200 games until it has:
+first) with the brings and the scorer of make_scorer_fixture.py (their builds CG's own pool; the committed file
+was written with pcsa's former builds file), against tower, seed 4411, in up to 200 games until it has:
 - `repair`: two consecutive searches of one battle in which a world keeps its `c<three>-d<draw>` and its `-s`
   suffix changes (a new repair), the later one with a repaired member;
 - `dropped`: a search with a member whose `dropped` is not empty.

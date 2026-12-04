@@ -3,8 +3,9 @@
 pcsa plays Pokémon Champions Ranked Singles from the screen of a real Android phone. It reads every screen from
 screenshots (text by OCR, Pokémon by a small sprite network, screens by a rule table), sends each row of the
 in-game battle log as an event to [Champions Gym](https://github.com/grichland/poke-champions-gym), and taps the
-choice of a neural network trained by self-play in Champions Gym. Because Champions Gym tracks the battle on the
-phone exactly as it does in training, the network sees the same inputs live as it learned from.
+choice of Champions Gym's `lookahead` search, which scores its positions with a network trained by self-play in
+Champions Gym. Because Champions Gym tracks the battle on the phone exactly as it does in training, the network
+sees the same inputs live as it learned from.
 
 > **Unofficial fan project**, not affiliated with or endorsed by Nintendo, The Pokémon Company, Creatures or
 > GAME FREAK. Automated play on the live ranked ladder may break the game's terms of service, affects other
@@ -20,14 +21,15 @@ phone exactly as it does in training, the network sees the same inputs live as i
 ## How it works
 
 ```
-phone screen ──adb──▶ perception ──log rows──▶ events ──LIVE events──▶ Champions Gym ──▶ neural network
+phone screen ──adb──▶ perception ──log rows──▶ events ──LIVE events──▶ Champions Gym ──▶ lookahead + scorer
      taps   ◀──adb── live play  ◀──────────────────── order ◀──────────────────────────────────┘
 ```
 
 1. **Perception** (`phone/`): screenshots over adb, OCR, a sprite network for Pokémon, a rule table for screens.
 2. **Events** (`battle/`, `events/`): each battle-log row becomes a Champions Gym LIVE event. Nothing the log
    does not show is invented.
-3. **Decision** (`cg/`, `network/`): Champions Gym holds the battle, decides what is legal and runs the network.
+3. **Decision** (`cg/`, `network/`): Champions Gym holds the battle, decides what is legal and runs its
+   `lookahead` search with pcsa's network as the scorer.
    A late or failed answer falls back to a scripted player, so every turn is played.
 4. **Action** (`live/`): taps through a fixed menu map. There is no code path to forfeiting, editing teams,
    purchases or rating dialogs.
@@ -54,20 +56,18 @@ and starts the run.
 ## Configuration
 
 Every agent setting lives in [config/agent.yaml](config/agent.yaml), and nowhere else: the number of battles,
-the run name and seed, the timeouts, the player, the checkpoint and the network's choice rule, rule masks and
-search. Screen geometry is in `config/screen.yaml` and the phone's profile in `config/devices/`.
+the run name and seed, the timeouts, the player, its bring rates and its scorer's checkpoint. Screen geometry is in `config/screen.yaml` and the phone's profile in `config/devices/`.
 Change one for a single run with `--set section.key=value`, for example
-`uv run pcsa run --set run.battles=25 --set cg.search.enabled=true`. Unknown or missing keys stop the run before
+`uv run pcsa run --set run.battles=25 --set cg.timeout_s=10`. Unknown or missing keys stop the run before
 it starts. The full list is in [docs/configuration.md](docs/configuration.md).
 
-[config/tower.yaml](config/tower.yaml) plays with Champions Gym's built-in `lookahead` search and pcsa's network as its scorer (`uv run pcsa run --config config/tower.yaml`): it guesses the opponent's three and their builds from pcsa's sightings, usage builds and bring rates (`assets/sets/lookahead_builds.json`, `lookahead_brings.json`, written by `tools/lookahead_files.py`), drops guesses that contradict what the battle showed (Champions Gym's evidence checks: Choice lock, entry announcements, Leftovers, Life Orb, Rocky Helmet, turn order), searches one turn in each guess and scores the positions with the network (`assets/models/phase-b-w16-iter-00100.pt`), with Champions Gym's port of the rule masks. The dashboard shows what it searched. Its previous player, `lookahead@depth=4,worlds=2,rules=1,onemega=1` with only `builds` and `brings` in `player_args`, needs no torch.
+[config/agent.yaml](config/agent.yaml) plays with Champions Gym's built-in `lookahead` search and pcsa's network as its scorer (`uv run pcsa run`): it guesses the opponent's three from pcsa's bring rates (`assets/sets/lookahead_brings.json`, written by `tools/lookahead_files.py`) and their builds from Champions Gym's own (its shipped `teams.json`), drops guesses that contradict what the battle showed (Champions Gym's evidence checks: Choice lock, entry announcements, Leftovers, Life Orb, Rocky Helmet, turn order), searches one turn in each guess and scores the positions with the network (`assets/models/phase-b-w16-iter-00100.pt`), with Champions Gym's port of the rule masks. The dashboard shows what it searched. Its previous player, `lookahead@depth=4,worlds=2,rules=1,onemega=1` with only `brings` in `player_args`, needs no torch.
 
 ## Documentation
 
 | Topic | Where |
 |---|---|
 | Setup, phone commands and the session launcher | [docs/setup.md](docs/setup.md) |
-| The neural player: network, choice rule, rule masks, search, checkpoints | [docs/neural-player.md](docs/neural-player.md) |
 | The dashboard | [docs/dashboard.md](docs/dashboard.md) |
 | Every setting | [docs/configuration.md](docs/configuration.md) |
 | Packages, import rules, fallbacks, run records | [ARCHITECTURE.md](ARCHITECTURE.md) |

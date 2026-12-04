@@ -1,13 +1,10 @@
-"""What the network's belief head thinks each opposing Pokémon holds (`net.belief`), as `pcsa watch` shows it.
+"""What CG's lookahead's worlds give each opposing Pokémon (watch_search.search_belief), as `pcsa watch` shows it.
 
-Per member: the chance it was brought, the chance it leads (at the preview only), and its top items, abilities and
-moves. A fact the battle has revealed replaces its belief: a revealed item or ability leaves that list empty and a
-revealed move is never listed again. The head predicts no nature or stat spread.
-
-Entries with `source` "worlds" come from CG's lookahead instead (watch_search.search_belief): each number is a share
-of its worlds' weight, not a network's chance, and a move's share is the share of worlds that give it the move.
-Such an entry keeps `repaired` (the share of those worlds whose build lookahead repaired to fit the turn order, and
-the repairs) and `dropped` (the evidence facts set aside) when it has them.
+Per member: the share of the worlds' weight that brings it, and its top items, abilities and moves, each a share
+of those worlds' weight, not a chance (a move's share is the share of worlds that give it the move). A fact the
+battle has revealed replaces its belief: a revealed item or ability leaves that list empty and a revealed move is
+never listed again. An entry keeps `repaired` (the share of those worlds whose build lookahead repaired to fit the
+turn order, and the repairs) and `dropped` (the evidence facts set aside) when it has them.
 """
 
 from __future__ import annotations
@@ -16,7 +13,7 @@ from math import isfinite
 
 from pcsa.run.watch_names import pretty, to_id
 
-NO_ITEM = "No item"  # the belief's "" item: holds nothing
+NO_ITEM = "No item"  # the "" item: holds nothing
 EVIDENCE = ("repaired", "dropped")  # a worlds entry's speed repairs and dropped facts (watch_evidence.belief_extras)
 
 
@@ -42,7 +39,7 @@ def _pairs(value, names: dict[str, str], item: bool = False) -> list[dict]:
 
 
 def belief_index(entries) -> dict[str, dict]:
-    """The net's belief entries by species id (an entry without a species belongs to no card)."""
+    """The belief entries by species id (an entry without a species belongs to no card)."""
     out: dict[str, dict] = {}
     for entry in entries if isinstance(entries, list) else []:
         if isinstance(entry, dict) and isinstance(entry.get("species"), str) and entry["species"]:
@@ -51,7 +48,7 @@ def belief_index(entries) -> dict[str, dict]:
 
 
 def belief_view(entry: dict | None, member: dict | None, names: dict[str, str]) -> dict | None:
-    """{brought, lead, item, ability, moves} for one opposing member, with what it has revealed left out; None
+    """{source, brought, item, ability, moves} for one opposing member, with what it has revealed left out; None
     without an entry."""
     if not isinstance(entry, dict):
         return None
@@ -62,13 +59,11 @@ def belief_view(entry: dict | None, member: dict | None, names: dict[str, str]) 
     item_known = member.get("item") is not None  # "" is known too: used up or removed
     ability_known = isinstance(member.get("ability"), str) and bool(member.get("ability"))
     moves = [m for m in _pairs(entry.get("moves"), names) if m["id"] not in revealed_moves]
-    worlds = entry.get("source") == "worlds"
     return {
-        "source": "worlds" if worlds else "network",
+        "source": "worlds",
         "brought": _p(entry.get("brought")),
-        "lead": _p(entry.get("lead")),
         "item": [] if item_known else _pairs(entry.get("item"), names, item=True),
         "ability": [] if ability_known else _pairs(entry.get("ability"), names),
         "moves": moves,
-        **{key: entry[key] for key in EVIDENCE if worlds and entry.get(key)},
+        **{key: entry[key] for key in EVIDENCE if entry.get(key)},
     }

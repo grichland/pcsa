@@ -47,7 +47,7 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const signed = (v, digits = 1) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}`;
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const title = (s) => (s ? String(s).charAt(0).toUpperCase() + String(s).slice(1) : "");
-/* The network's value: +1 a won battle, −1 a lost one; read as a win chance it is (value + 1) / 2. */
+/* The scorer's value mapped to −1..+1 (+1 a won battle, −1 a lost one); read as a win chance it is (value + 1) / 2. */
 const winChance = (v) => clamp01((v + 1) / 2);
 
 /* ---------------------------------------------------------------- lookahead's exclusions and evidence checks */
@@ -199,7 +199,7 @@ function renderPlayer(view) {
   const params = view?.params || [];
   el("params").hidden = params.length === 0;
   if (!changed("params", view)) return;
-  el("params-label").textContent = view?.summary || plural(params.length, "setting");
+  el("params-label").textContent = plural(params.length, "setting");
   el("params-list").replaceChildren(...params.map((p) => {
     const li = node("li");
     li.append(node("span", "", p.key), node("b", "", p.value));

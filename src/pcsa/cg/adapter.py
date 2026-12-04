@@ -8,16 +8,14 @@ carries that fallback (Request.history). CG's replies: picks and an order with `
 "cg"); `{"error"}` for a message it cannot read (the call falls back); a stale seq's error with the order CG gave
 before (used, the error noted). Errors about other messages are noted as "cg_errors".
 `start` makes CG before any battle and checks its status answer (pcsa/cg/startup.py, and that CG reads the LIVE
-contract version pcsa sends). Per battle the model's
-fallbacks (notes.model) are counted and written with CG's status to the battle's cg-summary.json. With lookahead and a
-scorer, a decision its search did not answer is logged as `cg_search_failed` (`search_failure`) and counted there and
-in the run's summary (`search_failed`).
+contract version pcsa sends). Per battle CG's status is written to the battle's cg-summary.json. With lookahead and a
+scorer, a decision its search did not answer is logged as `cg_search_failed` (`search_failure`) and counted there
+(under `model`) and in the run's summary (`search_failed`).
 """
 
 from __future__ import annotations
 
 import json
-import statistics
 from pathlib import Path
 from typing import Any
 
@@ -62,9 +60,8 @@ class CGPlayer:
         self.generation: int | None = None
         self.restarts = 0
         self.start_status: dict | None = None
-        self.models: dict[str, dict] = {}  # battle tag -> the model's counts so far
         self.searches: dict[str, dict] = {}  # battle tag -> its scorer searches that failed so far
-        self.battles: dict[str, dict] = {}  # battle tag -> the model's counts at its end
+        self.battles: dict[str, dict] = {}  # battle tag -> its scorer searches that failed, at its end
         self.written: list[Any] = []  # summaries, when there is no run folder
 
     def params(self) -> dict:
@@ -97,10 +94,9 @@ class CGPlayer:
         self._write(self.run_dir / "cg-start.json" if self.run_dir else None, self.start_status)
 
     def run_summary(self) -> dict:
-        """For the run's summary.json: the start-up check and each battle's model counts; with a scorer, the
-        searches that failed in all battles too."""
-        total = sum(b.get("fallbacks", 0) for b in self.battles.values())
-        out = {"start": self.start_status, "model_fallbacks": total, "battles": self.battles}
+        """For the run's summary.json: the start-up check and each battle's counts; with a scorer, the searches that
+        failed in all battles too."""
+        out = {"start": self.start_status, "battles": self.battles}
         if self.scored:
             out["search_failed"] = sum(b.get("search_failed", 0) for b in self.battles.values())
         return {"cg": out}
@@ -110,7 +106,7 @@ class CGPlayer:
         self.streams.setdefault(battle_tag, Stream(battle_tag))
 
     def teampreview(self, request: TeamPreviewRequest) -> tuple[tuple[int, int, int], dict]:
-        timeout = self._budget(request.deadline, self.cfg.preview_search.wait_s())
+        timeout = self._budget(request.deadline)
         start = request.events[0] if request.events else None
         stream = self._stream(request.battle_tag)
         if stream.previewed and stream.picks is not None:
@@ -206,9 +202,9 @@ class CGPlayer:
             return reply, asked
         raise CGError("unreachable")
 
-    # Watching the model -----------------------------------------------------------------------------
+    # Watching CG ------------------------------------------------------------------------------------
     def _watch(self, tag: str, reply: dict) -> None:
-        """notes.model into the battle's counts; a warning when CG's anomaly count rises; barred moves logged."""
+        """A warning when CG's anomaly count rises; barred moves logged; a failed scorer search counted."""
         notes = reply.get("notes")
         cg: dict = notes if isinstance(notes, dict) else {}
         stream, anomalies = self._stream(tag), cg.get("anomalies")
@@ -224,18 +220,6 @@ class CGPlayer:
             searches = self.searches.setdefault(tag, {"failed": 0, "reasons": {}})
             searches["failed"] += 1
             searches["reasons"][failed] = searches["reasons"].get(failed, 0) + 1
-        model = cg.get("model")
-        if not isinstance(model, dict):
-            return
-        counts = self.models.setdefault(tag, {"decisions": 0, "fallbacks": 0, "reasons": {}, "ms": []})
-        counts["decisions"] += 1
-        if isinstance(model.get("ms"), int | float):
-            counts["ms"].append(model["ms"])
-        if model.get("fallback") is not False:
-            reason = str(model.get("fallback"))
-            counts["fallbacks"] += 1
-            counts["reasons"][reason] = counts["reasons"].get(reason, 0) + 1
-            log.warning("cg_model_fallback", battle=tag, seq=reply.get("seq"), reason=reason)
 
     def _status(self, tag: str) -> dict:
         try:
@@ -246,17 +230,11 @@ class CGPlayer:
         return reply["status"] if isinstance(reply.get("status"), dict) else {"error": str(reply)}
 
     def _battle_summary(self, tag: str, status: dict) -> None:
-        """The battle's cg-summary.json: the model's fallbacks and times (with a scorer, the searches that failed and
-        what the notes said), and CG's status after battle_end."""
-        counts = self.models.pop(tag, None) or {"decisions": 0, "fallbacks": 0, "reasons": {}, "ms": []}
-        ms = counts.pop("ms")
-        counts.update(ms_median=statistics.median(ms) if ms else None, ms_max=max(ms) if ms else None)
+        """The battle's cg-summary.json: with a scorer, the searches that failed and what the notes said (`model`),
+        and CG's status after battle_end."""
         searches = self.searches.pop(tag, None) or {"failed": 0, "reasons": {}}
-        if self.scored:
-            counts.update(search_failed=searches["failed"], search_reasons=searches["reasons"])
+        counts = {"search_failed": searches["failed"], "search_reasons": searches["reasons"]} if self.scored else {}
         self.battles[tag] = counts
-        if counts["fallbacks"]:
-            log.warning("cg_model_fallbacks", battle=tag, **counts)
         if searches["failed"]:
             log.warning("cg_search_failures", battle=tag, failed=searches["failed"], reasons=searches["reasons"])
         path = self.log.path(tag)
@@ -302,9 +280,9 @@ class CGPlayer:
                 out["row_mismatch"] = mismatches
         return Answer(order, out)
 
-    def _budget(self, deadline: float, wait_s: float = 0.0) -> float:
-        """The call's timeout: cg.timeout_s or a longer `wait_s`, never past the deadline less the tap reserve."""
-        timeout = max(self.cfg.timeout_s, wait_s)
+    def _budget(self, deadline: float) -> float:
+        """The call's timeout: cg.timeout_s, never past the deadline less the tap reserve."""
+        timeout = self.cfg.timeout_s
         if self.clock is not None:
             timeout = min(timeout, deadline - self.clock.now() - self.tap_reserve - MARGIN_S)
         if timeout <= 0:

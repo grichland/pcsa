@@ -1,5 +1,5 @@
-"""The teams and field panels from CG's Battle view, the network's belief about their builds, display names, and
-records of decision schemas before pcsa-decision/4."""
+"""The teams and field panels from CG's Battle view, lookahead's worlds' belief about their builds, display names,
+and records of decision schemas before pcsa-decision/4."""
 
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ import pytest
 from pcsa.common import paths
 from pcsa.run.watch import RunReader
 from pcsa.run.watch_belief import belief_index, belief_view
-from pcsa.run.watch_matrix import matrix_view, row_of_order
 from pcsa.run.watch_names import game_names, max_pp, names_of, pretty, shown
 from pcsa.run.watch_view import battle_text, field_view, view_panels
 
@@ -52,14 +51,14 @@ def view(**extra) -> dict:
 
 
 BELIEF = [
-    {"species": "raichu", "brought": 1.0, "lead": None, "item": [["raichunitey", 0.9], ["", 0.1]],
+    {"species": "raichu", "source": "worlds", "brought": 1.0, "item": [["raichunitey", 0.9], ["", 0.1]],
      "ability": [["lightningrod", 0.6], ["static", 0.4]],
      "moves": [["fakeout", 0.25], ["thunderbolt", 0.2], ["nastyplot", 0.15], ["surf", 0.1], ["voltswitch", 0.05]]},
-    {"species": "basculegion", "brought": 1.0, "lead": None, "item": [["choicescarf", 0.5], ["", 0.3], ["lifeorb", 0.2]],
+    {"species": "basculegion", "source": "worlds", "brought": 1.0, "item": [["choicescarf", 0.5], ["", 0.3], ["lifeorb", 0.2]],
      "ability": [["adaptability", 0.8]], "moves": [["flipturn", 0.25], ["wavecrash", 0.24]]},
-    {"species": "blaziken", "brought": 0.62, "lead": None, "item": [["blazikenite", 0.7]], "ability": [["speedboost", 0.9]],
+    {"species": "blaziken", "source": "worlds", "brought": 0.62, "item": [["blazikenite", 0.7]], "ability": [["speedboost", 0.9]],
      "moves": [["closecombat", 0.25], ["flareblitz", 0.24]]},
-    {"species": None, "brought": 0.1, "lead": None, "item": [], "ability": [], "moves": []},
+    {"species": None, "brought": 0.1, "item": [], "ability": [], "moves": []},
     {"species": "garchomp", "brought": 0.5, "item": "odd", "ability": [["x"], [1, 2], ["roughskin", "p"]], "moves": 7},
 ]  # fmt: skip
 
@@ -135,11 +134,7 @@ def test_unseen_members_carry_their_belief_beside_the_names() -> None:
     panels = view_panels(view(), EXPORT, {}, BELIEF)
     assert panels["unseen"] == ["Blaziken", "Meowscarada"]
     blaziken, meowscarada = panels["unseen_belief"]
-    assert (
-        blaziken["name"] == "Blaziken"
-        and blaziken["belief"]["brought"] == 0.62
-        and blaziken["belief"]["lead"] is None
-    )
+    assert blaziken["name"] == "Blaziken" and blaziken["belief"]["brought"] == 0.62
     assert blaziken["belief"]["item"][0]["name"] == "Blazikenite" and meowscarada == {
         "name": "Meowscarada",
         "belief": None,
@@ -152,33 +147,8 @@ def test_malformed_belief_entries_are_skipped() -> None:
     index = belief_index([*BELIEF, "x", {"species": ""}, {"species": "raichu", "brought": 0.0}])
     assert sorted(index) == ["basculegion", "blaziken", "garchomp", "raichu"] and index["raichu"]["brought"] == 1.0
     odd = belief_view(index["garchomp"], None, {})
-    assert odd == {"source": "network", "brought": 0.5, "lead": None, "item": [], "ability": [], "moves": []}
+    assert odd == {"source": "worlds", "brought": 0.5, "item": [], "ability": [], "moves": []}
     assert belief_index("nope") == {} and belief_view(None, None, {}) is None
-
-
-def test_the_preview_shows_brought_and_lead(run: Path) -> None:
-    for path in (run / "battle-1" / "decisions").glob("*.json"):
-        path.unlink()
-    state = RunReader(run).state(battle=1)
-    assert state["decision"] is None and state["legacy"] is False and state["foes"] == []
-    assert [m["name"] for m in state["your_team"]] == ["Hippowdon", "Metagross", "Primarina"]  # the picks sent
-    assert state["unseen"] == ["Blaziken", "Meganium", "Gholdengo", "Swampert", "Hydreigon", "Glimmora"]
-    leads = [u["belief"]["lead"] for u in state["unseen_belief"]]
-    assert all(isinstance(x, float) for x in leads) and sum(leads) == pytest.approx(1.0, abs=1e-3)
-    assert all(0 <= u["belief"]["brought"] <= 1 for u in state["unseen_belief"])
-
-
-def test_the_newest_belief_is_used_and_the_preview_when_no_record_has_one(run: Path) -> None:
-    decisions = run / "battle-1" / "decisions"
-    for path in decisions.glob("*.json"):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        del data["notes"]["cg"]["net"]
-        path.write_text(json.dumps(data), encoding="utf-8")
-    state = RunReader(run).state(battle=1)
-    assert state["decision"]["notes"]["matrix"] is None and state["decision"]["notes"]["v"] is not None
-    preview = json.loads((run / "battle-1" / "team_preview.json").read_text(encoding="utf-8"))
-    leads = {e["species"]: e["lead"] for e in preview["cg"]["net"]["belief"]}
-    assert all(u["belief"]["lead"] == leads[u["name"].lower()] for u in state["unseen_belief"])
 
 
 def test_display_names_come_from_cg_tables_and_the_team_sheet() -> None:
@@ -227,7 +197,8 @@ def test_an_old_run_opens_with_what_it_has(tmp_path: Path, schema: str, notes: d
     state = RunReader(_old_run(tmp_path, schema, notes, extra)).state()
     assert state["legacy"] is True and state["battle"]["index"] == 1 and state["turn"] == 3
     assert state["decision"]["label"] == "Earthquake" and state["decision"]["notes"]["matrix"] is None
-    assert state["decision"]["notes"]["v"] in (0.2, 0.4) and len(state["decisions"]) == 1
+    assert state["decision"]["notes"]["v"] in (0.2, None)  # the /3 record's model value is not shown
+    assert len(state["decisions"]) == 1
     assert state["your_team"] == [] and state["foes"] == [] and state["unseen_belief"] == []
     assert state["field"]["weather"] is None and [t["turn"] for t in state["log"]["turns"]] == [1]
     assert "records carry no battle view" in state["battle_state"]["battle_object"]
@@ -244,26 +215,7 @@ def real(name: str) -> dict:
 def panels_of(name: str) -> dict:
     data = real(name)
     cg = data["notes"]["cg"]
-    return view_panels(cg["view"], data["own_export"], names_of(data), cg["net"]["belief"])
-
-
-@pytest.mark.parametrize("name", ["battle-3/decisions/0002-action.json", "battle-3/decisions/0010-action.json"])
-def test_a_revealed_life_orb_replaces_the_believed_mega_stone(name: str) -> None:
-    belief = next(e for e in real(name)["notes"]["cg"]["net"]["belief"] if e["species"] == "salamence")
-    assert belief["item"][0][0] == "salamencite"  # the network still believes the stone
-    salamence = next(f for f in panels_of(name)["foes"] if f["name"] == "Salamence")
-    assert salamence["item"] == "Life Orb" and salamence["belief"]["item"] == []
-
-
-def test_mega_form_ids_in_rows_and_columns_are_named_by_the_base_species() -> None:
-    data = real("battle-2/decisions/0011-action.json")
-    net = data["notes"]["cg"]["net"]
-    assert net["rows"][9] == "dragonitemega" and net["cols"][8] == "staraptormega"
-    view = matrix_view(net, names_of(data), data["order"], data["notes"]["cg"]["action"])
-    assert view is not None and view["row_labels"][9] == "Dragonite" and view["col_labels"][4] == "Staraptor"
-    assert (
-        view["row_labels"][4] == "Earthquake + Mega" and row_of_order("/choose switch Dragonite", view["rows"]) == 9
-    )
+    return view_panels(cg["view"], data["own_export"], names_of(data))
 
 
 def test_their_form_equal_to_the_species_reads_like_no_form() -> None:
@@ -277,7 +229,16 @@ def test_their_form_equal_to_the_species_reads_like_no_form() -> None:
 
 def test_a_used_item_shows_as_gone_with_no_belief() -> None:
     swampert = next(f for f in panels_of("battle-1/decisions/0006-action.json")["foes"] if f["name"] == "Swampert")
-    assert swampert["item"] == "" and swampert["belief"]["item"] == []  # its Sitrus Berry: "" in the view
-    assert [a["name"] for a in swampert["belief"]["ability"]][0] == "Torrent"  # the ability is still believed
+    assert swampert["item"] == "" and swampert["belief"] is None  # its Sitrus Berry: "" in the view
     hippowdon = panels_of("battle-2/decisions/0011-action.json")["your_team"][0]
     assert hippowdon["name"] == "Hippowdon" and hippowdon["item"] == ""  # ours too: not the team sheet's
+
+
+def test_the_preview_shows_their_six_without_a_belief(run: Path) -> None:
+    for path in (run / "battle-1" / "decisions").glob("*.json"):
+        path.unlink()
+    state = RunReader(run).state(battle=1)
+    assert state["decision"] is None and state["legacy"] is False and state["foes"] == []
+    assert [m["name"] for m in state["your_team"]] == ["Hippowdon", "Metagross", "Primarina"]  # the picks sent
+    assert state["unseen"] == ["Blaziken", "Meganium", "Gholdengo", "Swampert", "Hydreigon", "Glimmora"]
+    assert all(u["belief"] is None for u in state["unseen_belief"])  # the old network's preview belief is not shown

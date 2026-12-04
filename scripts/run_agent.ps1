@@ -53,7 +53,7 @@ if ($leftovers.Count -gt 0) {
 
 # Runner: sync the environment with uv when it is installed, then launch the project's own executable directly.
 # (Launching through `uv run` is what fails with "Access is denied" when something still holds pcsa.exe.)
-# --extra torch always: the neural player needs it, and other projects that use this venv need torch kept.
+# --extra torch always: lookahead's scorer (pcsa.network.scorer) needs it, and other projects that use this venv need torch kept.
 $Uv = Get-Command uv -ErrorAction SilentlyContinue
 if ($Uv) {
     & $Uv.Source sync --inexact --extra torch --quiet

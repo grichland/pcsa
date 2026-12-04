@@ -85,7 +85,7 @@ def test_every_rows_score_is_its_actions_score(path: Path) -> None:
         assert view["scores"][action["action"]] == (None if score is None else round(score, ROUND))  # as the cells
         assert view["legal"][action["action"]] and view["rows"][action["action"]]
     assert view["chosen"] == view["played"] == cg["search"]["chosen"] == cg["action"]
-    assert view["probs"] is None and view["p_cols"] is None and view["mega_p"] is None
+    assert view["p_cols"] is None and "probs" not in view
     assert len(view["cells"]) == 11 and all(len(line) == 9 for line in view["cells"])
 
 
@@ -186,7 +186,7 @@ def test_a_redrawn_world_is_the_same_world_and_only_a_lost_three_or_draw_is_gone
 def test_build_shares_come_from_the_worlds_that_bring_the_species() -> None:
     search = cg_of(0)["search"]
     belief = {e["species"]: e for e in search_belief(search)}
-    assert belief["meganium"]["brought"] == 1.0 and belief["meganium"]["lead"] is None
+    assert belief["meganium"]["brought"] == 1.0
     brought = sum(w["weight"] for w in search["worlds"] if any(m["mon"] == "gholdengo" for m in w["three"]))
     assert belief["gholdengo"]["brought"] == pytest.approx(brought)
     for entry in belief.values():
@@ -212,23 +212,16 @@ def test_a_revealed_fact_still_replaces_the_worlds_guess() -> None:
     shown = belief_view(index["swampert"], swampert, {})
     assert shown is not None and shown["source"] == "worlds"
     assert not {"yawn", "stealthrock"} & {m["id"] for m in shown["moves"]}
-    assert belief_view({"brought": 0.5}, None, {})["source"] == "network"  # type: ignore[index]
 
 
 # Wiring ---------------------------------------------------------------------------------------------
 
 
-def test_a_lookahead_record_draws_its_search_and_a_network_record_is_unchanged() -> None:
+def test_a_lookahead_record_draws_its_search() -> None:
     cg = cg_of(3)
-    view = notes_view({"cg": cg}, None, "/choose move earthquake", {})
+    view = notes_view({"cg": cg}, None, {})
     assert view is not None and view["matrix"]["scale"] == "lookahead" and view["v"] is None  # type: ignore[index]
-    assert view["ms"] == cg["search"]["ms"] and view["p"] is None and view["rule"] == "lookahead@depth=2,rules=1"
-    neural = json.loads((paths.repo_root() / "tests/fixtures/watch_run/battle-1/decisions/0002-action.json")
-                        .read_text(encoding="utf-8"))  # fmt: skip
-    both = copy.deepcopy(neural["notes"])
-    both["cg"]["search"] = cg["search"]
-    plain = notes_view(neural["notes"], None, neural["order"], neural)
-    assert plain is not None and notes_view(both, None, neural["order"], neural) == plain
+    assert view["ms"] == cg["search"]["ms"] and view["rule"] == "lookahead@depth=2,rules=1"
 
 
 def test_the_page_state_carries_the_folded_matrix_cards_and_worlds(run: Path) -> None:

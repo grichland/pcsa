@@ -211,8 +211,8 @@ def test_the_scorer_loads_by_name() -> None:
 
 def test_the_start_up_check_reads_a_real_status() -> None:
     """pcsa's start-up check (pcsa.cg.startup.status_problems) on a live Session's status answer with the scorer's
-    player_status (SCORER.md 0.3 section 9), for the shipped config/tower.yaml player; a wrong checkpoint is refused."""
-    cfg = startup.resolved(load_config(repo_root() / "config" / "tower.yaml", environ={}).agent.cg)
+    player_status (SCORER.md 0.3 section 9), for the shipped config/agent.yaml player; a wrong checkpoint is refused."""
+    cfg = startup.resolved(load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg)
     reply = Session(**startup.session_args(cfg)).handle(dict(startup.STATUS))
     assert reply is not None
     found = reply["status"]["player_status"]

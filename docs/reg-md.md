@@ -112,13 +112,14 @@ source indexes and the recorded runs) are not on this machine.
 ## The move to Champions Gym 0.9.0.dev0 (plan, written before it)
 
 The table below is the plan written before the move: its "Before" column is what pcsa had then, not today. The
-pin, `vocab.json` (now 425 / 526 / 180 / 320, from 0.9.0.dev4) and the docs have moved since; the network rows
-were left for the neural player, which is out of scope (below).
+pin and the docs have moved since. The network rows were left for the neural player, which has since been removed
+with everything only it used: `assets/game/cg/vocab.json`, `tools/data/cg_vocab.py`, the `network` files named
+below (other than the scorer), `docs/neural-player.md` and the dashboard's network matrix.
 
 The M-D wheel speaks MODEL contract 0.7, not 0.6. Contract 0.7 changes the whole observation and action layout
 (6 rows of 312, one 14-wide action space for both sides, team preview no longer the model's), so no 0.6
 checkpoint can be extended into it; a new network must be trained (CG's MODEL.md: nothing has been trained on
-0.7). The neural player is out of scope for now: `config/tower.yaml` plays with CG's built-in `lookahead`
+0.7). The neural player was not moved and has been removed: `config/agent.yaml` plays with CG's built-in `lookahead`
 (`tower` at first), with pcsa-modeling's 0.7 network as its scorer since 0.9.0.dev4. The pin has since moved
 to 0.9.0.dev4 (LIVE contract 0.10, scorer contract 0.3), set by hand in `pyproject.toml`, `uv.lock` and
 `tools.lock.json` to the wheel of the GitHub release v0.9.0.dev4.

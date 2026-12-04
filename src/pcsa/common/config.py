@@ -17,7 +17,6 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from pcsa.common.config_cg import CGSearch, ChoiceSettings, PreviewSearch, RuleSettings, ValueCalibration
 from pcsa.common.errors import ConfigError
 
 ENV_PREFIX = "PCSA__"
@@ -141,8 +140,7 @@ class CGConfig(Strict):
     `subprocess` runs `command` (JSON lines on stdin and stdout; `{python}` is the interpreter running pcsa);
     `inprocess` loads `entry` ("module:name", a handle(message) callable or a class with .handle) with `args`.
     `player` and `player_args` are the Session's player for both transports; a relative file in `player_args`
-    (checkpoint, builds, brings, scorer_args.checkpoint) is taken from the repo root. `rules`, `search`, `choice`,
-    `value_calibration`, `preview_search`: the neural player's."""
+    (builds, brings, scorer_args.checkpoint) is taken from the repo root."""
 
     transport: Literal["inprocess", "subprocess"]
     command: list[str] | None
@@ -156,11 +154,6 @@ class CGConfig(Strict):
     timeout_s: float = Field(gt=0)  # per call; also capped by the decision's deadline
     start_timeout_s: float = Field(gt=0)
     mid_turn_events: bool  # the battle messages read before a replacement go to CG as screen_messages
-    rules: RuleSettings
-    search: CGSearch
-    choice: ChoiceSettings
-    value_calibration: ValueCalibration
-    preview_search: PreviewSearch
 
     @field_validator("entry")
     @classmethod

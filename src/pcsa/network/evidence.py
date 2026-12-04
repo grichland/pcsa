@@ -1,5 +1,4 @@
-"""Evidence from the controller's events for the build weights (builds.py): items seen on each opposing Pokémon
-and turn orders.
+"""Evidence from the controller's events: items seen on each opposing Pokémon and turn orders.
 
 Turn order: at equal priority, outside Trick Room and with no ability or item that changes order on either side,
 a build that is faster than our Pokémon was is likely to have moved first: 1 - ORDER_EPS, else ORDER_EPS. Speed is
@@ -13,8 +12,6 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
-
-from . import worlds
 
 if TYPE_CHECKING:
     from .builds import Build, Dex
@@ -31,7 +28,7 @@ ORDER_ABILITIES = {"swiftswim", "chlorophyll", "sandrush", "slushrush", "surgesu
 
 
 def to_id(text: Any) -> str:
-    return worlds.to_id(text or "")
+    return "".join(c for c in str(text or "").lower() if c.isalnum())
 
 
 def points_of(p: Any) -> tuple[int, ...]:

@@ -224,7 +224,7 @@ def battle_text(panels: dict) -> str:
 
 def view_panels(view: dict, export: str | None, names: dict[str, str], belief=None) -> dict:
     """your_team, foes, unseen (names) with unseen_belief beside it, field, active and opponent from one view;
-    `belief` is the net's belief list (matched to their members by species)."""
+    `belief` is lookahead's world belief (watch_search.search_belief, matched to their members by species)."""
     own, opp = _members(view.get("own")), _members(view.get("opp"))
     picks = [i for i in view.get("picks") or [] if type(i) is int and 0 <= i < len(own)]
     sets = own_sets(export)

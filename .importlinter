@@ -60,7 +60,7 @@ ignore_imports =
     pcsa.decide.load -> pcsa.cg.adapter
 
 [importlinter:contract:network-is-loaded-by-name]
-name = Nothing imports pcsa.network (the player process loads the policy by name)
+name = Nothing imports pcsa.network (the player process loads lookahead's scorer by name)
 type = forbidden
 source_modules =
     pcsa.cli

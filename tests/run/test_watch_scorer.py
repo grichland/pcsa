@@ -21,9 +21,7 @@ from pcsa.run.watch_search import ROUND, reply_key, search_matrix
 FIXTURES = paths.repo_root() / "tests" / "fixtures"
 FIXTURE = FIXTURES / "watch_scorer_run"
 RECORDS = sorted(FIXTURE.glob("battle-1/decisions/*.json"))
-OLD = sorted(FIXTURES.glob("watch_search_run/battle-1/decisions/*.json")) + sorted(
-    FIXTURES.glob("watch_run/battle-*/decisions/*.json")
-)
+OLD = sorted(FIXTURES.glob("watch_search_run/battle-1/decisions/*.json"))
 PLAYER = "lookahead@worlds=5,blend=0.8,rules=1"
 FAILED = {"answered_by": "fallback", "reason": "scorer: RuntimeError: the scorer failed on purpose"}  # a real reply
 
@@ -139,7 +137,7 @@ def test_the_win_chance_is_the_scorer_value_mapped_from_its_scale(seq: int) -> N
     record = record_of(seq)
     block = record["notes"]["cg"]["search"]["scorer"]
     lo, hi = block["scale"]
-    view = notes_view(record["notes"], None, record["order"], record)
+    view = notes_view(record["notes"], None, record)
     assert view is not None
     assert view["v"] == pytest.approx(2 * (block["value"] - lo) / (hi - lo) - 1, abs=1e-4)
     head = view["matrix"]["scorer"]
@@ -205,7 +203,7 @@ def test_score_is_each_actions_blended_score_and_the_header_has_the_counts() -> 
     view, search = view_of(0), cg_of(0)["search"]
     for action in search["actions"]:
         assert view["scores"][action["action"]] == round(action["score"], ROUND)  # rounded as the cells are
-    assert view["scale"] == "scorer" and view["probs"] is None and view["chosen"] == search["chosen"]
+    assert view["scale"] == "scorer" and "probs" not in view and view["chosen"] == search["chosen"]
     head, block = view["scorer"], search["scorer"]
     for key in ("positions", "history", "replaced", "capped", "ended", "obs_ms", "scorer_ms", "blend"):
         assert head[key] == block[key]
@@ -262,7 +260,7 @@ def test_the_page_state_carries_the_scorer_matrix_and_a_win_chance_per_decision(
 @pytest.mark.parametrize("path", OLD, ids=lambda p: f"{p.parent.parent.parent.name}-{p.name}")
 def test_a_reply_without_a_scorer_gives_the_payload_it_gave_before(path: Path) -> None:
     record = json.loads(path.read_text(encoding="utf-8"))
-    view = notes_view(record["notes"], None, record["order"], record)
+    view = notes_view(record["notes"], None, record)
     assert view is not None and view["fallback"] is False
     matrix = view["matrix"]
     if "search" in record["notes"]["cg"]:
@@ -279,7 +277,7 @@ def test_a_reply_without_a_scorer_gives_the_payload_it_gave_before(path: Path) -
 def test_a_search_answered_by_max_damage_says_it_failed() -> None:
     record = record_of(1)
     record["notes"]["cg"]["search"] = dict(FAILED)
-    view = notes_view(record["notes"], None, record["order"], record)
+    view = notes_view(record["notes"], None, record)
     assert view is not None and view["fallback"] is True and view["matrix"] is None and view["v"] is None
     assert view["why"] == f"the search failed ({FAILED['reason']})"
     assert {"key": "fallback", "value": "max damage"} in view["rest"]
@@ -305,14 +303,14 @@ def test_a_lookahead_reply_without_a_search_note_is_not_a_fallback(flag: str | N
         del cg["search"]
         if flag:
             cg[flag] = True
-        view = notes_view(record["notes"], None, record["order"], record)
+        view = notes_view(record["notes"], None, record)
         assert view is not None and view["fallback"] is False and view["why"] is None and view["matrix"] is None
 
 
 def test_a_search_that_scored_nothing_keeps_its_matrix_and_says_it_failed() -> None:
     record = record_of(3)
     record["notes"]["cg"]["search"].update(answered_by="fallback", reason="no action was scored")
-    view = notes_view(record["notes"], None, record["order"], record)
+    view = notes_view(record["notes"], None, record)
     assert view is not None and view["fallback"] is True and view["matrix"]["scale"] == "scorer"  # type: ignore[index]
     assert "no action was scored" in view["why"]
 

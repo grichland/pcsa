@@ -1,6 +1,6 @@
 """Rules that keep the code readable, enforced on every source file.
 
-- no file over MAX_FILE_LINES, no function over MAX_FUNCTION_LINES (the network's verbatim copies excepted)
+- no file over MAX_FILE_LINES, no function over MAX_FUNCTION_LINES (the scorer's verbatim copies excepted)
 - `Path(...).parents` only in common/paths.py; `time.*` only in common/clock.py (so tests control time)
 - `print` only in cli.py and common/setup.py
 """
@@ -16,10 +16,8 @@ MAX_FILE_LINES = 400
 MAX_FUNCTION_LINES = 60
 SRC = paths.repo_root() / "src" / "pcsa"
 PRINT_ALLOWED = {"cli.py", "setup.py"}
-# Copied verbatim from pcsa-former and kept diffable with it: no length limits.
-VERBATIM = {SRC / "network" / f"{name}.py" for name in ("model", "layout", "decide", "checkpoint", "cg_adapter", "rules")}
-# Copied byte for byte from pcsa-modeling (tests/network/test_scorer_copies.py).
-VERBATIM |= {SRC / "network" / "scorer" / f"{name}.py" for name in ("model", "decide", "contract")}
+# Copied byte for byte from pcsa-modeling (tests/network/test_scorer_copies.py): no length limits.
+VERBATIM = {SRC / "network" / "scorer" / f"{name}.py" for name in ("model", "decide", "contract")}
 
 
 def source_files() -> list[Path]:

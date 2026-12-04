@@ -1,6 +1,6 @@
-"""Making CG for a run, over the fake CG: cg.env and cg.run_log_dir, the start-up status check, the model's counts
-per battle and the anomaly warning, a second preview fallback when the brought three are known better, and an
-unconfirmed tap."""
+"""Making CG for a run, over the fake CG: cg.env and cg.run_log_dir, the start-up status check, the battle summary
+and the anomaly warning, a second preview fallback when the brought three are known better, and an unconfirmed
+tap."""
 
 from __future__ import annotations
 
@@ -24,9 +24,9 @@ from pcsa.live.play import start_player
 from tests.cg.helpers import ENTRY, START, TAG, TURN1, TURN2, entry, fresh_fake, preview, problems, request
 from tests.configs import cg_config
 
-NEURAL_ARGS = {"policy": "p:P", "checkpoint": "C:/m/iter.pt", "device": "cpu"}
-GOOD = {"layout_ok": True, "mismatch": [], "allow_mismatch": False, "handed_to_fallback": False,
-        "checkpoint": "C:/m/iter.pt"}  # fmt: skip
+MODEL = "assets/models/phase-b-w16-iter-00100.pt"
+SCORER_ARGS = {"scorer": "pcsa.network.scorer:Scorer", "scorer_args": {"checkpoint": MODEL}}
+GOOD = {"name": "lookahead", "scorer_errors": 0, "fallback": 0, "info": {"model_id": str(repo_root() / MODEL)}}
 MOVE = {"kind": "move", "move": "makeitrain", "mega": False}
 
 
@@ -37,13 +37,15 @@ def _fake():
     fresh_fake()
 
 
-def neural_inprocess(**args) -> CGConfig:
-    return cg_config(transport="inprocess", entry=ENTRY, args=args, player=startup.NEURAL, player_args=NEURAL_ARGS)
+def scored_inprocess(**args) -> CGConfig:
+    """Lookahead with a scorer behind the fake CG, its checkpoint resolved as at start-up."""
+    cfg = cg_config(transport="inprocess", entry=ENTRY, args=args, player="lookahead", player_args=SCORER_ARGS)
+    return startup.resolved(cfg)
 
 
-def neural_command(*extra: str) -> CGConfig:
-    return cg_config(command=["py", "-m", "champions_gym.live", *extra], player=startup.NEURAL,
-                     player_args=NEURAL_ARGS, env={"CUDA_VISIBLE_DEVICES": "-1"})  # fmt: skip
+def scored_command(*extra: str) -> CGConfig:
+    return cg_config(command=["py", "-m", "champions_gym.live", *extra], player="lookahead",
+                     player_args=SCORER_ARGS, env={"CUDA_VISIBLE_DEVICES": "-1"})  # fmt: skip
 
 
 def test_env_and_run_log_dir_are_checked() -> None:
@@ -72,21 +74,20 @@ def test_env_reaches_the_subprocess() -> None:
     assert reply == {"cuda": "-1"} and sub.env is not None and "PYTHONPATH" in sub.env
 
 
-def test_log_dir_goes_to_cg_and_to_the_model_player(tmp_path: Path) -> None:
+def test_log_dir_goes_to_cg_and_not_to_the_player(tmp_path: Path) -> None:
     folder = tmp_path / "cg"
-    args = startup.session_args(startup.with_log_dir(neural_inprocess(log_dir="x"), folder))
-    assert args["log_dir"] == str(folder) and args["player_args"] == {**NEURAL_ARGS, "log_dir": str(folder)}
+    args = startup.session_args(startup.with_log_dir(scored_inprocess(log_dir="x"), folder))
+    assert args["log_dir"] == str(folder) and "log_dir" not in args["player_args"]
     tower = startup.with_log_dir(cg_config(transport="inprocess", entry=ENTRY, player="tower"), folder)
     assert startup.session_args(tower) == {"player": "tower", "log_dir": str(folder)}
-    command = startup.command_line(startup.with_log_dir(neural_command("--log-dir", "old"), folder))
+    command = startup.command_line(startup.with_log_dir(scored_command("--log-dir", "old"), folder))
     assert command.count("--log-dir") == 1 and command[command.index("--log-dir") + 1] == str(folder)
-    assert json.loads(command[command.index("--player-args") + 1])["log_dir"] == str(folder)
+    assert json.loads(command[command.index("--player-args") + 1]) == SCORER_ARGS
     plain = startup.with_log_dir(cg_config(command=["py", "-m", "champions_gym.live"]), folder).command
     assert plain == ["py", "-m", "champions_gym.live", "--log-dir", str(folder)]
-    made = make_transport(neural_command().model_copy(update={"run_log_dir": "cg"}), tmp_path)
+    made = make_transport(scored_command().model_copy(update={"run_log_dir": "cg"}), tmp_path)
     assert isinstance(made, Subprocess) and str(folder) in made.command
     assert made.env is not None and made.env["CUDA_VISIBLE_DEVICES"] == "-1"
-    assert startup.checkpoint(neural_command()) == "C:/m/iter.pt" and startup.expects_model(neural_inprocess())
 
 
 def test_lookahead_files_are_taken_from_the_repo_root_with_forward_slashes(tmp_path: Path) -> None:
@@ -166,47 +167,41 @@ def test_the_status_of_lookahead_with_a_scorer() -> None:
     assert startup.status_problems({"status": {"player_status": {**good, "info": None}}}, no_file) == []
 
 
-def test_the_tower_config_starts_lookahead_with_its_files_rules_and_scorer() -> None:
-    """config/tower.yaml: lookahead with the network as its scorer, its files and checkpoint found from the repo root,
+def test_the_agent_config_starts_lookahead_with_its_brings_rules_and_scorer() -> None:
+    """config/agent.yaml: lookahead with the network as its scorer, its files and checkpoint found from the repo root,
     and the start-up rules for a scorer passed (no stated depth above 1, a history from 0 to 15)."""
-    given = load_config(repo_root() / "config" / "tower.yaml", environ={}).agent.cg
+    given = load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg
     assert given.player == "lookahead@worlds=5,blend=0.8,rules=1,onemega=1" and startup.with_scorer(given)
     cfg = startup.resolved(given)  # raises ConfigError on a missing file, a deeper search or a bad history
     args = json.loads(startup.command_line(cfg)[-1])
-    assert set(args) == {"builds", "brings", "scorer", "scorer_args"} and args["scorer"] == "pcsa.network.scorer:Scorer"
-    files = [args["builds"], args["brings"], args["scorer_args"]["checkpoint"]]
+    assert set(args) == {"brings", "scorer", "scorer_args"} and args["scorer"] == "pcsa.network.scorer:Scorer"
+    files = [args["brings"], args["scorer_args"]["checkpoint"]]  # their builds: Champions Gym's own teams.json
     assert all(Path(p).is_absolute() and "\\" not in p and Path(p).is_file() for p in files)
-    assert Path(files[2]).name == "phase-b-w16-iter-00100.pt"
+    assert Path(files[1]).name == "phase-b-w16-iter-00100.pt"
     assert args["scorer_args"]["history"] == startup.MAX_HISTORY and args["scorer_args"]["device"] == "cpu"
 
 
 def test_status_problems() -> None:
     tower = cg_config(transport="inprocess", entry=ENTRY, player="tower")
     assert startup.status_problems({"status": {"player_status": None}}, tower) == []
-    assert startup.status_problems({"status": {"player_status": None}}, neural_command()) != []
+    assert startup.status_problems({"status": {"player_status": {"any": 1}}}, tower) == []  # only a scorer is checked
     assert startup.status_problems({"error": "x"}, tower) == ["no status answer: {'error': 'x'}"]
-    assert startup.status_problems({"status": {"player_status": GOOD}}, neural_command()) == []
-    assert startup.status_problems({"status": {"player_status": {**GOOD, "checkpoint": "C:\\m\\iter.pt"}}},
-                                   neural_command()) == []  # fmt: skip
-    for key, value in (("layout_ok", False), ("mismatch", ["contract"]), ("allow_mismatch", True),
-                       ("handed_to_fallback", "slow"), ("checkpoint", "C:/m/other.pt")):  # fmt: skip
-        found = startup.status_problems({"status": {"player_status": {**GOOD, key: value}}}, neural_command())
-        assert len(found) == 1 and key in found[0]
+    assert startup.status_problems({"status": {"player_status": GOOD}}, scored_inprocess()) == []
 
 
 def test_start_checks_the_status_and_saves_it(tmp_path: Path) -> None:
     FakeCG.player_status = GOOD
-    player = CGPlayer(neural_inprocess(), run_dir=tmp_path)
+    player = CGPlayer(scored_inprocess(), run_dir=tmp_path)
     assert player.start()["player_status"] == GOOD
     assert json.loads((tmp_path / "cg-start.json").read_text(encoding="utf-8"))["problems"] == []
     assert player.params()["start_status"]["status"]["player_status"] == GOOD
-    FakeCG.player_status = {**GOOD, "mismatch": ["layout_hash"]}
-    refused = CGPlayer(neural_inprocess(), run_dir=tmp_path / "b")
-    with pytest.raises(ConfigError, match="mismatch"):
+    FakeCG.player_status = {**GOOD, "scorer_errors": 2}
+    refused = CGPlayer(scored_inprocess(), run_dir=tmp_path / "b")
+    with pytest.raises(ConfigError, match="scorer_errors is 2"):
         start_player(refused)
     FakeCG.player_status = None
-    with pytest.raises(CGError, match="model player is not in place"):
-        CGPlayer(neural_inprocess()).start()
+    with pytest.raises(CGError, match="lookahead's scorer is not in place"):
+        CGPlayer(scored_inprocess()).start()
     with pytest.raises(CGError, match="CG did not start"):
         CGPlayer(cg_config(transport="inprocess", entry=ENTRY, args={"unknown": 1})).start()
     crash = [sys.executable, "-c", "import sys; sys.stderr.write('no checkpoint here\\n'); sys.exit(3)"]
@@ -219,20 +214,18 @@ def test_start_player_without_start_is_a_no_op() -> None:
     start_player(SimpleNamespace(name="first"))
 
 
-def test_model_fallbacks_and_anomalies_are_counted() -> None:
+def test_the_battle_summary_and_the_anomalies() -> None:
     player = CGPlayer(cg_config(transport="inprocess", entry=ENTRY, timeout_s=2.0))
     player.teampreview(preview())
-    model = {"fallback": "policy raised", "ms": 3.5, "reused": False, "slow": False, "value": 0.1}
-    FakeCG.instances[0].script[0] = {"seq": 0, "order": MOVE, "notes": {"model": model, "anomalies": 2}}
-    FakeCG.instances[0].script[1] = {"seq": 1, "order": MOVE, "notes": {"model": {**model, "fallback": False}}}
+    FakeCG.instances[0].script[0] = {"seq": 0, "order": MOVE, "notes": {"anomalies": 2}}
+    FakeCG.instances[0].script[1] = {"seq": 1, "order": MOVE, "notes": {}}
     r0 = request(0, TURN1)
-    assert player.choose_move(r0).notes["cg"]["model"] == model
-    player.choose_move(request(0, TURN1))  # asked again: cached, not counted twice
+    assert player.choose_move(r0).notes["cg"]["anomalies"] == 2
+    player.choose_move(request(0, TURN1))  # asked again: cached
     player.choose_move(request(1, TURN1 + TURN2, history=(entry(r0),)))
     player.battle_end(TAG, "win", (START, *TURN1, *TURN2, {"k": "end", "result": "win"}), (entry(r0),))
-    counts = {"decisions": 2, "fallbacks": 1, "reasons": {"policy raised": 1}, "ms_median": 3.5, "ms_max": 3.5}
-    assert player.written[-1]["model"] == counts and player.written[-1]["status"]["battle"] == TAG
-    assert player.run_summary()["cg"]["model_fallbacks"] == 1
+    assert player.written[-1]["model"] == {} and player.written[-1]["status"]["battle"] == TAG  # no scorer: no counts
+    assert player.run_summary()["cg"] == {"start": None, "battles": {TAG: {}}}
     notes = [line["message"] for line in player.log.read(TAG) if line["dir"] == "note"]
     assert {"anomalies": 2} in notes and any("status_query" in n for n in notes)
     assert "status" not in [line["message"].get("type") for line in player.log.read(TAG) if line["dir"] == "sent"]

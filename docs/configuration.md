@@ -28,83 +28,17 @@ Champions Gym and the player it runs (pcsa.cg)
 | `cg.command` | `['{python}', -m, pcsa.cg.serve]` | subprocess: {python} is this environment's interpreter |
 | `cg.entry` | `null` | inprocess: "package.module:name", a handle(message) callable or a class with .handle |
 | `cg.args` | `{}` | inprocess: keyword arguments for the entry class |
-| `cg.player` | `champions_gym.neural:load` | the Session's player; a built-in such as tower needs no player_args |
-| `cg.player_args` |  | passed to the player as given; never set allow_mismatch or allow_contract |
-| `cg.player_args.policy` | `pcsa.network.policy:Policy` |  |
-| `cg.player_args.checkpoint` | `assets/models/finetune-20261127-pool3-iter-00050.pt` | relative: the repo root |
-| `cg.player_args.device` | `cpu` |  |
-| `cg.player_args.policy_args` | `{threads: 4}` | plus rules, search and choice below |
-| `cg.player_args.fallback` | `tower` | the shell's player when the network fails or is too slow |
-| `cg.player_args.timeout_s` | `2.0` | a slower answer counts against the network |
-| `cg.player_args.hard_timeout_s` | `6.0` | an answer this late goes to the fallback |
+| `cg.player` | `lookahead@worlds=5,blend=0.8,rules=1,onemega=1` | CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): with a scorer lookahead searches one turn and scores the positions with the network (a stated depth above 1 is refused). worlds=5: at least one guess of their three and builds per possible three (10 while only their lead is out); blend=0.8: the reply odds' mean against the worst reply; rules=1: CG's port of the rule masks (limits 3, mirrors=primarina); onemega=1: our three hold exactly one Mega stone, when such a three exists. megaonly stays 0: each move is searched plain and with Mega Evolution. The evidence checks (choice_lock, entry, leftovers, life_orb, rocky_helmet, speed, speedfix) are on by default; ",checks=0" in the name turns them off. Append ",lead=<species id>" to lead with it when it is brought. history: 15, CG sends each world's 15 earlier requests. Their builds are Champions Gym's own (its shipped teams.json). The way back, CG's own reward without torch: "lookahead@depth=4,worlds=2,rules=1,onemega=1" with only brings in player_args. Rerun tools/lookahead_files.py after new bring rates. |
+| `cg.player_args` |  | lookahead's bring rates (tools/lookahead_files.py) and its scorer; relative: the repo root |
+| `cg.player_args.brings` | `assets/sets/lookahead_brings.json` | their bring rates at preview |
+| `cg.player_args.scorer` | `pcsa.network.scorer:Scorer` |  |
+| `cg.player_args.scorer_args` | `{checkpoint: assets/models/phase-b-w16-iter-00100.pt, device: cpu, threads: 4, history: 15}` |  |
 | `cg.python_path` | `[]` | directories first on sys.path (inprocess) or in the child's PYTHONPATH; relative: repo root |
-| `cg.env` | `{}` | subprocess: extra environment variables (the GPU stays visible for preview_search) |
+| `cg.env` | `{}` | subprocess: extra environment variables |
 | `cg.run_log_dir` | `cg` | CG's log folder inside the run folder; null: none |
 | `cg.timeout_s` | `8.0` | per call, and never past the decision's deadline less the tap reserve |
 | `cg.start_timeout_s` | `60.0` | CG is made and its status checked before the first battle |
-| `cg.mid_turn_events` | `true` | on: the battle messages read before a replacement (live/midturn.py) go to Champions Gym as a screen_messages message ahead of the request; it answers from a provisional copy, and the turn's log rows follow in their own order. Off: the replacement is decided without them |
-| `cg.rules` |  | training's rule masks (pcsa.network.rules); set them as the checkpoint was trained |
-| `cg.rules.enabled` | `true` |  |
-| `cg.rules.max_same_move` | `3` | the same move at most this many turns in a row (0: no limit) |
-| `cg.rules.max_switches` | `2` | at most this many voluntary switches in a row (0: no limit) |
-| `cg.rules.max_boosts` | `3` | setup moves by the same Pokémon in a row (0: no limit) |
-| `cg.rules.max_heals` | `3` | pure recovery moves by the same Pokémon in a row (0: no limit) |
-| `cg.rules.no_null_moves` | `true` | close damaging moves that do nothing to their active (immunity, Levitate, terrain) |
-| `cg.rules.no_boost_when_ko` | `true` | close setup, other than Def, Sp. Def or evasion, while their best hit KOs us |
-| `cg.rules.no_failing_status` | `true` | close status moves that cannot land (already statused, Safeguard, immunity) |
-| `cg.rules.no_redundant_field` | `true` | close hazards at their maximum and weather or terrain already up |
-| `cg.rules.no_double_protect` | `true` | close the Protect family two turns in a row |
-| `cg.rules.no_wasted_self` | `true` | close recovery at full HP, setup at +6, Substitute when it would fail |
-| `cg.rules.status_free_mirrors` | `[primarina]` | not training's: close status moves when both actives are one of these |
-| `cg.rules.always_mega` | `true` | not training's: close plain moves while their Mega copy is open, so we always Mega Evolve |
-| `cg.rules.one_mega_lineup` | `true` | not training's: close team-preview picks that bring two or more Mega stone holders |
-| `cg.search` |  | decision-time search at turn requests (pcsa.network.search) |
-| `cg.search.enabled` | `false` | needs Champions Gym 0.5.0 or later (0.9.0.dev4 is pinned) |
-| `cg.search.ms` | `1500` | time per turn request; never past the request's deadline less the tap reserve |
-| `cg.search.worlds` | `6` | sampled completions of the opponent's hidden team, one tree each |
-| `cg.search.depth` | `3` | turns looked ahead |
-| `cg.search.outcomes` | `3` | random outcomes drawn per pair of actions |
-| `cg.search.c` | `1.5` | weight of the network's priors in the choice of what to try |
-| `cg.search.n0` | `1` | weight of the network's matrix cell in each pair's value |
-| `cg.search.batch` | `16` | positions per network call |
-| `cg.search.min_sims` | `64` | fewer simulations than this in total: the network's own answer is played |
-| `cg.search.sims` | `0` | stop after this many simulations (0: by time only) |
-| `cg.search.seed` | `0` | the search's random seed |
-| `cg.search.top_ours_moves` | `0` | at every position only our N likeliest moves by the network's policy, Mega copy included (0: all) |
-| `cg.search.top_ours_switches` | `0` | ... and our N likeliest switches (0: all) |
-| `cg.search.top_theirs_moves` | `3` | at every position only their N likeliest moves by the network's prediction, Mega copy included (0: all) |
-| `cg.search.top_theirs_switches` | `2` | ... and their N likeliest switches (0: all) |
-| `cg.search.from_turn` | `1` | earlier turns of the battle are not searched |
-| `cg.search.settle_sims` | `300` | stop before `ms` once the pick has led this many simulations (0: always use `ms`) |
-| `cg.search.settle_share` | `0.9` | ... and holds this share of the search's strategy |
-| `cg.search.settle_gap` | `0.01` | or once the best two actions are this close in win chance, after twice settle_sims |
-| `cg.search.follow_pivot` | `true` | a pivot move picked: its switch-in is the one the search chose for after it |
-| `cg.search.worlds_mode` | `builds` | their sets: whole known builds weighted by what the battle showed (legacy: part by part) |
-| `cg.search.preview_rates` | `assets/sets/opponent_preview_rates.json` | their unseen members by live bring rates (null: the head) |
-| `cg.search.calibrate` | `false` | values, cells and scores through value_calibration (on the scale of a won +1 or lost -1 game) |
-| `cg.choice` |  | how the pick is made from the network's matrix at turn requests (pcsa.network.choosing) |
-| `cg.choice.rule` | `regret` | mean: expected score (with top_theirs 0: the network's own pick); min; mix; regret |
-| `cg.choice.top_theirs` | `8` | over their N likeliest replies by the network's prediction (0: all) |
-| `cg.choice.top_ours` | `8` | among our N likeliest actions by the network's policy (0: all legal) |
-| `cg.choice.blend` | `0.5` | mix only: the weight of the mean against the worst case |
-| `cg.value_calibration` |  | the value reported as 2 * sigmoid(a * v + b) - 1, fitted per checkpoint |
-| `cg.value_calibration.enabled` | `true` | by tools/value_calibration.py; off: the raw value |
-| `cg.value_calibration.a` | `1.83673` | finetune-20261127-pool3-iter-00050 on 310 recorded battles |
-| `cg.value_calibration.b` | `-0.59840` |  |
-| `cg.preview_search` |  | replaces the preview head's pick (pcsa.network.preview_search) |
-| `cg.preview_search.enabled` | `true` | off: the head's pick, exactly |
-| `cg.preview_search.budget_s` | `30` | search time; never past the preview deadline less the tap reserve |
-| `cg.preview_search.guesses` | `3` | versions of their team, sets drawn from the belief |
-| `cg.preview_search.race` | `[20, 6, 2]` | rows kept at 1/4, 1/2, 3/4 of the budget; the head's pick always kept |
-| `cg.preview_search.prior_games` | `2` | stage A counts as this many games in each cell |
-| `cg.preview_search.choose` | `mean` | mean (tested best) or maximin |
-| `cg.preview_search.keep_head_margin` | `0.03` | leave the head's pick only when the best row's mean is this much higher |
-| `cg.preview_search.device` | `cuda` | the playouts run on the GPU; the live player stays on the CPU |
-| `cg.preview_search.threads` | `8` | Champions Gym threads |
-| `cg.preview_search.seed` | `0` |  |
-| `cg.preview_search.worlds_mode` | `builds` | their sets: whole known builds (legacy: part by part) |
-| `cg.preview_search.preview_rates` | `null` | weigh their 60 picks by live bring and lead rates (a JSON file; null: all equal) |
-| `cg.preview_search.rates_power` | `0.6` | the rates' weights raised to this (0: all equal, 1: as counted) |
+| `cg.mid_turn_events` | `true` | on: the battle messages read before a replacement (live/midturn.py) go to Champions Gym as a screen_messages message ahead of the request; it answers from a provisional copy, and the turn's log rows follow in their own order. Off: the replacement is decided without them. With the scorer the replace request's root is built from that provisional copy, and in the live order its leaves never get the turn's unread rows (Champions Gym's SCORER.md section 11, known gaps 1 and 2) |
 
 ## `device`
 
@@ -187,8 +121,8 @@ in-game battle log collection, per turn
 
 | Key | Value | Meaning |
 |---|---|---|
-| `log.captures_max` | `16` | with scrcpy a capture is free; seconds_max bounds the time (18-row pages needed more than 10) |
-| `log.seconds_max` | `12.0` | stop scrolling after this; act on what was read |
+| `log.captures_max` | `24` | with scrcpy a capture is free; seconds_max bounds the time (18-row pages needed more than 10) |
+| `log.seconds_max` | `18.0` | stop scrolling after this; act on what was read. 12 s ran out 3 rows short of a turn with a Mega and a 5-hit move (run 20261203-140100-tower); the move time still bounds it |
 | `log.drag` |  | drag toward older entries; start and end drawn at random inside these ranges |
 | `log.drag.x` | `[0.513, 0.684]` |  |
 | `log.drag.y_start` | `[0.231, 0.278]` |  |

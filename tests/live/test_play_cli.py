@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from pcsa.battle.teams import team_from_record
@@ -38,8 +40,8 @@ def test_decide_player_is_cg_in_the_shipped_config_and_rejects_others(config: Co
 def test_the_shipped_cg_command_has_no_machine_paths(config: Config) -> None:
     command = config.agent.cg.command or []
     assert command == ["{python}", "-m", "pcsa.cg.serve"] and config.agent.cg.python_path == []
-    checkpoint = (config.agent.cg.player_args or {})["checkpoint"]
-    assert not any(":/" in part or ":\\" in part for part in [*command, checkpoint])
+    args = json.dumps(config.agent.cg.player_args or {})  # lookahead's files and its scorer's checkpoint
+    assert not any(":/" in part or ":\\" in part for part in [*command, args])
 
 
 def test_own_team_lists_the_unread_fields() -> None:
