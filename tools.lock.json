@@ -44,9 +44,9 @@
     ]
   },
   "champions_gym": {
-    "version": "0.9.0.dev5",
-    "url": "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev5/champions_gym-0.9.0.dev5-cp312-cp312-win_amd64.whl",
-    "sha256": "efbc8aaeb18331583f9d9a30478dae5a43998aa83a665eadcd08fc4e1772148a",
+    "version": "0.9.0.dev6",
+    "url": "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev6/champions_gym-0.9.0.dev6-cp312-cp312-win_amd64.whl",
+    "sha256": "fcde20c072f9a0ac0cfbc06bc3fa924802164f497f2246b818ffb0e7d7d349da",
     "note": "installed by uv from pyproject.toml; setup checks the installed version against this pin"
   },
   "showdown": {

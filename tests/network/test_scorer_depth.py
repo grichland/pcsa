@@ -17,6 +17,7 @@ import torch
 
 from pcsa.network.scorer import Scorer, heads, model
 from pcsa.network.scorer.contract import INPUTS, OBS
+from pcsa.network.scorer.scorer import soft_clip
 from tests.network.test_scorer import WORLDS, as_objects, batch, games, make_scorer, net  # noqa: F401
 
 TOL = 1e-4
@@ -35,7 +36,7 @@ def fresh(network: model.Net, seq: list[dict]) -> tuple[float, np.ndarray, np.nd
         out = network(
             model.inputs({k: np.stack([o[k] for o in seq]) for k in INPUTS}), seq=torch.arange(len(seq))[None]
         )
-    value = min(max(float(out["value"][-1]), -1.0), 1.0)
+    value = float(soft_clip(np.array([float(out["value"][-1])]), -1.0, 1.0)[0])
     return value, out["opp_scores"][-1].exp().numpy(), out["pi"][-1].numpy()
 
 

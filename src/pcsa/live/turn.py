@@ -19,6 +19,7 @@ from pcsa.decide.runner import Decision, Runner
 from pcsa.live import decision_record, move_peek, party_switch, request
 from pcsa.live.action_check import verify_last_action
 from pcsa.live.battle_events import BattleEvents
+from pcsa.live.log_absent import LogAbsent
 from pcsa.live.log_reader import LogReader, LogVisit
 from pcsa.live.midturn import MidTurnReader, forfeit_since
 from pcsa.live.taps import ExecResult
@@ -58,6 +59,7 @@ class TurnPipeline:
         self.seed = seed
         self.team: Team | None = None  # set by the session once the team sheet is read
         self.logs = LogReader(phone, recorder, config, clock)
+        self.log_absent = LogAbsent(phone)  # a visit without its rows whose action screen left
         self.saver = saver
         self._events: dict[str, BattleEvents] = {}
         line = lambda crop: phone.reader.line(crop)  # noqa: E731 (the reader is looked up when a message is read)
@@ -128,8 +130,11 @@ class TurnPipeline:
         return None
 
     # Action turn ---------------------------------------------------------------------------------------
-    def _begin_action(self, b: BattleRecord, obs: Observation, t0: float) -> tuple[int, Deadline, str | None]:
-        """Bookkeeping for one action screen: the visit number, the turn's end, the active name on the screen."""
+    def _begin_action(
+        self, b: BattleRecord, obs: Observation, t0: float, repeated: bool
+    ) -> tuple[int, Deadline, str | None, bool]:
+        """Bookkeeping for one action screen: the visit number, the turn's end, the active name on the screen, and
+        `repeated` (void after a dropped visit: no taps since)."""
         b.forced_attempts, b.forced_choice = 0, None
         b.action_visits += 1
         move_time = obs.fields.get("move_time")
@@ -141,7 +146,7 @@ class TurnPipeline:
             b.opponents.append(opponent)
         timed = isinstance(move_time, int) and move_time >= MIN_NEW_TURN_MOVE_TIME
         budget = min(float(move_time) if timed else self.cfg.timing.max_turn_s, self.cfg.timing.max_turn_s)  # type: ignore[arg-type]
-        return b.action_visits, Deadline(self.clock, t0 + budget), active_name
+        return b.action_visits, Deadline(self.clock, t0 + budget), active_name, self.log_absent.repeated(repeated)
 
     def _hints(
         self, b: BattleRecord, events: BattleEvents, member: OwnMember | None, active: int, refused: tuple[int, ...]
@@ -157,7 +162,7 @@ class TurnPipeline:
 
     def action(self, b: BattleRecord, obs: Observation, t0: float, repeated: bool = False) -> None:  # noqa: PLR0915
         """`repeated`: the poll before this one also showed the action screen (the taps may not have gone through)."""
-        visit, end, active_name = self._begin_action(b, obs, t0)
+        visit, end, active_name, repeated = self._begin_action(b, obs, t0, repeated)
         why = move_peek.why_before_log(self.cfg.timing.move_peek, b, self.team, repeated)
         degrade = self.cfg.degrade
         reserve = degrade.tap_reserve_s + degrade.decide_reserve_s + (0.0 if why else AFTER_LOG_PEEK_S)
@@ -167,6 +172,8 @@ class TurnPipeline:
         turn_before = b.last_turn
         log_info = self.logs.collect_log(b, visit, end.minus(reserve))
         self._save_log(b)
+        if self.log_absent.drop(b, visit, log_info):
+            return  # run 20261204-172904-run: the screen left with no row read; the next action screen reads them
         last = b.last_action or {}
         same_turn = move_peek.same_turn(b, last, log_info)
         verify_last_action(b)
@@ -320,7 +327,7 @@ class TurnPipeline:
         assert b.forced_choice is not None
         events = self.events_for(b)
         new = events.update(b)
-        messages = [m.text for m in self.midturn.since(self.submitted_at)]
+        messages = [m.text for m in self.midturn.caught_up(self.submitted_at)]
         if messages:
             log.event("mid_turn_messages", battle=b.index, turn=b.current_turn(), messages=messages)
         screen = self._screen_messages(b, events, messages) if self.cfg.cg.mid_turn_events else None
@@ -366,7 +373,9 @@ class TurnPipeline:
         """The turn's battle messages so far as LIVE's `screen_messages`, sent before the replace request; none of
         them enters the event list (the log's rows come later, in their own order)."""
         turn = b.current_turn()
-        screen = events.screen_messages(turn, messages)
+        sent_in = "forced replacement: sent in "  # our replacement answers this turn, as forced() records them
+        answers = tuple(a.removeprefix(sent_in) for a in b.actions.get(turn, []) if a.startswith(sent_in))
+        screen = events.screen_messages(turn, messages, answers)
         if events.screen_left_out:
             log.event("screen_messages_left_out", battle=b.index, turn=turn, events=events.screen_left_out)
         if screen is not None:
@@ -376,10 +385,6 @@ class TurnPipeline:
         return screen
 
     # Helpers ---------------------------------------------------------------------------------------------
-    def _member_named(self, b: BattleRecord, name: str | None) -> OwnMember | None:
-        slot = b.slot_of(name)
-        return move_peek.member_of(b, self.team, slot) if slot is not None else None
-
     def _save(self, b: BattleRecord, kind: str, req: Request, decision: Decision, turn: int, new, **extra) -> None:
         events = self.events_for(b)
         decision_record.save(

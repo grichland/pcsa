@@ -37,6 +37,11 @@ MESSAGE_END = ("!", ".", "?")  # every game message ends so; of 2652 read, the 3
 WHITE = 200  # the message's letters are white; a channel minimum above this is text
 GLYPH_MAX_H, GLYPH_MAX_W, GLYPH_MIN_AREA = 48, 70, 4  # a letter's blob (reference px); the court's lines are larger
 PAD_X, PAD_Y = 12, 10
+PANEL_HEADER = (500, 42, 1850, 94)  # reference frame: the log panel's header bar (phone/log_panel.is_log_panel)
+VIOLET_HUE, VIOLET_SAT = (105, 145), 65  # log_panel.is_log_panel's violet (OpenCV hue, saturation)
+PANEL_BRIGHT, PANEL_LIT_SHARE = 140, 0.6  # its violet is lit (V 173-179, 0.74 of the bar); the arena's is dark
+PANEL_SEPARATORS = 2  # the open log's rows are ruled (3-7 lines in 618 log frames; 0-6 behind battle messages)
+CATCH_UP_S, CATCH_UP_POLL_S = 0.5, 0.02  # how long a decision waits for the reader to reach its frames
 
 
 def _glyphs(box: np.ndarray) -> tuple[np.ndarray, np.ndarray, list[int]]:
@@ -94,6 +99,21 @@ def text_crop(box: np.ndarray) -> np.ndarray | None:
     return box[max(0, y1 - PAD_Y) : y2 + PAD_Y, max(0, x1 - PAD_X) : x2 + PAD_X]
 
 
+def log_open(reference: np.ndarray) -> bool:
+    """The battle log panel covers the message box. `is_log_panel` alone (a violet header) also took the dark violet
+    arena of runs 20261204-151740/-153645/-162114/-171101/-172904-run for the log, about 1 battle-message frame in 3
+    ("Pelipper fainted!", run 20261204-171101-run frame 00080), and those messages were never read. The open log's
+    header is lit and its rows are ruled: neither held on any of 615 such battle frames, both on all 618 log
+    frames."""
+    if not lp.is_log_panel(reference):
+        return False
+    x1, y1, x2, y2 = PANEL_HEADER
+    hsv = cv2.cvtColor(reference[y1:y2, x1:x2], cv2.COLOR_BGR2HSV)
+    hue, (low, high) = hsv[..., 0], VIOLET_HUE
+    lit = (hue > low) & (hue < high) & (hsv[..., 1] > VIOLET_SAT) & (hsv[..., 2] >= PANEL_BRIGHT)
+    return float(np.mean(lit)) >= PANEL_LIT_SHARE and len(lp.separator_lines(reference)) >= PANEL_SEPARATORS
+
+
 FORFEIT = re.compile(r"ended due to a forfeit", re.IGNORECASE)
 
 
@@ -129,6 +149,7 @@ class MidTurnReader:
         self.stopped = threading.Event()
         self.thread: threading.Thread | None = None
         self.seen_at = clock.now()
+        self.done_at = self.seen_at  # the newest frame looked at, set after the look (`caught_up`)
         self.previous: np.ndarray | None = None  # the last frame's letters
         self.read_mask: np.ndarray | None = None  # the letters at the last read ...
         self.read_count = 0  # ... and their blobs: a last "!" or "." is too few pixels to count as moved
@@ -145,6 +166,22 @@ class MidTurnReader:
         with self.lock:
             return [m for m in self.messages if m.at > at]
 
+    def caught_up(self, at: float) -> list[Message]:
+        """`since(at)` once the reader has looked at every frame decoded so far, waiting at most CATCH_UP_S: a forced
+        replacement is decided the moment its screen is seen, and the message just before it may sit unread in the
+        stream (run 20261204-171101-run battle 1 turn 3)."""
+        now = self.clock.now()
+        for _ in range(round(CATCH_UP_S / CATCH_UP_POLL_S)):
+            if self.thread is None or not self.thread.is_alive():
+                break
+            if not [f for f in self.frames(self.done_at) if f.at <= now]:
+                break
+            if self.stopped.wait(CATCH_UP_POLL_S):  # the event, not the clock: a test's clock is not moved
+                break
+        else:
+            log.warning("midturn_behind", done_at=round(self.done_at, 3), now=round(now, 3))
+        return self.since(at)
+
     def _box(self, image: np.ndarray) -> np.ndarray:
         h, w = image.shape[:2]
         vp = self.viewport or Viewport(x=0, y=0, w=w, h=h)
@@ -159,8 +196,10 @@ class MidTurnReader:
                 for frame in self.frames(self.seen_at):
                     self.seen_at = frame.at
                     self._look(self._box(frame.image), frame.at, frame.image)
+                    self.done_at = frame.at
             except Exception as error:  # noqa: BLE001 (a reader failure must never stop the turn; it is logged)
                 log.warning("midturn_error", error=f"{type(error).__name__}: {error}")
+                self.done_at = self.seen_at  # the frame that failed is not looked at again
 
     def _look(self, box: np.ndarray, at: float, image: np.ndarray) -> None:
         """Read the box when its letters hold still for a frame and differ from the last read's, in pixels or in
@@ -175,7 +214,7 @@ class MidTurnReader:
         if self.read_mask is not None and count == self.read_count and not text_moved(mask, self.read_mask):
             return
         self.read_mask, self.read_count = mask, count
-        if lp.is_log_panel(to_reference(image, self.viewport)):
+        if log_open(to_reference(image, self.viewport)):
             return  # the log panel covers the message box: its rows are read by the log reader
         crop = text_crop(box)
         found = self.line(crop) if crop is not None else None

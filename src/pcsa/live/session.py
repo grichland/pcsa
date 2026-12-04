@@ -21,6 +21,7 @@ from pcsa.decide.runner import Runner
 from pcsa.live import handlers, reconnect
 from pcsa.live.log_save import rewrite_rank_after
 from pcsa.live.phone import LivePhone as Phone
+from pcsa.live.rank_carry import previous_run_rank
 from pcsa.phone.texts import Texts
 from pcsa.run.battle_state import BattleRecord, RunState
 from pcsa.run.recorder import Recorder
@@ -156,8 +157,21 @@ class Session:
             self.battle.team_repairs = 0  # type: ignore[union-attr]  # a fresh session may repair the lineup again
         else:
             handlers.drop_pending(self)
+        self.carry_previous_rank()
         if obs.screen not in IN_BATTLE and obs.screen not in (Screen.LOBBY, Screen.OPTIONS, Screen.MATCHMAKING):
             self.phone.navigator.reach(Screen.LOBBY, Deadline.after(self.clock, 240))
+
+    def carry_previous_rank(self) -> None:
+        """No rank read yet in a fresh run: the previous run's last read (live/rank_carry.py; run
+        20261204-172904-run began on team selection and logged own_rank_before: unknown)."""
+        if self.latest_rank is not None or self.state.played or self.state.restarts:
+            return
+        found = previous_run_rank(self.rec.dir)
+        if found is None:
+            return
+        self.latest_rank, source = found
+        self.state.rank_history.append({"screen": "previous_run", "battle": None, "source": source.name, **found[0]})
+        log.event("rank_from_previous_run", source=str(source), **found[0])
 
     def watchdog(self, screen: Screen) -> None:
         now = self.clock.now()

@@ -49,6 +49,20 @@ from .windows import Windows
 ARRAYS = ("rows", "row_ids", "field", "last", "last_ids", "mask", "opp_prior", "opp_preview", "opp_preview_seen")
 CHUNK = 256  # leaves or between positions stepped together
 NO_CHOICE = 3  # obs kind of a leaf where we have no choice (SCORER.md section 6)
+SOFT_MARGIN = 0.1  # the top and bottom tenth of the scale take every value beyond it, in order
+
+
+def soft_clip(values: np.ndarray, lo: float, hi: float, margin: float = SOFT_MARGIN) -> np.ndarray:
+    """Values on [lo, hi] in their order: those inside the scale's outer `margin` unchanged, those in or beyond it
+    squeezed into it (rationally, so 1.2 and 3.0 still differ in float32). An unbounded value head clipped hard to the
+    scale gave every action the same 1.0 and lookahead took the first (run 20261204-172904-run battle 2 turn 5: Wave
+    Crash, resisted, over a super effective Ice Punch on Mega Altaria)."""
+    span = (hi - lo) / 2 * margin  # a tenth of each half: 0.9 to 1.0 on -1..1
+    top, bottom = hi - span, lo + span
+    above = np.maximum(values - top, 0.0) / span
+    below = np.maximum(bottom - values, 0.0) / span
+    squeezed = np.where(values > top, top + span * above / (1.0 + above), values)
+    return np.where(values < bottom, bottom - span * below / (1.0 + below), squeezed)
 
 
 def call_notes(last: dict[str, Any]) -> dict[str, Any]:
@@ -111,7 +125,7 @@ class Scorer:
             b = Batch.read(batch)
             values, odds, ours = self._score(b) if len(b.root) else self._nothing(b)
         lo, hi = self.scale
-        values = np.where(np.isfinite(values), np.clip(values, lo, hi), values).astype(np.float32)
+        values = np.where(np.isfinite(values), soft_clip(values, lo, hi), values).astype(np.float32)
         values[b.entry | b.between] = 0.0  # not read
         notes = call_notes(self.last if len(b.root) else {})
         if not b.call:  # SCORER.md 0.3: no `ours`, the tuple

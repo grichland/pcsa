@@ -25,6 +25,7 @@ from pcsa.common.paths import repo_root  # noqa: E402
 from pcsa.network.scorer import Scorer, contract, model  # noqa: E402
 from pcsa.network.scorer import checkpoint as ckpt  # noqa: E402
 from pcsa.network.scorer.contract import INPUTS, OBS  # noqa: E402
+from pcsa.network.scorer.scorer import soft_clip  # noqa: E402
 
 CHECKPOINT = repo_root() / "assets" / "models" / "phase-b-w16-iter-00100.pt"
 TOL = 1e-4
@@ -112,16 +113,28 @@ def reference(net: model.Net, game: list[dict]) -> tuple[dict, dict]:
     stepped: dict = {"value": [], "odds": []}
     with torch.no_grad():
         for obs in game:
-            out = net(model.inputs({k: obs[k][None] for k in INPUTS}), memory=cache, slots=torch.zeros(1, dtype=torch.long))
+            out = net(
+                model.inputs({k: obs[k][None] for k in INPUTS}), memory=cache, slots=torch.zeros(1, dtype=torch.long)
+            )
             stepped["value"].append(float(out["value"][0]))
             stepped["odds"].append(out["opp_scores"][0].exp().numpy())
-        whole = net(model.inputs({k: np.stack([o[k] for o in game]) for k in INPUTS}), seq=torch.arange(len(game))[None])
+        whole = net(
+            model.inputs({k: np.stack([o[k] for o in game]) for k in INPUTS}), seq=torch.arange(len(game))[None]
+        )
     return stepped, {"value": whole["value"].numpy(), "odds": whole["opp_scores"].exp().numpy()}
 
 
 def clip(value: float) -> float:
-    """A value held to the scorer's scale."""
-    return min(max(float(value), -1.0), 1.0)
+    """A value put on the scorer's scale, as the scorer does (soft_clip)."""
+    return float(soft_clip(np.array([value], dtype=np.float64), -1.0, 1.0)[0])
+
+
+def test_soft_clip_keeps_the_order_on_the_scale() -> None:
+    """Values beyond the scale stay apart and in order (run 20261204-172904-run battle 2 turn 5: every action 1.0)."""
+    raw = np.array([-3.0, -1.2, -0.95, -0.5, 0.0, 0.5, 0.89, 0.95, 1.0, 1.2, 3.0], dtype=np.float64)
+    out = soft_clip(raw, -1.0, 1.0).astype(np.float32)
+    assert np.all(np.diff(out) > 0) and out.min() > -1.0 and out.max() < 1.0
+    assert np.allclose(out[[3, 4, 5, 6]], raw[[3, 4, 5, 6]])  # inside the outer tenth: unchanged
 
 
 def window_value(net: model.Net, seq: list[dict]) -> float:
@@ -309,7 +322,8 @@ def test_values_clamped_not_finite_kept_odds_at_roots_only(net, games):
     big = copy.deepcopy(net)
     with torch.no_grad():
         big.value[-1].bias.fill_(50.0)
-    assert (make_scorer(big).score(b)[0] == 1.0).all()
+    high = make_scorer(big).score(b)[0]
+    assert ((high > 0.99) & (high < 1.0)).all()  # squeezed onto the scale, not clipped to one value
     with torch.no_grad():
         big.value[-1].bias.fill_(float("nan"))
     values, odds, _ = make_scorer(big).score(b)
@@ -437,7 +451,13 @@ def test_the_notes_are_a_small_plain_dict(net, games):
     b["obs"]["kind"] = np.asarray([1, 1, 1, 1, 1, 1, 3], np.int32)
     notes = make_scorer(net).score(b)[2]
     assert set(notes) == {"leaves", "after", "no_choice", "between", "history", "embed_ms", "net_ms"}
-    assert (notes["leaves"], notes["after"], notes["no_choice"], notes["between"], notes["history"]) == (3, 1, 1, 0, [0, 2])
+    assert (notes["leaves"], notes["after"], notes["no_choice"], notes["between"], notes["history"]) == (
+        3,
+        1,
+        1,
+        0,
+        [0, 2],
+    )
     assert json.loads(json.dumps(notes)) == notes
     assert all(type(notes[k]) is int for k in ("leaves", "after", "no_choice", "between"))
     assert type(notes["history"][0]) is int

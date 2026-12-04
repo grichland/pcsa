@@ -44,10 +44,10 @@ wheels = [
 
 [[package]]
 name = "champions-gym"
-version = "0.9.0.dev5"
-source = { url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev5/champions_gym-0.9.0.dev5-cp312-cp312-win_amd64.whl" }
+version = "0.9.0.dev6"
+source = { url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev6/champions_gym-0.9.0.dev6-cp312-cp312-win_amd64.whl" }
 wheels = [
-    { url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev5/champions_gym-0.9.0.dev5-cp312-cp312-win_amd64.whl", hash = "sha256:efbc8aaeb18331583f9d9a30478dae5a43998aa83a665eadcd08fc4e1772148a" },
+    { url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev6/champions_gym-0.9.0.dev6-cp312-cp312-win_amd64.whl", hash = "sha256:fcde20c072f9a0ac0cfbc06bc3fa924802164f497f2246b818ffb0e7d7d349da" },
 ]
 
 [package.metadata]
@@ -402,7 +402,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "av", specifier = ">=14" },
-    { name = "champions-gym", marker = "sys_platform == 'win32'", url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev5/champions_gym-0.9.0.dev5-cp312-cp312-win_amd64.whl" },
+    { name = "champions-gym", marker = "sys_platform == 'win32'", url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev6/champions_gym-0.9.0.dev6-cp312-cp312-win_amd64.whl" },
     { name = "numpy", specifier = ">=2.5" },
     { name = "onnxruntime", specifier = ">=1.31" },
     { name = "opencv-python-headless", specifier = ">=5.0" },

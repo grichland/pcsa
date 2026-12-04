@@ -179,14 +179,14 @@ class BattleEvents:
         self.from_screen += len(added)
         return added
 
-    def screen_messages(self, turn: int, texts: list[str]) -> dict | None:
+    def screen_messages(self, turn: int, texts: list[str], answers: tuple[str, ...] = ()) -> dict | None:
         """LIVE's `screen_messages` for the battle messages read during `turn` before its log page (live/midturn.py):
         every message read so far, each converted as its log row would be. Provisional: CG answers the replacement
         from a copy of its Battle and the turn's rows come later, so nothing is added to the event list. A message
         that does not convert, or converts to a kind CG cannot take there, is left out (`screen_left_out`); one the
         event list already holds for the turn (its row was read, or the action screen gave it) is not sent again, each
         equal event matched once. None when nothing is left, or `turn` is not the turn of the last `turn` event (CG
-        would ignore it)."""
+        would ignore it). `answers`: the Pokémon our replacement answers sent in this turn (live/screen_fill.py)."""
         self.screen_left_out = []
         if turn != self.turn or turn < 1 or not texts:
             return None
@@ -196,7 +196,10 @@ class BattleEvents:
         for index, text in enumerate(texts):
             event = convert.row(RawRow(f"S{turn}#{index}", turn, index, text, "", text), None)
             (self.screen_left_out if event["k"] in SCREEN_LEFT_OUT else converted).append(event)
-        converted, dropped = screen_fill.fill(converted, _own_active(self.events[: len(self.events) - len(given)]))
+        read = {id(e) for e in converted}
+        converted, dropped = screen_fill.fill(
+            converted, _own_active(self.events[: len(self.events) - len(given)]), answers
+        )
         self.screen_left_out += dropped  # a send-out message the reader lost (live/screen_fill.py)
         events: list[dict] = []
         for event in converted:
@@ -205,6 +208,8 @@ class BattleEvents:
                 events.append(event)
             else:
                 del given[match]  # CG's Battle already has it
+                if _own(event, "enter") and events and _own(events[-1], "withdraw") and id(events[-1]) not in read:
+                    events.pop()  # fill's added withdraw: CG has the newcomer already (screen_shows this turn)
         if not events:
             return None
         return {"v": VERSION, "battle": self.tag, "type": "screen_messages", "turn": turn, "events": events}

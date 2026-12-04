@@ -34,8 +34,8 @@ def open_run(config: Config, resume: Path | None) -> tuple[Recorder, RunState]:
 
 
 def session_builder(config: Config, phone, runner: Runner, recorder: Recorder, clock: Clock, turns=None):
-    """Sessions that share the turn pipeline (`turns`, else the first session's) and carry the battle in progress
-    and our team to the next one."""
+    """Sessions that share the turn pipeline (`turns`, else the first session's) and carry the battle in progress,
+    our team and the latest rank read to the next one."""
     previous: list[Session] = []
 
     def build(state: RunState) -> Session:
@@ -50,6 +50,7 @@ def session_builder(config: Config, phone, runner: Runner, recorder: Recorder, c
             turns=last.turns if last else turns,
             team=last.team if last else None,
             battle=last.battle if last and last.battle and not last.battle.finished else None,
+            latest_rank=last.latest_rank if last else None,  # the next battle's rank before, read before the restart
         )
         previous[:] = [session]
         return session

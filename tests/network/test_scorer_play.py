@@ -30,6 +30,7 @@ from pcsa.common.paths import repo_root  # noqa: E402
 from pcsa.network.scorer import Scorer, model  # noqa: E402
 from pcsa.network.scorer import checkpoint as ckpt  # noqa: E402
 from pcsa.network.scorer.contract import INPUTS  # noqa: E402
+from pcsa.network.scorer.scorer import soft_clip  # noqa: E402
 from tests.cg.helpers import START, TAG, TURN1, request  # noqa: E402
 
 CHECKPOINT = repo_root() / "assets" / "models" / "phase-b-w16-iter-00100.pt"
@@ -72,7 +73,7 @@ def fresh(net: model.Net, obs: dict[str, np.ndarray], windows: list[list[int]]) 
         seq = torch.arange(len(rows)).view(len(at), length)
         with torch.no_grad():
             out = net(model.inputs({k: obs[k][rows] for k in INPUTS}), seq=seq)
-        values[at] = np.clip(out["value"].numpy()[seq[:, -1]], -1.0, 1.0)
+        values[at] = soft_clip(out["value"].numpy()[seq[:, -1]].astype(np.float64), -1.0, 1.0)
         odds[at] = out["opp_scores"].exp().numpy()[seq[:, -1]]
     return values, odds
 

@@ -10,11 +10,11 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   command: ['{python}', -m, pcsa.cg.serve]  # subprocess: {python} is this environment's interpreter
   entry: null             # inprocess: "package.module:name", a handle(message) callable or a class with .handle
   args: {}                # inprocess: keyword arguments for the entry class
-  player: lookahead@depth=3,worlds=5,blend=0.2,rules=1,onemega=1,unseen=1
-  # CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): depth=3, three turns
+  player: lookahead@depth=2,worlds=5,blend=0.5,rules=1,onemega=1,unseen=1
+  # CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): depth=2, two turns
   # searched and the positions scored by the network (CG 0.9.0.dev5, SCORER.md 0.4: depth 1 to 4 with a scorer, one
   # scorer call per turn, the deeper turns pruned by the network's odds of both sides; budget_ms 7000). worlds=5: at
-  # least one guess of their three and builds per possible three (10 while only their lead is out); blend=0.2: the
+  # least one guess of their three and builds per possible three (10 while only their lead is out); blend=0.5: the
   # reply odds' mean against the worst reply; rules=1: CG's port of the rule masks (limits 3, mirrors=primarina);
   # onemega=1: our three hold exactly one Mega stone, when such a three exists. megaonly stays 0: each move is
   # searched plain and with Mega Evolution. unseen=1: in each world the opponent may switch to its members not yet
@@ -31,7 +31,9 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   python_path: []         # directories first on sys.path (inprocess) or in the child's PYTHONPATH; relative: repo root
   env: {}                 # subprocess: extra environment variables
   run_log_dir: cg         # CG's log folder inside the run folder; null: none
-  timeout_s: 8.0          # per call, and never past the decision's deadline less the tap reserve
+  timeout_s: 12.0         # per call, and never past the decision's deadline less the tap reserve. 12, not 8: CG
+                          # 0.9.0.dev6 at depth 2 takes up to 9.1 s on a 10-world first turn (its budget_ms is not yet
+                          # enforced inside a level); 8 would hand such a turn to max damage
   start_timeout_s: 60.0   # CG is made and its status checked before the first battle
   mid_turn_events: true   # on: the battle messages read before a replacement (live/midturn.py) go to Champions
                           # Gym as a screen_messages message ahead of the request; it answers from a provisional
