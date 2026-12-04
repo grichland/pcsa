@@ -1,0 +1,219 @@
+# Requests to Champions Gym: lookahead's guesses and its scoring (3 Dec 2026)
+
+From the pcsa session, for the Champions Gym session, on the owner's word. Read against CG 0.9.0.dev2 (README,
+`env/src/lookahead.rs`, `contracts/LIVE.md` and `MODEL.md`, commit 3d657cf); pcsa itself runs the 0.9.0.dev1
+wheel. Sections E to H follow A to D of `docs/cg-requests.md`. Nothing here is built yet on either side.
+
+Three kinds of statement are kept apart below: **the owner decided** (asked one choice at a time on 3 Dec),
+**pcsa proposes** (mine, open to a better design from CG), and **today** (what the CG source does now, checked
+by reading it).
+
+## Where this comes from
+
+pcsa is to play with pcsa-modeling's network (`runs/phase-b-w16`). That network assumes perfect information:
+every decision is filled with a guess of the opponent's three and their builds. `lookahead@worlds=N` already
+plays that way with an engine search, so the owner decided to improve lookahead and have the network play
+through it. The owner's words on 3 Dec, in the pcsa session:
+
+- "champions gym using lookahead player is really similar to what we are trying to do right?"
+- "this is an opportunity to have the lookahead fix some things that it should be considering, especially the
+  speed, and ev estimating, the leftovers, life orb is probably just the tip of the iceberg"
+- "it is also an opportunity to allow for a method to be passed that replaces the reward function it uses by
+  default"
+
+## What the owner decided
+
+1. **The evidence lives in Champions Gym.** CG checks its guesses against what the battle showed. This
+   replaces the 2 Dec decision that CG stays free of belief tracking.
+2. **Their unseen two: at least one world per possible pair, weighted by bring rates**, not the fixed "lowest
+   unseen preview indices".
+3. **A contradicted world is deleted** and drawn again only from builds that pass every check. The owner chose
+   this over keeping such a world at a small weight.
+4. **Their replies inside a world: a blend**, 0.8 of the score by how likely each reply is and 0.2 of the worst
+   reply. Without a network there are no likelihoods, so the worst replies stay as today.
+5. **The scorer returns a position's value and the opponent's reply odds, both in the first version.**
+6. **What they chose to do is recorded, not used.** Each world's odds for the action they then took are
+   logged; no weight changes from it yet.
+7. **The network plays only through lookahead**, as its scorer. pcsa builds no separate network player.
+8. **Team preview stays as it is** (the three with the best worst-case matchup; no worlds at preview).
+9. pcsa-modeling only trains. pcsa writes the adapter that turns its network into the scorer of section H.
+
+## Today
+
+- Builds: with `worlds=N`, N draws of a build for each opposing Pokémon whose build is not given, from the
+  builds that agree with what it revealed (moves, item, ability, Mega), weighted by count, under Item Clause.
+  The table is a file (`builds=`) or the pool; it is static. `worlds` goes from 1 to 16, default 5.
+- Their three: the lead, the others shown, then "the lowest unseen preview indices". The opponent in the search
+  does not switch to a Pokémon it has not shown (unless only unshown ones are left to send in). The `shown`
+  mask is one for all worlds.
+- Worlds are drawn afresh at every decision: the seed comes from the request's random source, the player keeps
+  nothing per battle, and a world has no id.
+- Combining: each action's score is the plain mean over the worlds (`mean_scores`).
+- Scoring: the sum of per-turn rewards (HP, Pokémon standing, +100 or -100 for the result), gains discounted,
+  less the strongest next hit. An action's score is the mean over its `replies` worst opponent replies.
+- The search is a depth-first recursion; deeper levels keep the `width` best actions and `width` worst replies.
+- In a live Session a built-in player's reply carries no notes about its choice (only the anomaly and
+  correction counts). `Analysis` holds our actions with their final scores, the number of worlds, and the
+  first world's opponent choices, one-turn matrix and State; nothing in the Session returns it.
+
+## E. Check every world against what the battle showed
+
+Today a reveal removes the builds that contradict it. The battle rules out much more without revealing
+anything. The checks asked for, most useful first:
+
+1. **Speed.** The order of the two sides' `move` events in a turn, against our known speed, bounds their
+   speed: nature, speed points, Choice Scarf.
+2. **Damage they deal.** Our stats are known and our `hp` events carry numbers, so each hit bounds their
+   attacking stat times item: Life Orb, Choice Band or Specs, heavy attack investment.
+3. **End-of-turn and on-hit effects.** Leftovers or Black Sludge recovery, Life Orb recoil, Rocky Helmet: seen
+   or not seen at a moment when they would have shown (Leftovers shows only below full HP).
+4. **Entry announcements.** Intimidate, weather and terrain abilities, Air Balloon: silence on entry rules
+   them out.
+5. **Damage they take.** Bounds HP and defence investment, Assault Vest. Weaker: their HP is a percentage.
+6. **Choice lock.** Two different moves in one stay: no Choice item.
+
+How they apply:
+
+- **The owner decided (3):** a world that fails a check is deleted, and a new one is drawn in its place from
+  the builds that pass every check so far, by sighting count. The new world gets a new id (section G).
+- **pcsa proposes: because deletion is final, a check fires only when the log leaves no doubt.** That makes it
+  a different thing from pcsa's own turn-order evidence (`src/pcsa/network/evidence.py`, 214 lines, in use
+  today for build weights). That file is a soft weight: a build whose speed contradicts an order keeps 5%. It
+  is a reference for what to model, not a test to copy:
+  - it models the speed stage, paralysis, Tailwind, Choice Scarf and Iron Ball in the speed it compares;
+  - it says nothing when the two moves' priorities differ, in Trick Room, for a called move (Sleep Talk,
+    Metronome), with Quick Claw, or with one of 16 abilities that change order or speed (its list is partial:
+    no weather tracking, no Lagging Tail or Full Incense);
+  - a speed tie counts as an even chance there. For an exact check a tie proves nothing, so it stays silent.
+- **pcsa proposes: where each check must stay silent.**
+  - Speed: all of the above, and a `move` event's `priority` is present only when the row showed it.
+  - Damage: a multi-hit move, a hit into Substitute or Protect, a turn with a `gap`, and the full range of the
+    damage roll. Critical hits: LIVE has no event for them (rule 17), so until pcsa's request B is taken (the
+    game's log has shown "A critical hit!" as its own row since version 1.3.0) a damage check has to allow for
+    a critical hit on every hit, which leaves only an upper bound on their attack.
+  - Items: Leftovers at full HP, an item already removed or swapped (Knock Off, Trick), Life Orb on a move
+    that dealt no damage.
+- **pcsa proposes: when no known build passes**, the nearest one has its stat points changed until it passes
+  (speed first), before the fixed rule. This is the owner's "ev estimating". Decision 3 says a redraw takes
+  only builds that pass; this repair is what happens when there are none, so that a world always exists. The
+  owner has not ruled on it.
+- **The owner decided (6):** with a scorer (section H), log for each world the odds it gave to the action they
+  then took. Nothing is weighed by it yet; pcsa will measure it on recorded games.
+
+What pcsa measured on the old regulation, for the size of the prize: the build table contained the move a
+Pokémon later revealed 96% of the time, the top-weighted build only 58% (368 recorded battles, 26 to 30 Nov).
+
+## F. Who they brought
+
+"The lowest unseen preview indices" is one fixed pair. Once their lead is out there are 10 possible pairs
+behind it, so by chance that pair is exactly right about 10% of the time, and the search never sees the
+opponent switch to anything else.
+
+**The owner decided (2):** at least one world for each possible pair of unseen members, weighted by bring
+rates.
+
+**pcsa proposes** the details:
+
+- The pairs are those consistent with who has entered: 10 once the lead is out, 4 once a second Pokémon has
+  entered, 1 after the third. A Pokémon that enters deletes the worlds without it, as any contradiction does.
+  Decision 8 keeps preview as it is, so no worlds are needed before the lead is known.
+- A pair's weight is the product, over their unseen preview members, of the bring rate for those in the pair
+  and one minus the rate for those out of it, normalised over the possible pairs. Rates come per species from a
+  file the caller names (as `builds=` is; pcsa has live rates); with no file every pair is equal.
+- Builds are drawn by sighting count inside each world, so they add no weight of their own. A pair's weight is
+  split evenly over that pair's worlds. A redrawn world keeps its pair and its share.
+- How many worlds: a count of build draws per pair fits better than a total, since the number of pairs falls
+  through a game. Two draws per pair is 20 worlds at the start, above today's limit of 16. If `worlds` stays a
+  total, it has to be at least the number of pairs. `worlds=1`, `sets=` and `oracle=1` keep the single fill.
+- In the search the opponent may switch to that world's unseen members, so the `shown` mask becomes per world,
+  and a world's unseen members take the State slots (and the observation's rows) in a fixed order.
+- At our replace request the worlds are those already held. At their forced replacement, each unseen member of
+  the world is a legal reply.
+
+pcsa's numbers, old regulation, 380 battles with all three seen, lead known: a three drawn by bring rates held
+at least two of their real three 75.2% of the time (equal weights 70.0%) and all three 13.9% (10.0%). So the
+gain from weights is small; the gain is in covering every pair.
+
+## G. Worlds that stay through a game, and what a reply carries
+
+1. **Weighted mean.** Each world carries its weight and `mean_scores` uses it.
+2. **Worlds that stay (new behaviour).** The player keeps its worlds per battle: made when the lead is known,
+   reset at `battle_start`, the same from one decision to the next until a check deletes one. Each has an id.
+   A scorer with memory (section H) keeps one history per id.
+3. **What each reply carries, for pcsa's dashboard and records.** With lookahead playing today, pcsa's
+   dashboard shows the screen, the teams, the field and the log; its matrix, win-chance line and
+   opponent-build panels stay empty, because the reply says nothing about the choice. Asked, in the reply's
+   notes at every turn and replace request (all of it new output except the final scores):
+   - our legal actions with their final scores, and which was chosen;
+   - per world: id, weight, their three and the builds; the opponent's choices in that world, the one-turn
+     matrix of our actions against them (kept for every world, not only the first), and with a scorer the
+     reply odds;
+   - with a scorer: the value of the current position (pcsa draws it as the win chance);
+   - the worlds deleted this turn, each with the check that deleted it;
+   - the time taken and the number of positions asked of the scorer.
+
+## H. A scorer in place of the default reward
+
+**The owner decided (4, 5, 7):** a caller's function that lookahead asks about positions, used instead of the
+built-in reward; it returns a value and the opponent's reply odds from the first version; replies are scored by
+the 0.8 / 0.2 blend; the network plays only this way.
+
+**pcsa proposes** the interface. Much of it is CG's to shape.
+
+- **What the scorer returns, per position:** the position's value for us, and the odds of each of the
+  opponent's actions there, over the 14 actions of contracts/MODEL.md as our seat's observation numbers them.
+  pcsa-modeling's network gives both in one pass.
+- **Mapping the odds onto the search's choices.** Odds on an action that is not a choice in that world (an
+  illegal move, a switch to a Pokémon the world does not hold) are dropped and the rest renormalised; if none
+  is left, the choices are equally likely. CG knows best how MODEL.md's move and switch indices map onto the
+  engine's choices, Mega variants included; please state that mapping where the scorer is documented.
+- **The value replaces the reward.** With a scorer, a line's score is the value at its last position, averaged
+  over the outcome draws; the per-turn reward, `share`, `discount` and `onehit` do not apply. The scale is
+  declared by the scorer (pcsa's is -1 to +1). The scorer is never asked about a finished game: a win is the
+  top of the scale, a loss the bottom, anything else the middle. Where a line ends today because we must send
+  in a replacement, the scorer can be asked: the network values replace requests too.
+- **Depth.** Depth d means the value is asked after d turns. At every position on the way where the opponent
+  chooses, the scorer is asked for the reply odds; our own choice at those positions stays the best action.
+- **The blend.** At the root, over all of the opponent's choices: 0.8 x (our action's scores against their
+  replies, weighted by the odds) + 0.2 x (its score against their worst reply). Deeper, where today only
+  `width` replies are searched: the `width` likeliest replies by the odds, renormalised, and the worst of those
+  for the 0.2 part. With a scorer `replies` has no effect. The 0.8 should be an option. Without a scorer
+  nothing changes.
+- **One call for many positions.** Depth 2 takes 1.9 ms today with one world and 14 ms with five;
+  pcsa-modeling's network takes about 3.6 ms for one position on CPU (measured 3 Dec in pcsa's environment),
+  so asking one position at a time would dominate. The scorer should get all the positions of a search level,
+  over all worlds, in one call. Today's search is a depth-first recursion whose narrowing at each level depends
+  on the scores of the level before, so with a scorer the search most likely has to run level by level. The
+  default player, without a scorer, stays as it is.
+- **What the scorer is given**, per position: our seat's observation arrays filled with that world's builds
+  (as `tensors(battle, opp_sets=...)` gives them), the world's id, and the searched decisions from the root to
+  that position in the same form. The network reads its last 16 decisions, so it adds the searched steps to
+  the real history of that world. When a world is deleted the scorer is told, and drops that history.
+- **How it is named:** a player argument, as the neural player names its policy, for example
+  `player_args={"scorer": "package.module:attr", "scorer_args": {...}}`.
+- **A restart.** pcsa-modeling reported (its S2-11) that `policy.observe` gets no Battles, so a policy cannot
+  rebuild the decisions it did not answer. The scorer has the same need: after a restart it must be given the
+  earlier decisions of each world again.
+
+## Order, and what pcsa does
+
+Most useful first for pcsa: F and G, then E.1, E.3, E.2, then H, then the rest of E.
+
+pcsa will:
+
+- write its live sightings as a `builds=` file and its bring rates as the file of section F;
+- write the scorer for pcsa-modeling's network once H's interface is fixed;
+- rewrite its dashboard's readers for the notes of G.3;
+- score each check on recorded battles before it is switched on (how often a deleted world was in fact wrong,
+  and how often the true build survived). The old-regulation battles are in
+  `archive\pcsa-output-20261203.zip`; Reg M-D has only the few played since 2 Dec.
+
+## Questions for CG
+
+1. The Battle holds HP as a percentage for both sides, while our `hp` events carry numbers. Should the damage
+   checks run on the events as they arrive, or from the percentage?
+2. How many positions does a search ask about at depth 2, 3 and 4 with the default width? That sets the batch
+   size for H.
+3. Is the list in E missing anything the engine can check cheaply?
+4. With deletion (decision 3), which of the checks in E would you not trust to be exact from the log?
+5. Where this request says "pcsa proposes", is there a simpler design that gives the owner's nine decisions?
