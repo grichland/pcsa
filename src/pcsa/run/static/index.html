@@ -64,7 +64,9 @@
           <span class="mx-legend" id="mx-legend" hidden data-tip="Each cell: how good our action (row) is if they answer with that action (column). Hover a cell for the number.">
             <span>bad for us</span><i class="mx-scale"></i><span>good for us</span>
             <span class="mx-key"><i class="dot-shown"></i>a move they have shown</span>
-            <span class="mx-key" id="mx-key-believed" hidden><span class="is-believed">move</span>&nbsp;not shown: the network's belief</span>
+            <span class="mx-key" id="mx-key-believed" hidden><span class="is-believed">move</span>&nbsp;<span id="mx-key-believed-what">not shown: the network's belief</span></span>
+            <span class="mx-key" id="mx-key-share" hidden><b>in N%</b>&nbsp;share of lookahead's worlds that hold the reply, not a chance they play it</span>
+            <span class="mx-key" id="mx-key-cells" hidden>cells: the first turn only · SCORE: the whole search, so they can differ in sign</span>
           </span>
           <span class="meta" id="mx-meta"></span><span id="mx-badge"></span>
           <div class="mx-what" id="mx-what" hidden>
@@ -102,6 +104,10 @@
           <div class="mx-banner" id="mx-banner" hidden></div>
           <div class="mx-grid" id="mx-grid" role="table" aria-label="Our actions against their actions"></div>
           <div class="mx-alt" id="mx-alt" hidden></div>
+          <details class="mx-worlds" id="mx-worlds" hidden>
+            <summary id="mx-worlds-sum">Worlds</summary>
+            <div class="mx-worlds-body" id="mx-worlds-body"></div>
+          </details>
         </div>
         <div class="empty-state"><svg class="ico"><use href="#i-grid"/></svg><p id="mx-empty">Waiting for the first decision</p></div>
       </section>
@@ -132,7 +138,7 @@
       <section class="tile t-teams" id="t-teams" data-empty="true" aria-labelledby="h-teams">
         <header class="tile-head"><h2 id="h-teams">Teams</h2>
           <span class="sides-key"><span class="side you">OURS</span><span class="vs">vs</span><span class="side opp">THEIRS</span></span>
-          <span class="belief-key" id="belief-key" hidden data-tip="Their cards: a plain chip is revealed in battle; a dashed chip or a dimmed item or ability with a percentage is what the network believes until it is revealed (no nature or stat spread)"><i></i>revealed<i class="is-believed"></i>believed</span>
+          <span class="belief-key" id="belief-key" hidden data-tip="Their cards: a plain chip is revealed in battle; a dashed chip or a dimmed item or ability with a percentage is what the network believes, or for lookahead the share of its worlds that give it, until it is revealed (no nature or stat spread)"><i></i>revealed<i class="is-believed"></i>believed</span>
           <span class="meta" id="teams-meta"></span></header>
         <div class="tile-body">
           <div class="side-row ours" id="team-ours"></div>

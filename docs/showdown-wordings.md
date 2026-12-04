@@ -181,7 +181,7 @@ no Pokémon, an attack that missed named by its attacker, Conversion's type).
 | {POKEMON} was cured of its poisoning! (one sentence: psn, as for a Berry's) | tox / end | `cure` status: psn |
 | {POKEMON} slept and became healthy! | slp / startFromRest | `status` status: slp, effect: slept_and_restored |
 | {POKEMON} was badly poisoned by the {ITEM}! | tox / startFromItem | `status` status: tox |
-| {POKEMON} maxed its Attack! | angerpoint / boost | `unread` — stat maximized: no LIVE event |
+| {POKEMON} maxed its Attack! | angerpoint / boost | `boost` stats: atk, to: 6 |
 | {POKEMON} shuddered! | anticipation / activate | `ability` ability: Anticipation |
 | {POKEMON} is protected by an aromatic veil! | aromaveil / block | `blocked` effect: aromaveil | **new value**
 | {POKEMON} reversed all other Pokémon's auras! | aurabreak / start | `ability` ability: Aura Break |

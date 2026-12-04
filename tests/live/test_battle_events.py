@@ -7,8 +7,9 @@ from dataclasses import replace
 from pcsa.decide.api import Hints, MoveOffer, Offer, Order, OwnTeam, Request
 from pcsa.decide.runner import Decision
 from pcsa.events.live_check import message_problems, problems
+from pcsa.events.live_ids import VERSION
 from pcsa.live.battle_events import BattleEvents, preview_ids, set_of
-from pcsa.live.decision_record import decision_request, history_entry, live_messages
+from pcsa.live.decision_record import decision_request, history_entry, live_messages, with_screen
 from pcsa.phone.log_merge import BattleLog
 from pcsa.run.battle_state import BattleRecord
 from tests.live.turn_rig import PREVIEW, TEAM
@@ -93,7 +94,7 @@ def test_live_request_refused_retry_and_fallback() -> None:
     events.update(b)
     player = Decision(1, Order.move(0), "/choose move earthquake", "player", "")
     first = live_messages("action", request(events, 1), player, events.converter)
-    assert first == {"decision_request": {"v": "0.7", "battle": "b-1", "type": "decision_request", "seq": 1,
+    assert first == {"decision_request": {"v": VERSION, "battle": "b-1", "type": "decision_request", "seq": 1,
                                           "kind": "turn"},
                      "played": {"kind": "move", "move": "earthquake", "mega": False}}  # fmt: skip
     refused = {"kind": "move", "move": "earthquake", "mega": False}
@@ -117,7 +118,7 @@ def test_live_request_refused_retry_and_fallback() -> None:
     }
     for live in (first, second, third):
         assert message_problems(live["decision_request"]) == []
-    fallback = {"v": "0.7", "battle": "b-1", "type": "events", "events": [], "fallback": third["fallback"]}
+    fallback = {"v": VERSION, "battle": "b-1", "type": "events", "events": [], "fallback": third["fallback"]}
     assert message_problems(fallback) == []
     record = {"live": third}
     assert history_entry(record, third_request, builtin) == {"events": len(third_request.events), **third}
@@ -227,23 +228,67 @@ def test_a_pokemon_outside_the_preview_takes_the_weakest_unseen_slot() -> None:
     assert events.opp.active == "skeledirge"
 
 
-def test_mid_turn_messages_are_sent_once_and_their_log_rows_skipped() -> None:
-    """A replacement decided before turn 2's page is read: the battle-message box's faint and switch-in go first."""
+def test_mid_turn_messages_become_a_screen_messages_message_and_never_events() -> None:
+    """A replacement decided before turn 2's page is read: every message of the turn so far, converted as its log row
+    would be, in a `screen_messages` of turn 2; the event list does not change and the log's rows all go out later."""
     b, events = battle(), BattleEvents("b-1", TEAM, PREVIEW)
     read(b, 1, ["Go! Mamoswine!", "U- sent out Glimmora!"])
     events.update(b)
-    messages = ["The opposing Glimmora used Power Gem!", "Mamoswine fainted!"]
-    mid = events.from_messages(b, 2, messages)
-    assert [e["k"] for e in events.events[-2:]] == ["turn", "faint"] and mid == [events.events[-1]]
-    assert mid[0]["side"] == "own" and mid[0]["mon"] == "mamoswine"
-    assert events.from_messages(b, 2, messages) == []  # the same messages again: nothing new
-    later = events.from_messages(b, 2, [*messages, "U- sent out Lucario!"])  # a message read after the first call
-    assert later == [{"k": "enter", "side": "opp", "mon": "lucario"}]
+    events.to_turn(2, b)  # the action request of turn 2 went out
+    before = list(events.events)
+    messages = ["The opposing Glimmora used Power Gem!", "It's super effective!", "A critical hit!",
+                "You defeated nobody!", "Mamoswine fainted!"]  # fmt: skip
+    screen = events.screen_messages(2, messages)
+    assert screen is not None and screen == {"v": VERSION, "battle": "b-1", "type": "screen_messages", "turn": 2, "events": [
+        {"k": "move", "side": "opp", "mon": "glimmora", "move": "powergem"}, {"k": "result", "how": "super"},
+        {"k": "crit"}, {"k": "faint", "side": "own", "mon": "mamoswine"}]}  # fmt: skip
+    assert events.screen_left_out == [{"k": "unread", "text": "You defeated nobody!"}]
+    assert message_problems(screen) == [] and events.events == before and events.converter.unreadable == []
+    later = events.screen_messages(2, [*messages, "U- sent out Lucario!"])  # all of the turn's messages again
+    assert later is not None and later["events"][:4] == screen["events"]
+    assert later["events"][4] == {"k": "enter", "side": "opp", "mon": "lucario"}
+    assert events.screen_messages(3, messages) is None  # not the turn CG's Battle is at
+    assert events.screen_messages(2, ["You defeated nobody!"]) is None  # nothing converts
     read(b, 2, ["Move: The opposing Glimmora used Power Gem!", "HP Lost: Mamoswine’s HP: 107 → 0",
                 "Fainted: Mamoswine fainted!", "U- sent out Lucario!"])  # fmt: skip
     new = events.update(b)
-    assert [e["k"] for e in new] == ["move"]  # the faint, its HP and the switch-in were given mid-turn
+    assert [e["k"] for e in new] == ["move", "hp", "faint", "enter"]  # every row once, in the log's order
     assert not [p for e in events.events for p in problems(e)]
+
+
+def test_screen_messages_leave_out_what_the_turns_events_already_hold() -> None:
+    """Turn 2's rows were read up to the faint before the replacement: those messages are not sent a second time (CG's
+    Battle already has them), each matched once; the ones after them still go."""
+    b, events = battle(), BattleEvents("b-1", TEAM, PREVIEW)
+    read(b, 1, ["Go! Mamoswine!", "U- sent out Glimmora!"])
+    events.update(b)
+    events.to_turn(2, b)
+    read(b, 2, ["Move: The opposing Glimmora used Power Gem!", "It’s super effective!",
+                "HP Lost: Mamoswine’s HP: 107 → 0", "Fainted: Mamoswine fainted!"])  # fmt: skip
+    events.update(b)
+    before = list(events.events)
+    messages = ["The opposing Glimmora used Power Gem!", "It's super effective!", "Mamoswine fainted!"]
+    assert events.screen_messages(2, messages) is None
+    later = [*messages, "It's super effective!", "U- sent out Lucario!"]  # a second result is not the first one again
+    screen = events.screen_messages(2, later)
+    assert screen is not None and screen["events"] == [
+        {"k": "result", "how": "super"}, {"k": "enter", "side": "opp", "mon": "lucario"}]  # fmt: skip
+    assert events.screen_left_out == [] and events.events == before
+
+
+def test_the_screen_messages_ride_in_request_live_and_go_to_the_record_beside_the_request() -> None:
+    b, events = battle(), BattleEvents("b-1", TEAM, PREVIEW)
+    read(b, 1, ["Go! Mamoswine!"])
+    events.update(b)
+    screen = events.screen_messages(1, ["Mamoswine fainted!"])
+    req = request(events, 1)
+    live = decision_request(req, "forced")
+    req = replace(req, live=with_screen(live, screen))
+    builtin = Decision(1, Order.switch("Garchomp"), "/choose switch Garchomp", "player", "")
+    record = live_messages("forced", req, builtin, events.converter)
+    assert record["decision_request"] == live and record["screen_messages"] == screen
+    assert history_entry({"live": record}, req, builtin)["screen_messages"] == screen  # type: ignore[index]
+    assert with_screen(live, None) == live
 
 
 def test_a_nickname_the_ocr_cannot_read_is_named_by_the_screen() -> None:

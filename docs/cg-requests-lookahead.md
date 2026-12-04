@@ -1,8 +1,10 @@
 # Requests to Champions Gym: lookahead's guesses and its scoring (3 Dec 2026)
 
 From the pcsa session, for the Champions Gym session, on the owner's word. Read against CG 0.9.0.dev2 (README,
-`env/src/lookahead.rs`, `contracts/LIVE.md` and `MODEL.md`, commit 3d657cf); pcsa itself runs the 0.9.0.dev1
-wheel. Sections E to H follow A to D of `docs/cg-requests.md`. Nothing here is built yet on either side.
+`env/src/lookahead.rs`, `contracts/LIVE.md` and `MODEL.md`, commit 3d657cf); pcsa itself ran the 0.9.0.dev1
+wheel then. Sections E to H follow A to D of `docs/cg-requests.md`. Nothing here was built on either side when it was sent; the status below says what has been since.
+
+**Status, 3 Dec 2026, Champions Gym 0.9.0.dev3 (pcsa now pins it).** Built in CG: F and G (at least one world per possible three, weighted by an optional bring rates file; worlds drawn from the battle's key, so they stay the same through a battle and after a restart; each searched reply carries `notes.search`), optional rule masks on lookahead (`rules=1`) and two team preview options (`onemega`, `lead`). Next in CG: the checks of E, each switched on only once the true build is deleted zero times in simulation, then the scorer of H at depth 1. The owner confirmed two limits on "delete on contradiction": damage they take is logged, not used to delete, and a fact that would delete every candidate of a Pokémon is dropped and reported. Differences from this request: the count in the notes is `world_count`; there is no list of worlds deleted this turn (a world's id changes when a reveal replaces one of its builds, and `reasons` says what excluded the earlier ones); the opponent in the search switches only to members that have entered unless `unseen=1`, which cost 3 to 4 points with the built-in worst-replies rule and is meant for the scorer. Built in pcsa: the builds and bring rates files (`tools/lookahead_files.py`), the options in `config/tower.yaml`, and the dashboard's readers for `notes.search` (`run/watch_search.py`).
 
 Three kinds of statement are kept apart below: **the owner decided** (asked one choice at a time on 3 Dec),
 **pcsa proposes** (mine, open to a better design from CG), and **today** (what the CG source does now, checked

@@ -7,7 +7,8 @@ Anything CG answers that cannot be placed raises CGError, the runner falls back,
 carries that fallback (Request.history). CG's replies: picks and an order with `notes` (kept in the notes as
 "cg"); `{"error"}` for a message it cannot read (the call falls back); a stale seq's error with the order CG gave
 before (used, the error noted). Errors about other messages are noted as "cg_errors".
-`start` makes CG before any battle and checks its status answer (pcsa/cg/startup.py). Per battle the model's
+`start` makes CG before any battle and checks its status answer (pcsa/cg/startup.py, and that CG reads the LIVE
+contract version pcsa sends). Per battle the model's
 fallbacks (notes.model) are counted and written with CG's status to the battle's cg-summary.json.
 """
 
@@ -25,6 +26,7 @@ from pcsa.cg.transport import WALL, CGError, CGTimeout, Transport, TransportFail
 from pcsa.common import log
 from pcsa.common.config import CGConfig
 from pcsa.decide.api import Answer, OwnTeam, Request, TeamPreviewRequest
+from pcsa.events.live_ids import VERSION, version_key
 from pcsa.live.battle_events import END_RESULTS
 from pcsa.live.decision_record import decision_request
 
@@ -78,7 +80,7 @@ class CGPlayer:
             message = f"CG did not start: {error}" + (f"\n{tail}" if tail else "")
             self._started(None, [message])
             raise CGError(message) from error
-        problems = startup.status_problems(reply, self.cfg)
+        problems = startup.status_problems(reply, self.cfg) + contract_problems(reply)
         self._started(reply.get("status"), problems)
         if problems:
             raise CGError("CG's start-up check failed: " + "; ".join(problems))
@@ -197,7 +199,7 @@ class CGPlayer:
 
     # Watching the model -----------------------------------------------------------------------------
     def _watch(self, tag: str, reply: dict) -> None:
-        """notes.model into the battle's counts; a warning when CG's anomaly count rises."""
+        """notes.model into the battle's counts; a warning when CG's anomaly count rises; barred moves logged."""
         notes = reply.get("notes")
         cg: dict = notes if isinstance(notes, dict) else {}
         stream, anomalies = self._stream(tag), cg.get("anomalies")
@@ -205,6 +207,8 @@ class CGPlayer:
             log.warning("cg_anomalies", battle=tag, anomalies=anomalies, new=anomalies - stream.anomalies)
             self._note(tag, {"anomalies": anomalies})
             stream.anomalies = anomalies
+        if cg.get("screen_offer_barred"):  # listed moves CG bars (Taunt, a Choice lock...): expected, not an anomaly
+            log.event("cg_screen_offer_barred", battle=tag, seq=reply.get("seq"), barred=cg["screen_offer_barred"])
         model = cg.get("model")
         if not isinstance(model, dict):
             return
@@ -305,6 +309,19 @@ class CGPlayer:
 
     def _note(self, tag: str, value: dict) -> None:
         self.log.write(tag, "note", value, self.transport.generation)
+
+
+def contract_problems(reply: Any) -> list[str]:
+    """CG's status names the LIVE contract it speaks (`contract`); it must read the version pcsa sends. A status
+    without one (a stand-in) is not checked."""
+    status = reply.get("status") if isinstance(reply, dict) else None
+    found = status.get("contract") if isinstance(status, dict) else None
+    if found is None:
+        return []
+    have, want = version_key(found), version_key(VERSION)
+    if have is None or want is None or have < want:
+        return [f"CG speaks LIVE contract {found}, older than pcsa's {VERSION}"]
+    return []
 
 
 def _error_about(reply: dict, kind: str) -> bool:

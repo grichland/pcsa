@@ -1,6 +1,7 @@
 """The `pcsa-decision/4` record, one per decision: the fields pcsa's dashboard reads, the Request's rows, events,
-offer and hints, the Player, its time and the visit's gaps, `live`: the LIVE decision_request and fallback this
-decision stands for, and in `notes.cg` CG's reply notes (with `view` and `net` from pcsa.cg.serve)."""
+offer and hints, the Player, its time and the visit's gaps, `live`: the LIVE decision_request, the screen_messages
+sent before it and the fallback this decision stands for, and in `notes.cg` CG's reply notes (with `view` and `net`
+from pcsa.cg.serve; `screen_messages` and `screen_offer_barred` when CG gives them)."""
 
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ EVENT_LIST_LIMIT = 16
 LOG_KEYS = frozenset({"battle", "kind", "choice", "degrade", "legal", "dropped"})
 NOT_FALLBACK = ("player", "automatic")  # the Player answered, or the game took no choice
 TAP_NOT_CONFIRMED = "tap not confirmed"
+SCREEN = "screen_messages"  # the key of a decision's screen_messages in Request.live and in the record's `live`
 
 
 def choice_label(b: BattleRecord, order: Order) -> str:
@@ -52,6 +54,18 @@ def decision_request(request: Request, kind: str, *, refused: dict | None = None
     return out
 
 
+def with_screen(live: dict, screen: dict | None) -> dict:
+    """Request.live carrying the `screen_messages` that goes out just before its decision_request (a replacement
+    decided before the turn's log page: live/turn.py)."""
+    return {**live, SCREEN: screen} if screen else live
+
+
+def split_screen(live: dict) -> tuple[dict, dict | None]:
+    """(the decision_request, the screen_messages sent before it or None) from Request.live."""
+    out = dict(live)
+    return out, out.pop(SCREEN, None)
+
+
 def fallback(request: Request, decision: Decision, converter) -> dict | None:
     """The LIVE fallback when the controller chose, without `order` when the row has no id;
     None when the Player's answer stood."""
@@ -64,9 +78,11 @@ def fallback(request: Request, decision: Decision, converter) -> dict | None:
 
 
 def live_messages(kind: str, request: Request, decision: Decision, converter) -> dict:
-    """The record's `live`: the decision_request the Player was sent, the fallback when the controller chose, and
-    `played`, the order tapped (a replay after a CG restart sends it) when it has an id."""
-    live: dict = {"decision_request": request.live or decision_request(request, kind)}
+    """The record's `live`: the decision_request the Player was sent (and the screen_messages sent before it), the
+    fallback when the controller chose, and `played`, the order tapped (a replay after a CG restart sends it) when it
+    has an id."""
+    sent, screen = split_screen(request.live or decision_request(request, kind))
+    live: dict = {"decision_request": sent, **({SCREEN: screen} if screen else {})}
     found = fallback(request, decision, converter)
     if found:
         live["fallback"] = found

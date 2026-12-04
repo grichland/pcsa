@@ -333,6 +333,23 @@ button[data-tip], summary[data-tip] { cursor: pointer; }
 .opt.is-switch { color: var(--muted); }
 .opt.is-chosen { color: var(--on-side); background: var(--you); box-shadow: none; font-weight: 650; }
 .t-matrix.is-fallback .mx-action { color: var(--warn); }
+/* Lookahead: a column's bar is the share of its worlds that hold the reply, drawn hollow (not a chance) */
+.mx-cbar.is-share i { background: color-mix(in srgb, var(--opp) 35%, transparent); box-shadow: inset 0 0 0 1.5px var(--opp); }
+.mx-key b { font-weight: 700; color: var(--ink-2); }
+.mx-worlds { flex: none; min-width: 0; border-radius: var(--radius-sm); background: var(--inset); font-size: 0.78rem; color: var(--ink-2); }
+.mx-worlds[hidden] { display: none; }
+.mx-worlds summary { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; padding: 0.3rem 0.7rem; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mx-worlds summary b { font-size: 0.7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mx-worlds summary span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mx-worlds-body { display: grid; gap: 0.2rem; max-height: 9.5rem; overflow-y: auto; padding: 0 0.7rem 0.45rem; }
+.mx-world { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; }
+.mx-world code { flex: none; font-size: 0.72rem; color: var(--muted); }
+.mx-world > b { flex: none; min-width: 2.6rem; text-align: right; font-variant-numeric: tabular-nums; }
+.mx-three { display: flex; flex-wrap: wrap; gap: 0.3rem; min-width: 0; }
+.mx-mon { display: inline-flex; align-items: baseline; gap: 0.25rem; padding: 0 0.4rem; border-radius: 99px; border: 1px dashed var(--opp); font-style: italic; }
+.mx-mon.is-shown { border-style: solid; font-style: normal; }
+.mx-mon small { color: var(--muted); font-size: 0.68rem; }
+.mx-world.is-gone { flex-wrap: wrap; color: var(--muted); }
 
 /* The one-shot animation of a new decision: columns, cells, row bars, then the row played */
 .is-playing .mx-col { animation: mx-rise .3s var(--ease) both; animation-delay: var(--d); }

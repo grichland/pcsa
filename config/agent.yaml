@@ -24,7 +24,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   run_log_dir: cg         # CG's log folder inside the run folder; null: none
   timeout_s: 8.0          # per call, and never past the decision's deadline less the tap reserve
   start_timeout_s: 60.0   # CG is made and its status checked before the first battle
-  mid_turn_events: false  # on: a replacement's events include the battle messages read mid-turn (live/midturn.py). Off until Champions Gym can take them: LIVE wants a turn's rows in the game's order after a replacement's answer, and early events put the log's earlier rows behind them
+  mid_turn_events: true   # on: the battle messages read before a replacement (live/midturn.py) go to Champions Gym as a screen_messages message ahead of the request; it answers from a provisional copy, and the turn's log rows follow in their own order. Off: the replacement is decided without them
   rules:                  # training's rule masks (pcsa.network.rules); set them as the checkpoint was trained
     enabled: true
     max_same_move: 3      # the same move at most this many turns in a row (0: no limit)
@@ -41,7 +41,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
     always_mega: true   # not training's: close plain moves while their Mega copy is open, so we always Mega Evolve
     one_mega_lineup: true   # not training's: close team-preview picks that bring two or more Mega stone holders
   search:                 # decision-time search at turn requests (pcsa.network.search)
-    enabled: false        # needs Champions Gym 0.5.0 or later (0.9.0.dev0 is pinned)
+    enabled: false        # needs Champions Gym 0.5.0 or later (0.9.0.dev3 is pinned)
     ms: 1500              # time per turn request; never past the request's deadline less the tap reserve
     worlds: 6             # sampled completions of the opponent's hidden team, one tree each
     depth: 3              # turns looked ahead

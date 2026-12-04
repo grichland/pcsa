@@ -89,6 +89,26 @@ def test_log_dir_goes_to_cg_and_to_the_model_player(tmp_path: Path) -> None:
     assert startup.checkpoint(neural_command()) == "C:/m/iter.pt" and startup.expects_model(neural_inprocess())
 
 
+def test_lookahead_files_are_taken_from_the_repo_root_with_forward_slashes(tmp_path: Path) -> None:
+    builds = tmp_path / "b.json"
+    builds.write_text("{}", encoding="utf-8")
+    given = {"builds": str(builds), "brings": "assets/sets/lookahead_brings.json"}
+    args = startup.resolved(cg_config(player="lookahead@depth=2", player_args=given)).player_args
+    assert args == {"builds": builds.as_posix(), "brings": (repo_root() / "assets/sets/lookahead_brings.json").as_posix()}
+    with pytest.raises(ConfigError, match="cg.player_args.brings: no file .*/assets/sets/none.json"):
+        startup.resolved(cg_config(player="lookahead@depth=2", player_args={"brings": "assets/sets/none.json"}))
+    other = startup.resolved(cg_config(player="tower", player_args={"brings": "not a path"})).player_args
+    assert other == {"brings": "not a path"}  # another player's argument of that name is left alone
+
+
+def test_the_tower_config_starts_lookahead_with_its_files_and_rules() -> None:
+    cfg = startup.resolved(load_config(repo_root() / "config" / "tower.yaml", environ={}).agent.cg)
+    assert cfg.player == "lookahead@depth=4,worlds=2,rules=1,onemega=1"
+    args = json.loads(startup.command_line(cfg)[-1])
+    assert set(args) == {"builds", "brings"} and all(Path(p).is_absolute() and "\\" not in p for p in args.values())
+    assert all(Path(p).is_file() for p in args.values())
+
+
 def test_status_problems() -> None:
     tower = cg_config(transport="inprocess", entry=ENTRY, player="tower")
     assert startup.status_problems({"status": {"player_status": None}}, tower) == []

@@ -3,11 +3,13 @@ shapes) and the stream order rules (battle_start first, a battle_start only once
 `turn` events counting up by one so no stretch of rows comes twice, seq rising, a `turn` request after its `turn`
 event and only once per turn unless retry or refused, a fallback only for a seq it was asked, a preview fallback of
 three different indices (at any time), replayed requests only before the first live one, battle_end after an
-`end` event with the same result), and answers with a simple legal choice from what it has seen: picks 0, 1, 2
-(or battle_start's picks); the active member's first move not refused (the screen_offer's when given); on a
-replacement the first brought member neither active nor fainted. A replayed request is answered with its
-`played` (else this instance's earlier answer, else no order) without asking the player: `asked` lists what was.
-`{"type":"status"}` is answered with `FakeCG.player_status` as the status's player_status.
+`end` event with the same result, a screen_messages for the battle's turn and not followed by a turn request), and
+answers with a simple legal choice from what it has seen: picks 0, 1, 2 (or battle_start's picks); the active
+member's first move not refused (the screen_offer's when given); on a replacement the first brought member neither
+active nor fainted, a standing screen_messages' events counted in (`notes.screen_messages`, as CG). A replayed
+request is answered with its `played` (else this instance's earlier answer, else no order) without asking the
+player: `asked` lists what was. Messages of any contract version CG reads are taken. `{"type":"status"}` is
+answered with `FakeCG.player_status` as the status's player_status and pcsa's contract version.
 
 In process: entry "pcsa.cg.fake_cg:FakeCG". As a process (JSON lines on stdin and stdout, one line per message,
 `null` for no answer, as CG's own):
@@ -25,8 +27,8 @@ from pathlib import Path
 from typing import ClassVar
 
 from pcsa.common.clock import SystemClock
-from pcsa.events.live_check import message_problems
-from pcsa.events.live_ids import VERSION
+from pcsa.events.live_check import NOT_ON_SCREEN, message_problems
+from pcsa.events.live_ids import READ_VERSIONS, VERSION
 
 PICKS = [0, 1, 2]
 
@@ -49,6 +51,7 @@ class Seen:
     live: bool = False  # a request not marked replay came
     answers: dict = field(default_factory=dict)  # seq -> order given
     end: str | None = None  # the `end` event's result
+    screen: list[dict] | None = None  # the standing screen_messages' events (CG's provisional copy)
 
 
 class FakeCG:
@@ -84,6 +87,7 @@ class FakeCG:
                     "corrections": [],
                     "player": "fake",
                     "player_status": FakeCG.player_status,
+                    "contract": VERSION,
                 }
             }
         self.received.append(message)
@@ -105,8 +109,11 @@ class FakeCG:
     # checking -----------------------------------------------------------------------------------------
     def check(self, msg: dict) -> list[str]:
         out = message_problems(msg)
-        out += [] if msg.get("v") == VERSION else ["v"]
+        out += [] if msg.get("v") in READ_VERSIONS else ["v"]
         kind, b = msg.get("type"), self.battles.get(msg.get("battle", ""))
+        if b is not None and kind != "screen_messages" and _drops_screen(msg):
+            out += ["order:screen_messages before a turn request"] if b.screen and _turn_request(msg) else []
+            b.screen = None
         if kind == "battle_start":
             out += ["order:battle_start twice"] if b is not None else []
             team, preview = list(msg.get("own_team") or []), list(msg.get("opp_preview") or [])
@@ -120,9 +127,20 @@ class FakeCG:
             out += self._check_events(b, msg)
         elif kind == "decision_request":
             out += self._check_request(b, msg)
+        elif kind == "screen_messages":
+            out += self._check_screen(b, msg)
         elif kind == "battle_end" and b.end != msg.get("result"):
             out.append(f"order:battle_end {msg.get('result')} after end {b.end}")
         return out
+
+    @staticmethod
+    def _check_screen(b: Seen, msg: dict) -> list[str]:
+        """Stands until the turn's first log row, a turn request or battle_end; one for another turn than the
+        battle's, or after the end, is ignored (CG reports it)."""
+        if msg.get("turn") != b.turn or b.end is not None:
+            return [f"order:screen_messages for turn {msg.get('turn')} at turn {b.turn}"]
+        b.screen = [e for e in msg.get("events") or [] if e.get("k") not in NOT_ON_SCREEN]
+        return []
 
     @staticmethod
     def _check_events(b: Seen, msg: dict) -> list[str]:
@@ -191,7 +209,8 @@ class FakeCG:
             raise FakeExit(f"stopped at seq {seq}")
         self.asked.append(msg)
         b.answers[seq] = self.choose(b, msg)
-        return {"seq": seq, "order": b.answers[seq], "notes": {"fake": True}}
+        notes: dict = {"fake": True, **({"screen_messages": len(b.screen)} if b.screen is not None else {})}
+        return {"seq": seq, "order": b.answers[seq], "notes": notes}
 
     def _picks(self, b: Seen, msg: dict) -> dict:
         played = (msg.get("played") or {}).get("picks")
@@ -205,11 +224,12 @@ class FakeCG:
         return {"picks": list(PICKS)}
 
     def choose(self, b: Seen, msg: dict) -> dict:
-        picks = b.picks or PICKS
+        """From the events seen, and the standing screen_messages' (the provisional copy)."""
+        picks, events = b.picks or PICKS, [*b.events, *(b.screen or [])]
         brought = [b.team[i]["species"] for i in picks if i < len(b.team)]
-        active = next((e["mon"] for e in reversed(b.events) if e.get("k") == "enter" and e.get("side") == "own"),
+        active = next((e["mon"] for e in reversed(events) if e.get("k") == "enter" and e.get("side") == "own"),
                       brought[0] if brought else None)  # fmt: skip
-        fainted = {e.get("mon") for e in b.events if e.get("k") == "faint" and e.get("side") == "own"}
+        fainted = {e.get("mon") for e in events if e.get("k") == "faint" and e.get("side") == "own"}
         if msg.get("kind") == "turn":
             refused = self._refused_this_turn(b, msg)
             sets = {s["species"]: s.get("moves") or [] for s in b.team}
@@ -234,6 +254,18 @@ class FakeCG:
         if self.log_path is not None:
             with Path(self.log_path).open("a", encoding="utf-8") as out:
                 out.write(json.dumps(line) + "\n")
+
+
+def _turn_request(msg: dict) -> bool:
+    return msg.get("type") == "decision_request" and msg.get("kind") == "turn"
+
+
+def _drops_screen(msg: dict) -> bool:
+    """What ends a standing screen_messages: a log row (any event but `refused`), a turn request, battle_end or
+    battle_start."""
+    if msg.get("type") == "events":
+        return any(e.get("k") != "refused" for e in msg.get("events") or [])
+    return _turn_request(msg) or msg.get("type") in ("battle_end", "battle_start")
 
 
 def main(argv: list[str] | None = None) -> int:

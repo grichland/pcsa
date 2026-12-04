@@ -146,13 +146,16 @@ function moveChip(name, pp, side) {
 const MOVE_SHARE = 4; // a believed move's p is its share of the four-move set: × 4 is the chance it has the move
 
 const beliefList = (items) => (items || []).slice(0, 3).map((x) => `${x.name} ${pct(x.p)}`).join(", ");
-const moveChance = (p) => clamp01(p * MOVE_SHARE);
+/* Lookahead's entries (source "worlds") are shares of its worlds' weight, not the network's chances. */
+const fromWorlds = (belief) => belief?.source === "worlds";
+const moveChance = (p, belief) => clamp01(fromWorlds(belief) ? p : p * MOVE_SHARE);
+const beliefWho = (belief) => (fromWorlds(belief) ? "Share of lookahead's worlds (by weight) that give it" : "The network believes");
 
-/** The unrevealed item or ability as the network's top belief: dimmed, with its percentage and the top three. */
-function believed(items, what, prefix = "") {
+/** The unrevealed item or ability as the top belief: dimmed, with its percentage and the top three. */
+function believed(items, what, prefix = "", belief = null) {
   const top = items[0];
   const span = node("span", "bel", `${prefix}${top.name} ${pct(top.p)}`);
-  return tip(span, `${title(what)} not revealed yet. The network believes: ${beliefList(items)}`);
+  return tip(span, `${title(what)} not revealed yet. ${beliefWho(belief)}: ${beliefList(items)}`);
 }
 
 function cardFacts(m, side) {
@@ -160,19 +163,22 @@ function cardFacts(m, side) {
   const belief = side === "opp" ? m.belief : null;
   const parts = [];
   if (m.item) parts.push(node("span", "", `@ ${m.item}`));
-  else if (belief?.item?.length) parts.push(believed(belief.item, "item", "@ "));
+  else if (belief?.item?.length) parts.push(believed(belief.item, "item", "@ ", belief));
   if (m.ability) parts.push(node("span", "", m.ability));
-  else if (belief?.ability?.length) parts.push(believed(belief.ability, "ability"));
+  else if (belief?.ability?.length) parts.push(believed(belief.ability, "ability", "", belief));
   const shown = node("span", parts.length ? "" : "is-none", parts.length ? null : side === "opp" ? "item and ability not revealed" : "");
   parts.forEach((part, i) => shown.append(...(i ? [" · ", part] : [part])));
   facts.append(node("span", "types", m.types || ""), shown);
-  return tip(facts, side === "you" ? "Types, item and ability (our team sheet)" : "Types, and the item and ability once the battle has revealed them (dimmed with a percentage: what the network believes until then)");
+  return tip(facts, side === "you" ? "Types, item and ability (our team sheet)" : `Types, and the item and ability once the battle has revealed them (dimmed with a percentage: ${fromWorlds(belief) ? "the share of lookahead's worlds that give it" : "what the network believes"} until then)`);
 }
 
-function believedChip(move) {
+function believedChip(move, belief) {
+  const share = pct(moveChance(move.p, belief));
   const chip = node("span", "chip is-believed");
-  chip.append(node("span", "n", move.name), node("span", "p", pct(moveChance(move.p))));
-  return tip(chip, `${move.name}: not revealed yet; the network believes they have it (about ${pct(moveChance(move.p))})`);
+  chip.append(node("span", "n", move.name), node("span", "p", share));
+  return tip(chip, fromWorlds(belief)
+    ? `${move.name}: not revealed yet; ${share} of lookahead's worlds that bring it give it this move (by weight)`
+    : `${move.name}: not revealed yet; the network believes they have it (about ${share})`);
 }
 
 /** The opposing card's move chips: revealed moves, then believed ones (highest first) up to four, then blanks. */
@@ -181,7 +187,7 @@ function oppChips(m) {
   const chips = (m.moves || []).map((name) => moveChip(name, null, "opp"));
   const room = Math.max(0, MOVE_SLOTS - chips.length);
   const guesses = (m.belief?.moves || []).filter((mv) => !revealed.has(String(mv.name).toLowerCase())).slice(0, room);
-  chips.push(...guesses.map(believedChip));
+  chips.push(...guesses.map((mv) => believedChip(mv, m.belief)));
   for (let i = chips.length; i < MOVE_SLOTS; i += 1) chips.push(tip(node("span", "chip is-unknown"), "A move they have not shown yet"));
   return chips;
 }
@@ -236,11 +242,14 @@ function fieldChips(field) {
 /** A preview member not seen yet: its name, the chance they brought it (and, at the preview, that it leads). */
 function unseenChip(name, belief) {
   const chip = node("b", "", name);
-  const odds = [isNum(belief?.brought) ? `brought ${pct(belief.brought)}` : null, isNum(belief?.lead) ? `lead ${pct(belief.lead)}` : null].filter(Boolean);
+  const worlds = fromWorlds(belief);
+  const brought = isNum(belief?.brought) ? (worlds ? `in ${pct(belief.brought)} of worlds` : `brought ${pct(belief.brought)}`) : null;
+  const odds = [brought, isNum(belief?.lead) ? `lead ${pct(belief.lead)}` : null].filter(Boolean);
   if (odds.length) chip.append(node("small", "bel", odds.join(" · ")));
   const build = belief ? [belief.item?.length ? `@ ${beliefList(belief.item)}` : null, belief.ability?.length ? beliefList(belief.ability) : null,
     belief.moves?.length ? `moves ${belief.moves.slice(0, MOVE_SLOTS).map((mv) => mv.name).join(", ")}` : null].filter(Boolean) : [];
-  const said = odds.length ? ` The network believes: ${odds.join(", ")}${build.length ? `; ${build.join("; ")}` : ""}.` : "";
+  const who = worlds ? "Lookahead's worlds (shares of their weight, not chances)" : "The network believes";
+  const said = odds.length ? ` ${who}: ${odds.join(", ")}${build.length ? `; ${build.join("; ")}` : ""}.` : "";
   return tip(chip, `${name}: in their team preview, not seen in this battle.${said}`);
 }
 

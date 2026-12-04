@@ -8,6 +8,7 @@ import pytest
 from pcsa.cg.stream import Stream
 from pcsa.cg.transport import CGError
 from pcsa.events.live_check import message_problems
+from pcsa.events.live_ids import VERSION
 from tests.cg.helpers import START, TAG, TURN1, TURN2, entry, request
 
 FALLBACK = {"seq": 0, "order": {"kind": "move", "move": "makeitrain", "mega": False}, "reason": "builtin: late"}
@@ -20,7 +21,7 @@ def kinds(messages: list[dict]) -> list[str]:
 def test_preview_then_decisions_send_each_event_once() -> None:
     stream = Stream(TAG)
     first = stream.preview(START, 45000)
-    assert first == [START, {"v": "0.7", "battle": TAG, "type": "preview_request", "deadline_ms": 45000}]
+    assert first == [START, {"v": VERSION, "battle": TAG, "type": "preview_request", "deadline_ms": 45000}]
     assert stream.preview(START, 45000) == []
     r0 = request(0, TURN1)
     sent = stream.decision(r0, r0.live)
@@ -40,7 +41,7 @@ def test_the_fallback_rides_on_the_next_events_message_once() -> None:
     stream.decision(r0, r0.live)
     r1 = request(1, TURN1, history=(entry(r0, FALLBACK),), offer=None)
     sent = stream.decision(r1, r1.live)
-    assert sent[0] == {"v": "0.7", "battle": TAG, "type": "events", "events": [], "fallback": FALLBACK}
+    assert sent[0] == {"v": VERSION, "battle": TAG, "type": "events", "events": [], "fallback": FALLBACK}
     assert message_problems(sent[0]) == []
     r2 = request(2, TURN1 + TURN2, history=(entry(r0, FALLBACK), entry(r1)))
     sent = stream.decision(r2, r2.live)

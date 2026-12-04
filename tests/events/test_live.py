@@ -151,6 +151,33 @@ def test_values_are_checked() -> None:
     assert problems({"k": "types", "side": "own", "mon": "x", "add": "grass"}) == []
     assert problems({"k": "item", "item": "x", "what": "received", "of": "garchomp"}) == ["value:of"]
 
+
+def test_a_boost_carries_exactly_one_of_by_and_to() -> None:
+    boost = {"k": "boost", "side": "own", "mon": "azumarill", "stats": ["atk"]}
+    assert problems({**boost, "by": 2}) == [] and problems({**boost, "to": 6}) == []
+    assert problems({**boost, "to": -6}) == [] and problems({**boost, "to": 0}) == []
+    assert problems(boost) == ["boost:by_or_to"]
+    assert problems({**boost, "by": 6, "to": 6}) == ["boost:by_or_to"]
+    assert problems({**boost, "to": 7}) == ["value:to"] and problems({**boost, "to": "6"}) == ["value:to"]
+
+
+def test_a_crit_names_nothing_and_crit_is_never_a_field() -> None:
+    assert problems({"k": "crit"}) == []
+    assert problems({"k": "crit", "side": "own", "mon": "x"}) == ["extra:mon", "extra:side"]
+    assert problems({"k": "move", "side": "own", "mon": "x", "move": "y", "crit": True}) == ["extra:crit", "never:crit"]
+
+
+def test_a_screen_messages_message_is_checked() -> None:
+    from pcsa.events.live_check import message_problems
+
+    faint = {"k": "faint", "side": "own", "mon": "azumarill"}
+    good = {"v": "0.10", "battle": "b", "type": "screen_messages", "turn": 1, "events": [{"k": "crit"}, faint]}
+    assert message_problems(good) == []
+    assert message_problems({**good, "turn": 0}) == ["screen_messages:turn"]
+    assert message_problems({**good, "events": [{"k": "turn", "n": 2}]}) == ["screen_messages:kind:turn"]
+    assert message_problems({**good, "events": [{"k": "faint"}]}) == ["faint:missing:side", "faint:missing:mon"]
+    assert message_problems({**good, "seq": 3}) == ["screen_messages:extra:seq"]
+
 def test_version_1_3_0_rows_meteor_beam_charge_and_a_critical_hit() -> None:
     """Seen on the moto g play, 2 Dec 2026: Meteor Beam's charge turn, and the log now writing critical hits."""
     from pcsa.battle.log_rows import RawRow
@@ -161,7 +188,7 @@ def test_version_1_3_0_rows_meteor_beam_charge_and_a_critical_hit() -> None:
     charge = "The opposing Aggron is overflowing with space power!"
     assert convert.row(RawRow("T1#0", 1, 0, charge, "", charge)) == {"k": "prepare", "side": "opp", "mon": "aggron"}
     crit = convert.row(RawRow("T3#3", 3, 3, "A critical hit!", "", "A critical hit!"))
-    assert crit == {"k": "unread", "text": "A critical hit!", "category": "critical hit: no LIVE event"}
+    assert crit == {"k": "crit"} and problems(crit) == []
 
 
 def test_thunder_cage_traps_its_target() -> None:
@@ -196,18 +223,27 @@ def test_torment_and_a_berry_curing_confusion(text: str, event: dict) -> None:
     assert Converter(Teams(("Charizard",), ("Kingambit",))).row(RawRow("T1#5", 1, 5, text, "", text)) == event
 
 
-def test_belly_drum_is_read_and_left_to_cg() -> None:
-    """Moto g play, 2 Dec 2026 (run 20261202-204844-tower): the row is the only record of the +6; LIVE's `boost`
-    is a change of stage, so the row is sent unread with its reason (docs/cg-requests.md, C)."""
+@pytest.mark.parametrize(
+    ("text", "event"),
+    [
+        ("Azumarill cut its own HP and maximized its Attack!",
+         {"k": "boost", "side": "own", "mon": "azumarill", "stats": ["atk"], "to": 6}),
+        ("The opposing Venusaur cut its own HP and maximized its Attack!",
+         {"k": "boost", "side": "opp", "mon": "venusaur", "stats": ["atk"], "to": 6}),
+        ("Azumarill maxed its Attack!", {"k": "boost", "side": "own", "mon": "azumarill", "stats": ["atk"], "to": 6}),
+    ],
+)  # fmt: skip
+def test_a_stat_set_to_its_maximum_is_a_boost_to_six(text: str, event: dict) -> None:
+    """Belly Drum (moto g play, 2 Dec 2026, run 20261202-204844-tower: the row is the only record of the +6) and
+    Anger Point's "maxed its Attack!" (Showdown's wording): a stage set, `to` and not `by` (LIVE 0.10)."""
     from pcsa.battle.log_rows import RawRow
     from pcsa.events.live import Converter
     from pcsa.events.live_ids import Teams
     from pcsa.phone.log_wording import check
 
-    text = "Azumarill cut its own HP and maximized its Attack!"
     assert check("", text).valid
-    event = Converter(Teams(("Azumarill",), ("Venusaur",))).row(RawRow("T9#6", 9, 6, text, "", text))
-    assert event == {"k": "unread", "text": text, "category": "stat maximized: no LIVE event"}
+    found = Converter(Teams(("Azumarill",), ("Venusaur",))).row(RawRow("T9#6", 9, 6, text, "", text))
+    assert found == event and problems(found) == []
 
 
 def test_safeguard_in_the_games_own_wording() -> None:

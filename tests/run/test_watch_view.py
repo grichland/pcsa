@@ -152,7 +152,7 @@ def test_malformed_belief_entries_are_skipped() -> None:
     index = belief_index([*BELIEF, "x", {"species": ""}, {"species": "raichu", "brought": 0.0}])
     assert sorted(index) == ["basculegion", "blaziken", "garchomp", "raichu"] and index["raichu"]["brought"] == 1.0
     odd = belief_view(index["garchomp"], None, {})
-    assert odd == {"brought": 0.5, "lead": None, "item": [], "ability": [], "moves": []}
+    assert odd == {"source": "network", "brought": 0.5, "lead": None, "item": [], "ability": [], "moves": []}
     assert belief_index("nope") == {} and belief_view(None, None, {}) is None
 
 

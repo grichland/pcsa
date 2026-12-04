@@ -14,9 +14,12 @@ from pathlib import Path
 from typing import Any
 
 from pcsa.common.config import CGConfig
+from pcsa.common.errors import ConfigError
 from pcsa.common.paths import repo_root
 
 NEURAL = "champions_gym.neural:load"
+LOOKAHEAD = "lookahead"  # CG's built-in search; its player_args builds and brings are file paths
+LOOKAHEAD_FILES = ("builds", "brings")
 STATUS = {"type": "status"}
 PYTHON = "{python}"  # in cg.command: the interpreter running pcsa
 SEARCH_SLOW_S, SEARCH_HARD_S = 1.0, 4.0  # over cg.search.ms: the shell's slow and hard limits
@@ -34,13 +37,25 @@ def _from_repo(path: str) -> str:
     return str(Path(path) if Path(path).is_absolute() else (repo_root() / path).resolve())
 
 
+def _lookahead_file(key: str, path: str) -> str:
+    """A lookahead file in player_args, absolute with forward slashes (CG puts it in the player's name); ConfigError
+    when it is missing."""
+    found = Path(_from_repo(path))
+    if not found.is_file():
+        raise ConfigError(f"cg.player_args.{key}: no file {found.as_posix()}")
+    return found.as_posix()
+
+
 def resolved(cfg: CGConfig) -> CGConfig:
-    """The config as CG is made from it: `{python}` in cg.command is this interpreter, a relative checkpoint is
-    taken from the repo root, and the neural player's policy_args carry cg.rules, cg.search, cg.choice,
-    cg.value_calibration and cg.preview_search."""
+    """The config as CG is made from it: `{python}` in cg.command is this interpreter, a relative checkpoint and
+    the lookahead player's relative files (builds, brings) are taken from the repo root, and the neural player's
+    policy_args carry cg.rules, cg.search, cg.choice, cg.value_calibration and cg.preview_search."""
     args = dict(cfg.player_args or {})
     if isinstance(args.get("checkpoint"), str):
         args["checkpoint"] = _from_repo(args["checkpoint"])
+    for key in LOOKAHEAD_FILES if (cfg.player or "").split("@")[0] == LOOKAHEAD else ():
+        if isinstance(args.get(key), str):
+            args[key] = _lookahead_file(key, args[key])
     if cfg.player == NEURAL:
         args["policy_args"] = {**(args.get("policy_args") or {}), **policy_settings(cfg)}
         seconds = max(cfg.search.ms / 1000.0 if cfg.search.enabled else 0.0, cfg.preview_search.wait_s())

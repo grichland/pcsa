@@ -88,11 +88,25 @@ violation ends a run.
 
 ## Champions Gym
 
-The dependency is the release wheel pinned in `pyproject.toml` and `tools.lock.json` (0.4.0; model
-contract 0.6). `cg/adapter.py` speaks LIVE messages: `battle_start` with our six sets and their
-preview, `preview_request`, `events`, `decision_request`, `battle_end`. Before the first battle it asks for
-CG's status and refuses to start if the model's input layout or contract does not match the installed CG, or
-if the checkpoint loaded is not the one configured (`cg/startup.py`).
+The dependency is the release wheel pinned in `pyproject.toml` and `tools.lock.json` (0.9.0.dev3; LIVE
+contract 0.10, the version in `events/live_ids.py`). `cg/adapter.py` speaks LIVE messages: `battle_start`
+with our six sets and their preview, `preview_request`, `events`, `decision_request`, `battle_end`. Before
+the first battle it asks for CG's status and refuses to start if CG speaks an older LIVE contract than pcsa
+sends, if the model's input layout or contract does not match the installed CG, or if the checkpoint loaded
+is not the one configured (`cg/startup.py`).
+
+A replacement is decided before its turn's log page can be read. With `cg.mid_turn_events` on, the battle
+messages read from the screen during the turn (`live/midturn.py`) go out as one `screen_messages` message
+just before the replace request: every message of the turn so far, converted as its log row would be, with
+no HP rows, nothing unread and nothing the event list already holds. They are never part of the event list.
+CG answers from a provisional copy of its Battle and drops the copy when the turn's rows arrive. The message
+is kept in the decision record's `live.screen_messages` and sent again in its place after a CG restart.
+
+A built-in player needs no network: `config/tower.yaml` plays `lookahead` with its options in the player's
+name and two files in `player_args`, `builds` (their sets with counts) and `brings` (their bring rates),
+both written by `tools/lookahead_files.py` from `assets/sets/`. `startup.resolved` makes the paths absolute
+and stops the start when a file is missing. CG refuses a whole file for one set it cannot read or one
+species it does not know, so the tool checks every set with CG and leaves out what fails.
 
 The `cg` section of `config/agent.yaml` names the transport (`command` for a subprocess, `entry` in process) and,
 separately, the Session's `player` and `player_args`. `startup.resolved` takes a relative checkpoint from the repo
@@ -190,6 +204,7 @@ panel empty until it lands.
 | `watch_decisions.py` | the decision rows and the player's notes in the shape the page reads |
 | `watch_matrix.py` | the decision matrix: the network's 11 x 13 with each of their moves folded with its Mega variant into the page's 11 x 9, weighted so that every row's score is unchanged |
 | `watch_view.py` | the two teams, the field and the battle summary from `view` |
+| `watch_search.py` | for CG's `lookahead` player (`notes.cg.search`): its scores and one-turn matrix merged over its worlds into the page's matrix, the worlds' builds as the opposing cards' guesses, and the worlds list; used when the record has no `net` |
 | `watch_belief.py` | the belief per opposing member; a revealed fact replaces it |
 | `watch_names.py` | written names from the team sheet and Champions Gym's tables |
 | `watch_log.py` | the battle log as turns |

@@ -88,6 +88,7 @@ source_modules =
     pcsa.run.watch_log
     pcsa.run.watch_matrix
     pcsa.run.watch_names
+    pcsa.run.watch_search
     pcsa.run.watch_view
 forbidden_modules =
     pcsa.phone

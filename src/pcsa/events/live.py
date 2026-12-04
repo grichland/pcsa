@@ -31,6 +31,7 @@ from pcsa.events.live_more import who as _who
 from pcsa.phone.log_vocab import STAT_SPLIT
 
 SIDES = {"p1": "own", "p2": "opp"}
+MAX_STAGE = 6  # "maximized" / "maxed": a `boost` with `to`, not `by`
 
 
 class Unreadable(Exception):
@@ -84,10 +85,10 @@ class Converter:
     def _special(self, msg: str, text: str) -> dict | None:  # noqa: C901, PLR0911, PLR0912
         if (out := special(self, msg, text)) is not None:
             return out
-        if msg == "A critical hit!":  # shown since version 1.3.0; LIVE has no event for it (contracts/LIVE.md, 5.17)
-            return {"k": "unread", "text": text, "category": "critical hit: no LIVE event"}
-        if msg.endswith(" cut its own HP and maximized its Attack!"):  # Belly Drum: a stage set, not a change
-            return {"k": "unread", "text": text, "category": "stat maximized: no LIVE event"}
+        if msg == "A critical hit!":  # shown since game version 1.3.0: nameless, CG links it to the move above
+            return {"k": "crit"}
+        if m := re.fullmatch(r"(.+?) cut its own HP and maximized its (.+?)!", msg):  # Belly Drum: a stage set
+            return {"k": "boost", **self._mon(*_who(m[1])), "stats": [STAT_IDS[m[2]]], "to": MAX_STAGE}
         if m := re.fullmatch(r"(.+?) lost (\d+) PP from (.+?)!", msg):  # Spite, Eerie Spell
             if move_id(m[3]) not in legal("moves"):
                 raise Unreadable(m[3])

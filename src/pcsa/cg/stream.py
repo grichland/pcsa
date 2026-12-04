@@ -4,8 +4,10 @@ has seen nothing (a new process, a new Player) needs to get the whole stream aga
 Order: battle_start (with `picks` when the three brought are known), preview_request, then per
 decision an `events` message with only the events new since the last one (carrying, before them, the fallbacks of
 earlier decisions, as one list when there are several), then the decision_request; at the end, an `events` message
-with what is left (the `end` event last), then battle_end. Decisions made before this CG saw the battle are sent
-again in place from Request.history, marked `replay` with the order the game took as `played`.
+with what is left (the `end` event last), then battle_end. A replacement decided before its turn's log page goes
+out with a `screen_messages` message just before its decision_request (it rides in Request.live). Decisions made
+before this CG saw the battle are sent again in place from Request.history (with their screen_messages), marked
+`replay` with the order the game took as `played`.
 When the team brought differs from what CG holds (its preview answer, or the last preview fallback), a preview
 fallback rides on the next `events` message: the first one, and again whenever the three brought are known better.
 """
@@ -17,6 +19,7 @@ from dataclasses import dataclass, field
 from pcsa.cg.transport import CGError
 from pcsa.decide.api import Request, valid_picks
 from pcsa.events.live_ids import VERSION
+from pcsa.live.decision_record import SCREEN, split_screen
 
 
 def message(tag: str, kind: str, **fields) -> dict:
@@ -57,10 +60,12 @@ class Stream:
         live = live or request.live
         if live is None:
             raise CGError("no decision_request for this decision")
+        live, screen = split_screen(live)
         out, pending = self._catch_up(request.events, request.history, request.team.picks, request.request_id)
         if request.request_id <= self.seq:
             return out
         out += self._events(request.events, pending)
+        out += [screen] if screen else []
         out.append(live)
         self.seq = request.request_id
         return out
@@ -96,6 +101,7 @@ class Stream:
             seq = entry["decision_request"]["seq"]
             if self.seq < seq and (until is None or seq < until):
                 out += self._events(events[: entry["events"]], pending)
+                out += [entry[SCREEN]] if entry.get(SCREEN) else []  # in its place, as first sent
                 out.append(replayed(entry))
                 self.seq = seq
             fallback = entry.get("fallback")

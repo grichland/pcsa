@@ -173,7 +173,7 @@ SHOWDOWN_EVENTS: dict[tuple[str, str], tuple[str, dict]] = {
     ("slp", "startFromRest"): L("status", status="slp", effect="slept_and_restored"),  # {POKEMON} slept and became healthy!
     ("tox", "startFromItem"): L("status", status="tox"),  # {POKEMON} was badly poisoned by the {ITEM}!
     # Abilities -----------------------------------------------------------------------------------------------
-    ("angerpoint", "boost"): U("stat maximized: no LIVE event"),  # {POKEMON} maxed its Attack!
+    ("angerpoint", "boost"): L("boost", stats="Attack", to=6),  # {POKEMON} maxed its Attack! (a stage set: `to`)
     ("anticipation", "activate"): L("ability", ability="Anticipation"),  # {POKEMON} shuddered!
     ("aromaveil", "block"): L("blocked", effect="aromaveil"),  # {POKEMON} is protected by an aromatic veil!
     ("aurabreak", "start"): L("ability", ability="Aura Break"),  # {POKEMON} reversed all other Pokémon's auras!

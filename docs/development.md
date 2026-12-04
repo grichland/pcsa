@@ -42,6 +42,7 @@ one).
 | `tools/search_eval.py` | Plays the network with and without search in the simulator from the same seeds. |
 | `tools/search_recorded.py` | Runs the search on recorded ladder turns and scores its picks against play-on results. |
 | `tools/config_reference.py` | Writes `docs/configuration.md` from `config/agent.yaml`. |
+| `tools/lookahead_files.py` | Writes `assets/sets/lookahead_builds.json` and `lookahead_brings.json` for Champions Gym's `lookahead` player from `seen_builds.json`, `top_builds.json` and `opponent_preview_rates.json`; rerun it after `seen_builds.py` or `preview_rates.py` (`--check` compares without writing, and a test fails on stale files). |
 | `tools/catalog/battle_log.py` | Measures every recorded battle-log row and writes `docs/reference/battle-log.md`. |
 | `tools/data/cg_vocab.py`, `cg_tables.py`, `check_stopgap.py` | Write and check `assets/game/cg/` from a Champions Gym checkout. |
 | `tools/forms_pack.py` | Writes pcsa-former's battle pack with opposing Pokémon named by form. |

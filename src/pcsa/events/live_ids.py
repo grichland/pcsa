@@ -11,7 +11,14 @@ from pcsa.battle import game
 from pcsa.battle.ids import to_id
 from pcsa.battle.names import showdown_species
 
-VERSION = "0.7"
+VERSION = "0.10"  # the LIVE contract version pcsa's messages carry
+READ_VERSIONS = tuple(f"0.{n}" for n in range(2, 11))  # versions CG reads (LIVE.md: messages of 0.2 on are read)
+
+
+def version_key(version: object) -> tuple[int, ...] | None:
+    """"0.10" -> (0, 10), for comparing contract versions; None when it is not one."""
+    parts = str(version).split(".")
+    return tuple(int(p) for p in parts) if all(p.isdigit() for p in parts) else None
 
 # Weather rows name the weather in both the start and the end wording.
 WEATHER_ROWS = {

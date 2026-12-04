@@ -329,16 +329,14 @@ class TurnPipeline:
         messages = [m.text for m in self.midturn.since(self.submitted_at)]
         if messages:
             log.event("mid_turn_messages", battle=b.index, turn=b.current_turn(), messages=messages)
-        if self.cfg.cg.mid_turn_events:
-            mid = events.from_messages(b, b.current_turn(), messages)
-            log.event("events_mid_turn", battle=b.index, turn=b.current_turn(), events=mid) if mid else None
-            new = [*new, *mid]
+        screen = self._screen_messages(b, events, messages) if self.cfg.cg.mid_turn_events else None
         # A repeated replacement screen is a retry: the game cannot refuse a healthy member.
         active = leaving if leaving is not None else b.visible_order[0]
         member = move_peek.member_of(b, self.team, active)
         offer = request.forced_offer(b, party, leaving)
         req = request.build(b, self.team, events, offer, self._hints(b, events, member, active, ()), deadline.at)
-        req = replace(req, live=decision_record.decision_request(req, "forced", retry=b.forced_attempts > 1))
+        live = decision_record.decision_request(req, "forced", retry=b.forced_attempts > 1)
+        req = replace(req, live=decision_record.with_screen(live, screen))
         if b.forced_attempts > 1:
             decision_record.unconfirmed(b, b.forced_choice.get("seq"), "the replacement screen came back")
         decision = self.runner.decide(req)
@@ -369,6 +367,19 @@ class TurnPipeline:
         visible = b.visible_order
         visible[0], visible[row] = visible[row], visible[0]
         self.clock.sleep(self.cfg.timing.post_action_wait_s)
+
+    def _screen_messages(self, b: BattleRecord, events: BattleEvents, messages: list[str]) -> dict | None:
+        """The turn's battle messages so far as LIVE's `screen_messages`, sent before the replace request; none of
+        them enters the event list (the log's rows come later, in their own order)."""
+        turn = b.current_turn()
+        screen = events.screen_messages(turn, messages)
+        if events.screen_left_out:
+            log.event("screen_messages_left_out", battle=b.index, turn=turn, events=events.screen_left_out)
+        if screen is not None:
+            log.event("screen_messages", battle=b.index, turn=turn, events=screen["events"])
+        elif messages and turn != events.turn:
+            log.warning("screen_messages_not_sent", battle=b.index, turn=turn, events_turn=events.turn)
+        return screen
 
     # Helpers ---------------------------------------------------------------------------------------------
     def _member_named(self, b: BattleRecord, name: str | None) -> OwnMember | None:

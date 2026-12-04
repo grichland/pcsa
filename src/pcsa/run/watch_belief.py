@@ -3,6 +3,9 @@
 Per member: the chance it was brought, the chance it leads (at the preview only), and its top items, abilities and
 moves. A fact the battle has revealed replaces its belief: a revealed item or ability leaves that list empty and a
 revealed move is never listed again. The head predicts no nature or stat spread.
+
+Entries with `source` "worlds" come from CG's lookahead instead (watch_search.search_belief): each number is a share
+of its worlds' weight, not a network's chance, and a move's share is the share of worlds that give it the move.
 """
 
 from __future__ import annotations
@@ -57,6 +60,7 @@ def belief_view(entry: dict | None, member: dict | None, names: dict[str, str]) 
     ability_known = isinstance(member.get("ability"), str) and bool(member.get("ability"))
     moves = [m for m in _pairs(entry.get("moves"), names) if m["id"] not in revealed_moves]
     return {
+        "source": "worlds" if entry.get("source") == "worlds" else "network",
         "brought": _p(entry.get("brought")),
         "lead": _p(entry.get("lead")),
         "item": [] if item_known else _pairs(entry.get("item"), names, item=True),

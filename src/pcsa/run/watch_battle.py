@@ -1,7 +1,9 @@
 """What `pcsa watch` shows about the current battle: read from the newest `battle-N/decisions/` record.
 
 The teams and field come from CG's Battle in the record (`notes.cg.view`), the belief about their builds from the
-network (`notes.cg.net.belief`); before the first decision both come from `team_preview.json` (key `cg`). A record
+network (`notes.cg.net.belief`) or, for CG's lookahead, from the builds of its worlds (`notes.cg.search`, with the
+world ids the previous search had and this one has not); before the first decision both come from
+`team_preview.json` (key `cg`). A record
 without a view takes them from the newest one that has it. A record of a decision schema before pcsa-decision/4
 without a view is legacy: its teams, field and matrix stay empty and `legacy` says why.
 """
@@ -14,6 +16,7 @@ from pathlib import Path
 
 from pcsa.run.watch_decisions import decision_files, read_json, row_of
 from pcsa.run.watch_names import names_of
+from pcsa.run.watch_search import replaced_worlds, search_belief, search_of
 from pcsa.run.watch_view import CARD_KEYS, battle_text, view_panels
 
 SCHEMA = "pcsa-decision/4"
@@ -69,8 +72,25 @@ def view_of(data: dict) -> dict | None:
 
 
 def belief_of(data: dict) -> list | None:
-    belief = _dict(cg_of(data).get("net")).get("belief")
-    return belief if isinstance(belief, list) and belief else None
+    """The network's belief, else the builds of lookahead's worlds; None when the record has neither."""
+    cg = cg_of(data)
+    belief = _dict(cg.get("net")).get("belief")
+    if isinstance(belief, list) and belief:
+        return belief
+    if "net" in cg:
+        return None
+    return search_belief(search_of(cg)) or None
+
+
+def _previous_search(run_dir: Path, battle: int | None) -> dict | None:
+    """The search of the decision before the newest that has one, in the same battle."""
+    records = _records(run_dir, battle)
+    next(records, None)
+    for _, record in zip(range(LOOK_BACK), records, strict=False):
+        found = search_of(cg_of(record.data))
+        if found is not None:
+            return found
+    return None
 
 
 def preview_of(folder: Path | None) -> dict:
@@ -179,6 +199,9 @@ def battle_view(run_dir: Path, battle: dict | None, screen: str | None) -> dict:
     except OSError:
         decision = row_of(data, 0.0)
     decision["source"] = f"{data.get('degrade') or 'unknown'} · {data.get('reason') or ''}".strip(" ·")
+    matrix = _dict(decision.get("notes")).get("matrix")
+    if isinstance(matrix, dict) and isinstance(matrix.get("worlds"), dict):
+        matrix["worlds"]["replaced"] = replaced_worlds(search_of(cg_of(data)), _previous_search(run_dir, index))
     warnings = data.get("warnings") or []
     message = "; ".join(str(w) for w in warnings) or str(_dict(data.get("notes")).get("reason") or "")
     turn = data.get("turn") if data.get("turn") is not None else panels["field"]["turn"]

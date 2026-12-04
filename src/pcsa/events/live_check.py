@@ -18,6 +18,7 @@ SCHEMA: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "fail": ((), (*MON, "reason")),
     "result": (("how",), MON),
     "hits": (("n",), ()),
+    "crit": ((), ()),
     "hp": ((*MON, "dir"), ("before", "after", "before_pct", "after_pct")),
     "cause": (("effect",), (*MON, "of")),
     "faint": (MON, ()),
@@ -26,7 +27,7 @@ SCHEMA: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "volatile": ((*MON, "effect"), ("detail",)),
     "volatile_end": ((*MON, "effect"), ()),
     "volatile_hit": (("effect",), MON),
-    "boost": ((*MON, "stats", "by"), ()),
+    "boost": ((*MON, "stats"), ("by", "to")),  # exactly one of by and to
     "boost_limit": ((*MON, "stats", "dir"), ()),
     "boost_reset": (("what",), (*MON, "of", "stats")),
     "blocked": (("effect",), (*MON, "what")),
@@ -47,8 +48,11 @@ SCHEMA: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "gap": (("what",), ("n",)),
     "unread": (("text",), ("category",)),
 }
-# fields never sent; "from" is allowed only in ability_change
+# fields never sent ("from" is allowed only in ability_change); a critical hit is its own `crit` event, never a field
 NEVER = ("crit", "pp", "maxhp", "max_hp", "turns", "turns_left", "setter", "from")
+STAGE = 6  # a `boost` with `to` sets a stage in -6..6
+# kinds CG's provisional copy cannot take from a screen_messages message (LIVE section 2)
+NOT_ON_SCREEN = frozenset({"turn", "end", "refused", "gap"})
 
 
 STATUSES = ("brn", "par", "slp", "frz", "psn", "tox")
@@ -92,7 +96,18 @@ def problems(event: dict) -> list[str]:
             out.append("hp:units")
     if kind == "gap" and event.get("what") == "turn" and not isinstance(event.get("n"), int):
         out.append("gap:n")
+    if kind == "boost":
+        out += boost_problems(event)
     return out
+
+
+def boost_problems(event: dict) -> list[str]:
+    """Exactly one of `by` (a signed change) and `to` (a stage set, -6..6)."""
+    if ("by" in event) == ("to" in event):
+        return ["boost:by_or_to"]
+    to = event.get("to", 0)
+    ok = isinstance(to, int) and not isinstance(to, bool) and -STAGE <= to <= STAGE
+    return [] if ok else ["value:to"]
 
 
 SET_FIELDS = (("species", "moves", "stats"), ("item", "ability", "nature", "points"))
@@ -105,6 +120,7 @@ MESSAGES: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "events": (("events",), ("fallback",)),
     "decision_request": (("seq", "kind"), ("deadline_ms", "refused", "retry", "screen_offer", "replay", "played")),
     "battle_end": (("result",), ()),
+    "screen_messages": (("turn", "events"), ()),
 }
 
 
@@ -194,6 +210,12 @@ def message_problems(msg: dict) -> list[str]:
         out += replay_problems(msg, order_problems)
     elif kind == "battle_end":
         out += [] if msg.get("result") in RESULTS else ["battle_end:result"]
+    elif kind == "screen_messages":
+        turn = msg.get("turn")
+        out += [] if isinstance(turn, int) and not isinstance(turn, bool) and turn >= 1 else ["screen_messages:turn"]
+        events = msg.get("events") or []
+        out += [f"{e.get('k')}:{p}" for e in events for p in event_problems(e)]
+        out += [f"screen_messages:kind:{e.get('k')}" for e in events if e.get("k") in NOT_ON_SCREEN]
     return out
 
 

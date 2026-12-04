@@ -140,8 +140,9 @@ class CGConfig(Strict):
 
     `subprocess` runs `command` (JSON lines on stdin and stdout; `{python}` is the interpreter running pcsa);
     `inprocess` loads `entry` ("module:name", a handle(message) callable or a class with .handle) with `args`.
-    `player` and `player_args` are the Session's player for both transports; a relative checkpoint in `player_args`
-    is taken from the repo root. `rules`, `search`, `choice`, `value_calibration`, `preview_search`: the policy's."""
+    `player` and `player_args` are the Session's player for both transports; a relative checkpoint, builds or brings
+    file in `player_args` is taken from the repo root. `rules`, `search`, `choice`, `value_calibration`,
+    `preview_search`: the neural player's."""
 
     transport: Literal["inprocess", "subprocess"]
     command: list[str] | None
@@ -154,7 +155,7 @@ class CGConfig(Strict):
     run_log_dir: str | None  # a folder inside the run folder for CG's logs
     timeout_s: float = Field(gt=0)  # per call; also capped by the decision's deadline
     start_timeout_s: float = Field(gt=0)
-    mid_turn_events: bool  # the battle messages read mid-turn sent as events (off: see agent.yaml)
+    mid_turn_events: bool  # the battle messages read before a replacement go to CG as screen_messages
     rules: RuleSettings
     search: CGSearch
     choice: ChoiceSettings

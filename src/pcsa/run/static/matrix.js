@@ -174,6 +174,11 @@ function mxStats(decision) {
   if (rule) stats.push(rule);
   const masked = (m?.masked || []).map((x, i) => (x ? `${m.row_labels[i]}: ${x[0]} (${x[1]})` : null)).filter(Boolean);
   if (masked.length) stats.push(mxStat("Rule masks", `${masked.length} row${masked.length > 1 ? "s" : ""}`, `The guard rules took these actions out before the network chose: ${masked.join(" · ")}`));
+  if (isLook(m)) {
+    stats.push(mxLookStat(m));
+    const closed = m.rows.map((_, i) => (m.rule_closed?.[i] ? `${m.row_labels[i]}: ${m.closed_rule?.[i] || "a rule"}` : null)).filter(Boolean);
+    if (closed.length) stats.push(mxStat("Rule masks", `${closed.length} closed`, `Rule masks closed these actions before lookahead searched: ${closed.join(" · ")}`));
+  }
   if (isNum(n.ms)) stats.push(mxStat("Decided in", n.ms >= 1000 ? `${(n.ms / 1000).toFixed(1)} s` : `${n.ms.toFixed(0)} ms`, "Time the player took to decide"));
   (n.rest || []).filter((r) => r.key === "retry").forEach(() => stats.push(mxStat("Retry", "same turn", "The same turn was asked again (a re-read screen or a rejected tap): this decision replaced the earlier one")));
   return stats;
@@ -418,6 +423,7 @@ function mxTotalsHead(what, m) {
 }
 
 function mxGrid(m) {
+  if (isLook(m)) return mxLookGrid(m);
   const canSwitch = Boolean(m.search?.cells);
   el("mx-src").hidden = !canSwitch;
   el("mx-src-label").hidden = !canSwitch;
@@ -456,6 +462,158 @@ function mxGrid(m) {
   body.append(mxFoot(m, g, rows.length));
   grid.replaceChildren(head, body);
   mxPickLine(m, g);
+}
+
+/* ---------------------------------------------------------------- CG's lookahead (scale: "lookahead")
+   Its numbers are reward sums (Pokémon standing, HP, ±100 for a won or lost game), not win chances: cells are
+   coloured against the largest number in the matrix and printed as given. A column's share is the weight of the
+   worlds (their three and builds as lookahead takes them) that hold the reply, not a chance they play it. */
+const isLook = (m) => m?.scale === "lookahead";
+const lookNum = (v) => (isNum(v) ? signed(Number(v.toFixed(1)), 1) : "–");
+
+/** The header line of a lookahead search: worlds, depth, engine steps and time. */
+function mxLookStat(m) {
+  const s = m.lookahead || {};
+  const time = isNum(s.ms) ? ` in ${mxMs(s.ms)}` : "";
+  const steps = isNum(s.steps) ? `, ${Math.round(s.steps)} engine steps` : "";
+  const out = s.left_out ? ` ${s.left_out} other ${s.left_out === 1 ? "reply" : "replies"} of theirs did not fit the columns.` : "";
+  return mxStat("Lookahead", `${s.world_count ?? "?"} worlds · depth ${s.depth ?? "?"}`, `Lookahead searched ${s.depth ?? "?"} turns deep in ${s.world_count ?? "?"} worlds (each one set of their three and their builds, with a weight)${steps}${time}. Its numbers are reward sums, not win chances.${out}`);
+}
+
+function mxLookColumn(m, j, order) {
+  const col = node("div", `mx-col is-${m.col_kind[j] === "switch" ? "switch" : "move"}`);
+  col.style.setProperty("--d", `${order * MX_T.col}ms`);
+  const share = m.col_share?.[j];
+  const nums = node("span", "mx-cnums");
+  nums.append(node("b", "mx-cnum", isNum(share) ? `in ${pct(share)}` : "–"));
+  const bars = node("span", "mx-cbars");
+  const bar = node("span", "mx-cbar is-share");
+  const fill = node("i");
+  fill.style.height = `${clamp01(share ?? 0) * 100}%`;
+  bar.append(fill);
+  bars.append(bar);
+  const name = node("span", "mx-cname");
+  if (m.shown[j]) name.append(node("i", "dot-shown"));
+  name.append(node("span", m.believed?.[j] ? "is-believed" : "", m.col_labels[j]));
+  col.append(nums, bars, name);
+  const does = m.col_kind[j] === "switch" ? `They switch to ${m.col_labels[j]}` : `They use ${m.col_labels[j]}`;
+  const held = m.shown[j] ? "a move they have shown" : m.col_kind[j] === "switch" ? "a switch" : "not shown yet: a move some worlds give them";
+  return tip(col, `${does} (${held}): held in ${pct(share)} of lookahead's worlds, by weight. That is how many of its worlds have this reply, not a chance they play it.`);
+}
+
+function mxLookCell(m, i, j, reach, rowOrder, at) {
+  const v = m.cells[i][j];
+  const cell = node("span", "mx-cell");
+  cell.tabIndex = -1;
+  cell.setAttribute("role", "cell");
+  if (!m.legal[i] || m.rule_closed?.[i]) return cell;
+  cell.textContent = lookNum(v);
+  cell.style.setProperty("--d", `${MX_T.cells + at * MX_T.rank + rowOrder * MX_T.row}ms`);
+  if (!isNum(v)) return tip(cell, `${m.row_labels[i]} against ${m.col_labels[j]}: no number (the step failed in every world that has this reply)`);
+  const a = Math.min(1, Math.abs(v) / reach);
+  if (a > 0.02) {
+    cell.classList.add(v > 0 ? "pos" : "neg");
+    cell.style.setProperty("--a", `${Math.round((0.14 + 0.78 * a ** 0.85) * 100)}%`);
+  }
+  return tip(cell, `${m.row_labels[i]} against ${m.col_labels[j]}: ${lookNum(v)}, lookahead's one-turn score for this pair (the change in Pokémon standing and HP; ±100 is a won or lost game), the weighted mean over the worlds that have this reply. Not a win chance.`);
+}
+
+function mxLookRow(m, i, rowOrder, cols, reach, best, groupStart) {
+  const kind = rowKind(i);
+  const rule = m.rule_closed?.[i] ? m.closed_rule?.[i] || "a rule" : null;
+  const row = node("div", `mx-row is-${kind}${m.legal[i] ? "" : " is-illegal"}${rule ? " is-masked" : ""}${i === m.played ? " is-played" : ""}${groupStart ? " is-group" : ""}`);
+  row.setAttribute("role", "row");
+  const label = node("span", "mx-rl");
+  label.append(node("span", "nm", rowName(m, i)));
+  if (rule) label.append(node("span", "mx-tag is-mask", "closed"));
+  const why = rule ? ` · closed by the rule ${rule}: not searched and not playable this turn` : m.legal[i] ? "" : " · not legal this turn";
+  tip(label, `${kind === "switch" ? `Switch to ${m.row_labels[i]}` : m.row_labels[i]}${why}${i === m.played ? " · the action played" : ""}`);
+  row.append(label);
+  cols.forEach((j, at) => {
+    if (at > 0 && m.col_kind[j] !== m.col_kind[cols[at - 1]]) row.append(node("span", "mx-div"));
+    row.append(mxLookCell(m, i, j, reach, rowOrder, at));
+  });
+  const score = m.scores?.[i];
+  const cell = node("b", `mx-sc${i === best ? " is-best" : ""}`);
+  cell.setAttribute("role", "cell");
+  cell.style.setProperty("--d", `${MX_T.bars + rowOrder * MX_T.bar}ms`);
+  if (m.legal[i] && !rule) {
+    cell.textContent = lookNum(score);
+    tip(cell, isNum(score)
+      ? `${m.row_labels[i]} ${lookNum(score)}: lookahead's score for this action over ${m.lookahead?.depth ?? "its"} turns, the weighted mean over its worlds (a reward sum, not a win chance)${i === best ? " · the highest" : ""}`
+      : `${m.row_labels[i]}: no score (not searched to the full depth)`);
+  }
+  row.append(cell);
+  return row;
+}
+
+/** Lookahead's matrix: our searched and closed actions down the side, their replies merged over the worlds across
+    the top, and SCORE, its final score per action. No policy and no column weights: it has neither. */
+function mxLookGrid(m) {
+  el("mx-src").hidden = true;
+  el("mx-src-label").hidden = true;
+  const megaLegal = m.legal.slice(MX.megaAt, MX.switchAt).some(Boolean);
+  const rows = m.rows.map((_, i) => i).filter((i) => m.rows[i] && (rowKind(i) !== "mega" || megaLegal));
+  const cols = m.cols.map((_, j) => j).filter((j) => m.cols[j] && m.col_legal?.[j] !== false);
+  const drawn = rows.filter((i) => m.legal[i] && !m.rule_closed?.[i]).flatMap((i) => cols.map((j) => m.cells[i][j])).filter(isNum);
+  const reach = Math.max(1e-9, ...drawn.map(Math.abs));
+  const best = mxBest(rows.filter((i) => isNum(m.scores?.[i]) && !m.rule_closed?.[i]), m.scores || []);
+  const moves = cols.filter((j) => m.col_kind[j] !== "switch").length;
+  const switches = cols.length - moves;
+  const parts = ["var(--mx-label)"];
+  if (moves) parts.push(`repeat(${moves}, minmax(0, 1fr))`);
+  if (moves && switches) parts.push("var(--mx-gap)");
+  if (switches) parts.push(`repeat(${switches}, minmax(0, 1fr))`);
+  parts.push(cols.length ? "var(--mx-score)" : "minmax(0, 1fr)");
+  const grid = el("mx-grid");
+  grid.style.setProperty("--mx-cols", parts.join(" "));
+  grid.dataset.rows = rows.length;
+  grid.classList.remove("has-alt", "has-w");
+  const head = node("div", "mx-head");
+  const corner = node("span", "mx-corner");
+  corner.append(sideTag("opp", cols.length ? "THEIRS →" : "THEY DO NOT CHOOSE"), sideTag("you", "OURS ↓"));
+  head.append(corner);
+  cols.forEach((j, at) => {
+    if (at > 0 && m.col_kind[j] !== m.col_kind[cols[at - 1]]) head.append(node("span", "mx-div"));
+    head.append(mxLookColumn(m, j, at));
+  });
+  head.append(tip(node("span", "mx-shead", "SCORE"), `Lookahead's score for each of our actions: ${m.lookahead?.depth ?? "its"} turns searched, the worlds' weighted mean. A cell is only the first turn's score against that reply, so a row's cells need not add up to its SCORE. Reward sums, not win chances; the highest is marked.`));
+  const body = node("div", "mx-rows");
+  rows.forEach((i, at) => body.append(mxLookRow(m, i, at, cols, reach, best, at > 0 && rowKind(i) !== rowKind(rows[at - 1]))));
+  grid.replaceChildren(head, body);
+}
+
+/** The worlds under the matrix: each one's weight and three, the builds passed over, and the worlds replaced since
+    the previous search of this battle. Closed by default; it stays as the viewer left it. */
+function renderWorlds(m) {
+  const box = el("mx-worlds");
+  const w = isLook(m) ? m.worlds : null;
+  box.hidden = !w?.list?.length;
+  if (box.hidden) return;
+  const replaced = w.replaced || [];
+  const reasons = Object.entries(w.reasons || {}).map(([k, n]) => `${k} ${n}`).join(", ");
+  const parts = [plural(w.list.length, "world"), w.replaced === null ? null : replaced.length ? `${replaced.length} replaced since the last search` : "none replaced since the last search",
+    w.passed_over ? `${plural(w.passed_over, "build")} passed over${reasons ? ` (${reasons})` : ""}` : null].filter(Boolean);
+  el("mx-worlds-sum").replaceChildren(node("b", "", "Worlds"), node("span", "", parts.join(" · ")));
+  tip(el("mx-worlds-sum"), "Each world is one set of their three and their builds that lookahead searched, with a weight. A world keeps its id until a reveal replaces one of its builds. Builds passed over: builds the draw preferred that a reveal now rules out, by the kind of reveal.");
+  const lines = w.list.map((world) => {
+    const line = node("div", "mx-world");
+    line.append(tip(node("code", "", world.id), `World ${world.id}: c = their three by preview index, d = draw, r = builds passed over`), node("b", "", pct(world.share ?? world.weight)));
+    const three = node("span", "mx-three");
+    world.three.forEach((mon) => {
+      const chip = node("span", `mx-mon${mon.shown ? " is-shown" : ""}`, mon.name);
+      if (mon.item) chip.append(node("small", "", mon.item));
+      three.append(tip(chip, `${mon.name}: ${mon.shown ? "seen in this battle" : "not seen yet"}${mon.item ? `, holding ${mon.item}` : ""}${mon.given ? " (a build the table does not hold, or one given)" : ""}`));
+    });
+    line.append(three);
+    return line;
+  });
+  if (replaced.length) {
+    const gone = node("div", "mx-world is-gone");
+    gone.append(node("span", "", "Replaced since the last search:"), ...replaced.map((id) => node("code", "", id)));
+    lines.push(gone);
+  }
+  el("mx-worlds-body").replaceChildren(...lines);
 }
 
 /** In place of the grid when the decision has no matrix (a fallback, or a player that records none). */
@@ -572,12 +730,20 @@ function renderMatrix(state, isPinned) {
   const picked = state.preview?.names?.length ? `Team picked: ${state.preview.names.join(", ")}.${mxPlayoutLine(state.preview)} The matrix appears with the first decision of the battle.` : null;
   const waiting = picked || (state.battle ? "Waiting for this battle's first decision" : "Waiting for the first decision");
   tile("t-matrix", Boolean(decision), waiting, "mx-empty");
-  el("mx-legend").hidden = !decision?.notes?.matrix;
-  el("mx-key-believed").hidden = !decision?.notes?.matrix?.believed?.some(Boolean);
-  el("mx-what").hidden = !decision?.notes?.matrix;
+  const shownMatrix = decision?.notes?.matrix;
+  el("mx-legend").hidden = !shownMatrix;
+  el("mx-key-believed").hidden = !shownMatrix?.believed?.some(Boolean);
+  el("mx-key-believed-what").textContent = isLook(shownMatrix) ? "not shown: held in some of lookahead's worlds" : "not shown: the network's belief";
+  el("mx-key-share").hidden = !isLook(shownMatrix);
+  el("mx-key-cells").hidden = !isLook(shownMatrix);
+  tip(el("mx-legend"), isLook(shownMatrix)
+    ? "Each cell: lookahead's one-turn score of our action (row) against their reply (column), a reward sum coloured against the largest number in this matrix. Not a win chance. Hover a cell for the number."
+    : "Each cell: how good our action (row) is if they answer with that action (column). Hover a cell for the number.");
+  el("mx-what").hidden = !shownMatrix || isLook(shownMatrix);
   if (!decision) {
     el("mx-meta").textContent = "";
     el("mx-badge").replaceChildren();
+    el("mx-worlds").hidden = true;
     drawn.matrix = null;
     mxShown = null;
     return;
@@ -605,6 +771,7 @@ function renderMatrix(state, isPinned) {
   el("mx-alt").hidden = Boolean(m);
   if (m) mxGrid(m);
   else mxAlt(decision, Boolean(state.legacy));
+  renderWorlds(m);
   if (fresh && !isPinned) mxPlay(Boolean(m) && m.played !== m.chosen);
   else mxStop();
 }

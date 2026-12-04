@@ -114,7 +114,9 @@ source indexes and the recorded runs) are not on this machine.
 The M-D wheel speaks MODEL contract 0.7, not 0.6. Contract 0.7 changes the whole observation and action layout
 (6 rows of 312, one 14-wide action space for both sides, team preview no longer the model's), so no 0.6
 checkpoint can be extended into it; a new network must be trained (CG's MODEL.md: nothing has been trained on
-0.7). The neural player is out of scope for now: `config/tower.yaml` plays with CG's built-in `tower`.
+0.7). The neural player is out of scope for now: `config/tower.yaml` plays with CG's built-in `lookahead`
+(`tower` at first). The pin has since moved to 0.9.0.dev3 (LIVE contract 0.10), set by hand in
+`pyproject.toml`, `uv.lock` and `tools.lock.json`: the wheel is not on a GitHub release yet.
 
 | Where | Today | With 0.9.0.dev0 |
 |---|---|---|
@@ -134,4 +136,4 @@ checkpoint can be extended into it; a new network must be trained (CG's MODEL.md
 Requests to Champions Gym from playing on 0.9.0.dev0 (mid-turn messages, critical hits): [cg-requests.md](cg-requests.md).
 
 Unchanged by the wheel: `cg/startup.py`, `common/setup.py` (they read the contract versions by name),
-`events/live_ids.VERSION` (LIVE stays 0.9).
+`events/live_ids.VERSION` (0.10 since the move to 0.9.0.dev3).

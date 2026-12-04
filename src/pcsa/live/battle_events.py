@@ -3,6 +3,7 @@ row (through events/live.Converter, the pill side from the reader's rows), `gap`
 `enter` for an opposing switch the read lost (events/inferred), and `refused`/`end`. The list only grows; a
 rebuild from the same BattleLog (after a restart) gives the same rows again. battle_start's `opp_preview` is
 corrected when an opposing Pokémon outside its six names enters (the player's side then resends the battle).
+The battle messages read before a replacement become a `screen_messages` message, never part of the list.
 """
 
 from __future__ import annotations
@@ -19,7 +20,9 @@ from pcsa.events.forms import rename
 from pcsa.events.gaps import gap, visit_gaps
 from pcsa.events.inferred import OppActive, misread_slot
 from pcsa.events.live import Converter
+from pcsa.events.live_check import NOT_ON_SCREEN
 from pcsa.events.live_ids import (
+    VERSION,
     Teams,
     ability_id,
     base_id,
@@ -87,9 +90,8 @@ class BattleEvents:
     late_rows: int = 0  # rows of a turn older than the last `turn` event
     preview_fixes: list[dict] = field(default_factory=list)  # preview slots renamed by an entering Pokémon
     from_screen: int = 0  # events added from the screen for rows the log read lost
-    screen_pending: dict[int, list[dict]] = field(default_factory=dict)  # turn -> mid-turn events not yet in its log
-    screen_read: dict[int, int] = field(default_factory=dict)  # turn -> battle messages already looked at
-    screen_given: dict[int, list[dict]] = field(default_factory=dict)  # turn -> every mid-turn event sent
+    screen_pending: dict[int, list[dict]] = field(default_factory=dict)  # turn -> screen events not yet in its log
+    screen_left_out: list[dict] = field(default_factory=list)  # the last screen_messages' messages left out
     _kinds: dict[tuple[int, int, str], str | None] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -178,42 +180,48 @@ class BattleEvents:
         self.from_screen += len(added)
         return added
 
-    def from_messages(self, b: BattleRecord, turn: int, texts: list[str]) -> list[dict]:
-        """Events for the battle messages read during `turn` before its log page (live/midturn.py): a switch-in, a
-        faint, a withdrawal. Sent at once, so a replacement is decided knowing them; the log's own rows for them are
-        skipped when the page is read. Messages already looked at for the turn are not read again."""
-        added: list[dict] = []
-        if turn > self.turn:
-            self.to_turn(turn, b)
-        for index in range(self.screen_read.get(turn, 0), len(texts)):
-            raw = RawRow(f"S{turn}#{index}", turn, index, texts[index], "", texts[index])
-            event = self.converter.row(raw, None)
-            if event.get("k") in MID_TURN_KINDS and not any(_same(event, e) for e in self._this_turn()):
-                added.append(event)
-        self.screen_read[turn] = len(texts)
-        self.screen_pending.setdefault(turn, []).extend(added)
-        self.screen_given.setdefault(turn, []).extend(added)
-        self.events += added
-        self.from_screen += len(added)
-        return added
+    def screen_messages(self, turn: int, texts: list[str]) -> dict | None:
+        """LIVE's `screen_messages` for the battle messages read during `turn` before its log page (live/midturn.py):
+        every message read so far, each converted as its log row would be. Provisional: CG answers the replacement
+        from a copy of its Battle and the turn's rows come later, so nothing is added to the event list. A message
+        that does not convert, or converts to a kind CG cannot take there, is left out (`screen_left_out`); one the
+        event list already holds for the turn (its row was read, or the action screen gave it) is not sent again, each
+        equal event matched once. None when nothing is left, or `turn` is not the turn of the last `turn` event (CG
+        would ignore it)."""
+        self.screen_left_out = []
+        if turn != self.turn or turn < 1 or not texts:
+            return None
+        convert = Converter(self.converter.teams)  # its own counters: these are not log rows
+        given = self._this_turn()
+        events: list[dict] = []
+        for index, text in enumerate(texts):
+            event = convert.row(RawRow(f"S{turn}#{index}", turn, index, text, "", text), None)
+            if event["k"] in SCREEN_LEFT_OUT:
+                self.screen_left_out.append(event)
+                continue
+            match = next((i for i, e in enumerate(given) if e == event), None)
+            if match is None:
+                events.append(event)
+            else:
+                del given[match]  # CG's Battle already has it
+        if not events:
+            return None
+        return {"v": VERSION, "battle": self.tag, "type": "screen_messages", "turn": turn, "events": events}
 
     def _this_turn(self) -> list[dict]:
+        """The events after the last `turn` event, oldest first."""
         out: list[dict] = []
         for e in reversed(self.events):
             if e.get("k") == "turn":
                 break
             out.append(e)
-        return out
+        return out[::-1]
 
     def _already_given(self, turn: int, event: dict) -> bool:
-        """A row whose event the screen already gave: an old row of our active's entry, or a row the battle-message
-        box gave before the log page could be read."""
+        """A row whose event the screen already gave: an old row of our active's entry, or what the action screen
+        showed and the log read had lost (screen_shows)."""
         if turn < self.turn and _own(event, "enter") and event.get("mon") == self.own_active():
             return True
-        if event.get("k") == "hp" and any(
-            e["k"] == "faint" and _same({**e, "k": "hp"}, event) for e in self.screen_given.get(turn, [])
-        ):
-            return True  # the faint went out mid-turn: the HP it fell by, read later, would come after it
         pending = self.screen_pending.get(turn, [])
         for i, e in enumerate(pending):
             if _same(event, e):
@@ -333,7 +341,8 @@ def named_by_screen(rec: dict, opp_active: str | None) -> str | None:
     return text
 
 
-MID_TURN_KINDS = frozenset({"enter", "faint", "withdraw"})
+# left out of screen_messages: what CG's copy cannot take, a message that did not convert, and HP (never a message)
+SCREEN_LEFT_OUT = NOT_ON_SCREEN | {"unread", "hp"}
 
 
 def _same(a: dict, b: dict) -> bool:

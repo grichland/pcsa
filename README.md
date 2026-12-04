@@ -60,6 +60,8 @@ Change one for a single run with `--set section.key=value`, for example
 `uv run pcsa run --set run.battles=25 --set cg.search.enabled=true`. Unknown or missing keys stop the run before
 it starts. The full list is in [docs/configuration.md](docs/configuration.md).
 
+While no network is trained for Regulation M-D, [config/tower.yaml](config/tower.yaml) plays with Champions Gym's built-in `lookahead` search (`uv run pcsa run --config config/tower.yaml`): it guesses the opponent's three and their builds from pcsa's sightings, usage builds and bring rates (`assets/sets/lookahead_builds.json`, `lookahead_brings.json`, written by `tools/lookahead_files.py`), with Champions Gym's port of the rule masks. The dashboard shows what it searched.
+
 ## Documentation
 
 | Topic | Where |

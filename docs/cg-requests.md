@@ -4,6 +4,12 @@ From pcsa, playing Ranked Singles under Reg M-D (version 1.3.0) on Champions Gym
 Each needs a decision and a change on CG's side; pcsa is ready for each and changes one setting or one line when
 CG supports it.
 
+**Status, 3 Dec 2026: all four are answered by Champions Gym 0.9.0.dev3 (LIVE contract 0.10), and pcsa uses them.** The sections below are kept as they were sent.
+- A: pcsa sends the turn's battle messages as a `screen_messages` message ahead of the replace request (`live/battle_events.py: screen_messages`, on with `cg.mid_turn_events`), never as events. CG answers from a provisional copy of its Battle and drops the copy when the turn's log rows arrive. One change from the proposal: a faint of a Pokémon the Battle holds at full HP is not a conflict (HP rows are never shown as messages); a faint is a conflict only when that Pokémon is not on the field.
+- B: "A critical hit!" is sent as `{"k":"crit"}`. CG records it on the move above it and uses it for nothing yet.
+- C: "cut its own HP and maximized its Attack!" and "maxed its Attack!" are sent as a `boost` with `"to": 6`.
+- D: nothing changed in pcsa. A listed move barred by Disable, Encore, Taunt, Torment, Imprison or a Choice lock is no longer an anomaly; the reply names it in `notes.screen_offer_barred`, kept in the decision record.
+
 ## A. Battle messages read mid-turn, before a replacement
 
 ### What pcsa can now read

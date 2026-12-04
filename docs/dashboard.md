@@ -49,5 +49,14 @@ Members seen at team preview but not yet in battle show "brought N%", and "lead 
 fact always replaces the belief. The belief heads predict no nature or stat spread and do not change the
 network's scores; read them as a view into the network, not as scouting.
 
+## Champions Gym's lookahead player
+
+With the built-in `lookahead` player (`config/tower.yaml`) there is no network, and the panels show its search instead (`notes.cg.search`):
+- The matrix rows are our searched actions, plus those a rule mask closed (tagged "closed" with the rule). The columns are their replies merged over lookahead's worlds, each a guess of their three and their builds. A cell is the first turn's score against that reply, averaged by world weight; SCORE is the result of the whole search, so a row's cells and its SCORE can differ in sign. These are lookahead's reward sums (Pokémon standing, HP, the result), not win chances.
+- "in N%" over a column is the share of world weight whose worlds hold that reply, not a chance they play it. Lookahead gives no reply odds and no value of the position, so there is no win-chance line.
+- The opposing cards' dimmed item, ability and moves are the shares of worlds that give them; an unseen member reads "in N% of worlds".
+- The Worlds list under the matrix shows each world's weight and three, the builds a reveal has excluded by reason, and the world ids of the last search that are gone (a reveal replaced one of its builds, or its three is no longer possible).
+- A row with cells but no SCORE is an action lookahead did not search to its full depth.
+
 Runs whose records carry no battle snapshot (`notes.cg.view`) show their record, rating, log and decisions; the
 teams, field and matrix panels say why they are empty.
