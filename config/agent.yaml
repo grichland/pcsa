@@ -29,7 +29,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   player_args:            # lookahead's bring rates (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # their bring rates at preview
     scorer: pcsa.network.scorer:Scorer
-    scorer_args: {checkpoint: assets/models/phase-b-w16-iter-00150.pt, device: cpu, threads: 6, history: 15}
+    scorer_args: {checkpoint: assets/models/phase-b-w16-iter-00200.pt, device: cpu, threads: 6, history: 15}
   python_path: []         # directories first on sys.path (inprocess) or in the child's PYTHONPATH; relative: repo root
   env: {}                 # subprocess: extra environment variables
   run_log_dir: cg         # CG's log folder inside the run folder; null: none
