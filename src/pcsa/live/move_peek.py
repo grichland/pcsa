@@ -9,11 +9,12 @@ battle picked up midway, or no team to read moves from.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 from pcsa.battle import game, hints
 from pcsa.battle.ids import to_id
 from pcsa.battle.teams import OwnMember, Team
-from pcsa.common.types import Observation
+from pcsa.common.types import Observation, Screen
 from pcsa.decide.api import Hints
 from pcsa.live.log_reader import LogVisit
 from pcsa.run.battle_state import BattleRecord
@@ -39,6 +40,26 @@ class Turn:
     events: tuple[dict, ...]  # the battle's events so far
     new: tuple[dict, ...]  # the events this visit added
     hints: Hints
+
+
+FULL_MOVE_LIST = 4  # every member of our team knows four moves
+LIST_SETTLES = 2  # further reads of a move list caught while its rows were still sliding in
+LIST_SETTLE_S = 0.5
+
+
+def settled_moves(phone: Any, clock: Any, obs: Observation | None) -> Observation | None:
+    """The move list read again while it shows fewer than four rows: one caught mid-animation gave two rows, Moonblast
+    in Energy Ball's place, and the Energy Ball CG chose was refused (run 20261204-191607-run battle 1 turn 7, frame
+    00145-peek-moves)."""
+    for _ in range(LIST_SETTLES):
+        if obs is None or obs.screen != Screen.MOVES or len(obs.fields.get("moves", ())) >= FULL_MOVE_LIST:
+            return obs
+        clock.sleep(LIST_SETTLE_S)
+        again, _ = phone.observe("peek")
+        if again.screen != Screen.MOVES:
+            return obs
+        obs = again
+    return obs
 
 
 def member_of(b: BattleRecord, team: Team | None, active: int) -> OwnMember | None:

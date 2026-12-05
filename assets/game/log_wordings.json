@@ -981,6 +981,12 @@
    "seen": "moto g play, 2 Dec 2026: Magnet Rise (Vanilluxe)"
   },
   {
+   "id": "MD-010",
+   "category": "-",
+   "text": "{MON}'s burn was cured!",
+   "seen": "moto g play, 4 Dec 2026: Milotic's burn (Flame Orb) cured at the turn's end; Showdown writes 'was healed'"
+  },
+  {
    "id": "SW-001",
    "category": "-",
    "text": "{MON} is already burned!",

@@ -300,6 +300,28 @@ unseen=1`):
   fixed fill in simulation, as the checks of E were before they were switched on.
 - The same for item and ability reveals, if the pool has a build with everything else matching.
 
+## K. Team preview: more build draws per three of theirs (added 5 Dec 2026)
+
+The owner asked for this after section I went live (CG 0.9.0.dev7). Live, the preview with pcsa's network takes
+about 0.35 s for 2,160 positions (36 options × 60 worlds; pcsa run `20261204-191607-run`, network on the CPU,
+6 threads), well inside the preview timer.
+
+**Today** (SCORER.md 0.5, section 2.2): `worlds` 2 or more gives max(`worlds`, 20) worlds, so with pcsa's
+`worlds=5` each of their 20 threes gets **one** draw of builds, then each member as lead (60 worlds). Every option
+is therefore judged against a single guess of each three's builds, and one unlucky draw (a support set where they
+bring a sweeper) moves that three's values for every option.
+
+**pcsa proposes:**
+
+- **A preview-only draw count**, for example `previewdraws=N` (default 1, today's behaviour): N independent build
+  draws per three, each with each member as lead (60 × N worlds), each draw at 1/N of its three's weight. pcsa
+  would start at 3: about 6,500 positions, about 1 s with pcsa's network on the CPU.
+- Kept separate from `worlds`, which also sets the turn search's cost: raising `worlds` to get more preview draws
+  would slow every turn.
+- `previewms` and the notes as today; the notes could say the draws per three.
+
+pcsa side when it exists: one option in `config/agent.yaml`'s player name.
+
 ## Order, and what pcsa does
 
 Most useful first for pcsa: F and G, then E.1, E.3, E.2, then H, then the rest of E.

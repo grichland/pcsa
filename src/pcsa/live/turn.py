@@ -116,6 +116,7 @@ class TurnPipeline:
             if obs.screen in (Screen.MOVES, Screen.FORFEIT_MSG):
                 break  # the forfeit message shows once (run 20261202-211741-tower: the next poll was a message)
             self.clock.sleep(0.4)
+        obs = move_peek.settled_moves(self.phone, self.clock, obs)
         if obs is not None and obs.screen == Screen.MOVES:
             if self.phone.navigator.close_move_info(obs).screen != Screen.MOVES:
                 return obs

@@ -30,6 +30,7 @@ CHAMPIONS_TEXT = [
     ("moves", "rest", "Rest", "start", "{POKEMON} slept and restored its HP!"),
     ("moves", "toxicspikes", "Toxic Spikes", "start", "Toxic spikes were scattered on the ground all around {TEAM}!"),
     ("abilities", "harvest", "Harvest", "addItem", "{POKEMON} harvested {ITEM}!"),  # "harvested a Sitrus Berry!"
+    ("default", "brn", "brn", "end", "{POKEMON}'s burn was cured!"),  # Showdown: "was healed" (run 20261204-191607)
 ]
 
 

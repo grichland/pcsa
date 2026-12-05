@@ -124,12 +124,26 @@ def forfeit_since(reader: MidTurnReader | None, at: float) -> bool:
 
 
 OWN_FAINT = re.compile(r"(?!the opposing ).+ fainted!", re.IGNORECASE)
+OWN_PIVOT_OUT = re.compile(r"(?!the opposing ).+ went back to.*!", re.IGNORECASE)  # U-turn, Volt Switch, Flip Turn
+TRAINER_BEFORE = re.compile(r"^.*?(withdrew |sent out )", re.IGNORECASE)  # "Lwithdrew", "CLI sent out Rotom!"
+TRAINER_AFTER = re.compile(r"(went back to).*$", re.IGNORECASE)  # "went back to ZL)!", "went back to pca!"
+
+
+def message_key(text: str) -> str:
+    """A message with the trainer's name taken out: the opponent's name (any script) is read differently from frame
+    to frame, so one message came in up to six times (run 20261204-191607-run battle 6: five "withdrew Sableye!",
+    each a CG anomaly)."""
+    key = TRAINER_BEFORE.sub(r"\1", text.strip())
+    return TRAINER_AFTER.sub(r"\1", key).lower()
 
 
 def own_faint_since(reader: MidTurnReader | None, at: float) -> bool:
-    """One of ours fainted, read after `at`: party rows then are the forced replacement even with Back up and the
-    fainted one not in the first row (run 20261204-180742-run frame 00546: read as the party menu, Back tapped)."""
-    return reader is not None and any(OWN_FAINT.fullmatch(m.text) for m in reader.since(at))
+    """One of ours fainted or left by a pivot move, read after `at`: party rows then are the replacement screen even
+    with Back up and the fainted one not in the first row (run 20261204-180742-run frame 00546, a faint; run
+    20261204-191607-run battle 2, after U-turn: both read as the party menu and Back tapped)."""
+    return reader is not None and any(
+        OWN_FAINT.fullmatch(m.text) or OWN_PIVOT_OUT.fullmatch(m.text) for m in reader.since(at)
+    )
 
 
 def outcome_since(reader: MidTurnReader | None, at: float) -> str | None:
@@ -236,8 +250,8 @@ class MidTurnReader:
             return  # half-drawn, an ability pop-up, or Android over the game ("& video transfer", run 96)
         with self.lock:
             last = self.messages[-1].text if self.messages else None
-            if last == text:
-                return
+            if last is not None and message_key(last) == message_key(text):
+                return  # the same message, its trainer name read differently ("Lwithdrew" / "C withdrew Sableye!")
             if last is not None and text.startswith(last):
                 self.messages.pop()  # "Zangoose's Defense and Sp." read while the rest was still being typed
             self.messages.append(Message(at, text, confidence))
