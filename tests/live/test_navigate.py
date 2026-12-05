@@ -76,6 +76,81 @@ def test_the_move_info_view_is_turned_off_before_back(config: Config, fake_clock
     assert [name for _, name in device.taps] == ["move_info", "info_close", "move_back"]
 
 
+def counting(navigator: Navigator, device: ScriptedDevice) -> dict[str, int]:
+    """Counts of the navigator's captures and full observations."""
+    counts = {"capture": 0, "observe": 0}
+    capture, observe = device.capture, navigator.observe
+
+    def counted_capture():
+        counts["capture"] += 1
+        return capture()
+
+    def counted_observe(tag: str):
+        counts["observe"] += 1
+        return observe(tag)
+
+    device.capture = counted_capture  # type: ignore[method-assign]
+    navigator.observe = counted_observe
+    return counts
+
+
+def test_a_log_back_that_works_costs_one_capture_and_no_observation(config: Config, fake_clock: FakeClock) -> None:
+    navigator, device = make(config, fake_clock, [Step(Screen.LOG, accept=("log_back",)), Step(Screen.ACTION)])
+    obs = navigator.observe("t")[0]
+    counts = counting(navigator, device)
+    assert navigator.back_out(obs) is None
+    assert [name for _, name in device.taps] == ["log_back"] and counts == {"capture": 1, "observe": 0}
+
+
+def test_a_log_back_the_game_ignores_is_tapped_again(config: Config, fake_clock: FakeClock) -> None:
+    """Run 20261204-222454-run: the log stayed up through a failed peek and two Back taps."""
+    steps = [Step(Screen.LOG, accept=("log_back",)), Step(Screen.LOG, accept=("log_back",)), Step(Screen.ACTION)]
+    navigator, device = make(config, fake_clock, steps)
+    navigator.back_out(navigator.observe("t")[0])
+    assert [name for _, name in device.taps] == ["log_back", "log_back"] and device.step.screen == Screen.ACTION
+    navigator, device = make(config, fake_clock, [Step(Screen.LOG, accept=())])
+    assert navigator.back_out(navigator.observe("t")[0], look=True) is None  # never closed: bounded, no screen
+    assert [name for _, name in device.taps] == ["log_back"] * 3
+
+
+def test_a_back_out_that_looks_returns_the_screen_it_reached(config: Config, fake_clock: FakeClock) -> None:
+    steps = [Step(Screen.MOVES, accept=("move_back",)), Step(Screen.MOVES, accept=("move_back",)),
+             Step(Screen.ACTION)]  # fmt: skip
+    navigator, device = make(config, fake_clock, steps)
+    after = navigator.back_out(navigator.observe("t")[0], look=True)
+    assert after is not None and after.screen == Screen.ACTION
+    assert [name for _, name in device.taps] == ["move_back", "move_back"]
+    navigator, device = make(config, fake_clock, steps)
+    counts = counting(navigator, device)
+    assert navigator.back_out(navigator.observe("t")[0]) is None  # without a look: one tap, the next poll looks
+    assert [name for _, name in device.taps] == ["move_back"] and counts["observe"] == 1
+
+
+def test_a_failed_capture_after_a_log_back_counts_as_closed(config: Config, fake_clock: FakeClock) -> None:
+    """The capture's Transient never escapes to the stray handler or the peek; with a look, the observation decides."""
+    steps = [Step(Screen.LOG, accept=("log_back",)), Step(Screen.ACTION, inject="screencap_fail")]
+    navigator, device = make(config, fake_clock, steps)
+    assert navigator.back_out(navigator.observe("t")[0]) is None and device.failed_captures == 1
+    navigator, device = make(config, fake_clock, steps)
+    after = navigator.back_out(navigator.observe("t")[0], look=True)
+    assert after is not None and after.screen == Screen.ACTION and [n for _, n in device.taps] == ["log_back"]
+
+
+def test_a_look_that_meets_a_passing_screen_looks_once_more(config: Config, fake_clock: FakeClock) -> None:
+    passing = config.agent.navigator.edge_settle_s + 0.2  # still showing at the first look, gone by the second
+    steps = [Step(Screen.MOVES, accept=("move_back",)), Step(Screen.TRANSITION, after_s=passing), Step(Screen.ACTION)]
+    navigator, device = make(config, fake_clock, steps)
+    counts = counting(navigator, device)
+    after = navigator.back_out(navigator.observe("t")[0], look=True)
+    assert after is not None and after.screen == Screen.ACTION and counts["observe"] == 3
+
+
+def test_no_retap_past_the_deadline(config: Config, fake_clock: FakeClock) -> None:
+    navigator, device = make(config, fake_clock, [Step(Screen.LOG, accept=())])
+    navigator.back_out(navigator.observe("t")[0], Deadline.after(fake_clock, 1.0))
+    assert [name for _, name in device.taps] == ["log_back"]
+
+
 def test_unknown_screen_is_dismissed_then_gives_up(config: Config, fake_clock: FakeClock) -> None:
     steps = [Step(Screen.UNKNOWN, {"dismiss": BOX}, accept=("@dismiss",)), Step(Screen.LOBBY)]
     navigator, device = make(config, fake_clock, steps)

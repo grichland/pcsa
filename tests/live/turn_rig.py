@@ -13,7 +13,8 @@ from pcsa.common.config import Config, Viewport
 from pcsa.decide.builtin import FirstPlayer
 from pcsa.decide.runner import Runner
 from pcsa.live.fake import ScriptedDevice, ScriptedPerception, Step
-from pcsa.live.log_reader import LogVisit
+from pcsa.live.log_collector import Collected, LogCollector
+from pcsa.live.log_reader import LogVisit, first_turn_partial
 from pcsa.live.navigate import Navigator
 from pcsa.live.taps import Executor, TapPolicy
 from pcsa.live.turn import TurnPipeline
@@ -45,10 +46,13 @@ PREVIEW = tuple({"top": [[n, 0.9]], "species": [[n, 0.9]]} for n in ("Glimmora",
 
 
 class FakeLogs:
-    """Stands in for LogReader: each visit merges the next scripted {turn: [text or (text, side)]}."""
+    """Stands in for LogReader: each visit merges the next scripted {turn: [text or (text, side)]}. With a
+    collector and a log book on the scripted step, the visit also opens the panel and closes it for real."""
 
-    def __init__(self, visits: list[dict]) -> None:
+    def __init__(self, visits: list[dict], collector: LogCollector | None = None, device=None) -> None:
         self.visits = list(visits)
+        self.collector = collector
+        self.device = device
 
     def collect_log(self, b: BattleRecord, visit: int, deadline) -> LogVisit:
         pages = self.visits.pop(0) if self.visits else {}
@@ -63,7 +67,14 @@ class FakeLogs:
             b.log.visits.append({"visit": visit, "turn": turn, "appended": len(appended), "warnings": []})
             info.turn, info.rows, info.appended = turn, len(texts), len(appended)
             b.last_turn = max(turn, b.last_turn or 0)
-        b.start_partial = visit == 1 and info.turn == 1
+        b.start_partial = first_turn_partial(b, visit, info.turn, info.appended)
+        book = self.device.step.log_book if self.device is not None else None
+        if self.collector is not None and book is not None:
+            if not book.open:
+                self.collector.tap("view_log")
+            collected = Collected(panel_open=book.open)
+            self.collector.close(collected, deadline)
+            info.left_open = collected.panel_open if collected.close_taps else None
         return info
 
 
@@ -106,7 +117,8 @@ class Rig:
         self.saver = Saver()
         self.pipeline = TurnPipeline(self.phone, self.runner, self.rec, cfg, self.clock, saver=self.saver)
         self.pipeline.team = TEAM
-        self.pipeline.logs = FakeLogs(visits)  # type: ignore[assignment]
+        collector = LogCollector(executor, self.device, self.clock, cfg.timing, cfg.log, profile.viewport)
+        self.pipeline.logs = FakeLogs(visits, collector, self.device)  # type: ignore[assignment]
         self.battle = BattleRecord(
             1, "b-1", TEAM.names, BattleLog("b-1"), requested=[4, 1, 2], team_submitted=True, opponent_preview=PREVIEW
         )

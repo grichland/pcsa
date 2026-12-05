@@ -10,7 +10,17 @@ import numpy as np
 
 from pcsa.common.types import MoveInfo, PartyMember
 from pcsa.phone.ocr import TextBox
-from pcsa.phone.texts import LINE_LETTERS, Rect, Texts, fraction, lime_fraction, name_in, pp_from_crop, red_fraction
+from pcsa.phone.texts import (
+    LINE_LETTERS,
+    Rect,
+    Texts,
+    fraction,
+    lime_fraction,
+    log_header_lit,
+    name_in,
+    pp_from_crop,
+    red_fraction,
+)
 
 MOVE_ROW_TOPS = (500, 628, 756, 884)  # move list rows, 128 px apart
 PARTY_ROW_CENTERS = (287, 412, 538)
@@ -41,6 +51,23 @@ def target(name: str, box: TextBox) -> dict:
 EFFECTIVENESS = re.compile(
     r"^\W*(?:\w\s+)?(?:super effective|not very effective|effective|has no effect|no effect)\W*$"
 )
+
+
+LOG_TURN: Rect = (950, 0, 1400, 175)
+LOG_BACK: Rect = (1700, 990, 1880, 1075)  # the open log's Back and Battle Info labels; the party screen's Back
+LOG_BATTLE_INFO: Rect = (1330, 990, 1600, 1075)  # sits further right
+
+
+def log_panel(t: Texts, image: np.ndarray) -> dict | None:
+    """The battle log: the heading's turn; with the heading misread, the lit header with the log's own Back and
+    Battle Info (its rows would otherwise pass for a battle message)."""
+    turn = t.find(r"turn\s*(\d+)", LOG_TURN)
+    number = re.search(r"\d+", turn[0].norm) if turn else None
+    if number:
+        return {"turn": int(number[0])}
+    if t.has(r"back", LOG_BACK) and t.has(r"battle info", LOG_BATTLE_INFO) and log_header_lit(image):
+        return {"turn": None}
+    return None
 
 
 def move_name(t: Texts, region: Rect) -> str | None:

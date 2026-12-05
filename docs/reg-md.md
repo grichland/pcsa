@@ -35,10 +35,28 @@ team selection and were taken for it.
 
 The log's scrollbar thumb stops at reference y 150 at the top of a page, 16 px below the strip's top (134), so
 no view counted as the page top and almost every turn was sent with a `gap` of rows (run
-`20261202-202826-tower`: turns 1-2 and 4-7). The profile's `log_track_top: 16` sets where the track starts; the
-old phone's default is 0, unchanged. The MOVE TIME box over the log made a row unreadable on a page read once (a
-back-paged turn): the collector now waits up to four captures for the box to go before it takes a view, and a
-blank reading is no longer a row.
+`20261202-202826-tower`: turns 1-2 and 4-7). The profile's `log_track_top: 16` sets where the track starts. The
+old phone shows the same since the restyle (thumb at 134 until 1 Dec, 150 on 4 Dec), so its profile sets 16 too.
+The MOVE TIME box over the log made a row unreadable on a page read once (a back-paged turn): the collector now
+waits up to four captures for the box to go before it takes a view, and a blank reading is no longer a row.
+
+## The old phone after the restyle (run `20261204-222454-run`)
+
+The game's buttons became rounded pills and several moved 13-18 px. Every tap region was measured against the
+run's frames (the pills' fill, the round buttons from their centre, the Mega icon and the log's arrow glyphs from
+their bright pixels). `config/devices/SM-S948U1.yaml` now overrides the ones that were not at least 8 px inside
+their control: Fight, Pokémon, View Log, Mega, the move list's Back and Move Info, the log's Back and arrows, the
+party's Back, Done on team selection, and the menus' Back. The battle's exit pill moved to x 183-332, y 36-83:
+a battle-only forbidden circle covers it, beside screen.yaml's. `tests/unit/test_device_profiles.py` repeats the
+measurements on saved frames (local only) and checks that the moto g play resolves to the same pixels as before.
+Regions whose screens the run never showed are unchanged: Switch In, the Move Info panel's Close, the rank-up
+Close, and the menu tiles (tapped through OCR). `pcsa calibrate` keeps a profile's regions, forbidden circles,
+`log_track_top` and their comments.
+
+Reading: yellow log text ("A critical hit!") is in the text mask now, in the message column left of the MOVE TIME
+digits only; a full row between separators where no text is seen stays in the view as a wildcard (`<no text>`,
+an unread row if no frame reads it) instead of vanishing. An open log whose heading OCR missed is still named the
+log (its lit header, Battle Info and Back), not a battle message.
 
 ## Done for M-D
 

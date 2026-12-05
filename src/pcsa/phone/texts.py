@@ -114,6 +114,17 @@ def red_fraction(image: np.ndarray, rect: Rect) -> float:
     return float(np.mean((patch[..., 2] > 170) & (patch[..., 1] < 90) & (patch[..., 0] < 110)))
 
 
+LOG_HEADER: Rect = (500, 42, 1850, 94)  # the battle log panel's header bar
+LOG_HEADER_LIT = 0.6  # share of its pixels in the panel's lit violet (0.72 on the open log; the arena's is dark)
+
+
+def log_header_lit(image: np.ndarray) -> bool:
+    """The open battle log's header bar: lit violet (OpenCV hue 105-145, saturation > 65, value >= 140)."""
+    hsv = cv2.cvtColor(crop(image, LOG_HEADER), cv2.COLOR_BGR2HSV)
+    lit = (hsv[..., 0] > 105) & (hsv[..., 0] < 145) & (hsv[..., 1] > 65) & (hsv[..., 2] >= 140)
+    return float(np.mean(lit)) >= LOG_HEADER_LIT
+
+
 def split_screen(image: np.ndarray) -> bool:
     """The result screen is split by a black vertical divider at x~1168; the sides stay lit."""
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)

@@ -26,6 +26,7 @@ TIMER_BOX = rr.TIMER_BOX
 TIMER_OVERLAY_RATIO = 0.9
 CLIPPED_ROW_PX = 110  # a full row is 134 px; cut-off edge rows OCR as garbage
 FULL_ROW_PX = 133
+NO_TEXT = "<no text>"  # a full row where no text was seen: kept as a wildcard for the merge, never read alone
 
 
 @dataclass
@@ -212,6 +213,18 @@ def _turn_from_white(header: np.ndarray, reader: TextReader) -> int | None:
     return None
 
 
+def unseen_row(spans: list[tuple[int, int]], index: int, boxes: list) -> list[dict]:
+    """A full row between two separators with no text seen in it (text in a colour the mask misses), and not the
+    empty page tail below the last row or a row under a timer box: one covered reading, so it stays in the view."""
+    top, bottom = spans[index]
+    covered = any(b[1] < bottom and b[3] > top for b in boxes)
+    if index == len(spans) - 1 or bottom - top < FULL_ROW_PX or covered:
+        return []
+    reason = "no text seen in the row"
+    return [{"text": NO_TEXT, "how": "none", "valid": False, "canonical": None, "wording": None,
+             "reason": reason, "covered": True}]  # fmt: skip
+
+
 def chosen_text(readings: list[dict]) -> str:
     """The frame's own best reading: the first that passes the strict check, else the first as read."""
     valid = [r for r in readings if r["valid"] and not r["covered"]]
@@ -241,9 +254,11 @@ def read_view(
         segments, readings, problems = rr.read_row(frame, pixels, reader, areas, edges, boxes)
         warnings.extend(problems)
         readings = [r for r in readings if r["text"].strip()]  # blank panel under a timer box reads as ""
+        if not readings and segments:
+            warnings.append(f"row has a category but no message at y={top}:{bottom}")
+            continue
+        readings = readings or unseen_row(spans, index, boxes)  # warned below: it fails the wording check
         if not readings:
-            if segments:
-                warnings.append(f"row has a category but no message at y={top}:{bottom}")
             continue
         text = chosen_text(readings)
         sprite = match_log_row(frame, (top, bottom)) if sprites else None
@@ -258,6 +273,6 @@ def read_view(
                 f"row fails the wording check at {source} box={list(areas[0][:2]) + [CONTENT[2], bottom]}: "
                 f"{readings[-1]['reason']}: {readings[0]['text']}"
             )
-    if not rows:
+    if all(r.text == NO_TEXT for r in rows):
         raise ValueError(f"no readable log rows: {source}")
     return View(source, sha, turn, scroll, thumb, at_top, at_bottom, present, rows, warnings)

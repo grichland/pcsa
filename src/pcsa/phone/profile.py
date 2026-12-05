@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -46,6 +47,30 @@ class DeviceProfile(Strict):
         )
 
 
+MEASURED = ("model", "frame_size", "viewport", "calibrated_at", "note")  # what `pcsa calibrate` measures
+HAND_MEASURED = ("regions", "forbidden", "log_track_top")
+TOP_KEY = re.compile(r"([A-Za-z_]\w*):")
+
+
+def recalibrated(measured: DeviceProfile, previous: DeviceProfile | None) -> DeviceProfile:
+    """A new calibration with the previous profile's hand-measured regions, forbidden circles and log track."""
+    if previous is None:
+        return measured
+    return measured.model_copy(update={key: getattr(previous, key) for key in HAND_MEASURED})
+
+
+def hand_written(text: str) -> str:
+    """A profile file from its first key that calibration does not write, with the comments just above it."""
+    lines = text.splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        key = TOP_KEY.match(line)
+        if key and key[1] not in MEASURED:
+            while i > 0 and lines[i - 1].startswith("#"):
+                i -= 1
+            return "".join(lines[i:])
+    return ""
+
+
 def profile_path(model: str) -> Path:
     safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in model)
     return paths.config_dir() / "devices" / f"{safe}.yaml"
@@ -62,7 +87,22 @@ def load_profile(model: str) -> DeviceProfile | None:
 
 
 def save_profile(profile: DeviceProfile) -> Path:
+    """Writes the profile; an existing file's hand-written part is kept as written (comments too) when it holds the
+    same regions, forbidden circles and log track as the profile."""
     path = profile_path(profile.model)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(yaml.safe_dump(profile.model_dump(mode="json"), sort_keys=False), encoding="utf-8")
+    text = yaml.safe_dump(profile.model_dump(mode="json", include=set(MEASURED)), sort_keys=False)
+    kept = hand_written(path.read_text(encoding="utf-8")) if path.is_file() else ""
+    if kept and _reads_as(text + kept, profile):
+        text += kept
+    else:
+        text = yaml.safe_dump(profile.model_dump(mode="json"), sort_keys=False)
+    path.write_text(text, encoding="utf-8")
     return path
+
+
+def _reads_as(text: str, profile: DeviceProfile) -> bool:
+    try:
+        return DeviceProfile.model_validate(yaml.safe_load(text)) == profile
+    except (yaml.YAMLError, ValidationError):
+        return False

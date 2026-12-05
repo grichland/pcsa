@@ -9,7 +9,8 @@ member's first move not refused (the screen_offer's when given); on a replacemen
 active nor fainted, a standing screen_messages' events counted in (`notes.screen_messages`, as CG). A replayed
 request is answered with its `played` (else this instance's earlier answer, else no order) without asking the
 player: `asked` lists what was. Messages of any contract version CG reads are taken. `{"type":"status"}` is
-answered with `FakeCG.player_status` as the status's player_status and pcsa's contract version.
+answered with `FakeCG.player_status` as the status's player_status, this instance's `anomalies` (CG's session
+list) and pcsa's contract version.
 
 In process: entry "pcsa.cg.fake_cg:FakeCG". As a process (JSON lines on stdin and stdout, one line per message,
 `null` for no answer, as CG's own):
@@ -72,6 +73,7 @@ class FakeCG:
         self.replies: list[dict] = []
         self.script: dict = {}  # seq or message type -> the reply to give instead, once
         self.asked: list[dict] = []  # requests the player was asked
+        self.anomalies: list[dict] = []  # the status's anomalies
         self.log_path = log_path
         FakeCG.instances.append(self)
 
@@ -83,7 +85,7 @@ class FakeCG:
                 "status": {
                     "battle": message.get("battle"),
                     "held": held is not None,
-                    "anomalies": [],
+                    "anomalies": list(self.anomalies),
                     "corrections": [],
                     "player": "fake",
                     "player_status": FakeCG.player_status,

@@ -8,13 +8,13 @@ from pcsa.common.types import Observation, Screen
 from pcsa.live.move_confirm import finish_move
 
 
-def session(label: str, messages: list[str]):
+def session(label: str, messages: list[str], **last):
     taps: list = []
     now = [100.0]
     reader = SimpleNamespace(since=lambda at: [SimpleNamespace(text=t) for t in messages])
     executor = SimpleNamespace(point=lambda name, row, label: (name, row, label))
     return SimpleNamespace(
-        battle=SimpleNamespace(finished=False, index=1, last_action={"label": label}),
+        battle=SimpleNamespace(finished=False, index=1, last_action={"label": label, **last}),
         turns=SimpleNamespace(midturn=reader, submitted_at=0.0),
         phone=SimpleNamespace(executor=executor),
         clock=SimpleNamespace(now=lambda: now[0]),
@@ -39,6 +39,19 @@ def test_a_refusal_message_or_another_row_keeps_the_back_out() -> None:
     assert not finish_move(s, moves(0)) and not finish_move(s, moves(None)) and taps == []
     s, taps = session("switch1", [])
     assert not finish_move(s, moves(1)) and taps == []
+
+
+def test_a_list_of_a_later_turn_is_not_ours() -> None:
+    """Run 20261204-222454-run battle 3: a move list five turns after our last decision had its row focused; the
+    turns in between had played (their messages were read), and the old row was confirmed."""
+    s, taps = session("move3", ["Salamence used Dragon Dance!", "Corviknight used Bulk Up!"])
+    assert not finish_move(s, moves(3)) and taps == []
+    s, taps = session("move3", ["The opposing Corviknight used Roost!"], until=130.0)  # one message, no refusal
+    assert not finish_move(s, moves(3)) and taps == []
+    s, taps = session("move3", [], until=90.0)  # the decision's turn ended before this list (clock at 100)
+    assert not finish_move(s, moves(3)) and taps == []
+    s, taps = session("move3", [], until=130.0)  # within the decision's turn: the confirming tap is sent
+    assert finish_move(s, moves(3)) and len(taps) == 1
 
 
 def test_a_second_frame_of_the_list_waits_for_the_retap_to_show() -> None:

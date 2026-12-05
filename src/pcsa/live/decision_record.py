@@ -100,9 +100,10 @@ def history_entry(record: dict, request: Request, decision: Decision) -> dict | 
 
 
 def unconfirmed(b: BattleRecord, seq: int | None, why: str) -> None:
-    """The tap for `seq` may not have registered: CG gets no `played` for it, only a fallback without an order."""
+    """The tap for `seq` may not have registered: CG gets no `played` for it, only a fallback without an order. Once
+    per decision: a later sign of the same lost taps changes nothing."""
     entry = next((e for e in reversed(b.live_history) if e["decision_request"].get("seq") == seq), None)
-    if entry is None or seq is None:
+    if entry is None or seq is None or (entry.get("fallback") or {}).get("reason") == TAP_NOT_CONFIRMED:
         return
     entry.pop("played", None)
     entry["fallback"] = {"seq": seq, "reason": TAP_NOT_CONFIRMED}

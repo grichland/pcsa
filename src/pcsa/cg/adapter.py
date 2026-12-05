@@ -8,9 +8,10 @@ carries that fallback (Request.history). CG's replies: picks and an order with `
 "cg"); `{"error"}` for a message it cannot read (the call falls back); a stale seq's error with the order CG gave
 before (used, the error noted). Errors about other messages are noted as "cg_errors".
 `start` makes CG before any battle and checks its status answer (pcsa/cg/startup.py, and that CG reads the LIVE
-contract version pcsa sends). Per battle CG's status is written to the battle's cg-summary.json. With lookahead and a
-scorer, a decision its search did not answer is logged as `cg_search_failed` (`search_failure`) and counted there
-(under `model`) and in the run's summary (`search_failed`).
+contract version pcsa sends). Per battle CG's status is written to the battle's cg-summary.json, with the battle's own
+anomalies (pcsa/cg/anomalies.py: CG's count runs on across battles). With lookahead and a scorer, a decision its
+search did not answer is logged as `cg_search_failed` (`search_failure`) and counted there (under `model`) and in the
+run's summary (`search_failed`).
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from pcsa.cg import slots, startup
+from pcsa.cg import anomalies, slots, startup
 from pcsa.cg.messages_log import MessageLog
 from pcsa.cg.stream import Stream
 from pcsa.cg.transport import WALL, CGError, CGTimeout, Transport, TransportFailed, make_transport
@@ -61,7 +62,8 @@ class CGPlayer:
         self.restarts = 0
         self.start_status: dict | None = None
         self.searches: dict[str, dict] = {}  # battle tag -> its scorer searches that failed so far
-        self.battles: dict[str, dict] = {}  # battle tag -> its scorer searches that failed, at its end
+        self.battles: dict[str, dict] = {}  # battle tag -> its failed scorer searches and its anomalies, at its end
+        self.held = anomalies.Held()  # CG's anomalies from earlier battles
         self.written: list[Any] = []  # summaries, when there is no run folder
 
     def params(self) -> dict:
@@ -94,16 +96,17 @@ class CGPlayer:
         self._write(self.run_dir / "cg-start.json" if self.run_dir else None, self.start_status)
 
     def run_summary(self) -> dict:
-        """For the run's summary.json: the start-up check and each battle's counts; with a scorer, the searches that
-        failed in all battles too."""
-        out = {"start": self.start_status, "battles": self.battles}
+        """For the run's summary.json: the start-up check, each battle's counts and the anomalies of all battles; with
+        a scorer, the searches that failed in all battles too."""
+        total = sum(b.get("anomalies", 0) for b in self.battles.values())
+        out = {"start": self.start_status, "battles": self.battles, "anomalies": total}
         if self.scored:
             out["search_failed"] = sum(b.get("search_failed", 0) for b in self.battles.values())
         return {"cg": out}
 
     # Player ----------------------------------------------------------------------------------------
     def battle_start(self, battle_tag: str, team: OwnTeam) -> None:
-        self.streams.setdefault(battle_tag, Stream(battle_tag))
+        self._stream(battle_tag)
 
     def teampreview(self, request: TeamPreviewRequest) -> tuple[tuple[int, int, int], dict]:
         timeout = self._budget(request.deadline)
@@ -136,7 +139,8 @@ class CGPlayer:
             notes["preview_corrected"] = list(request.events[0].get("opp_preview") or ())
             self._note(request.battle_tag, {"preview_corrected": notes["preview_corrected"]})
             log.warning("cg_preview_corrected", battle=request.battle_tag, preview=notes["preview_corrected"])
-            stream = self.streams[request.battle_tag] = Stream(request.battle_tag, brought=stream.brought)
+            stream = self.streams[request.battle_tag] = Stream(request.battle_tag, brought=stream.brought,
+                                                               anomalies=stream.anomalies, found=stream.found)
         if stream.changed(request):
             notes["stream_changed"] = True
             self._note(request.battle_tag, {"stream_changed": seq})
@@ -161,13 +165,13 @@ class CGPlayer:
             messages = stream.end(tuple(events), tuple(history), END_RESULTS.get(outcome, "unknown"))
             _, others = self.transport.exchange(messages, None, self.cfg.timeout_s, self._recorder(battle_tag))
         except CGError as error:
-            self.streams.pop(battle_tag, None)
+            stream = self.streams.pop(battle_tag, None) or stream
             self._note(battle_tag, {"battle_end_failed": str(error)})
-            self._battle_summary(battle_tag, {"error": str(error)})
+            self._battle_summary(battle_tag, {"error": str(error)}, stream)
             return
         if errors := _errors(others):
             self._note(battle_tag, {"cg_errors": errors})
-        self._battle_summary(battle_tag, self._status(battle_tag))
+        self._battle_summary(battle_tag, self._status(battle_tag), stream)
 
     def close(self) -> None:
         self.transport.close()
@@ -204,14 +208,17 @@ class CGPlayer:
 
     # Watching CG ------------------------------------------------------------------------------------
     def _watch(self, tag: str, reply: dict) -> None:
-        """A warning when CG's anomaly count rises; barred moves logged; a failed scorer search counted."""
+        """A warning when CG's anomaly count rises over its last reply's (a battle's first reply: over what earlier
+        battles left); barred moves logged; a failed scorer search counted."""
         notes = reply.get("notes")
         cg: dict = notes if isinstance(notes, dict) else {}
-        stream, anomalies = self._stream(tag), cg.get("anomalies")
-        if isinstance(anomalies, int) and anomalies > stream.anomalies:
-            log.warning("cg_anomalies", battle=tag, anomalies=anomalies, new=anomalies - stream.anomalies)
-            self._note(tag, {"anomalies": anomalies})
-            stream.anomalies = anomalies
+        stream, count = self._stream(tag), cg.get("anomalies")
+        if isinstance(count, int) and not isinstance(count, bool):
+            new, stream.anomalies = count - stream.anomalies, count
+            if new > 0:
+                stream.found += new
+                log.warning("cg_anomalies", battle=tag, anomalies=count, new=new, in_battle=stream.found)
+                self._note(tag, {"anomalies": count, "new": new})
         if cg.get("screen_offer_barred"):  # listed moves CG bars (Taunt, a Choice lock...): expected, not an anomaly
             log.event("cg_screen_offer_barred", battle=tag, seq=reply.get("seq"), barred=cg["screen_offer_barred"])
         failed = search_failure(cg) if self.scored and "order" in reply and "error" not in reply else None
@@ -229,19 +236,25 @@ class CGPlayer:
             return {"error": str(error)}
         return reply["status"] if isinstance(reply.get("status"), dict) else {"error": str(reply)}
 
-    def _battle_summary(self, tag: str, status: dict) -> None:
+    def _battle_summary(self, tag: str, status: dict, stream: Stream) -> None:
         """The battle's cg-summary.json: with a scorer, the searches that failed and what the notes said (`model`),
-        and CG's status after battle_end."""
+        the battle's own anomalies (`listed` from CG's status, None without one) and CG's status after battle_end."""
         searches = self.searches.pop(tag, None) or {"failed": 0, "reasons": {}}
         counts = {"search_failed": searches["failed"], "search_reasons": searches["reasons"]} if self.scored else {}
-        self.battles[tag] = counts
+        own = self.held.of_battle(status)
+        self.held = self.held.after(status, stream.anomalies)
+        found = len(own) if own is not None else stream.found
+        self.battles[tag] = {**counts, "anomalies": found}
+        if own:
+            log.warning("cg_battle_anomalies", battle=tag, count=found, what=anomalies.short(own))
         if searches["failed"]:
             log.warning("cg_search_failures", battle=tag, failed=searches["failed"], reasons=searches["reasons"])
         path = self.log.path(tag)
         if path is not None:
             named = path.name == "cg-messages.jsonl"
             path = path.with_name("cg-summary.json") if named else path.with_suffix(".summary.json")
-        self._write(path, {"battle": tag, "model": counts, "status": status})
+        self._write(path, {"battle": tag, "model": counts, "anomalies": {"count": found, "listed": own},
+                           "status": status})  # fmt: skip
 
     def _write(self, path: Path | None, value: Any) -> None:
         if path is None:
@@ -255,6 +268,7 @@ class CGPlayer:
         generation = self.transport.ensure()
         if generation != self.generation:
             self.generation = generation
+            self.held = anomalies.Held()  # a new CG holds none
             self.streams = {tag: Stream(tag, brought=s.brought) for tag, s in self.streams.items()}
 
     def _answer(self, reply: dict, request: Request, notes: dict) -> Answer:
@@ -271,6 +285,7 @@ class CGPlayer:
         if cg.get("last_resort") or cg.get("replaced"):
             log.warning("cg_order_flagged", battle=request.battle_tag, seq=request.request_id, notes=cg)
         out = {**notes, "cg": reply.get("notes")} if "notes" in reply else dict(notes)
+        out["cg_anomalies"] = self._stream(request.battle_tag).found  # this battle's, as CG's count runs on
         if error is not None:
             out["cg_error"] = error  # a stale seq: CG's earlier order for it
         member = slots.active_member(request.team, request.offer)
@@ -290,7 +305,10 @@ class CGPlayer:
         return timeout
 
     def _stream(self, tag: str) -> Stream:
-        return self.streams.setdefault(tag, Stream(tag))
+        """The battle's stream; a new one starts from the anomalies CG holds from earlier battles."""
+        if tag not in self.streams:
+            self.streams[tag] = Stream(tag, anomalies=self.held.count)
+        return self.streams[tag]
 
     def _recorder(self, tag: str):
         def record(direction: str, value) -> None:

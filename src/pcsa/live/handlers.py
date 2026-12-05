@@ -16,7 +16,7 @@ from pcsa.decide.api import OUTCOMES, TeamPreviewRequest
 from pcsa.live.decision_record import preview_cg
 from pcsa.live.log_save import write_log
 from pcsa.live.midturn import outcome_since
-from pcsa.live.move_confirm import finish_move
+from pcsa.live.move_confirm import finish_move, taps_pending
 from pcsa.live.team_read import TeamReadSession, adopt_previous_team, own_team, roster_unread, tap_lineup
 from pcsa.phone.log_merge import BattleLog
 from pcsa.run.battle_state import BattleRecord, reconcile_roster
@@ -392,5 +392,8 @@ def on_stray(s, obs: Observation) -> None:
         return
     if finish_move(s, obs):
         return  # the confirming tap of our move did not register (live/move_confirm.py)
+    last = s.battle.last_action if s.battle is not None else None
+    if obs.screen == Screen.LOG and last and taps_pending(s, last):
+        last["delivered"] = False  # our last taps went to the open panel: no refusal to read
     log.warning("stray_surface", screen=str(obs.screen))
     s.phone.navigator.back_out(obs)

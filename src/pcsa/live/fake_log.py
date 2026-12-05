@@ -28,6 +28,7 @@ class FakeLogBook:
     stuck_taps: int = 0  # the next arrow taps that leave the page as it is
     double_taps: int = 0  # the next arrow taps that move two pages
     missed_opens: int = 0  # the next View Log taps that leave the log closed (run 20261203-132455-tower)
+    missed_closes: int = 0  # the next Back taps that leave the log open
     open: bool = False
     turn: int = 0
     position: int = 0  # index into the page's frames
@@ -61,6 +62,8 @@ class FakeLogBook:
         elif name == "view_log":
             self.open = True
             self._show(self.current, "bottom")
+        elif name == "log_back" and self.open and self.missed_closes:
+            self.missed_closes -= 1
         elif name == "log_back":
             self.open = False
         elif self.open:
@@ -89,3 +92,13 @@ class FakeLogBook:
     @staticmethod
     def closed_frame(size: tuple[int, int]) -> np.ndarray:
         return np.full((size[1], size[0], 3), CLOSED_GREY, np.uint8)
+
+    @staticmethod
+    def panel_frame(size: tuple[int, int]) -> np.ndarray:
+        """A frame the log panel's pixel test takes for the open panel: its purple heading band, nothing else."""
+        image = FakeLogBook.closed_frame(size)
+        image[42:94, 500:1850] = PANEL_PURPLE
+        return image
+
+
+PANEL_PURPLE = (180, 40, 63)  # BGR; hue 125 of 180

@@ -12,10 +12,12 @@ from dataclasses import dataclass
 from pcsa.common import log
 from pcsa.common.clock import Clock, Deadline
 from pcsa.common.config import NavigatorConfig
-from pcsa.common.errors import Recoverable
+from pcsa.common.errors import Recoverable, Transient
 from pcsa.common.types import IN_BATTLE, Observation, Screen
-from pcsa.live.taps import Executor
+from pcsa.live.taps import Executor, Tap
+from pcsa.phone import log_panel as lp
 from pcsa.phone.ocr import TextBox
+from pcsa.phone.screens import to_reference
 from pcsa.phone.texts import Texts
 
 Observe = Callable[[str], tuple[Observation, object]]  # tag -> (observation, frame)
@@ -48,6 +50,7 @@ GRAPH: dict[Screen, Edge] = {
     Screen.TEAM_LIST: Edge("team_details_back"),
 }
 DISMISS_FROM_ROUND = 2  # the first unknown round only waits
+BACK_TAPS = 3  # Back on a stray surface, again while a fresh look still shows it
 WAITING = frozenset(
     {
         Screen.TRANSITION,
@@ -100,7 +103,7 @@ class Navigator:
             self.clock.sleep(self.config.edge_settle_s)
         raise Recoverable(f"could not reach {target} in time")
 
-    def follow(self, obs: Observation, edge: Edge) -> None:
+    def follow(self, obs: Observation, edge: Edge) -> Tap | None:
         log.event("navigate", frm=str(obs.screen), tap=edge.tap)
         if edge.field is None:
             tap = self.executor.point(edge.tap)
@@ -109,9 +112,10 @@ class Navigator:
             if box is None:
                 log.warning("navigate_no_control", screen=str(obs.screen), field=edge.field)
                 self.clock.sleep(self.poll_s)
-                return
+                return None
             tap = self.executor.point_at_box(edge.tap, box)
         self.executor.execute([tap], obs.screen, self.device, self.clock, 0.0, Texts(obs.texts))
+        return tap
 
     def recover_unknown(self, obs: Observation, rounds: int) -> None:
         """Wait, then tap the single safe control if the screen offers one; give up after the bound."""
@@ -125,13 +129,49 @@ class Navigator:
             self.executor.execute([tap], Screen.UNKNOWN, self.device, self.clock, 0.0, Texts(obs.texts))
             self.clock.sleep(self.config.edge_settle_s)
 
-    def back_out(self, obs: Observation) -> None:
-        """One back edge from a stray in-battle surface (moves, log, party, popup)."""
+    def back_out(self, obs: Observation, deadline: Deadline | None = None, look: bool = False) -> Observation | None:
+        """The back edge from a stray in-battle surface (moves, log, party, popup), tapped again while a fresh look
+        still shows the surface (at most BACK_TAPS, never past `deadline`). The log is looked at on a capture (a
+        pixel test); another surface only with `look`, else the caller's next poll is the look. With `look`, returns
+        the screen after the last tap (None while the log still shows); without, None."""
         obs = self.close_move_info(obs)
-        edge = GRAPH.get(obs.screen)
-        if edge is not None:
-            self.follow(obs, edge)
+        surface, edge = obs.screen, GRAPH.get(obs.screen)
+        if edge is None:
+            return obs if look else None
+        checked = look or surface == Screen.LOG
+        taps: list[dict] = []
+        after: Observation | None = None
+        shown = True
+        for _ in range(BACK_TAPS if checked else 1):
+            tap = self.follow(obs, edge)
             self.clock.sleep(self.config.edge_settle_s)
+            if not checked:
+                return None
+            shown, after = self._still_shown(surface, look)
+            taps.append({"x": tap.rx if tap else None, "y": tap.ry if tap else None, "closed": not shown})
+            if not shown or (deadline is not None and deadline.expired()):
+                break
+            obs = self.close_move_info(after) if after is not None else obs
+        log.event("back_out", screen=str(surface), taps=taps, closed=not shown)
+        return after if look and not shown else None
+
+    def _still_shown(self, surface: Screen, look: bool) -> tuple[bool, Observation | None]:
+        """Whether `surface` still shows after a Back tap, and the observation when one was made. A failed capture
+        counts as closed (the next look decides); a waiting screen is looked at once more."""
+        if surface == Screen.LOG:
+            try:
+                shown = lp.is_log_panel(to_reference(self.device.capture().image, self.executor.viewport))
+            except Transient:
+                shown = False
+            if shown:
+                return True, None
+            if not look:
+                return False, None
+        after, _ = self.observe("back")
+        if after.screen in WAITING and after.screen != surface:
+            self.clock.sleep(self.poll_s)
+            after, _ = self.observe("back")
+        return after.screen == surface, after
 
     def close_move_info(self, obs: Observation) -> Observation:
         """The moves screen with its Move Info view off. With the view on, the panel covers the screen."""

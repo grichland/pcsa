@@ -41,6 +41,21 @@ def test_an_old_neural_record_shows_no_matrix_and_no_value() -> None:
     assert builtin["fallback"] is False and builtin["v"] is None
 
 
+def test_the_anomaly_count_shown_is_the_battle_s_own() -> None:
+    """CG's notes.anomalies runs on across battles; pcsa's `cg_anomalies` is the battle's own and is shown instead
+    (nothing when 0); an older record without it shows CG's count."""
+    cg = {"player": "lookahead", "anomalies": 5, "corrections": 1}
+
+    def shown(notes: dict) -> dict:
+        view = notes_view(notes)
+        assert view is not None
+        return {r["key"]: r["value"] for r in view["rest"] if r["key"] in ("anomalies", "corrections")}
+
+    assert shown({"cg": cg, "cg_anomalies": 0}) == {"corrections": "1"}
+    assert shown({"cg": cg, "cg_anomalies": 1}) == {"anomalies": "1", "corrections": "1"}
+    assert shown({"cg": cg}) == {"anomalies": "5", "corrections": "1"}
+
+
 def test_the_decision_list_of_an_old_run_has_no_matrix(run: Path) -> None:
     state = RunReader(run).state(battle=3)
     assert state["decision"]["notes"]["matrix"] is None

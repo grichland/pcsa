@@ -20,6 +20,10 @@ FULL_TEXT_PX = 28  # a whole line of text is 30-40 px tall
 TIMER_BOX: Rect = (945, 612, 1395, 812)  # the centred MOVE TIME warning
 BATTLE_TIMER_BOX: Rect = (884, 312, 1456, 516)  # the "Until Battle Ends" countdown
 OVERLAY_BOXES = (TIMER_BOX, BATTLE_TIMER_BOX)
+# Yellow row text ("A critical hit!" at x 905-1065): red and green bright, blue low. Only in the message column and
+# left of the MOVE TIME warning's yellow digits (x 1134 on), so neither the sprites and pills nor the digits count.
+YELLOW_BLUE_MAX = 150
+YELLOW_TEXT_X = (880, 1130)
 OVERLAY_RATIO = 0.85
 DIM_TEXT = (18, 34)  # row text seen through an overlay box: brighter than the box, greyer (spread) than it
 PRIORITY = re.compile(r"^([+\-—–−])\s*(\d)\s*Priority$")
@@ -43,9 +47,14 @@ def overlay_boxes(frame: np.ndarray) -> list[Rect]:
 
 
 def text_pixels(frame: np.ndarray, boxes: list[Rect]) -> np.ndarray:
-    """White-text mask; inside a shown overlay box, the dimmed row text and none of the box's own text."""
+    """White- and yellow-text mask; inside a shown overlay box, the dimmed row text and none of the box's own text."""
     low, high = np.min(frame, axis=2).astype(int), np.max(frame, axis=2).astype(int)
     mask = low > WHITE_THRESHOLD
+    left, right = YELLOW_TEXT_X
+    column = frame[:, left:right].astype(int)
+    mask[:, left:right] |= (np.minimum(column[..., 1], column[..., 2]) > WHITE_THRESHOLD) & (
+        column[..., 0] < YELLOW_BLUE_MAX
+    )
     left, top, right, bottom = TIMER_BOX
     mask[top:bottom, left:right] &= (high - low)[top:bottom, left:right] < 60  # the warning's tinted strokes
     for left, top, right, bottom in boxes:

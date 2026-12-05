@@ -45,6 +45,7 @@ that disagrees with another, or a reason listing readings that disagree, leaves 
 | 2 | A miss names only the Pokémon that avoided the attack | the game logs a miss only as "X avoided the attack!" | sent as `miss`; the attacker is not in the row |
 | 3 | Our own Mega Evolution can be missing from a turn | the climb toward the turn's start ran out of budget before reaching its rows, or a MOVE TIME warning covered them | the collector keeps and merges the last capture (table above); rows still not captured are reported to Champions Gym as a `gap` event. Nothing is inferred from a row's sprite |
 | 4 | Own-team stats: Rotom's Attack implied by its logged damage (76) differs from the team export (63) | not found | open |
+| 5 | "A critical hit!" was lost or read in some frames only | the row is yellow and the text mask took white only (`20261204-222454-run` battle 2 turn 5 lost it; battle 3 turn 5 merged two disagreeing top views into 17 rows) | yellow counts in the message column left of the MOVE TIME digits (`phone/log_row_read.text_pixels`); a full row with no text seen stays in the view as a `<no text>` wildcard, so the merge aligns it and another frame's reading fills it, else it is sent as `unread` (`tests/perception/test_samsung_frames.py`) |
 
 The row parser's cases are tested in `tests/battle/test_log_rows.py`, the events in `tests/events/test_live.py`,
 and the collector on frames of `20261103-015542-run/battle-14` visit 2 in `tests/perception/test_log_frames.py`

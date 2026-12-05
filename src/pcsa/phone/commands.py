@@ -16,7 +16,7 @@ from pcsa.common.types import Observation
 from pcsa.phone.adb import AdbDevice, Frame
 from pcsa.phone.calibrate import calibrate
 from pcsa.phone.ocr import RapidOcrReader
-from pcsa.phone.profile import DeviceProfile, load_profile, save_profile
+from pcsa.phone.profile import DeviceProfile, load_profile, recalibrated, save_profile
 from pcsa.phone.screens import Perception
 
 
@@ -103,7 +103,11 @@ def calibrate_command(config: Config) -> int:
     model = device.shell("getprop", "ro.product.model")
     reader = RapidOcrReader(config.agent.ocr)
     frame = device.capture()
-    profile = calibrate(reader, frame.image, model)
+    try:
+        previous = load_profile(model)
+    except ConfigError:
+        previous = None  # an unreadable profile is replaced whole
+    profile = recalibrated(calibrate(reader, frame.image, model), previous)
     path = save_profile(profile)
     log.event("profile_written", path=str(path), viewport=profile.viewport.model_dump(), note=profile.note)
     return 0

@@ -84,7 +84,10 @@ def cg_notes_view(notes: dict, record: dict, names: dict[str, str] | None) -> di
     read = scorer_matrix if scorer_of(search) else search_matrix
     matrix = read(search, cg.get("view"), names, cg.get("action")) if search else None
     rest = [{"key": k, "value": _plain(notes[k])} for k in CG_REST if notes.get(k) is not None]
-    rest += [{"key": k, "value": _plain(cg[k])} for k in CG_COUNTS if cg.get(k)]
+    counts = {k: cg.get(k) for k in CG_COUNTS}
+    if "cg_anomalies" in notes:  # the battle's own; CG's count runs on across battles
+        counts["anomalies"] = notes["cg_anomalies"]
+    rest += [{"key": k, "value": _plain(v)} for k, v in counts.items() if v]
     if controller:
         rest.append({"key": "fallback_rule", "value": _plain(record.get("degrade") or "controller")})
     elif failed:

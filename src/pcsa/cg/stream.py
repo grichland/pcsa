@@ -44,7 +44,8 @@ class Stream:
     given: tuple[int, ...] | None = None  # picks CG holds from battle_start or a preview fallback
     brought: tuple[int, ...] | None = None  # the three brought, as last known (kept across a restart)
     answers: dict[int, dict] = field(default_factory=dict)  # seq -> CG's reply
-    anomalies: int = 0  # CG's running count in its last reply
+    anomalies: int = 0  # CG's running count in its last reply; before one, what earlier battles left
+    found: int = 0  # anomalies new in this battle's replies
     sent_preview: tuple = ()  # opp_preview of the battle_start sent
 
     # building messages ------------------------------------------------------------------------------

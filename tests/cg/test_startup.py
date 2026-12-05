@@ -226,9 +226,10 @@ def test_the_battle_summary_and_the_anomalies() -> None:
     player.choose_move(request(1, TURN1 + TURN2, history=(entry(r0),)))
     player.battle_end(TAG, "win", (START, *TURN1, *TURN2, {"k": "end", "result": "win"}), (entry(r0),))
     assert player.written[-1]["model"] == {} and player.written[-1]["status"]["battle"] == TAG  # no scorer: no counts
-    assert player.run_summary()["cg"] == {"start": None, "battles": {TAG: {}}}
+    assert player.run_summary()["cg"] == {"start": None, "battles": {TAG: {"anomalies": 0}}, "anomalies": 0}
+    assert player.written[-1]["anomalies"] == {"count": 0, "listed": []}  # the fake's status lists none
     notes = [line["message"] for line in player.log.read(TAG) if line["dir"] == "note"]
-    assert {"anomalies": 2} in notes and any("status_query" in n for n in notes)
+    assert {"anomalies": 2, "new": 2} in notes and any("status_query" in n for n in notes)
     assert "status" not in [line["message"].get("type") for line in player.log.read(TAG) if line["dir"] == "sent"]
     assert problems() == []
 

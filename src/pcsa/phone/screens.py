@@ -171,12 +171,6 @@ def _switch_popup(c: Ctx) -> dict | None:
     return None
 
 
-def _log(c: Ctx) -> dict | None:
-    turn = c.t.find(r"turn\s*(\d+)", (950, 0, 1400, 175))
-    number = re.search(r"\d+", turn[0].norm) if turn else None
-    return {"turn": int(number[0])} if number else None
-
-
 def _moves(c: Ctx) -> dict | None:
     return f.move_list(c.t, c.image, c.line)
 
@@ -303,7 +297,7 @@ RULES: tuple[Rule, ...] = (
     Rule("post-battle options", Screen.OPTIONS, _options),
     Rule("rank and VP", Screen.REWARDS, _rewards),
     Rule("Switch in / Cancel popup", Screen.SWITCH_POPUP, _switch_popup),
-    Rule("turn header", Screen.LOG, _log),
+    Rule("turn header", Screen.LOG, lambda c: f.log_panel(c.t, c.image)),
     Rule("move rows with PP", Screen.MOVES, _moves),
     Rule("party rows", Screen.PARTY, _party_or_forced),
     Rule("Fight and Pokemon", Screen.ACTION, _action),

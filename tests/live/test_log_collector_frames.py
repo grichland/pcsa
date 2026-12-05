@@ -6,6 +6,7 @@ import random
 
 from pcsa.common.clock import Deadline, FakeClock
 from pcsa.live.log_collector import LogCollector
+from pcsa.live.taps import Tap
 from pcsa.phone.adb import Frame
 from tests.perception.test_log_frames import BUDGET_S, image
 
@@ -31,8 +32,8 @@ class Phone:
     def drag(self, *args) -> None:
         self.drags += 1
 
-    def point(self, name: str) -> str:
-        return name
+    def point(self, name: str) -> Tap:
+        return Tap(name, 0, 0)
 
     def execute(self, taps, screen, device, clock, wait) -> None:
         self.taps.extend(taps)

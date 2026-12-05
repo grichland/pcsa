@@ -16,12 +16,12 @@ from pcsa.common.types import Observation, Screen, SemanticAction
 from pcsa.decide.api import Hints, Order, Request
 from pcsa.decide.order_text import move_id
 from pcsa.decide.runner import Decision, Runner
-from pcsa.live import decision_record, move_peek, party_switch, request
+from pcsa.live import decision_record, move_list, move_peek, party_switch, request
 from pcsa.live.action_check import verify_last_action
 from pcsa.live.battle_events import BattleEvents
 from pcsa.live.log_absent import LogAbsent
 from pcsa.live.log_reader import LogReader, LogVisit
-from pcsa.live.midturn import MidTurnReader, forfeit_since
+from pcsa.live.midturn import MidTurnReader
 from pcsa.live.taps import ExecResult
 from pcsa.live.team_check import check_team
 from pcsa.live.turn_sync import check_identity, faints_from_log, leaving_slot, resync_party
@@ -29,7 +29,7 @@ from pcsa.run.battle_state import BattleRecord, action_detail, same_name
 from pcsa.run.recorder import Recorder
 
 MIN_NEW_TURN_MOVE_TIME = 15  # a lower reading on a fresh action screen is an OCR drop of the first digit
-AFTER_LOG_PEEK_S = 6.0  # a look at the move screen that the log read may ask for
+AFTER_LOG_PEEK_S = move_list.LOOK_S  # a look at the move screen that the log read may ask for
 FORCED_RETRY_DEADLINE_S = 40.0
 
 
@@ -65,6 +65,7 @@ class TurnPipeline:
         line = lambda crop: phone.reader.line(crop)  # noqa: E731 (the reader is looked up when a message is read)
         self.midturn = MidTurnReader(self._streamed, phone.profile.viewport, line, clock)
         self.submitted_at = clock.now()  # our last action's taps: the turn's battle messages are read after it
+        self.on_action = True  # the action screen was seen last this turn (live/move_list.py, the log's close)
 
     def _streamed(self, after: float) -> list:
         stream = getattr(self.phone.device, "stream", None)
@@ -101,34 +102,9 @@ class TurnPipeline:
         self.saver.after_visit(b, self.team)
 
     # Screens ----------------------------------------------------------------------------------------
-    def peek(self, b: BattleRecord) -> Observation | None:
-        """Fight -> capture -> Back. None when the move list never showed, or the battle already ended."""
-        if forfeit_since(self.midturn, max(self.submitted_at, b.clock_started)):
-            b.outcome = b.outcome or "opponent_forfeit"
-            log.event("forfeit_before_peek", battle=b.index)
-            return None  # no Fight tap on an ended battle
-        executor, device = self.phone.executor, self.phone.device
-        executor.execute([executor.point("fight")], Screen.ACTION, device, self.clock, 0.0)
-        self.clock.sleep(self.cfg.timing.fight_settle_s)
-        obs = None
-        for _ in range(self.cfg.degrade.peek_attempts):
-            obs, _ = self.phone.observe("peek")
-            if obs.screen in (Screen.MOVES, Screen.FORFEIT_MSG):
-                break  # the forfeit message shows once (run 20261202-211741-tower: the next poll was a message)
-            self.clock.sleep(0.4)
-        obs = move_peek.settled_moves(self.phone, self.clock, obs)
-        if obs is not None and obs.screen == Screen.MOVES:
-            if self.phone.navigator.close_move_info(obs).screen != Screen.MOVES:
-                return obs
-            executor.execute([executor.point("move_back")], Screen.MOVES, device, self.clock, 0.0)
-            self.clock.sleep(self.cfg.timing.back_settle_s)
-            return obs
-        if obs is not None and obs.screen == Screen.FORFEIT_MSG and b.outcome is None:
-            b.outcome = "opponent_forfeit"  # the message shows only here; the next poll is the options screen
-        log.warning("peek_failed", battle=b.index, screen=str(obs.screen) if obs else None)
-        if obs is not None and obs.screen in (Screen.MOVES, Screen.PARTY, Screen.LOG):
-            self.phone.navigator.back_out(obs)
-        return None
+    def peek(self, b: BattleRecord, deadline: Deadline | None = None) -> Observation | None:
+        """Fight -> capture -> Back (live/move_list.py). None when the move list never showed, or the battle ended."""
+        return move_list.peek(self, b, deadline)
 
     # Action turn ---------------------------------------------------------------------------------------
     def _begin_action(
@@ -165,13 +141,14 @@ class TurnPipeline:
         """`repeated`: the poll before this one also showed the action screen (the taps may not have gone through)."""
         visit, end, active_name, repeated = self._begin_action(b, obs, t0, repeated)
         why = move_peek.why_before_log(self.cfg.timing.move_peek, b, self.team, repeated)
-        degrade = self.cfg.degrade
-        reserve = degrade.tap_reserve_s + degrade.decide_reserve_s + (0.0 if why else AFTER_LOG_PEEK_S)
-        peek = self.peek(b) if why else None
+        looks = end.minus(self.cfg.degrade.tap_reserve_s + self.cfg.degrade.decide_reserve_s)  # the taps' time held
+        self.on_action = True
+        peek = self.peek(b, looks) if why else None
         if b.outcome == "opponent_forfeit":
             return  # the battle is over: no log, no decision, no taps
         turn_before = b.last_turn
-        log_info = self.logs.collect_log(b, visit, end.minus(reserve))
+        log_info = self.logs.collect_log(b, visit, looks.minus(0.0 if why else AFTER_LOG_PEEK_S))
+        self.on_action = self.on_action if log_info.left_open is None else not log_info.left_open
         self._save_log(b)
         if self.log_absent.drop(b, visit, log_info):
             return  # run 20261204-172904-run: the screen left with no row read; the next action screen reads them
@@ -188,14 +165,13 @@ class TurnPipeline:
         active = b.visible_order[0]
         member = move_peek.member_of(b, self.team, active)
         refused = move_peek.refused_moves(last, turn, same_turn, repeated)
-        if same_turn and not refused:
-            decision_record.unconfirmed(b, last.get("seq"), "the action screen came back without a new row")
+        _unconfirmed_retry(b, last, same_turn and not refused)
         t = move_peek.Turn(
             member, events.mon(member), active, same_turn, resynced, log_info, turn_before,
             events.all(), tuple(new), self._hints(b, events, member, active, ()),
         )  # fmt: skip
         if why is None and (why := move_peek.why_after_log(b, t)) is not None:
-            peek = self.peek(b)
+            peek = self.peek(b, looks)
             if b.outcome == "opponent_forfeit":
                 return
         was_pending = b.mega_pending
@@ -203,10 +179,7 @@ class TurnPipeline:
         same_mon = bool(b.names) and last.get("active_name") == b.names[active]
         megaed = was_pending and b.mega_used and same_mon
         new = [*new, *self._from_screen(b, events, t, active_name, megaed)]
-        refused_order = None
-        if refused and last.get("move_id"):
-            refused_order = {"kind": "move", "move": last["move_id"], "mega": bool(last.get("mega"))}
-            events.refused(refused_order)
+        refused_order = _refused_order(events, last, refused)
         notes: list[str] = []
         offer = request.action_offer(b, member, peek, refused, notes)
         req = request.build(b, self.team, events, offer, self._hints(b, events, member, active, refused), end.at)
@@ -215,9 +188,10 @@ class TurnPipeline:
         decision = self.runner.decide(req)
         path = {"same_turn": same_turn, "peek": why or move_peek.SKIPPED, "refused": list(refused)}
         self._save(b, "action", req, decision, turn, new, visit=visit, log_turn=log_info.turn, screen=notes, **path)
-        result, taken = self._submit(b, decision.order, peek)
-        if result.error or not taken:
-            decision_record.unconfirmed(b, req.request_id, result.error or "the party screen stayed up")
+        result, taken = self._submit(b, decision.order, peek, end.minus(self.cfg.degrade.tap_reserve_s))
+        if result.error or not taken or not self.on_action:
+            why_not = "the party screen stayed up" if not taken else "the action screen was not shown"
+            decision_record.unconfirmed(b, req.request_id, result.error or why_not)
         elapsed = (result.last_tap_at or self.clock.now()) - t0
         self._after_action(b, req, decision, turn, log_info, path, elapsed, t0, taken)
         self.clock.sleep(self.cfg.timing.post_action_wait_s)
@@ -232,8 +206,12 @@ class TurnPipeline:
             log.event("events_from_screen", battle=b.index, turn=b.current_turn(), events=added)
         return added
 
-    def _submit(self, b: BattleRecord, order: Order, peek: Observation | None) -> tuple[ExecResult, bool]:
-        """Our action's taps; the turn's battle messages are read from here on (live/midturn.py)."""
+    def _submit(
+        self, b: BattleRecord, order: Order, peek: Observation | None, backs: Deadline
+    ) -> tuple[ExecResult, bool]:
+        """Our action's taps, after backing out of a surface left open (by `backs`); the turn's battle messages are
+        read from here on (live/midturn.py)."""
+        move_list.to_action(self, b, backs)
         out = self._tap_action(b, order, peek)
         self.submitted_at = self.clock.now()
         if getattr(self.phone.device, "stream", None) is not None:
@@ -303,7 +281,9 @@ class TurnPipeline:
             "log_rows": move_peek.log_rows(b, log_info.turn),
             "refused": tuple(path["refused"]),
             "at": t0,
+            "until": req.deadline,  # the turn's end: a move list after it is not this decision's
             "seq": req.request_id,
+            "delivered": self.on_action,  # False: the taps went to a surface left open, not the action screen
         }
 
     # Forced replacement --------------------------------------------------------------------------------
@@ -393,6 +373,22 @@ class TurnPipeline:
             self.rec, b, kind, req, decision, turn=turn, player=getattr(self.runner.player, "name", "?"),
             converter=events.converter, gaps=[e for e in new if e.get("k") == "gap"], **extra,
         )  # fmt: skip
+
+
+def _unconfirmed_retry(b: BattleRecord, last: dict, unconfirmed: bool) -> None:
+    """The last decision's taps did not show in the log and the game refused nothing: CG gets no `played` for it."""
+    if unconfirmed:
+        why = "the action screen came back without a new row"
+        decision_record.unconfirmed(b, last.get("seq"), why if last.get("delivered", True) else "taps not delivered")
+
+
+def _refused_order(events: BattleEvents, last: dict, refused: tuple[int, ...]) -> dict | None:
+    """The last order as refused by the game; never one whose taps did not reach the action screen."""
+    if not refused or not last.get("move_id") or last.get("delivered") is False:
+        return None
+    order = {"kind": "move", "move": last["move_id"], "mega": bool(last.get("mega"))}
+    events.refused(order)
+    return order
 
 
 class _NoSaver:

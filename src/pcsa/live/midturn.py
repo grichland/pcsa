@@ -26,6 +26,7 @@ from pcsa.phone import log_panel as lp
 from pcsa.phone.fields import battle_message_outcome
 from pcsa.phone.ocr import REFERENCE
 from pcsa.phone.screens import to_reference
+from pcsa.phone.texts import log_header_lit
 
 MESSAGE_BOX = (420, 760, 1800, 890)  # reference frame: the "battle message" rule's region (phone/fields.py)
 TEXT_STILL = 0.02  # letter pixels that may differ between two frames of one message (a share of the letters) ...
@@ -37,9 +38,6 @@ MESSAGE_END = ("!", ".", "?")  # every game message ends so; of 2652 read, the 3
 WHITE = 200  # the message's letters are white; a channel minimum above this is text
 GLYPH_MAX_H, GLYPH_MAX_W, GLYPH_MIN_AREA = 48, 70, 4  # a letter's blob (reference px); the court's lines are larger
 PAD_X, PAD_Y = 12, 10
-PANEL_HEADER = (500, 42, 1850, 94)  # reference frame: the log panel's header bar (phone/log_panel.is_log_panel)
-VIOLET_HUE, VIOLET_SAT = (105, 145), 65  # log_panel.is_log_panel's violet (OpenCV hue, saturation)
-PANEL_BRIGHT, PANEL_LIT_SHARE = 140, 0.6  # its violet is lit (V 173-179, 0.74 of the bar); the arena's is dark
 PANEL_SEPARATORS = 2  # the open log's rows are ruled (3-7 lines in 618 log frames; 0-6 behind battle messages)
 CATCH_UP_S, CATCH_UP_POLL_S = 0.5, 0.02  # how long a decision waits for the reader to reach its frames
 
@@ -105,13 +103,9 @@ def log_open(reference: np.ndarray) -> bool:
     ("Pelipper fainted!", run 20261204-171101-run frame 00080), and those messages were never read. The open log's
     header is lit and its rows are ruled: neither held on any of 615 such battle frames, both on all 618 log
     frames."""
-    if not lp.is_log_panel(reference):
+    if not lp.is_log_panel(reference) or not log_header_lit(reference):
         return False
-    x1, y1, x2, y2 = PANEL_HEADER
-    hsv = cv2.cvtColor(reference[y1:y2, x1:x2], cv2.COLOR_BGR2HSV)
-    hue, (low, high) = hsv[..., 0], VIOLET_HUE
-    lit = (hue > low) & (hue < high) & (hsv[..., 1] > VIOLET_SAT) & (hsv[..., 2] >= PANEL_BRIGHT)
-    return float(np.mean(lit)) >= PANEL_LIT_SHARE and len(lp.separator_lines(reference)) >= PANEL_SEPARATORS
+    return len(lp.separator_lines(reference)) >= PANEL_SEPARATORS
 
 
 FORFEIT = re.compile(r"ended due to a forfeit", re.IGNORECASE)

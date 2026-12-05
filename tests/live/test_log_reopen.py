@@ -24,7 +24,7 @@ def test_the_log_is_opened_once_more_when_the_first_tap_kept_nothing(tmp_path, m
         return Collected(stop_reason="panel_not_open" if len(calls) == 1 or not opens else "settled_no_scrollbar")
 
     monkeypatch.setattr(rig.reader.collector, "collect", collect)
-    monkeypatch.setattr(rig.reader.collector, "close", lambda collected: None)
+    monkeypatch.setattr(rig.reader.collector, "close", lambda collected, deadline=None: None)
     info = rig.visit()
     assert calls == ["collect", "collect"]  # once more, never a third time
     assert info.stop_reason == ("settled_no_scrollbar" if opens else "panel_not_open")

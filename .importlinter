@@ -34,6 +34,7 @@ source_modules =
     pcsa.run
     pcsa.sprite_training
     pcsa.cg.adapter
+    pcsa.cg.anomalies
     pcsa.cg.fake_cg
     pcsa.cg.messages_log
     pcsa.cg.slots

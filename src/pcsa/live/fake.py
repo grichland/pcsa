@@ -117,6 +117,8 @@ class ScriptedDevice:
             raise Transient("raw screenshot length differs from its dimensions")
         book = self.step.log_book
         image = book.capture() if book is not None else None
+        if image is None and book is None and self.step.screen == Screen.LOG:
+            image = FakeLogBook.panel_frame(self.size)  # a scripted log screen passes the panel's pixel test
         if image is None:
             image = FakeLogBook.closed_frame(self.size)
         return Frame(image, self.size, self.clock.now(), 0.05)
@@ -135,6 +137,10 @@ class ScriptedDevice:
         step = self.step
         if step.log_book is not None and step.log_book.tap(self.region_at(x, y)):
             self.taps.append((self.index, step.log_book.taps[-1]))
+            return Transport("tap", (x, y), 0.02)
+        if step.log_book is not None and step.log_book.open:  # the open panel covers the step's controls
+            self.taps.append((self.index, self.region_at(x, y)))
+            self.rejected.append((self.index, x, y))
             return Transport("tap", (x, y), 0.02)
         candidates = [n for n in (self.region_at(x, y), self.control_at(x, y)) if n is not None]
         matched = [n for n in candidates if n in step.accept or n.rstrip("0123456789") in step.accept]
@@ -173,11 +179,12 @@ class ScriptedPerception:
     def observe(self, image: np.ndarray, frame_id: str = "") -> Observation:
         self.device._maybe_timeout()
         step = self.device.step
+        shown = step.log_book is not None and step.log_book.open  # the open panel covers the step's screen
         return Observation(
-            step.screen,
+            Screen.LOG if shown else step.screen,
             self.device.size,
             step.flags,
-            dict(step.fields),
+            {"turn": step.log_book.turn} if shown and step.log_book else dict(step.fields),
             f"scripted:{step.note}",
             step.texts,
             frame_id,

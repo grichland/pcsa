@@ -185,11 +185,14 @@ def settle_mega(b: BattleRecord, t: Turn, peek: Observation | None, why: str | N
 
 
 def refused_moves(last: dict, turn: int, same_turn: bool, repeated: bool) -> tuple[int, ...]:
-    """The move rows tapped in this turn that the game did not take: the action screen is back in the same turn."""
+    """The move rows tapped in this turn that the game did not take: the action screen is back in the same turn.
+    Taps that never reached the action screen (`delivered` false) add no refusal; the turn's earlier ones stay."""
     label = str(last.get("label") or "")
     again = same_turn or (repeated and last.get("turn") == turn)
     if not again or "move" not in label:
         return ()
+    if last.get("delivered") is False:
+        return tuple(last.get("refused", ()))
     return (*last.get("refused", ()), int(label.rsplit("move", 1)[1]))
 
 

@@ -37,6 +37,7 @@ class LogVisit:
     seconds: float = 0.0
     back_paged: list[int] = field(default_factory=list)  # missed turns read by paging back
     paging: str = ""  # the pager's stop reason; empty when the heading did not jump
+    left_open: bool | None = None  # the panel still showed after the last Back tap; None: it never opened
 
 
 @dataclass
@@ -79,13 +80,17 @@ class LogReader:
             self._recover_gaps(b, visit, prefix, collected, views, errors, frames, deadline)
             paging = self._page_back(b, prefix, collected, views, errors, deadline)
         finally:
-            self.collector.close(collected)
+            self.collector.close(collected, deadline)
+        if collected.close_taps:
+            log.event("log_close", battle=b.index, visit=visit, taps=collected.close_taps,
+                      closed=not collected.panel_open)  # fmt: skip
         pages = self._read_pages(prefix, paging, frames)
         info = LogVisit(
             errors=errors,
             frames=frames,
             stop_reason=collected.stop_reason,
             paging=paging.stop if paging else "",
+            left_open=collected.panel_open if collected.close_taps else None,
         )
         if usable_views(views)[0]:
             self._merge_pages(b, visit, pages, info)
@@ -107,6 +112,7 @@ class LogReader:
             stop=info.stop_reason,
             seconds=info.seconds,
             errors=len(errors),
+            warnings=info.warnings or [],
             **({"paging": info.paging, "back_paged": info.back_paged} if paging else {}),
         )
         return info
@@ -181,7 +187,7 @@ class LogReader:
         if collected.stop_reason != "top_confirmed" or errors:
             return
         for attempt in range(4):
-            gaps = unverified_gaps(views)
+            gaps = scannable(unverified_gaps(views))
             if not gaps or deadline.expired():
                 return
             older, newer = min(gaps, key=lambda pair: (pair[0].scroll + pair[1].scroll) / 2)
@@ -268,7 +274,22 @@ class LogReader:
             b.log = staged
             b.last_turn = max(report.turn, b.last_turn or 0)
             info.complete = not incomplete
-        b.start_partial = visit == 1 and report.turn == 1
+        b.start_partial = first_turn_partial(b, visit, report.turn, len(report.appended))
+
+
+def first_turn_partial(b: BattleRecord, visit: int, turn: int | None, appended: int) -> bool:
+    """The log shows Turn 1 still in play: the first visit, or a later one that added no row to a partial Turn 1
+    (our first taps did not go through), so the retry is decided for turn 1 again."""
+    return turn == 1 and (visit == 1 or (b.start_partial and not appended))
+
+
+SAME_SCROLL = 0.01  # two views closer than this show the same rows: nothing lies between them to scan
+
+
+def scannable(gaps: list) -> list:
+    """The gaps a scan can bridge: two views at different scroll positions."""
+    return [(older, newer) for older, newer in gaps
+            if older is not None and abs(older.scroll - newer.scroll) >= SAME_SCROLL]  # fmt: skip
 
 
 def missed_turns(last_read: int | None, current: int, read: dict | set) -> list[int]:

@@ -1,0 +1,1000 @@
+{
+ "00090-poll-action.jpg": [
+  {
+   "text": "Salamence",
+   "confidence": 0.9999,
+   "bounds": [
+    1946,
+    41,
+    2087,
+    81
+   ]
+  },
+  {
+   "text": "HN=TAQ=O",
+   "confidence": 0.5036,
+   "bounds": [
+    1042,
+    109,
+    1224,
+    146
+   ]
+  },
+  {
+   "text": "100%",
+   "confidence": 0.9997,
+   "bounds": [
+    2073,
+    103,
+    2194,
+    161
+   ]
+  },
+  {
+   "text": "06:42",
+   "confidence": 0.9998,
+   "bounds": [
+    1873,
+    157,
+    1962,
+    193
+   ]
+  },
+  {
+   "text": "@",
+   "confidence": 0.6574,
+   "bounds": [
+    2029,
+    161,
+    2071,
+    184
+   ]
+  },
+  {
+   "text": "©",
+   "confidence": 0.758,
+   "bounds": [
+    2066,
+    162,
+    2092,
+    184
+   ]
+  },
+  {
+   "text": "MOVE TIME",
+   "confidence": 0.9981,
+   "bounds": [
+    1901,
+    240,
+    2043,
+    276
+   ]
+  },
+  {
+   "text": "45",
+   "confidence": 0.9977,
+   "bounds": [
+    2100,
+    237,
+    2156,
+    276
+   ]
+  },
+  {
+   "text": "View Log",
+   "confidence": 0.9427,
+   "bounds": [
+    241,
+    339,
+    359,
+    389
+   ]
+  },
+  {
+   "text": "Battle Info",
+   "confidence": 0.9998,
+   "bounds": [
+    1985,
+    345,
+    2110,
+    380
+   ]
+  },
+  {
+   "text": "FIGHT",
+   "confidence": 0.9971,
+   "bounds": [
+    2077,
+    729,
+    2192,
+    778
+   ]
+  },
+  {
+   "text": ")@6",
+   "confidence": 0.5866,
+   "bounds": [
+    184,
+    887,
+    243,
+    912
+   ]
+  },
+  {
+   "text": "05:38",
+   "confidence": 0.9996,
+   "bounds": [
+    406,
+    883,
+    493,
+    918
+   ]
+  },
+  {
+   "text": "POKEMON",
+   "confidence": 0.9573,
+   "bounds": [
+    1954,
+    940,
+    2136,
+    995
+   ]
+  },
+  {
+   "text": "Salamence",
+   "confidence": 0.9998,
+   "bounds": [
+    223,
+    960,
+    367,
+    1004
+   ]
+  },
+  {
+   "text": "170/170",
+   "confidence": 0.9981,
+   "bounds": [
+    318,
+    1024,
+    474,
+    1079
+   ]
+  }
+ ],
+ "00096-peek-moves.jpg": [
+  {
+   "text": "Salamence",
+   "confidence": 0.9999,
+   "bounds": [
+    1945,
+    40,
+    2088,
+    83
+   ]
+  },
+  {
+   "text": "100%",
+   "confidence": 0.9996,
+   "bounds": [
+    2071,
+    104,
+    2195,
+    162
+   ]
+  },
+  {
+   "text": "06:42",
+   "confidence": 0.9998,
+   "bounds": [
+    1873,
+    157,
+    1962,
+    193
+   ]
+  },
+  {
+   "text": "MOVE TIME",
+   "confidence": 0.9966,
+   "bounds": [
+    1906,
+    243,
+    2035,
+    274
+   ]
+  },
+  {
+   "text": "9",
+   "confidence": 0.9991,
+   "bounds": [
+    2126,
+    241,
+    2155,
+    276
+   ]
+  },
+  {
+   "text": "QnjKo",
+   "confidence": 0.5628,
+   "bounds": [
+    1388,
+    311,
+    1529,
+    376
+   ]
+  },
+  {
+   "text": "Battle Info",
+   "confidence": 0.9998,
+   "bounds": [
+    1986,
+    345,
+    2110,
+    380
+   ]
+  },
+  {
+   "text": "Move Info",
+   "confidence": 0.9976,
+   "bounds": [
+    1986,
+    421,
+    2110,
+    459
+   ]
+  },
+  {
+   "text": "16",
+   "confidence": 0.9999,
+   "bounds": [
+    2133,
+    502,
+    2206,
+    557
+   ]
+  },
+  {
+   "text": "Double-Edge",
+   "confidence": 0.9999,
+   "bounds": [
+    1838,
+    518,
+    1999,
+    570
+   ]
+  },
+  {
+   "text": "/16",
+   "confidence": 0.9826,
+   "bounds": [
+    2166,
+    547,
+    2225,
+    581
+   ]
+  },
+  {
+   "text": "Effective",
+   "confidence": 0.9966,
+   "bounds": [
+    1843,
+    572,
+    1944,
+    610
+   ]
+  },
+  {
+   "text": "12",
+   "confidence": 0.9999,
+   "bounds": [
+    2132,
+    632,
+    2205,
+    685
+   ]
+  },
+  {
+   "text": "Earthquake",
+   "confidence": 0.992,
+   "bounds": [
+    1840,
+    651,
+    1975,
+    696
+   ]
+  },
+  {
+   "text": "MOVE TIME",
+   "confidence": 0.9873,
+   "bounds": [
+    1087,
+    673,
+    1254,
+    707
+   ]
+  },
+  {
+   "text": "/12",
+   "confidence": 0.9705,
+   "bounds": [
+    2166,
+    677,
+    2226,
+    711
+   ]
+  },
+  {
+   "text": "T",
+   "confidence": 0.8293,
+   "bounds": [
+    1468,
+    693,
+    1482,
+    705
+   ]
+  },
+  {
+   "text": " Has no effect",
+   "confidence": 0.9954,
+   "bounds": [
+    1817,
+    703,
+    1989,
+    739
+   ]
+  },
+  {
+   "text": "12",
+   "confidence": 0.9999,
+   "bounds": [
+    2134,
+    762,
+    2205,
+    813
+   ]
+  },
+  {
+   "text": "Temper Flare",
+   "confidence": 0.9937,
+   "bounds": [
+    1842,
+    782,
+    1996,
+    823
+   ]
+  },
+  {
+   "text": "/12",
+   "confidence": 0.9786,
+   "bounds": [
+    2166,
+    806,
+    2226,
+    840
+   ]
+  },
+  {
+   "text": " Not very effective",
+   "confidence": 0.961,
+   "bounds": [
+    1816,
+    831,
+    2034,
+    870
+   ]
+  },
+  {
+   "text": "05:02",
+   "confidence": 0.9998,
+   "bounds": [
+    406,
+    882,
+    493,
+    918
+   ]
+  },
+  {
+   "text": "20",
+   "confidence": 0.9964,
+   "bounds": [
+    2131,
+    892,
+    2204,
+    942
+   ]
+  },
+  {
+   "text": "Dragon Dance",
+   "confidence": 0.9999,
+   "bounds": [
+    1839,
+    909,
+    2012,
+    956
+   ]
+  },
+  {
+   "text": "/20",
+   "confidence": 0.9942,
+   "bounds": [
+    2166,
+    933,
+    2226,
+    970
+   ]
+  },
+  {
+   "text": "Salamence",
+   "confidence": 0.9999,
+   "bounds": [
+    224,
+    963,
+    366,
+    999
+   ]
+  },
+  {
+   "text": "MEGA EVOLVE",
+   "confidence": 0.9591,
+   "bounds": [
+    1374,
+    971,
+    1593,
+    1011
+   ]
+  },
+  {
+   "text": "170/170",
+   "confidence": 0.9978,
+   "bounds": [
+    318,
+    1025,
+    473,
+    1079
+   ]
+  },
+  {
+   "text": "Back",
+   "confidence": 0.9998,
+   "bounds": [
+    2015,
+    1021,
+    2080,
+    1063
+   ]
+  }
+ ],
+ "00362-peek-wait.jpg": [
+  {
+   "text": "Turn 6",
+   "confidence": 0.9884,
+   "bounds": [
+    1112,
+    62,
+    1232,
+    118
+   ]
+  },
+  {
+   "text": "MOVE TIME",
+   "confidence": 0.9762,
+   "bounds": [
+    1611,
+    71,
+    1743,
+    105
+   ]
+  },
+  {
+   "text": "32",
+   "confidence": 0.9999,
+   "bounds": [
+    1806,
+    68,
+    1862,
+    108
+   ]
+  },
+  {
+   "text": "Salamence's Salamencite is reacting to pcsa's Omni Ring!",
+   "confidence": 0.9606,
+   "bounds": [
+    899,
+    198,
+    1538,
+    248
+   ]
+  },
+  {
+   "text": "Mega Evolution",
+   "confidence": 0.9779,
+   "bounds": [
+    617,
+    345,
+    805,
+    393
+   ]
+  },
+  {
+   "text": "Salamence has Mega Evolved into Mega Salamence!",
+   "confidence": 0.9943,
+   "bounds": [
+    899,
+    344,
+    1490,
+    392
+   ]
+  },
+  {
+   "text": "Move",
+   "confidence": 0.9999,
+   "bounds": [
+    672,
+    489,
+    750,
+    533
+   ]
+  },
+  {
+   "text": "Salamence used Double-Edge!",
+   "confidence": 0.9998,
+   "bounds": [
+    900,
+    487,
+    1248,
+    534
+   ]
+  },
+  {
+   "text": "Primarina's HP:",
+   "confidence": 0.9957,
+   "bounds": [
+    901,
+    612,
+    1079,
+    654
+   ]
+  },
+  {
+   "text": "HP Lost",
+   "confidence": 0.9436,
+   "bounds": [
+    660,
+    633,
+    761,
+    678
+   ]
+  },
+  {
+   "text": "22% → 0%",
+   "confidence": 0.9673,
+   "bounds": [
+    903,
+    655,
+    1036,
+    693
+   ]
+  },
+  {
+   "text": "Fainted",
+   "confidence": 0.9999,
+   "bounds": [
+    664,
+    777,
+    758,
+    819
+   ]
+  },
+  {
+   "text": "The opposing Primarina fainted!",
+   "confidence": 0.9849,
+   "bounds": [
+    901,
+    777,
+    1265,
+    823
+   ]
+  },
+  {
+   "text": "Salamence was damaged by the recoil!",
+   "confidence": 0.9825,
+   "bounds": [
+    901,
+    921,
+    1339,
+    967
+   ]
+  },
+  {
+   "text": "04:54",
+   "confidence": 0.9998,
+   "bounds": [
+    387,
+    1014,
+    487,
+    1056
+   ]
+  },
+  {
+   "text": "Battle Info",
+   "confidence": 0.9856,
+   "bounds": [
+    1395,
+    1012,
+    1522,
+    1055
+   ]
+  },
+  {
+   "text": "Back",
+   "confidence": 0.9998,
+   "bounds": [
+    1775,
+    1013,
+    1840,
+    1055
+   ]
+  }
+ ],
+ "00097-switch-party.jpg": [
+  {
+   "text": "Moves & More",
+   "confidence": 0.9535,
+   "bounds": [
+    1016,
+    111,
+    1192,
+    153
+   ]
+  },
+  {
+   "text": "Stats",
+   "confidence": 0.9999,
+   "bounds": [
+    1359,
+    113,
+    1426,
+    153
+   ]
+  },
+  {
+   "text": "MOVE TIME",
+   "confidence": 0.9839,
+   "bounds": [
+    1792,
+    114,
+    1923,
+    145
+   ]
+  },
+  {
+   "text": "5",
+   "confidence": 0.9624,
+   "bounds": [
+    2019,
+    119,
+    2034,
+    139
+   ]
+  },
+  {
+   "text": "pcsa",
+   "confidence": 0.9994,
+   "bounds": [
+    496,
+    182,
+    553,
+    211
+   ]
+  },
+  {
+   "text": "DRAGON",
+   "confidence": 0.9999,
+   "bounds": [
+    949,
+    202,
+    1092,
+    242
+   ]
+  },
+  {
+   "text": "FLYING",
+   "confidence": 0.9999,
+   "bounds": [
+    1191,
+    202,
+    1313,
+    243
+   ]
+  },
+  {
+   "text": "Salamence",
+   "confidence": 0.9998,
+   "bounds": [
+    321,
+    246,
+    452,
+    286
+   ]
+  },
+  {
+   "text": "170/170",
+   "confidence": 0.982,
+   "bounds": [
+    334,
+    287,
+    478,
+    336
+   ]
+  },
+  {
+   "text": "O",
+   "confidence": 0.7238,
+   "bounds": [
+    942,
+    297,
+    1007,
+    351
+   ]
+  },
+  {
+   "text": "Double-Edge",
+   "confidence": 0.9611,
+   "bounds": [
+    1013,
+    295,
+    1175,
+    350
+   ]
+  },
+  {
+   "text": "16",
+   "confidence": 0.9998,
+   "bounds": [
+    1461,
+    296,
+    1542,
+    353
+   ]
+  },
+  {
+   "text": "/16",
+   "confidence": 0.9969,
+   "bounds": [
+    1521,
+    307,
+    1587,
+    352
+   ]
+  },
+  {
+   "text": "Gholdengo",
+   "confidence": 0.9996,
+   "bounds": [
+    320,
+    367,
+    458,
+    420
+   ]
+  },
+  {
+   "text": "104/194",
+   "confidence": 0.996,
+   "bounds": [
+    334,
+    413,
+    478,
+    461
+   ]
+  },
+  {
+   "text": "Earthquake",
+   "confidence": 0.9498,
+   "bounds": [
+    1014,
+    419,
+    1151,
+    467
+   ]
+  },
+  {
+   "text": "12 /12",
+   "confidence": 0.9701,
+   "bounds": [
+    1457,
+    413,
+    1594,
+    479
+   ]
+  },
+  {
+   "text": "Primarina",
+   "confidence": 0.9996,
+   "bounds": [
+    320,
+    499,
+    435,
+    540
+   ]
+  },
+  {
+   "text": "185/185",
+   "confidence": 0.9999,
+   "bounds": [
+    334,
+    539,
+    477,
+    586
+   ]
+  },
+  {
+   "text": "12 /12",
+   "confidence": 0.8746,
+   "bounds": [
+    1457,
+    531,
+    1594,
+    599
+   ]
+  },
+  {
+   "text": "5",
+   "confidence": 0.9709,
+   "bounds": [
+    1159,
+    586,
+    1184,
+    633
+   ]
+  },
+  {
+   "text": "ME",
+   "confidence": 0.6703,
+   "bounds": [
+    1961,
+    603,
+    2068,
+    662
+   ]
+  },
+  {
+   "text": "Drago",
+   "confidence": 0.9988,
+   "bounds": [
+    1018,
+    667,
+    1088,
+    703
+   ]
+  },
+  {
+   "text": "MOVE TIME",
+   "confidence": 0.9997,
+   "bounds": [
+    1082,
+    669,
+    1255,
+    708
+   ]
+  },
+  {
+   "text": "20",
+   "confidence": 0.9984,
+   "bounds": [
+    1456,
+    657,
+    1538,
+    711
+   ]
+  },
+  {
+   "text": "/20",
+   "confidence": 0.9992,
+   "bounds": [
+    1528,
+    671,
+    1585,
+    710
+   ]
+  },
+  {
+   "text": "100%",
+   "confidence": 0.9993,
+   "bounds": [
+    1975,
+    665,
+    2068,
+    701
+   ]
+  },
+  {
+   "text": "Ability",
+   "confidence": 0.9408,
+   "bounds": [
+    1025,
+    770,
+    1113,
+    822
+   ]
+  },
+  {
+   "text": "Intimidate",
+   "confidence": 0.9863,
+   "bounds": [
+    1345,
+    770,
+    1494,
+    817
+   ]
+  },
+  {
+   "text": "100%",
+   "confidence": 0.9995,
+   "bounds": [
+    1974,
+    788,
+    2066,
+    827
+   ]
+  },
+  {
+   "text": "Held Item",
+   "confidence": 0.9997,
+   "bounds": [
+    1008,
+    878,
+    1130,
+    921
+   ]
+  },
+  {
+   "text": "Salamencite",
+   "confidence": 0.9999,
+   "bounds": [
+    1332,
+    876,
+    1506,
+    922
+   ]
+  },
+  {
+   "text": "0%",
+   "confidence": 0.9977,
+   "bounds": [
+    2009,
+    913,
+    2067,
+    954
+   ]
+  },
+  {
+   "text": "04:58",
+   "confidence": 0.9997,
+   "bounds": [
+    321,
+    1002,
+    420,
+    1040
+   ]
+  },
+  {
+   "text": "Battle Info",
+   "confidence": 0.9915,
+   "bounds": [
+    1419,
+    1000,
+    1548,
+    1041
+   ]
+  },
+  {
+   "text": "Back",
+   "confidence": 0.9998,
+   "bounds": [
+    1877,
+    1003,
+    1941,
+    1039
+   ]
+  }
+ ]
+}

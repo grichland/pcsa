@@ -15,9 +15,10 @@ import numpy as np
 
 from pcsa.common.clock import Clock, Deadline
 from pcsa.common.config import DragConfig, LogCollectConfig, TimingConfig, Viewport
+from pcsa.common.errors import Transient
 from pcsa.common.types import Screen
 from pcsa.live.device import InputDevice as Device
-from pcsa.live.taps import Executor
+from pcsa.live.taps import Executor, Tap
 from pcsa.phone import log_panel as lp
 from pcsa.phone.adb import Frame
 from pcsa.phone.ocr import REFERENCE
@@ -34,6 +35,7 @@ class Collected:
     events: list[dict] = field(default_factory=list)
     panel_open: bool = False
     last_scroll: float | None = None
+    close_taps: list[dict] = field(default_factory=list)  # each Back tap's reference x, y and whether it closed
 
     def kept(self) -> list[tuple[int, Frame]]:
         return [(i, f) for i, f in enumerate(self.frames) if i not in self.rejected]
@@ -71,17 +73,34 @@ class LogCollector:
         self.tap(name)
         out.events.append({"tap": name})
 
-    def tap(self, name: str) -> None:
+    def tap(self, name: str) -> Tap:
         """One tap on a log control (view_log from the action screen, the rest on the log panel)."""
         tap = self.executor.point(name)
         self.executor.execute(
             [tap], Screen.ACTION if name == "view_log" else Screen.LOG, self.device, self.clock, 0.0
         )
+        return tap
 
-    def close(self, out: Collected) -> None:
-        if out.panel_open:
-            self._tap("log_back", out)
+    def close(self, out: Collected, deadline: Deadline | None = None) -> None:
+        """Back from the open panel. A fresh frame after the settle tells whether it closed; while it still shows,
+        Back again (at most CLOSE_TAPS in all, never past `deadline`). No tap when the panel is not open."""
+        while out.panel_open and len(out.close_taps) < CLOSE_TAPS:
+            if out.close_taps and deadline is not None and deadline.expired():
+                break
+            tap = self.tap("log_back")
+            out.events.append({"tap": "log_back"})
             self.clock.sleep(self.timing.back_settle_s)
+            out.panel_open = self._panel_shown() and self._panel_shown(CLOSE_RECHECK_S)
+            out.close_taps.append({"x": tap.rx, "y": tap.ry, "closed": not out.panel_open})
+
+    def _panel_shown(self, wait_s: float = 0.0) -> bool:
+        """The log panel on a fresh capture; a capture that fails counts as closed (as before the check)."""
+        self.clock.sleep(wait_s)
+        try:
+            frame = self.device.capture()
+        except Transient:
+            return False
+        return lp.is_log_panel(to_reference(frame.image, self.viewport))
 
     def collect(
         self,
@@ -136,7 +155,7 @@ class LogCollector:
         ):
             out.unsettled.append(state.previous_index)  # kept only when its rows join the others
         if close:
-            self.close(out)
+            self.close(out, budget)
         out.seconds = self.clock.now() - started
         return out
 
@@ -249,6 +268,8 @@ class LogCollector:
         return True
 
 
+CLOSE_TAPS = 3  # Back taps while a fresh frame still shows the panel (about 1 in 4 did not close it on one phone)
+CLOSE_RECHECK_S = 0.3  # a second frame before tapping again: one frame may lag the close
 OVERLAY_WAITS = 4  # captures a settling view may wait for a timer box to go
 NOTICE_WAITS = 10  # an Android notification stays ~5 s (run 20261203-092229-tower: "Update complete" over a row)
 THUMB_STILL_PX = 2
