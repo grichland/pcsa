@@ -26,6 +26,7 @@ RATING_PATTERN = r".*(?:google play|rate this app|rate the app|rate us|rate poke
 RESULT_LEFT, RESULT_RIGHT = (380, 520, 920, 780), (1420, 520, 1960, 780)
 SPARSE_BOXES = 6
 FEW_BOXES = 4
+TIER = r"(?:poke|great|ultra|master) ?ball tier.*"  # VS cards at any tier (run 20261204-201308-run frame 00545)
 RESULT_YELLOW = 0.2
 RESULT_OTHER_HALF = 0.05
 BLACK_MEAN = 18
@@ -236,9 +237,7 @@ def _loading(c: Ctx) -> dict | None:
 
 def _vs_cards(c: Ctx) -> dict | None:
     mode_menu = c.t.has(r"double battle") or c.t.has(r"[\d,]+ vp")
-    if not mode_menu and (len(c.t.find(r"poke ball tier.*")) >= 2 or len(c.t.find(r"rank \d+")) >= 2):
-        return {}
-    return None
+    return {} if not mode_menu and (len(c.t.find(TIER)) >= 2 or len(c.t.find(r"rank \d+")) >= 2) else None
 
 
 def _communicating(c: Ctx) -> dict | None:

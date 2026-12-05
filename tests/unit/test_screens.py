@@ -257,3 +257,11 @@ def test_a_fainted_active_row_is_a_forced_replacement_even_with_back_up() -> Non
     assert _refine(Screen.PARTY, {"party": fainted_top, "no_back": False}) == Screen.FORCED
     assert _refine(Screen.PARTY, {"party": fainted_bench, "no_back": False}) == Screen.PARTY  # a voluntary switch
     assert _refine(Screen.PARTY, {"party": fainted_bench, "no_back": True}) == Screen.FORCED
+
+
+def test_vs_cards_at_any_ball_tier_are_a_transition() -> None:
+    """The VS intro's trainer cards at Ultra Ball tier, their faded ranks unread (run 20261204-201308-run 00545)."""
+    boxes = [box("Ranked Battles", 1000, 40), box("Single Battle", 1000, 110), box("Ultra Ball Tier", 80, 960),
+             box("Ultra Ball Tier", 2150, 960), box("pcsa", 650, 1000)]  # fmt: skip
+    obs = classify(boxes, frame(), 0.8)
+    assert obs.screen == Screen.TRANSITION and obs.reason == "VS intro trainer cards"
