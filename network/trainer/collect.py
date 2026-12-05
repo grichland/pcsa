@@ -57,6 +57,12 @@ class CollectConfig:
     heuristic_per_seat: float = 0.0  # heuristic-build sequences per seat per game, on average
     shard_games: int = 1000
     teams: str | None = None  # a teams file; None: CG's shipped pool
+    team_weights: tuple | None = None  # one per team of `teams`, for both seats; None: uniform draws
+
+
+def _team_weights(cfg: CollectConfig) -> list[float] | None:
+    """`cfg.team_weights` as the gym's BatchEnv takes them: one sequence, for both seats."""
+    return None if cfg.team_weights is None else [float(w) for w in cfg.team_weights]
 
 
 def _weights(pairs: tuple) -> tuple[list[str], np.ndarray]:
@@ -203,7 +209,7 @@ class Brancher:
         res = np.zeros((len(roots), ACTIONS, ACTIONS), np.float32)
         ok = np.zeros((len(roots), ACTIONS, ACTIONS), np.bool_)
         benv = cg.BatchEnv(cfg.teams, m, seed=int(self.rng.integers(1, 2**31 - 1)), max_steps=cfg.max_steps, threads=cfg.threads,
-                           replace_before_rows=cfg.live_order)  # fmt: skip
+                           replace_before_rows=cfg.live_order, team_weights=_team_weights(cfg))  # fmt: skip
         seeds = [int(self.rng.integers(1, 2**31 - 1)) for _ in roots]  # one per turn: every pair has the same luck
         with_model = [i for i, r in enumerate(roots) if self.names[r["fin"]] == MODEL]
         if with_model:
@@ -317,7 +323,8 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
     for x in nets.values():
         x.eval()
     rng = np.random.default_rng(cfg.seed)
-    env = cg.BatchEnv(cfg.teams, n, seed=cfg.seed, max_steps=cfg.max_steps, threads=cfg.threads, replace_before_rows=cfg.live_order)
+    env = cg.BatchEnv(cfg.teams, n, seed=cfg.seed, max_steps=cfg.max_steps, threads=cfg.threads, replace_before_rows=cfg.live_order,
+                      team_weights=_team_weights(cfg))  # fmt: skip
     builtin = [x for x in names if x not in nets] + ["random"]  # the last one steps slots that have recorded their share
     to_builtin = np.asarray([builtin.index(x) if x not in nets else -1 for x in names], np.int64)
     learner = names.index(cfg.learner) if cfg.learner else -1

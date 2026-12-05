@@ -4,8 +4,10 @@ import copy
 import json
 
 import numpy as np
+import pytest
 import torch
 
+import champions_gym as cg
 from trainer import league
 
 
@@ -35,10 +37,24 @@ def test_the_rate_falls_in_a_straight_line():
     assert league.rate_at(league.LeagueConfig(lr=1e-4), 80) == 1e-4  # no end rate: no decay
 
 
+def test_seen_share_weights_the_ladder_teams():
+    assert league.team_weights(league.LeagueConfig()) is None  # 0: uniform
+    every = json.loads(league.SEEN_TEAMS.read_text(encoding="utf-8"))
+    k = len(json.loads(league.LADDER_TEAMS.read_text(encoding="utf-8")))
+    w = np.asarray(league.team_weights(league.LeagueConfig(seen_share=0.5)))
+    assert len(w) == len(every) and abs(w.sum() - 1) < 1e-9 and abs(w[-k:].sum() - 0.5) < 1e-9
+    env = cg.BatchEnv(str(league.SEEN_TEAMS), 2000, seed=1, threads=2, team_weights=list(w))
+    drawn = np.asarray(env.team_file_index)[np.asarray(env.team_ids())]
+    assert abs((drawn >= len(every) - k).mean() - 0.5) < 0.05  # uniform draws: about 0.055
+    for bad in (league.LeagueConfig(teams="pool", seen_share=0.5), league.LeagueConfig(seen_share=1.0)):
+        with pytest.raises(ValueError):
+            league.team_weights(bad)
+
+
 def test_a_small_run_and_its_resume(tmp_path, net):
     cfg = league.LeagueConfig(iterations=2, games=40, envs=16, threads=2, collectors=1, snapshot_every=1, keep=2,
                               epochs=1, minibatch=512, heuristic_per_seat=1.5, branch_per_game=0.5, finishers=(("tower", 1.0),),
-                              eval_every=0, seed=3)  # fmt: skip
+                              eval_every=0, seed=3, seen_share=0.5)  # fmt: skip
     learner = copy.deepcopy(net)
     before = copy.deepcopy(learner.state_dict())
     hist = league.run(learner, cfg, tmp_path / "run", tmp_path / "data", "cpu", log=lambda *_: None)
@@ -63,7 +79,7 @@ def test_two_collectors_side_by_side(tmp_path, net):
     cfg = league.LeagueConfig(iterations=1, games=40, envs=32, threads=1, collectors=2, self_share=0.4, snapshot_share=0.4,
                               builtin=(("tower", 1.0),), epochs=1, minibatch=512,
                               heuristic_per_seat=1.0, branch_per_game=0.5, finishers=(("tower", 0.5), (league.LEARNER, 0.5)),
-                              eval_every=0, seed=5)  # fmt: skip
+                              eval_every=0, seed=5, seen_share=0.5)  # fmt: skip
     (h,) = league.run(copy.deepcopy(net), cfg, tmp_path / "run", tmp_path / "data", "cpu", log=lambda *_: None)
     assert h["games"] == 40 and h["true_rows"] > 0 and h["heuristic_rows"] > 0 and h["optimizer_steps"] > 0
     assert sorted(p.name for p in (tmp_path / "data" / "iter-00001").iterdir()) == ["part-0", "part-1"]

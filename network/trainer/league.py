@@ -74,10 +74,13 @@ class LeagueConfig:
     seed: int = 7
     teams: str = "seen"  # the teams games are played with: "seen" (trainer/data/teams.json: the gym's pool and the
     # teams pcsa met on the ladder, make_seen_teams.py), "pool" (the gym's shipped pool), or a teams file
+    seen_share: float = 0.0  # with teams "seen": the share of each seat's team draws that are a ladder team
+    # (trainer/data/seen_teams.json); 0: every team of the file is equally likely
     loss: losses.LossConfig = field(default_factory=lambda: losses.LossConfig(bc=False))
 
 
 SEEN_TEAMS = Path(__file__).resolve().parent / "data" / "teams.json"
+LADDER_TEAMS = SEEN_TEAMS.parent / "seen_teams.json"  # the ladder teams alone: the end of SEEN_TEAMS
 
 
 def teams_file(cfg: LeagueConfig) -> str | None:
@@ -86,6 +89,24 @@ def teams_file(cfg: LeagueConfig) -> str | None:
     if cfg.teams == "pool" or (cfg.teams == "seen" and not SEEN_TEAMS.exists()):
         return None
     return str(SEEN_TEAMS) if cfg.teams == "seen" else cfg.teams
+
+
+def team_weights(cfg: LeagueConfig) -> tuple[float, ...] | None:
+    """One weight per team of the seen-teams file, so that `cfg.seen_share` of each seat's draws is a ladder team
+    and the rest one of the gym's pool (None: uniform draws). The ladder teams must be the file's last teams, as
+    make_seen_teams.py writes them."""
+    if cfg.seen_share <= 0:
+        return None
+    if cfg.seen_share >= 1:
+        raise ValueError(f"seen_share {cfg.seen_share}: below 1 (the pool's teams need some share)")
+    if teams_file(cfg) != str(SEEN_TEAMS):
+        raise ValueError(f"seen_share needs --teams seen and {SEEN_TEAMS} (teams is {cfg.teams!r})")
+    every = json.loads(SEEN_TEAMS.read_text(encoding="utf-8"))
+    ladder = json.loads(LADDER_TEAMS.read_text(encoding="utf-8"))
+    n, k = len(every), len(ladder)
+    if not 0 < k < n or every[n - k :] != ladder:
+        raise ValueError(f"{SEEN_TEAMS.name} does not end with the {k} teams of {LADDER_TEAMS.name}: run make_seen_teams.py again")
+    return tuple([(1 - cfg.seen_share) / (n - k)] * (n - k) + [cfg.seen_share / k] * k)
 
 
 def pfsp(win_rates: np.ndarray, alpha: float, floor: float) -> np.ndarray:
@@ -334,6 +355,7 @@ def run(net: Net, cfg: LeagueConfig, out_dir: Path | str, data_dir: Path | str, 
 
 
 def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league, start, history, write, show, t_run, pool, full, base) -> list[dict]:
+    weights = team_weights(cfg)
     for it in range(start + 1, cfg.iterations + 1):
         extra = {"iteration": it, "trained_iterations": base + it, "league": asdict(cfg)}
         t0 = time.perf_counter()
@@ -342,7 +364,7 @@ def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league
         players = league.players()
         ccfg = collect.CollectConfig(games=cfg.games, envs=cfg.envs, seed=cfg.seed * 100000 + it, threads=cfg.threads, players=players,
                                      learner=LEARNER, branch_per_game=cfg.branch_per_game, finishers=cfg.finishers,
-                                     heuristic_per_seat=cfg.heuristic_per_seat, teams=teams_file(cfg))  # fmt: skip
+                                     heuristic_per_seat=cfg.heuristic_per_seat, teams=teams_file(cfg), team_weights=weights)  # fmt: skip
         where = _fresh(data_dir / f"iter-{it:05d}")
         if pool is None:
             info = collect.collect(ccfg, where, net, device, log=lambda *_: None, nets=league.nets)
