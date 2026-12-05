@@ -66,6 +66,7 @@ run:
   seed: null              # null: a new random seed; a number repeats choices and taps
   battles: 10             # battles with a decided outcome before the run finishes
   max_battles_total: 12   # bound on battles started, including opponent forfeits
+  stop_rating: 1850       # the run ends at the lobby once a rating read reaches this (owner, 5 Dec 2026); null: off
   count_forfeits: false
   max_restarts_per_hour: 20
 

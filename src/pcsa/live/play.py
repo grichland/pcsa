@@ -28,7 +28,8 @@ def open_run(config: Config, resume: Path | None) -> tuple[Recorder, RunState]:
     run = config.agent.run
     recorder = Recorder.new(run.name)
     seed = run.seed if run.seed is not None else int(datetime.now().timestamp() * 1000) % 2**31
-    state = RunState(recorder.dir, run.battles, run.max_battles_total, run.count_forfeits, seed)
+    state = RunState(recorder.dir, run.battles, run.max_battles_total, run.count_forfeits, seed,
+                     stop_rating=run.stop_rating)  # fmt: skip
     state.save()
     return recorder, state
 

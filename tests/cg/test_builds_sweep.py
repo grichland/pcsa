@@ -33,7 +33,8 @@ def _tool(name: str):
 def _pool_team() -> list[dict]:
     """The first team of CG's shipped pool whose six sets are complete, as builds."""
     common = _tool("builds_common")
-    team = next(t for t in common.pool_teams() if all(len(s["moves"]) == 4 for s in t))
+    teams = (common.members(t) for t in common.pool_teams())  # plain lists or dated objects (CG 0.9.0.dev11)
+    team = next(t for t in teams if all(len(s["moves"]) == 4 for s in t))
     return [common.from_teams_set(s) for s in team]
 
 

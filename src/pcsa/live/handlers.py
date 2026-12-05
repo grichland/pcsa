@@ -47,7 +47,7 @@ def on_lobby(s, obs: Observation) -> None:
         s.rec.write_text("own_team.txt", export_text(teambuilder_team(team)))
         s.state.save()
         return
-    if s.state.done():
+    if s.state.done():  # the battles, or run.stop_rating once a rating read reaches it (supervisor logs which)
         s.finished = True
         return
     if s.begin_taps < MAX_BEGIN_TAPS:

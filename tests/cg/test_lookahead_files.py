@@ -87,7 +87,7 @@ def test_a_session_draws_their_builds_from_cgs_pool_and_weighs_the_worlds_by_bri
     pool = json.loads(Path(cg.TEAMS).read_text(encoding="utf-8"))
     known: dict[str, list] = {}
     for team in pool:
-        for s in team:
+        for s in team["team"] if isinstance(team, dict) else team:  # CG 0.9.0.dev11: dated team objects too
             build = (_id(s["item"]), _id(s["ability"]), _id(s["nature"]), [s["evs"][k] for k in STATS],
                      sorted(_id(m) for m in s["moves"]))  # fmt: skip
             known.setdefault(_id(s["species"]), []).append(build)

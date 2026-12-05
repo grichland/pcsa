@@ -163,9 +163,18 @@ class RunState:
     restarts: int = 0
     team_record: dict | None = None
     pending_battle: int | None = None  # a battle in progress when the session last stopped
+    stop_rating: float | None = None  # run.stop_rating: the run ends once a rating read reaches it
+
+    def latest_rating(self) -> float | None:
+        """The last rating read (lobby, rewards or options screen), or None."""
+        return next((float(r["rating"]) for r in reversed(self.rank_history) if r.get("rating") is not None), None)
+
+    def rating_reached(self) -> bool:
+        rating = self.latest_rating()
+        return self.stop_rating is not None and rating is not None and rating >= self.stop_rating
 
     def done(self) -> bool:
-        return self.completed >= self.target or self.played >= self.max_total
+        return self.completed >= self.target or self.played >= self.max_total or self.rating_reached()
 
     def save(self) -> None:
         data = {k: v for k, v in self.__dict__.items() if k != "run_dir"}

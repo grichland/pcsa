@@ -53,6 +53,22 @@ def test_own_team_lists_the_unread_fields() -> None:
     assert bare.export == "" and bare.names[1] == "row2" and bare.unread == ("team",)
 
 
+def test_a_run_is_done_once_a_rating_read_reaches_stop_rating(tmp_path) -> None:
+    """run.stop_rating (owner, 5 Dec 2026: 1850): the lobby's done check ends the run before the next battle."""
+    state = RunState(tmp_path, 100, 115, False, 1, stop_rating=1850.0)
+    state.rank_history += [{"rating": 1849.9}, {"rating": None}]  # a frame that missed the rating keeps the last one
+    assert not state.done() and state.latest_rating() == 1849.9
+    state.rank_history.append({"rating": 1850.2})
+    assert state.rating_reached() and state.done()
+    state.save()
+    resumed = RunState.load(tmp_path)
+    assert resumed is not None and resumed.stop_rating == 1850.0 and resumed.done()
+    off = RunState(tmp_path, 100, 115, False, 1)  # no stop_rating (an older state.json): never by rating
+    off.rank_history.append({"rating": 9999})
+    assert not off.done()
+    assert supervise(resumed, lambda s: None, FakeClock(0.0), 3) == "completed"  # type: ignore[arg-type,return-value]
+
+
 def test_supervisor_stops_after_too_many_restarts(tmp_path) -> None:
     clock = FakeClock(0.0)
     state = RunState(tmp_path, 1, 2, False, 1)

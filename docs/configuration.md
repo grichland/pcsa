@@ -67,6 +67,7 @@ Champions Gym and the player it runs (pcsa.cg)
 | `run.seed` | `null` | null: a new random seed; a number repeats choices and taps |
 | `run.battles` | `10` | battles with a decided outcome before the run finishes |
 | `run.max_battles_total` | `12` | bound on battles started, including opponent forfeits |
+| `run.stop_rating` | `1850` | the run ends at the lobby once a rating read reaches this (owner, 5 Dec 2026); null: off |
 | `run.count_forfeits` | `false` |  |
 | `run.max_restarts_per_hour` | `20` |  |
 

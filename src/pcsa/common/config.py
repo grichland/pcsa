@@ -49,6 +49,7 @@ class RunConfig(Strict):
     seed: int | None  # None: a new random seed
     battles: int = Field(gt=0)
     max_battles_total: int = Field(gt=0)
+    stop_rating: float | None = Field(gt=0)  # the run ends at the lobby once a rating read reaches it; null: off
     count_forfeits: bool
     max_restarts_per_hour: int
 

@@ -44,4 +44,6 @@ def supervise(state: RunState, build: Callable[[RunState], Session], clock: Cloc
         delay = BACKOFF_S[min(len(restart_times) - 1, len(BACKOFF_S) - 1)]
         log.event("session_restart", restart=state.restarts, reason=reason, delay_s=delay)
         clock.sleep(delay)
+    if state.rating_reached():  # run.stop_rating: the lobby ended the run before another battle
+        log.event("stop_rating_reached", rating=state.latest_rating(), stop_rating=state.stop_rating)
     return "completed"
