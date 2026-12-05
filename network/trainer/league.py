@@ -72,7 +72,20 @@ class LeagueConfig:
     eval_opponents: tuple = ()  # empty: every scripted player of the gym (cg.BUILTIN_PLAYERS)
     eval_time_limit: float = 120.0  # seconds per evaluation line
     seed: int = 7
+    teams: str = "seen"  # the teams games are played with: "seen" (trainer/data/teams.json: the gym's pool and the
+    # teams pcsa met on the ladder, make_seen_teams.py), "pool" (the gym's shipped pool), or a teams file
     loss: losses.LossConfig = field(default_factory=lambda: losses.LossConfig(bc=False))
+
+
+SEEN_TEAMS = Path(__file__).resolve().parent / "data" / "teams.json"
+
+
+def teams_file(cfg: LeagueConfig) -> str | None:
+    """The teams file of `cfg.teams` for the gym (None: its shipped pool); "seen" falls back to the pool until
+    make_seen_teams.py has written trainer/data/teams.json."""
+    if cfg.teams == "pool" or (cfg.teams == "seen" and not SEEN_TEAMS.exists()):
+        return None
+    return str(SEEN_TEAMS) if cfg.teams == "seen" else cfg.teams
 
 
 def pfsp(win_rates: np.ndarray, alpha: float, floor: float) -> np.ndarray:
@@ -329,7 +342,7 @@ def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league
         players = league.players()
         ccfg = collect.CollectConfig(games=cfg.games, envs=cfg.envs, seed=cfg.seed * 100000 + it, threads=cfg.threads, players=players,
                                      learner=LEARNER, branch_per_game=cfg.branch_per_game, finishers=cfg.finishers,
-                                     heuristic_per_seat=cfg.heuristic_per_seat)  # fmt: skip
+                                     heuristic_per_seat=cfg.heuristic_per_seat, teams=teams_file(cfg))  # fmt: skip
         where = _fresh(data_dir / f"iter-{it:05d}")
         if pool is None:
             info = collect.collect(ccfg, where, net, device, log=lambda *_: None, nets=league.nets)

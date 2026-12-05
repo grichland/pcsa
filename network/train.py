@@ -62,6 +62,8 @@ def main() -> None:
             ap.add_argument(f"--{f.name}", type=pairs, default=v)
         elif f.name == "eval_opponents":
             ap.add_argument("--eval-opponents", type=lambda s: tuple(filter(None, s.split(","))), default=v)
+        elif isinstance(v, str):  # --teams seen | pool | <teams file>
+            ap.add_argument(f"--{f.name.replace('_', '-')}", default=v)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
     out = HERE / "runs" / args.name

@@ -28,7 +28,8 @@ def ident(name: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(HERE.parent.parent / "cg-publish" / "data"), help="CG's data folder (ids.json, species.json)")
-    ap.add_argument("--teams", default=cg.TEAMS)
+    seen = HERE / "trainer" / "data" / "teams.json"  # the gym's pool and the teams pcsa met (make_seen_teams.py)
+    ap.add_argument("--teams", default=str(seen) if seen.exists() else cg.TEAMS)
     ap.add_argument("--out", default=str(HERE / "trainer" / "data" / "build_table.json"))
     args = ap.parse_args()
     ids = json.loads((Path(args.data) / "ids.json").read_text(encoding="utf-8"))

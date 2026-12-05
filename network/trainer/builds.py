@@ -24,12 +24,17 @@ NEUTRAL = 23  # serious
 NO_ITEM = 1
 
 
+SEEN_TEAMS = TABLE.parent / "teams.json"  # the gym's pool and the teams pcsa met (make_seen_teams.py)
+
+
 def stale(source: dict) -> None:
-    """Refuses a table that was not counted from the installed gym's pool and vocabulary."""
+    """Refuses a table that was not counted from the installed gym's pool (or the seen-teams file made from it) and
+    vocabulary."""
     import champions_gym as cg
 
-    pool = hashlib.sha256(Path(cg.TEAMS).read_bytes()).hexdigest()
-    if source.get("pool_sha256") != pool or source.get("vocab") != dict(cg.VOCAB):
+    files = [Path(cg.TEAMS)] + ([SEEN_TEAMS] if SEEN_TEAMS.exists() else [])
+    pools = {hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    if source.get("pool_sha256") not in pools or source.get("vocab") != dict(cg.VOCAB):
         raise RuntimeError(f"the build table is from CG {source.get('cg_version')}'s pool, not the installed {cg.__version__}'s: "
                            "run make_build_table.py")  # fmt: skip
 
