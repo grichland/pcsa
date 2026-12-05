@@ -34,7 +34,7 @@ PAGE_SCREENS = {
     Screen.TEAM_DETAILS: "details",
     Screen.TEAM_STATS: "stats",
 }
-CAPTURE_ATTEMPTS = 4
+CAPTURE_ATTEMPTS = 7  # 4 gave up on a details page read as "no rule matched" 3 times (run 20261204-233454-run)
 READ_BUDGET_S = 90.0
 MEMBER_FIELDS = ("ability", "item", "stats", "points", "nature")
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")

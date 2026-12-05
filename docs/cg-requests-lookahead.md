@@ -322,6 +322,40 @@ bring a sweeper) moves that three's values for every option.
 
 pcsa side when it exists: one option in `config/agent.yaml`'s player name.
 
+## L. Team preview by playouts within a time limit (added 5 Dec 2026)
+
+The owner asked for team preview to pick our three by **playing out** the allowed threes within a time limit, with
+**the network as the playout player** on both sides.
+
+**Today** (sections I and K, CG 0.9.0.dev8): one scorer value per pairing at turn 1 (36 options × 180 worlds with
+`previewdraws=3`, about 1.1 s live with pcsa's network on the CPU), no game played out.
+
+**pcsa proposes:**
+
+- **Options and worlds as today:** our threes that `onemega` and `lead=` allow, each with each member as lead; their
+  threes with leads as worlds, weighted by bring rates, with `previewdraws` build draws.
+- **A playout:** from that pairing's first turn request, a game played to its end by **the scorer's network on both
+  sides, as a policy without search**: each side's action drawn from (or the best of) the network's odds, `ours`
+  for our side and `odds` for theirs (the 0.4 dict already returns both), one batched scorer call per turn for
+  every playout in flight. The result is +1 for a win, −1 for a loss; a playout cut at a turn cap takes the
+  network's value of its last position.
+- **The time limit:** an option `previewms` (pcsa proposes 25000; the game gives about 90 s at team preview and
+  pcsa keeps a margin for its taps) bounding the whole search, including the scorer's time, predicted as
+  `budget_ms` is for turns.
+- **Spending it where it matters:** successive halving over our options: every option gets playouts against worlds
+  drawn by weight; after each round the weaker half is dropped, so the last rounds separate the best few.
+- **The choice:** the same blend as the turns over the worlds' weighted results; ties keep the turn-1-value pick of
+  section I, which also answers if no playout finished.
+- **An option** (for example `previewplayouts=1`; 0 is section I's preview) and notes: playouts per option,
+  rounds, options left, time, the result per option.
+
+pcsa's old network preview search (removed 4 Dec, in git history before commit 9349719:
+`src/pcsa/network/preview_search.py`, `preview_race.py`) raced options the same way on the GPU and found the mean
+over their picks better than the worst case.
+
+pcsa side when it exists: the option in `config/agent.yaml`'s player name and pcsa's wait for the preview answer
+raised to `previewms` plus a margin.
+
 ## Order, and what pcsa does
 
 Most useful first for pcsa: F and G, then E.1, E.3, E.2, then H, then the rest of E.
