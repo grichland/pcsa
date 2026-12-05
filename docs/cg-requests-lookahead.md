@@ -356,6 +356,38 @@ over their picks better than the worst case.
 pcsa side when it exists: the option in `config/agent.yaml`'s player name and pcsa's wait for the preview answer
 raised to `previewms` plus a margin.
 
+## M. Builds seen live weigh more, and the worlds follow the counts (added 5 Dec 2026)
+
+The owner: "it is unacceptable that you thought glimmora wouldnt use focus sash when its used more often".
+
+**What happened** (pcsa run `20261205-010648-run`, battle 5; `worlds=16`, CG 0.9.0.dev8, plain shipped pool): their
+preview held Glimmora, Regieleki, Grimmsnarl, Skeledirge, Lopunny, Clefable. Counts of Glimmora's items:
+
+| | Focus Sash | Glimmoranite | Air Balloon |
+|---|---|---|---|
+| CG's shipped pool (sets) | 47 | 31 | 8 |
+| pcsa's ladder sightings (all regulations) | 19 | 14 | 2 |
+| lookahead's worlds at turn 1, Glimmora led (share of Glimmora's weight) | 28% | 72% | 0% |
+
+It held a Focus Sash (Make It Rain left it at 1%). The pool says about 55% Sash; the worlds said 28%.
+
+**pcsa does now (no CG change needed):** `builds=assets/sets/lookahead_builds.json`, CG's shipped pool plus every
+build pcsa saw on the ladder since Reg M-D began, each sighting counted 5 times (`count`, README's builds format);
+a sighting with fewer than four moves is completed from the pool set that agrees with it most.
+`tools/lookahead_files.py` writes it.
+
+**pcsa asks CG:**
+
+1. **Worlds that follow the counts.** With a few draws per three, the exponential race gives one build per draw,
+   so a member's build shares in the worlds can be far from its counts (above: 72% for a 36% item). Could a
+   world's weight carry the probability of its builds (importance weights), or the draws per three be stratified
+   over the leading builds, so that the share of a build across the worlds matches its count share? At least for
+   the item, which decides Focus Sash, Choice and Mega lines.
+2. **Notes:** per opposing Pokémon, the item shares across the worlds next to the table's shares, so pcsa's
+   dashboard can show the gap.
+3. **A separate weight for live builds**, if CG prefers it to pcsa's counts: for example `seen=FILE,seenweight=W`,
+   live builds drawn first when they agree with the reveals. pcsa is fine with the counts if CG is.
+
 ## Order, and what pcsa does
 
 Most useful first for pcsa: F and G, then E.1, E.3, E.2, then H, then the rest of E.

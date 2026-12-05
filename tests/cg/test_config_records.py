@@ -26,9 +26,9 @@ def test_the_shipped_command_resolves_to_this_python_and_lookaheads_files() -> N
     line = startup.command_line(done)
     assert line[0] == sys.executable and line[1:5] == ["-m", "pcsa.cg.serve", "--player", done.player]
     args = _player_args(done)
-    assert "builds" not in args  # their builds: Champions Gym's own teams.json
-    want = (repo_root() / configs.shipped().agent.cg.player_args["brings"]).resolve()  # type: ignore[index]
-    assert Path(args["brings"]) == want and want.is_file()
+    for key in ("brings", "builds"):  # builds: CG's pool with the live sightings weighted (tools/lookahead_files.py)
+        want = (repo_root() / configs.shipped().agent.cg.player_args[key]).resolve()  # type: ignore[index]
+        assert Path(args[key]) == want and want.is_file()
     assert done.env == {}
 
 

@@ -918,7 +918,68 @@
   "20261125T230745-d88fa796",
   "20261125T231926-a503c2ed",
   "20261125T232808-d53a1f85",
-  "20261125T233553-f43cb81d"
+  "20261125T233553-f43cb81d",
+  "20261204T142945-7f9c63f4",
+  "20261204T150600-e1fdf808",
+  "20261204T151812-dd2b7673",
+  "20261204T152344-b978db65",
+  "20261204T153000-479188aa",
+  "20261204T153713-74c39e32",
+  "20261204T154423-dfddcf50",
+  "20261204T155326-a84f42a0",
+  "20261204T155849-eb208014",
+  "20261204T162202-94b82c0d",
+  "20261204T162926-baf8efa3",
+  "20261204T163742-da521d53",
+  "20261204T164223-60e6a1ad",
+  "20261204T165013-c7a962f9",
+  "20261204T171130-6c695f7b",
+  "20261204T171802-fedf376d",
+  "20261204T172319-0f3ee8e5",
+  "20261204T172916-809007e5",
+  "20261204T173430-717dfd0f",
+  "20261204T180811-f26670fa",
+  "20261204T181625-04356bb5",
+  "20261204T182057-b267b987",
+  "20261204T182429-f385baba",
+  "20261204T183638-0fe44151",
+  "20261204T184615-5a635f14",
+  "20261204T185043-0f4e6f7a",
+  "20261204T191659-aaee8d5e",
+  "20261204T192630-295c8e6e",
+  "20261204T193357-5d7bfcf2",
+  "20261204T194158-a0c14958",
+  "20261204T195003-e169c54e",
+  "20261204T195845-1cbc5af6",
+  "20261204T201341-08849289",
+  "20261204T202207-c9d09356",
+  "20261204T202835-80e658c5",
+  "20261204T203705-1f3b9983",
+  "20261204T204752-2d62bb0a",
+  "20261204T205635-c773b647",
+  "20261204T210759-591cd47d",
+  "20261204T215113-7f2cb691",
+  "20261204T220423-56f89896",
+  "20261204T220835-2913b9bc",
+  "20261204T221957-af72ae41",
+  "20261204T222255-ebd53f59",
+  "20261204T223338-a5355586",
+  "20261204T224220-96019e1b",
+  "20261204T224717-00d9a77e",
+  "20261204T225301-50899c27",
+  "20261204T230135-0ab436ce",
+  "20261204T233704-1781a2ee",
+  "20261204T234120-309c5749",
+  "20261204T235331-e01e92bd",
+  "20261205T000049-cc8bb0f2",
+  "20261205T000851-4c12eb20",
+  "20261205T005502-9b086654",
+  "20261205T010035-fbf80ada",
+  "20261205T010719-4ce926e4",
+  "20261205T011428-f2f7274f",
+  "20261205T012154-05b28ef1",
+  "20261205T013001-99464cc3",
+  "20261205T013408-5104eb96"
  ],
  "species": {
   "abomasnow": [
@@ -953,6 +1014,30 @@
    }
   ],
   "absol": [
+   {
+    "source": "catalog",
+    "count": 2,
+    "first": "2026-11-04",
+    "last": "2026-12-04",
+    "species": "Absol",
+    "item": "Absolite Z",
+    "ability": "Justified",
+    "nature": "Jolly",
+    "points": {
+     "hp": 0,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Shadow Claw",
+     "Sucker Punch",
+     "Close Combat",
+     "Swords Dance"
+    ]
+   },
    {
     "source": "added",
     "count": 1,
@@ -1013,30 +1098,6 @@
     ],
     "known_item": true,
     "known_ability": false
-   },
-   {
-    "source": "catalog",
-    "count": 1,
-    "first": "2026-11-04",
-    "last": "2026-11-04",
-    "species": "Absol",
-    "item": "Absolite Z",
-    "ability": "Justified",
-    "nature": "Jolly",
-    "points": {
-     "hp": 0,
-     "atk": 32,
-     "def": 2,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Shadow Claw",
-     "Sucker Punch",
-     "Close Combat",
-     "Swords Dance"
-    ]
    },
    {
     "source": "catalog",
@@ -1368,6 +1429,38 @@
   ],
   "altaria": [
    {
+    "source": "added",
+    "count": 2,
+    "first": "2026-11-16",
+    "last": "2026-12-04",
+    "species": "Altaria",
+    "item": "Altarianite",
+    "ability": "Cloud Nine",
+    "nature": "Bold",
+    "points": {
+     "hp": 31,
+     "atk": 0,
+     "def": 28,
+     "spa": 4,
+     "spd": 2,
+     "spe": 1
+    },
+    "moves": [
+     "Cotton Guard",
+     "Roost",
+     "Fire Spin",
+     "Moonblast"
+    ],
+    "known_moves": [
+     "cottonguard",
+     "roost",
+     "firespin",
+     "moonblast"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
     "source": "catalog",
     "count": 1,
     "first": "2026-11-16",
@@ -1390,37 +1483,6 @@
      "Cotton Guard",
      "Roost"
     ]
-   },
-   {
-    "source": "added",
-    "count": 1,
-    "first": "2026-11-16",
-    "last": "2026-11-16",
-    "species": "Altaria",
-    "item": "Altarianite",
-    "ability": "Natural Cure",
-    "nature": "Bold",
-    "points": {
-     "hp": 31,
-     "atk": 0,
-     "def": 28,
-     "spa": 4,
-     "spd": 2,
-     "spe": 1
-    },
-    "moves": [
-     "Cotton Guard",
-     "Roost",
-     "Fire Spin",
-     "Dragon Pulse"
-    ],
-    "known_moves": [
-     "cottonguard",
-     "roost",
-     "firespin"
-    ],
-    "known_item": true,
-    "known_ability": false
    }
   ],
   "ampharos": [
@@ -1660,9 +1722,9 @@
   "arboliva": [
    {
     "source": "added",
-    "count": 1,
+    "count": 3,
     "first": "2026-11-11",
-    "last": "2026-11-11",
+    "last": "2026-12-05",
     "species": "Arboliva",
     "item": "Sitrus Berry",
     "ability": "Seed Sower",
@@ -1799,6 +1861,67 @@
   ],
   "archaludon": [
    {
+    "source": "added",
+    "count": 4,
+    "first": "2026-11-25",
+    "last": "2026-12-04",
+    "species": "Archaludon",
+    "item": "Leftovers",
+    "ability": "Stamina",
+    "nature": "Modest",
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Dragon Tail",
+     "Electro Shot",
+     "Draco Meteor",
+     "Flash Cannon"
+    ],
+    "known_moves": [
+     "dragontail",
+     "electroshot",
+     "dracometeor",
+     "flashcannon"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Archaludon",
+    "item": "Shell Bell",
+    "ability": "Stamina",
+    "nature": "Modest",
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Dark Pulse",
+     "Thunderbolt",
+     "Draco Meteor",
+     "Flash Cannon"
+    ],
+    "known_moves": [
+     "darkpulse"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
     "source": "catalog",
     "count": 5,
     "first": "2026-11-13",
@@ -1907,35 +2030,6 @@
      "Electro Shot",
      "Thunderbolt"
     ]
-   },
-   {
-    "source": "added",
-    "count": 1,
-    "first": "2026-11-25",
-    "last": "2026-11-25",
-    "species": "Archaludon",
-    "item": "Leftovers",
-    "ability": "Stamina",
-    "nature": "Modest",
-    "points": {
-     "hp": 2,
-     "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Dragon Tail",
-     "Draco Meteor",
-     "Electro Shot",
-     "Flash Cannon"
-    ],
-    "known_moves": [
-     "dragontail"
-    ],
-    "known_item": true,
-    "known_ability": true
    },
    {
     "source": "catalog",
@@ -2393,9 +2487,9 @@
   "aurorus": [
    {
     "source": "added",
-    "count": 1,
+    "count": 2,
     "first": "2026-11-02",
-    "last": "2026-11-02",
+    "last": "2026-12-04",
     "species": "Aurorus",
     "item": "",
     "ability": "Snow Warning",
@@ -2411,12 +2505,14 @@
     "moves": [
      "Aurora Veil",
      "Thunder Wave",
-     "Freeze-Dry"
+     "Freeze-Dry",
+     "Stealth Rock"
     ],
     "known_moves": [
      "auroraveil",
      "thunderwave",
-     "freezedry"
+     "freezedry",
+     "stealthrock"
     ],
     "known_item": false,
     "known_ability": true
@@ -2594,9 +2690,9 @@
   "basculegion": [
    {
     "source": "catalog",
-    "count": 5,
+    "count": 6,
     "first": "2026-11-24",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Basculegion",
     "item": "Focus Sash",
     "ability": "Adaptability",
@@ -2828,9 +2924,9 @@
   "baxcalibur": [
    {
     "source": "catalog",
-    "count": 8,
+    "count": 9,
     "first": "2026-11-02",
-    "last": "2026-11-24",
+    "last": "2026-12-05",
     "species": "Baxcalibur",
     "item": "Baxcalibrite",
     "ability": "Thermal Exchange",
@@ -3197,9 +3293,9 @@
   "blaziken": [
    {
     "source": "catalog",
-    "count": 4,
+    "count": 5,
     "first": "2026-11-13",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Blaziken",
     "item": "Blazikenite",
     "ability": "Speed Boost",
@@ -3221,11 +3317,11 @@
    },
    {
     "source": "added",
-    "count": 1,
+    "count": 3,
     "first": "2026-11-25",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Blaziken",
-    "item": "Blazikenite",
+    "item": "Air Balloon",
     "ability": "Speed Boost",
     "nature": "Adamant",
     "points": {
@@ -3240,14 +3336,15 @@
      "Detect",
      "Swords Dance",
      "Baton Pass",
-     "Thunder Punch"
+     "Close Combat"
     ],
     "known_moves": [
      "detect",
      "swordsdance",
-     "batonpass"
+     "batonpass",
+     "closecombat"
     ],
-    "known_item": false,
+    "known_item": true,
     "known_ability": true
    },
    {
@@ -3790,6 +3887,38 @@
   "charizard": [
    {
     "source": "added",
+    "count": 2,
+    "first": "2026-11-16",
+    "last": "2026-12-04",
+    "species": "Charizard",
+    "item": "Charizardite Y",
+    "ability": "Blaze",
+    "nature": "Modest",
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Substitute",
+     "Solar Beam",
+     "Air Slash",
+     "Ancient Power"
+    ],
+    "known_moves": [
+     "substitute",
+     "solarbeam",
+     "airslash",
+     "ancientpower"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
+    "source": "added",
     "count": 26,
     "first": "2026-11-02",
     "last": "2026-11-25",
@@ -4029,37 +4158,6 @@
    },
    {
     "source": "added",
-    "count": 1,
-    "first": "2026-11-16",
-    "last": "2026-11-16",
-    "species": "Charizard",
-    "item": "Charizardite Y",
-    "ability": "Blaze",
-    "nature": "Modest",
-    "points": {
-     "hp": 2,
-     "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Substitute",
-     "Solar Beam",
-     "Air Slash",
-     "Flamethrower"
-    ],
-    "known_moves": [
-     "substitute",
-     "solarbeam",
-     "airslash"
-    ],
-    "known_item": true,
-    "known_ability": false
-   },
-   {
-    "source": "added",
     "count": 4,
     "first": "2026-11-13",
     "last": "2026-11-15",
@@ -4238,9 +4336,9 @@
   "cinderace": [
    {
     "source": "catalog",
-    "count": 24,
+    "count": 26,
     "first": "2026-11-02",
-    "last": "2026-11-25",
+    "last": "2026-12-05",
     "species": "Cinderace",
     "item": "Life Orb",
     "ability": "Libero",
@@ -4346,6 +4444,62 @@
   "clefable": [
    {
     "source": "catalog",
+    "count": 3,
+    "first": "2026-11-15",
+    "last": "2026-12-05",
+    "species": "Clefable",
+    "item": "Clefablite",
+    "ability": "Unaware",
+    "nature": "Calm",
+    "points": {
+     "hp": 31,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 32,
+     "spe": 3
+    },
+    "moves": [
+     "Moonblast",
+     "Flamethrower",
+     "Calm Mind",
+     "Moonlight"
+    ]
+   },
+   {
+    "source": "added",
+    "count": 2,
+    "first": "2026-11-15",
+    "last": "2026-12-04",
+    "species": "Clefable",
+    "item": "Red Card",
+    "ability": "Unaware",
+    "nature": "Calm",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Cosmic Power",
+     "Moonlight",
+     "Stored Power",
+     "Baton Pass"
+    ],
+    "known_moves": [
+     "cosmicpower",
+     "moonlight",
+     "storedpower",
+     "batonpass"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
+    "source": "catalog",
     "count": 1,
     "first": "2026-11-25",
     "last": "2026-11-25",
@@ -4398,30 +4552,6 @@
     ],
     "known_item": true,
     "known_ability": false
-   },
-   {
-    "source": "catalog",
-    "count": 2,
-    "first": "2026-11-15",
-    "last": "2026-11-24",
-    "species": "Clefable",
-    "item": "Clefablite",
-    "ability": "Unaware",
-    "nature": "Calm",
-    "points": {
-     "hp": 31,
-     "atk": 0,
-     "def": 0,
-     "spa": 0,
-     "spd": 32,
-     "spe": 3
-    },
-    "moves": [
-     "Moonblast",
-     "Flamethrower",
-     "Calm Mind",
-     "Moonlight"
-    ]
    },
    {
     "source": "catalog",
@@ -4501,38 +4631,6 @@
      "moonlight"
     ],
     "known_item": true,
-    "known_ability": false
-   },
-   {
-    "source": "added",
-    "count": 1,
-    "first": "2026-11-15",
-    "last": "2026-11-15",
-    "species": "Clefable",
-    "item": "Leftovers",
-    "ability": "Unaware",
-    "nature": "Calm",
-    "points": {
-     "hp": 32,
-     "atk": 0,
-     "def": 2,
-     "spa": 0,
-     "spd": 32,
-     "spe": 0
-    },
-    "moves": [
-     "Cosmic Power",
-     "Moonlight",
-     "Stored Power",
-     "Baton Pass"
-    ],
-    "known_moves": [
-     "cosmicpower",
-     "moonlight",
-     "storedpower",
-     "batonpass"
-    ],
-    "known_item": false,
     "known_ability": false
    },
    {
@@ -5203,6 +5301,33 @@
    {
     "source": "added",
     "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Ditto",
+    "item": "Choice Scarf",
+    "ability": "Imposter",
+    "nature": "Sassy",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Double-Edge",
+     "Transform"
+    ],
+    "known_moves": [
+     "doubleedge"
+    ],
+    "known_item": false,
+    "known_ability": true
+   },
+   {
+    "source": "added",
+    "count": 1,
     "first": "2026-11-19",
     "last": "2026-11-19",
     "species": "Ditto",
@@ -5318,6 +5443,36 @@
     ]
    }
   ],
+  "dondozo": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Dondozo",
+    "item": "Sitrus Berry",
+    "ability": "Unaware",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Curse",
+     "Avalanche"
+    ],
+    "known_moves": [
+     "curse",
+     "avalanche"
+    ],
+    "known_item": true,
+    "known_ability": false
+   }
+  ],
   "dragalge": [
    {
     "source": "catalog",
@@ -5430,9 +5585,9 @@
   "dragapult": [
    {
     "source": "added",
-    "count": 1,
+    "count": 2,
     "first": "2026-11-25",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Dragapult",
     "item": "Focus Sash",
     "ability": "Infiltrator",
@@ -5461,6 +5616,30 @@
    },
    {
     "source": "catalog",
+    "count": 2,
+    "first": "2026-11-14",
+    "last": "2026-12-04",
+    "species": "Dragapult",
+    "item": "Light Clay",
+    "ability": "Cursed Body",
+    "nature": "Timid",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 9,
+     "spe": 25
+    },
+    "moves": [
+     "Light Screen",
+     "Reflect",
+     "Shadow Ball",
+     "Curse"
+    ]
+   },
+   {
+    "source": "catalog",
     "count": 8,
     "first": "2026-11-02",
     "last": "2026-11-15",
@@ -5481,30 +5660,6 @@
      "Will-O-Wisp",
      "Sucker Punch",
      "Phantom Force"
-    ]
-   },
-   {
-    "source": "catalog",
-    "count": 1,
-    "first": "2026-11-14",
-    "last": "2026-11-14",
-    "species": "Dragapult",
-    "item": "Light Clay",
-    "ability": "Cursed Body",
-    "nature": "Timid",
-    "points": {
-     "hp": 32,
-     "atk": 0,
-     "def": 0,
-     "spa": 0,
-     "spd": 9,
-     "spe": 25
-    },
-    "moves": [
-     "Light Screen",
-     "Reflect",
-     "Shadow Ball",
-     "Curse"
     ]
    },
    {
@@ -6054,9 +6209,9 @@
   "empoleon": [
    {
     "source": "catalog",
-    "count": 4,
+    "count": 5,
     "first": "2026-11-13",
-    "last": "2026-11-19",
+    "last": "2026-12-04",
     "species": "Empoleon",
     "item": "Air Balloon",
     "ability": "Competitive",
@@ -6469,33 +6624,9 @@
   "floetteeternal": [
    {
     "source": "catalog",
-    "count": 1,
-    "first": "2026-11-16",
-    "last": "2026-11-16",
-    "species": "Floette-Eternal",
-    "item": "Floettite",
-    "ability": "Flower Veil",
-    "nature": "Timid",
-    "points": {
-     "hp": 22,
-     "atk": 0,
-     "def": 11,
-     "spa": 1,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Moonblast",
-     "Draining Kiss",
-     "Substitute",
-     "Calm Mind"
-    ]
-   },
-   {
-    "source": "catalog",
-    "count": 3,
+    "count": 4,
     "first": "2026-11-04",
-    "last": "2026-11-14",
+    "last": "2026-12-04",
     "species": "Floette-Eternal",
     "item": "Floettite",
     "ability": "Flower Veil",
@@ -6513,6 +6644,30 @@
      "Light of Ruin",
      "Calm Mind",
      "Synthesis"
+    ]
+   },
+   {
+    "source": "catalog",
+    "count": 2,
+    "first": "2026-11-16",
+    "last": "2026-12-04",
+    "species": "Floette-Eternal",
+    "item": "Floettite",
+    "ability": "Flower Veil",
+    "nature": "Timid",
+    "points": {
+     "hp": 22,
+     "atk": 0,
+     "def": 11,
+     "spa": 1,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Moonblast",
+     "Draining Kiss",
+     "Substitute",
+     "Calm Mind"
     ]
    },
    {
@@ -6745,9 +6900,9 @@
   "garchomp": [
    {
     "source": "added",
-    "count": 12,
+    "count": 13,
     "first": "2026-11-02",
-    "last": "2026-11-25",
+    "last": "2026-12-05",
     "species": "Garchomp",
     "item": "Garchompite Z",
     "ability": "Rough Skin",
@@ -6771,6 +6926,101 @@
      "dragonpulse",
      "dracometeor",
      "powergem"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
+    "source": "added",
+    "count": 11,
+    "first": "2026-11-14",
+    "last": "2026-12-05",
+    "species": "Garchomp",
+    "item": "Garchompite Z",
+    "ability": "Rough Skin",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Earth Power",
+     "Power Gem",
+     "Outrage",
+     "Earthquake"
+    ],
+    "known_moves": [
+     "earthpower",
+     "powergem",
+     "outrage",
+     "earthquake"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
+    "source": "added",
+    "count": 3,
+    "first": "2026-11-25",
+    "last": "2026-12-05",
+    "species": "Garchomp",
+    "item": "Garchompite Z",
+    "ability": "Rough Skin",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Substitute",
+     "Earth Power",
+     "Flamethrower",
+     "Stealth Rock"
+    ],
+    "known_moves": [
+     "substitute",
+     "earthpower",
+     "flamethrower",
+     "stealthrock"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Garchomp",
+    "item": "Sitrus Berry",
+    "ability": "Rough Skin",
+    "nature": "Adamant",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Earthquake",
+     "Dragon Tail",
+     "Stealth Rock",
+     "Rock Tomb"
+    ],
+    "known_moves": [
+     "earthquake",
+     "dragontail",
+     "stealthrock"
     ],
     "known_item": true,
     "known_ability": true
@@ -6837,37 +7087,6 @@
     ],
     "known_item": true,
     "known_ability": true
-   },
-   {
-    "source": "added",
-    "count": 2,
-    "first": "2026-11-25",
-    "last": "2026-11-25",
-    "species": "Garchomp",
-    "item": "Garchompite Z",
-    "ability": "Rough Skin",
-    "nature": "Jolly",
-    "points": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Substitute",
-     "Earth Power",
-     "Flamethrower",
-     "Earthquake"
-    ],
-    "known_moves": [
-     "substitute",
-     "earthpower",
-     "flamethrower"
-    ],
-    "known_item": true,
-    "known_ability": false
    },
    {
     "source": "added",
@@ -7050,38 +7269,6 @@
     ],
     "known_item": true,
     "known_ability": false
-   },
-   {
-    "source": "added",
-    "count": 10,
-    "first": "2026-11-14",
-    "last": "2026-11-16",
-    "species": "Garchomp",
-    "item": "Garchompite Z",
-    "ability": "Rough Skin",
-    "nature": "Jolly",
-    "points": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Earth Power",
-     "Power Gem",
-     "Outrage",
-     "Earthquake"
-    ],
-    "known_moves": [
-     "earthpower",
-     "powergem",
-     "outrage",
-     "earthquake"
-    ],
-    "known_item": true,
-    "known_ability": true
    },
    {
     "source": "added",
@@ -7455,6 +7642,70 @@
   "gengar": [
    {
     "source": "added",
+    "count": 9,
+    "first": "2026-11-13",
+    "last": "2026-12-04",
+    "species": "Gengar",
+    "item": "Gengarite",
+    "ability": "Cursed Body",
+    "nature": "Modest",
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Shadow Ball",
+     "Destiny Bond",
+     "Sludge Wave",
+     "Will-O-Wisp"
+    ],
+    "known_moves": [
+     "shadowball",
+     "destinybond",
+     "sludgewave",
+     "willowisp"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
+    "source": "added",
+    "count": 2,
+    "first": "2026-11-14",
+    "last": "2026-12-04",
+    "species": "Gengar",
+    "item": "Gengarite",
+    "ability": "Cursed Body",
+    "nature": "Modest",
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Protect",
+     "Sludge Wave",
+     "Destiny Bond",
+     "Icy Wind"
+    ],
+    "known_moves": [
+     "protect",
+     "sludgewave",
+     "destinybond",
+     "icywind"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
+    "source": "added",
     "count": 1,
     "first": "2026-11-23",
     "last": "2026-11-23",
@@ -7484,38 +7735,6 @@
     "known_ability": true
    },
    {
-    "source": "added",
-    "count": 7,
-    "first": "2026-11-13",
-    "last": "2026-11-16",
-    "species": "Gengar",
-    "item": "Gengarite",
-    "ability": "Cursed Body",
-    "nature": "Modest",
-    "points": {
-     "hp": 2,
-     "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Shadow Ball",
-     "Destiny Bond",
-     "Sludge Wave",
-     "Will-O-Wisp"
-    ],
-    "known_moves": [
-     "shadowball",
-     "destinybond",
-     "sludgewave",
-     "willowisp"
-    ],
-    "known_item": true,
-    "known_ability": true
-   },
-   {
     "source": "catalog",
     "count": 3,
     "first": "2026-11-13",
@@ -7538,36 +7757,6 @@
      "Icy Wind",
      "Toxic Spikes"
     ]
-   },
-   {
-    "source": "added",
-    "count": 1,
-    "first": "2026-11-14",
-    "last": "2026-11-14",
-    "species": "Gengar",
-    "item": "Gengarite",
-    "ability": "Cursed Body",
-    "nature": "Modest",
-    "points": {
-     "hp": 2,
-     "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Protect",
-     "Sludge Wave",
-     "Shadow Ball",
-     "Destiny Bond"
-    ],
-    "known_moves": [
-     "protect",
-     "sludgewave"
-    ],
-    "known_item": true,
-    "known_ability": false
    },
    {
     "source": "catalog",
@@ -7597,9 +7786,9 @@
   "gholdengo": [
    {
     "source": "added",
-    "count": 3,
+    "count": 4,
     "first": "2026-11-24",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Gholdengo",
     "item": "Air Balloon",
     "ability": "Good as Gold",
@@ -7808,6 +7997,35 @@
    }
   ],
   "glimmora": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-05",
+    "last": "2026-12-05",
+    "species": "Glimmora",
+    "item": "Focus Sash",
+    "ability": "Toxic Debris",
+    "nature": "Modest",
+    "points": {
+     "hp": 1,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 1,
+     "spe": 32
+    },
+    "moves": [
+     "Toxic Spikes",
+     "Power Gem",
+     "Sludge Wave",
+     "Earth Power"
+    ],
+    "known_moves": [
+     "toxicspikes"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
    {
     "source": "catalog",
     "count": 6,
@@ -8056,12 +8274,67 @@
     "known_ability": true
    }
   ],
+  "gliscor": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Gliscor",
+    "item": "Sitrus Berry",
+    "ability": "Hyper Cutter",
+    "nature": "Impish",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Toxic Spikes",
+     "Earthquake",
+     "Crabhammer",
+     "Tailwind"
+    ],
+    "known_moves": [
+     "toxicspikes"
+    ],
+    "known_item": false,
+    "known_ability": false
+   },
+   {
+    "source": "catalog",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Gliscor",
+    "item": "Leftovers",
+    "ability": "Poison Heal",
+    "nature": "Careful",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Earthquake",
+     "Toxic",
+     "Knock Off",
+     "Stealth Rock"
+    ]
+   }
+  ],
   "golisopod": [
    {
     "source": "catalog",
-    "count": 31,
+    "count": 35,
     "first": "2026-11-02",
-    "last": "2026-11-25",
+    "last": "2026-12-05",
     "species": "Golisopod",
     "item": "Golisopite",
     "ability": "Emergency Exit",
@@ -8083,9 +8356,9 @@
    },
    {
     "source": "added",
-    "count": 14,
+    "count": 18,
     "first": "2026-11-02",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Golisopod",
     "item": "Golisopite",
     "ability": "Emergency Exit",
@@ -8112,6 +8385,37 @@
     ],
     "known_item": true,
     "known_ability": true
+   },
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Golisopod",
+    "item": "Golisopite",
+    "ability": "Emergency Exit",
+    "nature": "Adamant",
+    "points": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Liquidation",
+     "Iron Head",
+     "Sucker Punch",
+     "First Impression"
+    ],
+    "known_moves": [
+     "liquidation",
+     "ironhead",
+     "suckerpunch"
+    ],
+    "known_item": true,
+    "known_ability": false
    },
    {
     "source": "added",
@@ -8451,6 +8755,30 @@
   ],
   "goodrahisui": [
    {
+    "source": "catalog",
+    "count": 2,
+    "first": "2026-11-08",
+    "last": "2026-12-05",
+    "species": "Goodra-Hisui",
+    "item": "Shuca Berry",
+    "ability": "Gooey",
+    "nature": "Modest",
+    "points": {
+     "hp": 20,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 14
+    },
+    "moves": [
+     "Flash Cannon",
+     "Thunderbolt",
+     "Flamethrower",
+     "Ice Beam"
+    ]
+   },
+   {
     "source": "added",
     "count": 6,
     "first": "2026-11-10",
@@ -8564,30 +8892,6 @@
    {
     "source": "catalog",
     "count": 1,
-    "first": "2026-11-08",
-    "last": "2026-11-08",
-    "species": "Goodra-Hisui",
-    "item": "Shuca Berry",
-    "ability": "Gooey",
-    "nature": "Modest",
-    "points": {
-     "hp": 20,
-     "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 14
-    },
-    "moves": [
-     "Flash Cannon",
-     "Thunderbolt",
-     "Flamethrower",
-     "Ice Beam"
-    ]
-   },
-   {
-    "source": "catalog",
-    "count": 1,
     "first": "2026-11-02",
     "last": "2026-11-02",
     "species": "Goodra-Hisui",
@@ -8608,6 +8912,34 @@
      "Flamethrower",
      "Dragon Tail"
     ]
+   }
+  ],
+  "grafaiai": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Grafaiai",
+    "item": "Focus Sash",
+    "ability": "Unburden",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Toxic Spikes"
+    ],
+    "known_moves": [
+     "toxicspikes"
+    ],
+    "known_item": true,
+    "known_ability": false
    }
   ],
   "grapploct": [
@@ -8647,9 +8979,9 @@
   "greninja": [
    {
     "source": "added",
-    "count": 7,
+    "count": 8,
     "first": "2026-11-12",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Greninja",
     "item": "Life Orb",
     "ability": "Protean",
@@ -8675,6 +9007,35 @@
      "darkpulse"
     ],
     "known_item": true,
+    "known_ability": true
+   },
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Greninja",
+    "item": "Greninjite",
+    "ability": "Battle Bond",
+    "nature": "Timid",
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Sludge Wave",
+     "Ice Beam",
+     "Dark Pulse",
+     "Surf"
+    ],
+    "known_moves": [
+     "sludgewave"
+    ],
+    "known_item": false,
     "known_ability": true
    },
    {
@@ -8832,6 +9193,30 @@
   ],
   "grimmsnarl": [
    {
+    "source": "catalog",
+    "count": 6,
+    "first": "2026-11-08",
+    "last": "2026-12-05",
+    "species": "Grimmsnarl",
+    "item": "Light Clay",
+    "ability": "Prankster",
+    "nature": "Impish",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Parting Shot",
+     "Reflect",
+     "Light Screen",
+     "Spirit Break"
+    ]
+   },
+   {
     "source": "added",
     "count": 3,
     "first": "2026-11-13",
@@ -8862,30 +9247,6 @@
     ],
     "known_item": false,
     "known_ability": false
-   },
-   {
-    "source": "catalog",
-    "count": 3,
-    "first": "2026-11-08",
-    "last": "2026-11-19",
-    "species": "Grimmsnarl",
-    "item": "Light Clay",
-    "ability": "Prankster",
-    "nature": "Impish",
-    "points": {
-     "hp": 32,
-     "atk": 0,
-     "def": 32,
-     "spa": 0,
-     "spd": 2,
-     "spe": 0
-    },
-    "moves": [
-     "Parting Shot",
-     "Reflect",
-     "Light Screen",
-     "Spirit Break"
-    ]
    },
    {
     "source": "added",
@@ -8945,6 +9306,62 @@
    }
   ],
   "gyarados": [
+   {
+    "source": "added",
+    "count": 3,
+    "first": "2026-11-04",
+    "last": "2026-12-04",
+    "species": "Gyarados",
+    "item": "Gyaradosite",
+    "ability": "Intimidate",
+    "nature": "Impish",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 0,
+     "spe": 2
+    },
+    "moves": [
+     "Power Whip",
+     "Earthquake",
+     "Waterfall",
+     "Outrage"
+    ],
+    "known_moves": [
+     "powerwhip",
+     "earthquake",
+     "waterfall",
+     "outrage"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
+    "source": "catalog",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Gyarados",
+    "item": "Expert Belt",
+    "ability": "Intimidate",
+    "nature": "Adamant",
+    "points": {
+     "hp": 31,
+     "atk": 32,
+     "def": 3,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Aqua Tail",
+     "Power Whip",
+     "Earthquake",
+     "Avalanche"
+    ]
+   },
    {
     "source": "added",
     "count": 1,
@@ -9123,36 +9540,6 @@
     ],
     "known_item": true,
     "known_ability": true
-   },
-   {
-    "source": "added",
-    "count": 2,
-    "first": "2026-11-04",
-    "last": "2026-11-12",
-    "species": "Gyarados",
-    "item": "Gyaradosite",
-    "ability": "Intimidate",
-    "nature": "Impish",
-    "points": {
-     "hp": 31,
-     "atk": 1,
-     "def": 32,
-     "spa": 0,
-     "spd": 0,
-     "spe": 2
-    },
-    "moves": [
-     "Power Whip",
-     "Earthquake",
-     "Avalanche",
-     "Temper Flare"
-    ],
-    "known_moves": [
-     "powerwhip",
-     "earthquake"
-    ],
-    "known_item": true,
-    "known_ability": false
    },
    {
     "source": "catalog",
@@ -9348,6 +9735,34 @@
     ]
    }
   ],
+  "heatran": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-05",
+    "last": "2026-12-05",
+    "species": "Heatran",
+    "item": "Air Balloon",
+    "ability": "Flash Fire",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Flash Cannon"
+    ],
+    "known_moves": [
+     "flashcannon"
+    ],
+    "known_item": true,
+    "known_ability": false
+   }
+  ],
   "heliolisk": [
    {
     "source": "catalog",
@@ -9433,9 +9848,9 @@
   "hippowdon": [
    {
     "source": "added",
-    "count": 1,
+    "count": 2,
     "first": "2026-11-25",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Hippowdon",
     "item": "Leftovers",
     "ability": "Sand Stream",
@@ -9917,9 +10332,9 @@
   "indeedee": [
    {
     "source": "catalog",
-    "count": 37,
+    "count": 38,
     "first": "2026-11-04",
-    "last": "2026-11-25",
+    "last": "2026-12-05",
     "species": "Indeedee",
     "item": "Terrain Extender",
     "ability": "Psychic Surge",
@@ -9941,9 +10356,9 @@
    },
    {
     "source": "added",
-    "count": 3,
+    "count": 4,
     "first": "2026-11-16",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Indeedee",
     "item": "Focus Sash",
     "ability": "Psychic Surge",
@@ -10064,9 +10479,9 @@
   "inteleon": [
    {
     "source": "catalog",
-    "count": 5,
+    "count": 6,
     "first": "2026-11-02",
-    "last": "2026-11-03",
+    "last": "2026-12-04",
     "species": "Inteleon",
     "item": "Scope Lens",
     "ability": "Sniper",
@@ -10090,9 +10505,9 @@
   "jolteon": [
    {
     "source": "added",
-    "count": 1,
+    "count": 2,
     "first": "2026-11-02",
-    "last": "2026-11-02",
+    "last": "2026-12-04",
     "species": "Jolteon",
     "item": "",
     "ability": "",
@@ -10235,9 +10650,9 @@
   "kingambit": [
    {
     "source": "added",
-    "count": 4,
+    "count": 5,
     "first": "2026-11-16",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Kingambit",
     "item": "Leftovers",
     "ability": "Supreme Overlord",
@@ -10377,6 +10792,96 @@
      "X-Scissor",
      "Close Combat"
     ]
+   }
+  ],
+  "latias": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Latias",
+    "item": "",
+    "ability": "Levitate",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Reflect",
+     "Light Screen"
+    ],
+    "known_moves": [
+     "reflect",
+     "lightscreen"
+    ],
+    "known_item": false,
+    "known_ability": false
+   }
+  ],
+  "latios": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-05",
+    "last": "2026-12-05",
+    "species": "Latios",
+    "item": "Focus Sash",
+    "ability": "Levitate",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Mystical Fire",
+     "Draco Meteor"
+    ],
+    "known_moves": [
+     "mysticalfire",
+     "dracometeor"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
+    "source": "added",
+    "count": 5,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Latios",
+    "item": "Life Orb",
+    "ability": "Levitate",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Luster Purge",
+     "Thunderbolt",
+     "Draco Meteor"
+    ],
+    "known_moves": [
+     "lusterpurge",
+     "thunderbolt",
+     "dracometeor"
+    ],
+    "known_item": true,
+    "known_ability": false
    }
   ],
   "lopunny": [
@@ -10527,10 +11032,40 @@
   ],
   "lucario": [
    {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-05",
+    "last": "2026-12-05",
+    "species": "Lucario",
+    "item": "Lucarionite",
+    "ability": "Inner Focus",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Blaze Kick",
+     "Bullet Punch",
+     "Close Combat",
+     "Meteor Mash"
+    ],
+    "known_moves": [
+     "blazekick",
+     "bulletpunch"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
     "source": "catalog",
-    "count": 14,
+    "count": 15,
     "first": "2026-11-03",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Lucario",
     "item": "Lucarionite Z",
     "ability": "Justified",
@@ -10549,6 +11084,38 @@
      "Flash Cannon",
      "Nasty Plot"
     ]
+   },
+   {
+    "source": "added",
+    "count": 3,
+    "first": "2026-11-15",
+    "last": "2026-12-04",
+    "species": "Lucario",
+    "item": "Lucarionite",
+    "ability": "Inner Focus",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Vacuum Wave",
+     "Meteor Mash",
+     "Close Combat",
+     "Blaze Kick"
+    ],
+    "known_moves": [
+     "vacuumwave",
+     "meteormash",
+     "closecombat",
+     "blazekick"
+    ],
+    "known_item": true,
+    "known_ability": false
    },
    {
     "source": "added",
@@ -10610,37 +11177,6 @@
      "aurasphere",
      "steelbeam",
      "nastyplot"
-    ],
-    "known_item": true,
-    "known_ability": false
-   },
-   {
-    "source": "added",
-    "count": 2,
-    "first": "2026-11-15",
-    "last": "2026-11-15",
-    "species": "Lucario",
-    "item": "Lucarionite",
-    "ability": "Inner Focus",
-    "nature": "Jolly",
-    "points": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Vacuum Wave",
-     "Meteor Mash",
-     "Close Combat",
-     "Swords Dance"
-    ],
-    "known_moves": [
-     "vacuumwave",
-     "meteormash",
-     "closecombat"
     ],
     "known_item": true,
     "known_ability": false
@@ -10967,34 +11503,10 @@
   ],
   "mawile": [
    {
-    "source": "catalog",
-    "count": 2,
-    "first": "2026-11-02",
-    "last": "2026-11-25",
-    "species": "Mawile",
-    "item": "Mawilite",
-    "ability": "Hyper Cutter",
-    "nature": "Adamant",
-    "points": {
-     "hp": 32,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 2,
-     "spe": 0
-    },
-    "moves": [
-     "Thunder Punch",
-     "Swords Dance",
-     "Play Rough",
-     "Sucker Punch"
-    ]
-   },
-   {
     "source": "added",
-    "count": 1,
+    "count": 2,
     "first": "2026-11-19",
-    "last": "2026-11-19",
+    "last": "2026-12-04",
     "species": "Mawile",
     "item": "Mawilite",
     "ability": "Intimidate",
@@ -11018,6 +11530,30 @@
     ],
     "known_item": true,
     "known_ability": true
+   },
+   {
+    "source": "catalog",
+    "count": 2,
+    "first": "2026-11-02",
+    "last": "2026-11-25",
+    "species": "Mawile",
+    "item": "Mawilite",
+    "ability": "Hyper Cutter",
+    "nature": "Adamant",
+    "points": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Thunder Punch",
+     "Swords Dance",
+     "Play Rough",
+     "Sucker Punch"
+    ]
    },
    {
     "source": "catalog",
@@ -11080,9 +11616,9 @@
   "meganium": [
    {
     "source": "catalog",
-    "count": 7,
+    "count": 8,
     "first": "2026-11-03",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Meganium",
     "item": "Meganiumite",
     "ability": "Leaf Guard",
@@ -11129,10 +11665,40 @@
   ],
   "meowscarada": [
    {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-05",
+    "last": "2026-12-05",
+    "species": "Meowscarada",
+    "item": "Life Orb",
+    "ability": "Protean",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Triple Axel",
+     "Sucker Punch",
+     "Flower Trick",
+     "Knock Off"
+    ],
+    "known_moves": [
+     "tripleaxel",
+     "suckerpunch"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
     "source": "catalog",
-    "count": 15,
+    "count": 17,
     "first": "2026-11-02",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Meowscarada",
     "item": "Life Orb",
     "ability": "Protean",
@@ -11151,6 +11717,38 @@
      "Triple Axel",
      "U-turn"
     ]
+   },
+   {
+    "source": "added",
+    "count": 4,
+    "first": "2026-11-14",
+    "last": "2026-12-04",
+    "species": "Meowscarada",
+    "item": "Life Orb",
+    "ability": "Protean",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Flower Trick",
+     "Brick Break",
+     "Sucker Punch",
+     "Low Kick"
+    ],
+    "known_moves": [
+     "flowertrick",
+     "brickbreak",
+     "suckerpunch",
+     "lowkick"
+    ],
+    "known_item": true,
+    "known_ability": true
    },
    {
     "source": "added",
@@ -11180,38 +11778,6 @@
      "aurasphere",
      "playrough",
      "powergem"
-    ],
-    "known_item": true,
-    "known_ability": true
-   },
-   {
-    "source": "added",
-    "count": 3,
-    "first": "2026-11-14",
-    "last": "2026-11-25",
-    "species": "Meowscarada",
-    "item": "Life Orb",
-    "ability": "Protean",
-    "nature": "Jolly",
-    "points": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Flower Trick",
-     "Brick Break",
-     "Sucker Punch",
-     "Low Kick"
-    ],
-    "known_moves": [
-     "flowertrick",
-     "brickbreak",
-     "suckerpunch",
-     "lowkick"
     ],
     "known_item": true,
     "known_ability": true
@@ -11413,6 +11979,122 @@
   ],
   "milotic": [
    {
+    "source": "added",
+    "count": 3,
+    "first": "2026-11-14",
+    "last": "2026-12-04",
+    "species": "Milotic",
+    "item": "Flame Orb",
+    "ability": "Cute Charm",
+    "nature": "Bold",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 2,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Ice Beam",
+     "Scald",
+     "Rest",
+     "Recover"
+    ],
+    "known_moves": [
+     "icebeam",
+     "scald",
+     "rest",
+     "recover"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
+    "source": "catalog",
+    "count": 2,
+    "first": "2026-11-10",
+    "last": "2026-12-04",
+    "species": "Milotic",
+    "item": "Leftovers",
+    "ability": "Competitive",
+    "nature": "Bold",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Hypnosis",
+     "Coil",
+     "Scald",
+     "Recover"
+    ]
+   },
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Milotic",
+    "item": "Rocky Helmet",
+    "ability": "Cute Charm",
+    "nature": "Impish",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Coil",
+     "Dragon Tail",
+     "Attract",
+     "Aqua Ring"
+    ],
+    "known_moves": [
+     "coil",
+     "dragontail"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Milotic",
+    "item": "Flame Orb",
+    "ability": "Competitive",
+    "nature": "Bold",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Draining Kiss",
+     "Recover",
+     "Hypnosis",
+     "Coil"
+    ],
+    "known_moves": [
+     "drainingkiss",
+     "recover"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
     "source": "catalog",
     "count": 7,
     "first": "2026-11-03",
@@ -11435,37 +12117,6 @@
      "Mirror Coat",
      "Scald"
     ]
-   },
-   {
-    "source": "added",
-    "count": 2,
-    "first": "2026-11-14",
-    "last": "2026-11-14",
-    "species": "Milotic",
-    "item": "Leftovers",
-    "ability": "Cute Charm",
-    "nature": "Bold",
-    "points": {
-     "hp": 32,
-     "atk": 0,
-     "def": 32,
-     "spa": 2,
-     "spd": 0,
-     "spe": 0
-    },
-    "moves": [
-     "Ice Beam",
-     "Scald",
-     "Rest",
-     "Recover"
-    ],
-    "known_moves": [
-     "icebeam",
-     "scald",
-     "rest"
-    ],
-    "known_item": false,
-    "known_ability": false
    },
    {
     "source": "added",
@@ -11497,38 +12148,14 @@
     ],
     "known_item": true,
     "known_ability": false
-   },
-   {
-    "source": "catalog",
-    "count": 1,
-    "first": "2026-11-10",
-    "last": "2026-11-10",
-    "species": "Milotic",
-    "item": "Leftovers",
-    "ability": "Competitive",
-    "nature": "Bold",
-    "points": {
-     "hp": 32,
-     "atk": 0,
-     "def": 32,
-     "spa": 0,
-     "spd": 2,
-     "spe": 0
-    },
-    "moves": [
-     "Hypnosis",
-     "Coil",
-     "Scald",
-     "Recover"
-    ]
    }
   ],
   "mimikyu": [
    {
     "source": "catalog",
-    "count": 21,
+    "count": 26,
     "first": "2026-11-02",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Mimikyu",
     "item": "Life Orb",
     "ability": "Disguise",
@@ -11853,9 +12480,9 @@
   "ninetalesalola": [
    {
     "source": "added",
-    "count": 1,
+    "count": 2,
     "first": "2026-11-25",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Ninetales-Alola",
     "item": "Light Clay",
     "ability": "Snow Warning",
@@ -11872,11 +12499,13 @@
      "Blizzard",
      "Pain Split",
      "Aurora Veil",
-     "Freeze-Dry"
+     "Ice Beam"
     ],
     "known_moves": [
      "blizzard",
-     "painsplit"
+     "painsplit",
+     "auroraveil",
+     "icebeam"
     ],
     "known_item": false,
     "known_ability": true
@@ -12155,6 +12784,54 @@
   "pawmot": [
    {
     "source": "catalog",
+    "count": 8,
+    "first": "2026-11-03",
+    "last": "2026-12-04",
+    "species": "Pawmot",
+    "item": "Focus Sash",
+    "ability": "Iron Fist",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Double Shock",
+     "Close Combat",
+     "Nuzzle",
+     "Revival Blessing"
+    ]
+   },
+   {
+    "source": "catalog",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Pawmot",
+    "item": "Focus Sash",
+    "ability": "Iron Fist",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Double Shock",
+     "Close Combat",
+     "Ice Punch",
+     "Fake Out"
+    ]
+   },
+   {
+    "source": "catalog",
     "count": 10,
     "first": "2026-11-12",
     "last": "2026-11-19",
@@ -12239,30 +12916,6 @@
     ],
     "known_item": true,
     "known_ability": false
-   },
-   {
-    "source": "catalog",
-    "count": 7,
-    "first": "2026-11-03",
-    "last": "2026-11-13",
-    "species": "Pawmot",
-    "item": "Focus Sash",
-    "ability": "Iron Fist",
-    "nature": "Jolly",
-    "points": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Double Shock",
-     "Close Combat",
-     "Nuzzle",
-     "Revival Blessing"
-    ]
    },
    {
     "source": "catalog",
@@ -12562,12 +13215,73 @@
     "known_ability": true
    }
   ],
+  "porygonz": [
+   {
+    "source": "added",
+    "count": 2,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Porygon-Z",
+    "item": "",
+    "ability": "Download",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Tri Attack",
+     "Ice Beam"
+    ],
+    "known_moves": [
+     "triattack",
+     "icebeam"
+    ],
+    "known_item": false,
+    "known_ability": true
+   }
+  ],
   "primarina": [
    {
+    "source": "added",
+    "count": 4,
+    "first": "2026-12-04",
+    "last": "2026-12-05",
+    "species": "Primarina",
+    "item": "Sitrus Berry",
+    "ability": "Torrent",
+    "nature": "Modest",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 20,
+     "spa": 14,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Moonblast",
+     "Energy Ball",
+     "Surf",
+     "Sparkling Aria"
+    ],
+    "known_moves": [
+     "moonblast",
+     "energyball",
+     "surf"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
     "source": "catalog",
-    "count": 8,
+    "count": 10,
     "first": "2026-11-04",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Primarina",
     "item": "Sitrus Berry",
     "ability": "Torrent",
@@ -12589,9 +13303,9 @@
    },
    {
     "source": "added",
-    "count": 3,
+    "count": 4,
     "first": "2026-11-16",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Primarina",
     "item": "Leftovers",
     "ability": "Torrent",
@@ -13126,6 +13840,92 @@
     "known_ability": true
    }
   ],
+  "regice": [
+   {
+    "source": "added",
+    "count": 2,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Regice",
+    "item": "Chople Berry",
+    "ability": "Clear Body",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Ice Beam",
+     "Thunderbolt"
+    ],
+    "known_moves": [
+     "icebeam",
+     "thunderbolt"
+    ],
+    "known_item": true,
+    "known_ability": false
+   }
+  ],
+  "regidrago": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Regidrago",
+    "item": "",
+    "ability": "Dragon's Maw",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Dragon Energy"
+    ],
+    "known_moves": [
+     "dragonenergy"
+    ],
+    "known_item": false,
+    "known_ability": false
+   }
+  ],
+  "regieleki": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Regieleki",
+    "item": "",
+    "ability": "Transistor",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Volt Switch"
+    ],
+    "known_moves": [
+     "voltswitch"
+    ],
+    "known_item": false,
+    "known_ability": false
+   }
+  ],
   "reuniclus": [
    {
     "source": "catalog",
@@ -13186,9 +13986,9 @@
   "rillaboom": [
    {
     "source": "added",
-    "count": 10,
+    "count": 16,
     "first": "2026-11-15",
-    "last": "2026-11-25",
+    "last": "2026-12-05",
     "species": "Rillaboom",
     "item": "Life Orb",
     "ability": "Grassy Surge",
@@ -13212,6 +14012,38 @@
      "grassyglide",
      "drumbeating",
      "highhorsepower"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
+   {
+    "source": "added",
+    "count": 4,
+    "first": "2026-11-02",
+    "last": "2026-12-04",
+    "species": "Rillaboom",
+    "item": "Life Orb",
+    "ability": "Grassy Surge",
+    "nature": "Adamant",
+    "points": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Grassy Glide",
+     "Boomburst",
+     "Drain Punch",
+     "Superpower"
+    ],
+    "known_moves": [
+     "grassyglide",
+     "boomburst",
+     "drainpunch",
+     "superpower"
     ],
     "known_item": true,
     "known_ability": true
@@ -13242,38 +14074,6 @@
     "known_moves": [
      "uturn",
      "leechseed"
-    ],
-    "known_item": true,
-    "known_ability": true
-   },
-   {
-    "source": "added",
-    "count": 3,
-    "first": "2026-11-02",
-    "last": "2026-11-16",
-    "species": "Rillaboom",
-    "item": "Life Orb",
-    "ability": "Grassy Surge",
-    "nature": "Adamant",
-    "points": {
-     "hp": 32,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 2,
-     "spe": 0
-    },
-    "moves": [
-     "Grassy Glide",
-     "Boomburst",
-     "Drain Punch",
-     "Superpower"
-    ],
-    "known_moves": [
-     "grassyglide",
-     "boomburst",
-     "drainpunch",
-     "superpower"
     ],
     "known_item": true,
     "known_ability": true
@@ -13475,9 +14275,9 @@
   "rotomheat": [
    {
     "source": "catalog",
-    "count": 9,
+    "count": 10,
     "first": "2026-11-04",
-    "last": "2026-11-25",
+    "last": "2026-12-04",
     "species": "Rotom-Heat",
     "item": "Rocky Helmet",
     "ability": "Levitate",
@@ -13608,7 +14408,67 @@
     "known_ability": true
    }
   ],
+  "rotommow": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Rotom-Mow",
+    "item": "Sitrus Berry",
+    "ability": "Levitate",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Leaf Storm"
+    ],
+    "known_moves": [
+     "leafstorm"
+    ],
+    "known_item": true,
+    "known_ability": false
+   }
+  ],
   "rotomwash": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Rotom-Wash",
+    "item": "Rocky Helmet",
+    "ability": "Levitate",
+    "nature": "Bold",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 23,
+     "spa": 0,
+     "spd": 11,
+     "spe": 0
+    },
+    "moves": [
+     "Hydro Pump",
+     "Discharge",
+     "Dark Pulse",
+     "Volt Switch"
+    ],
+    "known_moves": [
+     "hydropump",
+     "discharge",
+     "darkpulse",
+     "voltswitch"
+    ],
+    "known_item": false,
+    "known_ability": false
+   },
    {
     "source": "catalog",
     "count": 18,
@@ -13803,12 +14663,12 @@
   "runerigus": [
    {
     "source": "added",
-    "count": 1,
+    "count": 2,
     "first": "2026-11-02",
-    "last": "2026-11-02",
+    "last": "2026-12-04",
     "species": "Runerigus",
     "item": "Rocky Helmet",
-    "ability": "",
+    "ability": "Wandering Spirit",
     "nature": "Hardy",
     "points": {
      "hp": 11,
@@ -13821,18 +14681,76 @@
     "moves": [
      "Will-O-Wisp",
      "Trick Room",
-     "Earthquake"
+     "Earthquake",
+     "Memento"
     ],
     "known_moves": [
      "willowisp",
      "trickroom",
-     "earthquake"
+     "earthquake",
+     "memento"
     ],
     "known_item": true,
     "known_ability": false
    }
   ],
   "sableye": [
+   {
+    "source": "catalog",
+    "count": 5,
+    "first": "2026-11-03",
+    "last": "2026-12-04",
+    "species": "Sableye",
+    "item": "Light Clay",
+    "ability": "Prankster",
+    "nature": "Bold",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 19,
+     "spa": 0,
+     "spd": 15,
+     "spe": 0
+    },
+    "moves": [
+     "Reflect",
+     "Light Screen",
+     "Encore",
+     "Foul Play"
+    ]
+   },
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Sableye",
+    "item": "Damp Rock",
+    "ability": "Prankster",
+    "nature": "Relaxed",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 12,
+     "spa": 0,
+     "spd": 22,
+     "spe": 0
+    },
+    "moves": [
+     "Will-O-Wisp",
+     "Light Screen",
+     "Reflect",
+     "Taunt"
+    ],
+    "known_moves": [
+     "willowisp",
+     "lightscreen",
+     "reflect",
+     "taunt"
+    ],
+    "known_item": false,
+    "known_ability": false
+   },
    {
     "source": "added",
     "count": 1,
@@ -13929,30 +14847,6 @@
     "known_ability": false
    },
    {
-    "source": "catalog",
-    "count": 4,
-    "first": "2026-11-03",
-    "last": "2026-11-15",
-    "species": "Sableye",
-    "item": "Light Clay",
-    "ability": "Prankster",
-    "nature": "Bold",
-    "points": {
-     "hp": 32,
-     "atk": 0,
-     "def": 19,
-     "spa": 0,
-     "spd": 15,
-     "spe": 0
-    },
-    "moves": [
-     "Reflect",
-     "Light Screen",
-     "Encore",
-     "Foul Play"
-    ]
-   },
-   {
     "source": "added",
     "count": 2,
     "first": "2026-11-13",
@@ -13985,6 +14879,59 @@
    }
   ],
   "salamence": [
+   {
+    "source": "catalog",
+    "count": 2,
+    "first": "2026-11-04",
+    "last": "2026-12-05",
+    "species": "Salamence",
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "nature": "Adamant",
+    "points": {
+     "hp": 1,
+     "atk": 32,
+     "def": 1,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Double-Edge",
+     "Earthquake",
+     "Draco Meteor",
+     "Dragon Dance"
+    ]
+   },
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Salamence",
+    "item": "Shell Bell",
+    "ability": "Intimidate",
+    "nature": "Adamant",
+    "points": {
+     "hp": 1,
+     "atk": 32,
+     "def": 1,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Outrage",
+     "Earthquake",
+     "Dual Wingbeat",
+     "Temper Flare"
+    ],
+    "known_moves": [
+     "outrage"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
    {
     "source": "added",
     "count": 4,
@@ -14283,30 +15230,6 @@
     ],
     "known_item": true,
     "known_ability": true
-   },
-   {
-    "source": "catalog",
-    "count": 1,
-    "first": "2026-11-04",
-    "last": "2026-11-04",
-    "species": "Salamence",
-    "item": "Salamencite",
-    "ability": "Intimidate",
-    "nature": "Adamant",
-    "points": {
-     "hp": 1,
-     "atk": 32,
-     "def": 1,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Double-Edge",
-     "Earthquake",
-     "Draco Meteor",
-     "Dragon Dance"
-    ]
    }
   ],
   "salazzle": [
@@ -14337,6 +15260,36 @@
   ],
   "samurotthisui": [
    {
+    "source": "added",
+    "count": 2,
+    "first": "2026-11-16",
+    "last": "2026-12-04",
+    "species": "Samurott-Hisui",
+    "item": "Sitrus Berry",
+    "ability": "Sharpness",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Razor Shell",
+     "Sucker Punch",
+     "Ceaseless Edge",
+     "Sacred Sword"
+    ],
+    "known_moves": [
+     "razorshell",
+     "suckerpunch"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
     "source": "catalog",
     "count": 1,
     "first": "2026-11-23",
@@ -14359,36 +15312,6 @@
      "Ceaseless Edge",
      "Razor Shell"
     ]
-   },
-   {
-    "source": "added",
-    "count": 1,
-    "first": "2026-11-16",
-    "last": "2026-11-16",
-    "species": "Samurott-Hisui",
-    "item": "Choice Scarf",
-    "ability": "Sharpness",
-    "nature": "Jolly",
-    "points": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Razor Shell",
-     "Sucker Punch",
-     "Ceaseless Edge",
-     "Sacred Sword"
-    ],
-    "known_moves": [
-     "razorshell",
-     "suckerpunch"
-    ],
-    "known_item": false,
-    "known_ability": false
    },
    {
     "source": "catalog",
@@ -14555,9 +15478,9 @@
   "sceptile": [
    {
     "source": "catalog",
-    "count": 2,
+    "count": 3,
     "first": "2026-11-03",
-    "last": "2026-11-24",
+    "last": "2026-12-04",
     "species": "Sceptile",
     "item": "Sceptilite",
     "ability": "Overgrow",
@@ -14609,6 +15532,30 @@
    }
   ],
   "scizor": [
+   {
+    "source": "catalog",
+    "count": 2,
+    "first": "2026-11-13",
+    "last": "2026-12-04",
+    "species": "Scizor",
+    "item": "Scizorite",
+    "ability": "Technician",
+    "nature": "Adamant",
+    "points": {
+     "hp": 32,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Bullet Punch",
+     "Swords Dance",
+     "Knock Off",
+     "U-turn"
+    ]
+   },
    {
     "source": "catalog",
     "count": 3,
@@ -14686,33 +15633,33 @@
     ],
     "known_item": true,
     "known_ability": false
-   },
-   {
-    "source": "catalog",
-    "count": 1,
-    "first": "2026-11-13",
-    "last": "2026-11-13",
-    "species": "Scizor",
-    "item": "Scizorite",
-    "ability": "Technician",
-    "nature": "Adamant",
-    "points": {
-     "hp": 32,
-     "atk": 32,
-     "def": 2,
-     "spa": 0,
-     "spd": 0,
-     "spe": 0
-    },
-    "moves": [
-     "Bullet Punch",
-     "Swords Dance",
-     "Knock Off",
-     "U-turn"
-    ]
    }
   ],
   "scolipede": [
+   {
+    "source": "catalog",
+    "count": 4,
+    "first": "2026-11-13",
+    "last": "2026-12-04",
+    "species": "Scolipede",
+    "item": "Focus Sash",
+    "ability": "Speed Boost",
+    "nature": "Bold",
+    "points": {
+     "hp": 30,
+     "atk": 0,
+     "def": 30,
+     "spa": 0,
+     "spd": 0,
+     "spe": 6
+    },
+    "moves": [
+     "Iron Defense",
+     "Protect",
+     "Substitute",
+     "Baton Pass"
+    ]
+   },
    {
     "source": "added",
     "count": 2,
@@ -14744,33 +15691,40 @@
     ],
     "known_item": false,
     "known_ability": true
-   },
-   {
-    "source": "catalog",
-    "count": 3,
-    "first": "2026-11-13",
-    "last": "2026-11-15",
-    "species": "Scolipede",
-    "item": "Focus Sash",
-    "ability": "Speed Boost",
-    "nature": "Bold",
-    "points": {
-     "hp": 30,
-     "atk": 0,
-     "def": 30,
-     "spa": 0,
-     "spd": 0,
-     "spe": 6
-    },
-    "moves": [
-     "Iron Defense",
-     "Protect",
-     "Substitute",
-     "Baton Pass"
-    ]
    }
   ],
   "scovillain": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Scovillain",
+    "item": "Leftovers",
+    "ability": "Moody",
+    "nature": "Timid",
+    "points": {
+     "hp": 5,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 18,
+     "spe": 11
+    },
+    "moves": [
+     "Leech Seed",
+     "Protect",
+     "Giga Drain",
+     "Flamethrower"
+    ],
+    "known_moves": [
+     "leechseed",
+     "protect",
+     "gigadrain"
+    ],
+    "known_item": true,
+    "known_ability": true
+   },
    {
     "source": "catalog",
     "count": 2,
@@ -14969,9 +15923,9 @@
   "serperior": [
    {
     "source": "catalog",
-    "count": 1,
+    "count": 2,
     "first": "2026-11-03",
-    "last": "2026-11-03",
+    "last": "2026-12-04",
     "species": "Serperior",
     "item": "Kebia Berry",
     "ability": "Contrary",
@@ -14990,6 +15944,34 @@
      "Leech Seed",
      "Glare"
     ]
+   }
+  ],
+  "seviper": [
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Seviper",
+    "item": "",
+    "ability": "Shed Skin",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Glare"
+    ],
+    "known_moves": [
+     "glare"
+    ],
+    "known_item": false,
+    "known_ability": false
    }
   ],
   "sharpedo": [
@@ -15999,9 +16981,9 @@
   "staraptor": [
    {
     "source": "catalog",
-    "count": 18,
+    "count": 21,
     "first": "2026-11-03",
-    "last": "2026-11-18",
+    "last": "2026-12-04",
     "species": "Staraptor",
     "item": "Staraptite",
     "ability": "Intimidate",
@@ -16832,6 +17814,36 @@
   "torkoal": [
    {
     "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Torkoal",
+    "item": "Heat Rock",
+    "ability": "Drought",
+    "nature": "Sassy",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 14,
+     "spa": 0,
+     "spd": 20,
+     "spe": 0
+    },
+    "moves": [
+     "Scorching Sands",
+     "Ancient Power",
+     "Lava Plume",
+     "Rapid Spin"
+    ],
+    "known_moves": [
+     "scorchingsands",
+     "ancientpower"
+    ],
+    "known_item": false,
+    "known_ability": true
+   },
+   {
+    "source": "added",
     "count": 2,
     "first": "2026-11-14",
     "last": "2026-11-14",
@@ -17296,6 +18308,30 @@
   ],
   "tyranitar": [
    {
+    "source": "catalog",
+    "count": 3,
+    "first": "2026-11-12",
+    "last": "2026-12-05",
+    "species": "Tyranitar",
+    "item": "Smooth Rock",
+    "ability": "Sand Stream",
+    "nature": "Careful",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Rock Tomb",
+     "Knock Off",
+     "Roar",
+     "Stealth Rock"
+    ]
+   },
+   {
     "source": "added",
     "count": 1,
     "first": "2026-11-25",
@@ -17384,30 +18420,6 @@
    },
    {
     "source": "catalog",
-    "count": 2,
-    "first": "2026-11-12",
-    "last": "2026-11-13",
-    "species": "Tyranitar",
-    "item": "Smooth Rock",
-    "ability": "Sand Stream",
-    "nature": "Careful",
-    "points": {
-     "hp": 32,
-     "atk": 0,
-     "def": 2,
-     "spa": 0,
-     "spd": 32,
-     "spe": 0
-    },
-    "moves": [
-     "Rock Tomb",
-     "Knock Off",
-     "Roar",
-     "Stealth Rock"
-    ]
-   },
-   {
-    "source": "catalog",
     "count": 1,
     "first": "2026-11-11",
     "last": "2026-11-11",
@@ -17491,6 +18503,30 @@
   "umbreon": [
    {
     "source": "catalog",
+    "count": 3,
+    "first": "2026-11-15",
+    "last": "2026-12-04",
+    "species": "Umbreon",
+    "item": "Leftovers",
+    "ability": "Inner Focus",
+    "nature": "Bold",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Foul Play",
+     "Toxic",
+     "Protect",
+     "Wish"
+    ]
+   },
+   {
+    "source": "catalog",
     "count": 2,
     "first": "2026-11-23",
     "last": "2026-11-25",
@@ -17544,30 +18580,6 @@
     ],
     "known_item": true,
     "known_ability": false
-   },
-   {
-    "source": "catalog",
-    "count": 2,
-    "first": "2026-11-15",
-    "last": "2026-11-24",
-    "species": "Umbreon",
-    "item": "Leftovers",
-    "ability": "Inner Focus",
-    "nature": "Bold",
-    "points": {
-     "hp": 32,
-     "atk": 0,
-     "def": 32,
-     "spa": 0,
-     "spd": 2,
-     "spe": 0
-    },
-    "moves": [
-     "Foul Play",
-     "Toxic",
-     "Protect",
-     "Wish"
-    ]
    },
    {
     "source": "added",
@@ -17783,6 +18795,36 @@
    {
     "source": "added",
     "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Vaporeon",
+    "item": "Leftovers",
+    "ability": "Water Absorb",
+    "nature": "Relaxed",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Ice Beam",
+     "Hydro Pump",
+     "Wish",
+     "Flip Turn"
+    ],
+    "known_moves": [
+     "icebeam",
+     "hydropump"
+    ],
+    "known_item": false,
+    "known_ability": false
+   },
+   {
+    "source": "added",
+    "count": 1,
     "first": "2026-11-16",
     "last": "2026-11-16",
     "species": "Vaporeon",
@@ -17839,6 +18881,69 @@
   ],
   "venusaur": [
    {
+    "source": "added",
+    "count": 2,
+    "first": "2026-11-13",
+    "last": "2026-12-04",
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "ability": "Overgrow",
+    "nature": "Bold",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Leech Seed",
+     "Earth Power",
+     "Giga Drain",
+     "Leaf Storm"
+    ],
+    "known_moves": [
+     "leechseed",
+     "earthpower",
+     "gigadrain",
+     "leafstorm"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
+    "source": "added",
+    "count": 2,
+    "first": "2026-11-04",
+    "last": "2026-12-04",
+    "species": "Venusaur",
+    "item": "Life Orb",
+    "ability": "Chlorophyll",
+    "nature": "Modest",
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Sleep Powder",
+     "Sludge Bomb",
+     "Giga Drain",
+     "Growth"
+    ],
+    "known_moves": [
+     "sleeppowder",
+     "sludgebomb",
+     "gigadrain"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
     "source": "catalog",
     "count": 3,
     "first": "2026-11-02",
@@ -17888,37 +18993,6 @@
    },
    {
     "source": "added",
-    "count": 1,
-    "first": "2026-11-13",
-    "last": "2026-11-13",
-    "species": "Venusaur",
-    "item": "Venusaurite",
-    "ability": "Overgrow",
-    "nature": "Bold",
-    "points": {
-     "hp": 32,
-     "atk": 0,
-     "def": 32,
-     "spa": 0,
-     "spd": 2,
-     "spe": 0
-    },
-    "moves": [
-     "Leech Seed",
-     "Earth Power",
-     "Giga Drain",
-     "Synthesis"
-    ],
-    "known_moves": [
-     "leechseed",
-     "earthpower",
-     "gigadrain"
-    ],
-    "known_item": true,
-    "known_ability": false
-   },
-   {
-    "source": "added",
     "count": 3,
     "first": "2026-11-03",
     "last": "2026-11-12",
@@ -17945,36 +19019,6 @@
      "protect",
      "gigadrain",
      "toxic"
-    ],
-    "known_item": true,
-    "known_ability": false
-   },
-   {
-    "source": "added",
-    "count": 1,
-    "first": "2026-11-04",
-    "last": "2026-11-04",
-    "species": "Venusaur",
-    "item": "Life Orb",
-    "ability": "Chlorophyll",
-    "nature": "Modest",
-    "points": {
-     "hp": 2,
-     "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Sleep Powder",
-     "Sludge Bomb",
-     "Growth",
-     "Solar Beam"
-    ],
-    "known_moves": [
-     "sleeppowder",
-     "sludgebomb"
     ],
     "known_item": true,
     "known_ability": false
@@ -18323,6 +19367,37 @@
   ],
   "weavile": [
    {
+    "source": "added",
+    "count": 3,
+    "first": "2026-11-03",
+    "last": "2026-12-04",
+    "species": "Weavile",
+    "item": "Choice Scarf",
+    "ability": "Pressure",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Knock Off",
+     "Ice Punch",
+     "Throat Chop",
+     "Ice Shard"
+    ],
+    "known_moves": [
+     "knockoff",
+     "icepunch",
+     "throatchop"
+    ],
+    "known_item": false,
+    "known_ability": true
+   },
+   {
     "source": "catalog",
     "count": 1,
     "first": "2026-11-03",
@@ -18345,39 +19420,38 @@
      "Brick Break",
      "Knock Off"
     ]
-   },
+   }
+  ],
+  "whimsicott": [
    {
     "source": "added",
     "count": 1,
-    "first": "2026-11-03",
-    "last": "2026-11-03",
-    "species": "Weavile",
-    "item": "Choice Scarf",
-    "ability": "Pressure",
-    "nature": "Jolly",
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Whimsicott",
+    "item": "Focus Sash",
+    "ability": "Prankster",
+    "nature": "Timid",
     "points": {
      "hp": 2,
-     "atk": 32,
+     "atk": 0,
      "def": 0,
-     "spa": 0,
+     "spa": 32,
      "spd": 0,
      "spe": 32
     },
     "moves": [
-     "Knock Off",
-     "Ice Punch",
-     "Ice Shard",
-     "Triple Axel"
+     "Giga Drain",
+     "Moonblast",
+     "Tailwind",
+     "Encore"
     ],
     "known_moves": [
-     "knockoff",
-     "icepunch"
+     "gigadrain"
     ],
-    "known_item": false,
-    "known_ability": true
-   }
-  ],
-  "whimsicott": [
+    "known_item": true,
+    "known_ability": false
+   },
    {
     "source": "catalog",
     "count": 2,
@@ -18453,6 +19527,66 @@
      "encore",
      "substitute",
      "protect"
+    ],
+    "known_item": true,
+    "known_ability": false
+   }
+  ],
+  "zangoose": [
+   {
+    "source": "added",
+    "count": 2,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Zangoose",
+    "item": "Toxic Orb",
+    "ability": "Immunity",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Fake Out",
+     "Quick Attack",
+     "Facade",
+     "Close Combat"
+    ],
+    "known_moves": [
+     "fakeout",
+     "quickattack",
+     "facade",
+     "closecombat"
+    ],
+    "known_item": true,
+    "known_ability": false
+   },
+   {
+    "source": "added",
+    "count": 1,
+    "first": "2026-12-04",
+    "last": "2026-12-04",
+    "species": "Zangoose",
+    "item": "Toxic Orb",
+    "ability": "Immunity",
+    "nature": "Hardy",
+    "points": {
+     "hp": 11,
+     "atk": 11,
+     "def": 11,
+     "spa": 11,
+     "spd": 11,
+     "spe": 11
+    },
+    "moves": [
+     "Agility"
+    ],
+    "known_moves": [
+     "agility"
     ],
     "known_item": true,
     "known_ability": false

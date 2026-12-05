@@ -10,12 +10,12 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   command: ['{python}', -m, pcsa.cg.serve]  # subprocess: {python} is this environment's interpreter
   entry: null             # inprocess: "package.module:name", a handle(message) callable or a class with .handle
   args: {}                # inprocess: keyword arguments for the entry class
-  player: lookahead@depth=3,worlds=5,blend=0.5,rules=1,onemega=1,unseen=1,budget_ms=9000,previewdraws=3
+  player: lookahead@depth=3,worlds=16,blend=0.5,rules=1,onemega=1,unseen=1,budget_ms=9000,previewdraws=3
   # budget_ms=9000: under cg.timeout_s (12 s). From 0.9.0.dev7 CG predicts the scorer's time and prunes or drops a
   # level that would not fit (notes.search.budget); the scorer call already under way is never cut, hence the margin.
   # CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): depth=3, three turns
   # searched and the positions scored by the network (CG 0.9.0.dev5, SCORER.md 0.4: depth 1 to 4 with a scorer, one
-  # scorer call per turn, the deeper turns pruned by the network's odds of both sides; budget_ms 7000). worlds=5: at
+  # scorer call per turn, the deeper turns pruned by the network's odds of both sides; budget_ms 7000). worlds=16: at
   # least one guess of their three and builds per possible three (10 while only their lead is out); blend=0.5: the
   # reply odds' mean against the worst reply; rules=1: CG's port of the rule masks (limits 3, mirrors=primarina);
   # onemega=1: our three hold exactly one Mega stone, when such a three exists. megaonly stays 0: each move is
@@ -23,11 +23,13 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   # sent out, so their switches get the network's odds (CG's default 0 allows only those that have entered). The evidence checks (choice_lock, entry, leftovers, life_orb,
   # rocky_helmet, speed, speedfix) are on by default; ",checks=0" in the name turns them off. Append
   # ",lead=<species id>" to lead with it when it is brought. history: 15, CG sends each world's 15 earlier requests.
-  # Their builds are Champions Gym's own (its shipped teams.json). The way back, CG's own reward without torch:
-  # "lookahead@depth=4,worlds=2,rules=1,onemega=1" with only brings in player_args. Rerun tools/lookahead_files.py
-  # after new bring rates.
-  player_args:            # lookahead's bring rates (tools/lookahead_files.py) and its scorer; relative: the repo root
+  # Their builds: Champions Gym's shipped pool plus the builds seen on the ladder since Reg M-D, each sighting
+  # counted 5 times (lookahead_builds.json). The way back, CG's own reward without torch:
+  # "lookahead@depth=4,worlds=2,rules=1,onemega=1" with only brings and builds in player_args. Rerun
+  # tools/seen_builds.py --out assets/sets/seen_builds_md.json, then tools/lookahead_files.py, after new battles.
+  player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # their bring rates at preview
+    builds: assets/sets/lookahead_builds.json   # their builds: CG's pool, live sightings weighted 5x
     scorer: pcsa.network.scorer:Scorer
     scorer_args: {checkpoint: assets/models/phase-b-w16-iter-00200.pt, device: cpu, threads: 6, history: 15}
   python_path: []         # directories first on sys.path (inprocess) or in the child's PYTHONPATH; relative: repo root

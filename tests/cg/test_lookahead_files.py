@@ -25,6 +25,7 @@ from tests import configs  # noqa: E402
 from tests.cg.helpers import PREVIEW, START, TAG, TURN1, request  # noqa: E402
 
 BRINGS = repo_root() / "assets" / "sets" / "lookahead_brings.json"
+BUILDS = repo_root() / "assets" / "sets" / "lookahead_builds.json"
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")
 
 
@@ -52,9 +53,25 @@ def _first_turn(player: str, player_args: dict | None) -> dict:
     return reply["notes"]["search"]
 
 
-def test_the_committed_file_is_what_the_tool_writes() -> None:
+def test_the_committed_files_are_what_the_tool_writes() -> None:
     brings, _ = _tool().produce()
     assert BRINGS.read_text(encoding="utf-8") == brings, "run: python tools/lookahead_files.py"
+    builds, _ = _tool().produce_builds()
+    assert BUILDS.read_text(encoding="utf-8") == builds, "run: python tools/lookahead_files.py"
+
+
+def test_a_live_sighting_outweighs_the_pool_and_an_incomplete_one_is_completed_from_it() -> None:
+    tool = _tool()
+    pool_set = {"species": "Glimmora", "item": "Glimmoranite", "ability": "Toxic Debris", "nature": "Modest",
+                "evs": dict(zip(STATS, (1, 0, 0, 32, 1, 32), strict=True)),
+                "moves": ["Sludge Wave", "Spiky Shield", "Earth Power", "Power Gem"], "level": 50, "gender": "M"}  # fmt: skip
+    seen = {"species": {"glimmora": [{"species": "Glimmora", "count": 1, "item": "Focus Sash", "moves": ["Toxic Spikes"]}]}}
+    table, dropped = tool.builds_table([[pool_set] * 6], seen, weight=10)
+    assert not dropped
+    top, rest = table["Glimmora"]
+    assert top["item"] == "Focus Sash" and top["count"] == 10 and top["moves"][0] == "Toxic Spikes" and len(top["moves"]) == 4
+    assert top["ability"] == "Toxic Debris" and rest["count"] == 6
+    cg.builtin_player(f"lookahead@depth=2,builds={BUILDS.as_posix()}")
 
 
 def test_champions_gym_reads_the_file_and_refuses_an_unknown_species(tmp_path: Path) -> None:
@@ -96,6 +113,6 @@ def test_the_shipped_player_starts_in_a_session() -> None:
     cfg = configs.on_cpu(startup.resolved(load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg))
     assert cfg.player is not None
     search = _first_turn(cfg.player, cfg.player_args)
-    assert search["depth"] == 3 and search["world_count"] == 10 and "closed" in search
+    assert search["depth"] == 3 and search["world_count"] == 16 and "closed" in search
     assert search["answered_by"] == "scorer" and search["scorer"]["positions"] > 0
     assert all(len(w["odds"]) == len(w["theirs"]) == len(w["opp_actions"]) for w in search["worlds"])

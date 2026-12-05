@@ -253,8 +253,9 @@ def species_key(mon: str, preview: list[str], names: Names) -> str:
 def benchmark_battles() -> set[str]:
     """Every battle pcsa-benchmark uses: its clean battles and the battles its items come from."""
     clean, lists = sorted(BENCH.glob("*/clean_battles.txt")), sorted(BENCH.glob("*/battles.json"))
-    if not clean or not lists:
-        raise SystemExit(f"pcsa-benchmark's battle lists are missing under {BENCH}")
+    if not clean or not lists:  # the benchmark (November battles) is no longer kept; later battles cannot be in it
+        print(f"pcsa-benchmark's battle lists are not under {BENCH}: no battle left out", file=sys.stderr)
+        return set()
     out: set[str] = set()
     for f in clean:
         out |= {x.split()[0] for x in f.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")}
