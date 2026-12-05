@@ -6,7 +6,13 @@ showed, into output/builds_sweep/cards-YYYY-MM-DD.json (one file per run date, t
 A battle is output/runs/<run>/battle-N/ with cg-messages.jsonl (the messages pcsa sent Champions Gym and its
 replies). A card ("<battle_id>/<species_id>") holds:
 - revealed: the moves it used (not called ones), its item and how it showed (shown, consumed, removed, mega
-  stone), its ability (not a Mega's own) and Mega form, as tools/seen_builds.py reads them;
+  stone), its ability (not a Mega's own) and Mega form, as tools/seen_builds.py reads them; the events are first
+  prepared (tools/builds_events.py): a Mega the log gave no form takes its stone's, and a Zoroark's turns in
+  Illusion are its own (`illusion` says what it showed, or which Zoroark a disguise was; a disguise is brought
+  only when it came out itself);
+- items_ruled_out: the items that would have shown and did not, with the evidence (tools/builds_items.py);
+- team: the battle's Mega Evolution (mega_used_by) and every confirmed item of the team (confirmed_items, with how
+  it showed), for the Item Clause and the one-Mega rule;
 - speed: every turn both sides moved, with our effective speed (our build from battle_start), who moved first and
   the caveats (priority, Trick Room, order items and abilities, their stage, paralysis, Tailwind), and the speed
   stat and Speed points per nature class the usable facts allow (tools/builds_speed.py);
@@ -14,8 +20,9 @@ replies). A card ("<battle_id>/<species_id>") holds:
 - world_builds: the builds lookahead's worlds carried for it at the last decision that searched, by share of
   their weight: the replies' notes as recorded, else the battle replayed through network/make_seen_teams.py
   (--replay always replays); cached per battle under output/builds_cards_cache/;
-- pool_matches: the top five of CG's shipped pool, tools/seen_builds.py's Reg M-D sightings (ladder) and the
-  store's builds (assets/sets/builds_md.json) by agreement with the revealed parts, then count.
+- pool_matches: the top five of each of CG's shipped pool, tools/seen_builds.py's Reg M-D sightings (ladder) and
+  the store's reviewed builds (assets/sets/builds_md.json) by agreement with the revealed parts, then count; each
+  source keeps its own five, so the store's builds (taken from the pool) do not push the pool's own out.
 A battle with no battle_end whose messages changed in the last hour is still being played: left out unless
 --unfinished. Output is sorted and stable.
 """
@@ -43,13 +50,16 @@ from builds_common import (
     json_text,
     ladder_builds,
     load_store,
+    moves_needed,
     plain,
     pool_builds,
     to_id,
     write_text,
 )
-from builds_speed import CardTracker, speed_bounds
-from seen_builds import NOT_MOVES, species_key
+from builds_events import Reveals, prepare
+from builds_items import ItemClues
+from builds_speed import CardTracker, legal_abilities, speed_bounds
+from seen_builds import species_key
 
 from pcsa.network.builds import Dex
 
@@ -60,7 +70,6 @@ BRINGS = ROOT / "assets" / "sets" / "lookahead_brings.json"
 TOP = 5
 WORLD_TOP = 8
 LIVE_SECONDS = 3600
-CONSUMED = ("berry", "focussash", "whiteherb", "mentalherb", "powerherb", "gem", "seed")
 
 
 def battles(runs: Path, since: str, only: list[str]) -> list[tuple[str, Path]]:
@@ -89,68 +98,6 @@ def read_rows(path: Path) -> list[dict]:
 def in_play(folder: Path, sent: list[dict], now: float) -> bool:
     ended = any(m.get("type") == "battle_end" for m in sent)
     return not ended and now - (folder / "cg-messages.jsonl").stat().st_mtime < LIVE_SECONDS
-
-
-class Reveals:
-    """What one battle's events showed of each of their Pokémon, keyed by preview species id."""
-
-    def __init__(self, preview: list[str], lex: Lex) -> None:
-        self.preview, self.lex = preview, lex
-        self.moves: dict[str, list[str]] = collections.defaultdict(list)
-        self.item: dict[str, tuple[str, str]] = {}
-        self.ability: dict[str, str] = {}
-        self.mega: dict[str, str] = {}
-        self.brought: set[str] = set()
-        self.transformed: set[str] = set()
-
-    def key(self, mon: str) -> str:
-        return species_key(mon, self.preview, self.lex)
-
-    def feed(self, events: list[dict]) -> None:
-        for e in events:
-            if isinstance(e, dict) and e.get("side") == "opp" and e.get("mon"):
-                self._one(e, self.key(to_id(e["mon"])))
-
-    def _one(self, e: dict, sp: str) -> None:
-        k = e.get("k")
-        if k == "enter":
-            self.brought.add(sp)
-        elif k == "transform":
-            self.transformed.add(sp)
-        elif k == "move" and not e.get("called_by") and sp not in self.transformed:
-            mv = to_id(e.get("move"))
-            if mv and mv not in NOT_MOVES and mv not in self.moves[sp]:
-                self.moves[sp].append(mv)
-        elif k == "ability" and e.get("ability"):
-            self.ability.setdefault(sp, to_id(e["ability"]))
-        elif k == "mega" and e.get("form"):
-            self.mega[sp] = to_id(e["form"])
-        elif k == "mega_stone" and e.get("stone"):
-            self.item.setdefault(sp, (to_id(e["stone"]), "mega stone"))
-        elif k == "item" and e.get("item") and e.get("what") not in ("received", "found"):
-            self.item.setdefault(sp, (to_id(e["item"]), item_how(to_id(e["item"]), e.get("what"))))
-
-    def revealed(self, sp: str) -> dict:
-        lex = self.lex
-        form = self.mega.get(sp)
-        item, how = self.item.get(sp, (None, None))
-        if form and item is None:
-            item, how = to_id((lex.species.get(form) or {}).get("requiredItem")) or None, "mega stone"
-        ab = self.ability.get(sp)
-        if ab and ab not in lex.legal(sp):
-            ab = None  # a Mega's own ability, or one it did not hold from the start
-        return {"moves": [lex.moves.get(m, m) for m in self.moves.get(sp, [])],
-                "item": lex.items.get(item, item) if item else None, "item_how": how,
-                "ability": lex.abilities.get(ab, ab) if ab else None,
-                "mega": lex.name(form) if form else None}  # fmt: skip
-
-
-def item_how(item: str, what: object) -> str:
-    if what == "removed":
-        return "removed"
-    if what == "used" or any(item.endswith(c) or item == c for c in CONSUMED):
-        return "consumed"
-    return "shown"
 
 
 def world_summary(search: dict | None) -> list[dict]:
@@ -256,9 +203,15 @@ class Matcher:
         own = self.by.get(sid, []) + self.stored(sid, key)
         own = own or [({**b, "species": self.lex.species_name(sid)}, n, s)
                       for b, n, s in self.by.get(base, []) + self.stored(base, key)]  # fmt: skip
-        cands = [(b, n, src) for b, n, src in own if len(b["moves"]) == 4]
+        cands = [(b, n, src) for b, n, src in own if len(b["moves"]) == moves_needed(b)]
         cands.sort(key=lambda c: (agrees(c[0], shown), agreement(c[0], shown), c[1]), reverse=True)
-        return [{"source": src, "count": n, "agrees": agrees(b, shown), **plain(b)} for b, n, src in cands[:TOP]]
+        kept: dict[str, int] = collections.Counter()
+        out = []
+        for b, n, src in cands:
+            kept[src] += 1
+            if kept[src] <= TOP:
+                out.append({"source": src, "count": n, "agrees": agrees(b, shown), **plain(b)})
+        return out
 
 
 def cards_of(run: str, folder: Path, ctx: dict) -> tuple[str, dict[str, dict]] | None:
@@ -271,13 +224,17 @@ def cards_of(run: str, folder: Path, ctx: dict) -> tuple[str, dict[str, dict]] |
     bid = str(start.get("battle") or json.loads((folder / "battle_id.json").read_text(encoding="utf-8"))["battle_id"])
     preview = [to_id(s) for s in start.get("opp_preview") or []]
     lex, dex = ctx["lex"], ctx["dex"]
+    raw = [e for m in sent if m.get("type") == "events" for e in m["events"] if isinstance(e, dict)]
+    events, disguises = prepare(raw, preview, lex)
     seen = Reveals(preview, lex)
-    tracker = CardTracker(dex, own=start.get("own_team") or [], moves=ctx["moves"])
-    for m in sent:
-        if m.get("type") == "events":
-            seen.feed(m["events"])
-            tracker.feed(m["events"])
+    seen.feed(events)
+    seen.disguises = [{**d, "real": seen.key(d["real"]), "shown": seen.key(d["shown"])} for d in disguises]
+    own = start.get("own_team") or []
+    tracker = CardTracker(dex, own=own, moves=ctx["moves"])
+    tracker.feed(events)
     tracker.finish()
+    clues = ItemClues(ctx["moves"], own, legal_abilities).feed(events)
+    seen.ruled_out = {seen.key(mon): items for mon, items in clues.items()}
     source, worlds = worlds_of(folder, bid, rows, ctx["replay"])
     held = world_builds(worlds, preview, lex)
     out = {}
@@ -296,7 +253,8 @@ def card(bid: str, run: str, slot: int, sp: str, seen: Reveals, tracker: CardTra
     full = len(revealed["moves"]) == 4 and bool(revealed["item"]) and bool(revealed["ability"])
     return {"key": f"{bid}/{sp}", "battle_id": bid, "date": battle_date(bid), "run": run, "slot": slot,
             "species_id": sp, "species": lex.species_name(sp), "brought": sp in seen.brought, "revealed": revealed,
-            "full_reveal": full, "speed": {"facts": facts, "bounds": bounds}, "damage": damage,
+            "full_reveal": full, "illusion": seen.illusion(sp), "items_ruled_out": seen.items_ruled_out(sp),
+            "team": seen.team(), "speed": {"facts": facts, "bounds": bounds}, "damage": damage,
             "world_source": source, "world_builds": held or {"in_worlds": 0.0, "builds": []},
             "pool_matches": ctx["matcher"].top(sp, revealed, f"{bid}/{sp}")}  # fmt: skip
 

@@ -17,6 +17,9 @@ Writes:
   network/make_build_table.py after it changes).
 - exports/cg-pool/YYYY-MM-DD.json: those teams per battle day, in CG's dated team format; and
   exports/cg-pool/YYYY-MM-DD.md: per team, what each member's battle confirmed and where the rest came from.
+- the team layer first (tools/builds_teams.py): assets/sets/teams_md.json, one entry per distinct opposing team;
+  then network/trainer/data/seen_teams_o.json (section O's teams with build alternatives, battles and brings),
+  tools/builds_teams_o.py. No team weights: CG alone decides weights, recency and sampling from these facts.
 
 Builds that are incomplete or that Champions Gym refuses are left out and printed. Output is sorted and stable;
 --check compares the files with what would be written, writes nothing, and exits 1 when any differs.
@@ -33,6 +36,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import builds_teams
+import builds_teams_o
 import champions_gym as cg
 from builds_common import (
     CATALOG,
@@ -217,30 +222,41 @@ def _row(s: dict, rec: dict) -> str:
             f"{rec.get('reviewed_by') or 'not yet'} |")  # fmt: skip
 
 
+def cg_pool(store: dict) -> list:
+    """CG's shipped pool without the ladder teams pcsa handed it (exports/cg-pool, in CG's pool from 0.9.0.dev11):
+    the store already holds those battles, at their sighting weight; counting them again would double them."""
+    ours = {rec["battle_id"] for rec in store["records"].values()}
+    return [t for t in pool_teams() if not (isinstance(t, dict) and t.get("id") in ours)]
+
+
 def lookahead_text(store_path: Path = STORE, catalog_path: Path = CATALOG) -> tuple[str, list[str]]:
     """(lookahead_builds.json's text, what was left out) from the store, the catalog and CG's pool."""
-    table, dropped = lookahead_table(pool_teams(), load_store(store_path), load_catalog(catalog_path), Lex())
+    store = load_store(store_path)
+    table, dropped = lookahead_table(cg_pool(store), store, load_catalog(catalog_path), Lex())
     return json.dumps(table, indent=1, sort_keys=True, ensure_ascii=False) + "\n", dropped
 
 
 def produce() -> tuple[dict[Path, str], list[str]]:
     """Every generated file's text, and what was left out."""
     lex, store = Lex(), load_store()
+    doc, teams_md = builds_teams.teams_text(store, lex)  # the team layer, before anything is written
     builds, dropped = lookahead_text()
     teams, left = ladder_teams(store, lex)
-    pool = pool_teams()
+    pool = cg_pool(store)
     accepted, errors = cg.check_teams(json.dumps(pool + teams))
     if errors or accepted != len(pool) + len(teams):
         raise SystemExit(f"Champions Gym refuses the teams file: {errors[:3]}")
     files = {BUILDS: builds, TRAIN / "seen_teams.json": json_text(teams),
              TRAIN / "teams.json": json.dumps(pool + teams, ensure_ascii=False, separators=(",", ":")) + "\n"}  # fmt: skip
+    o_text, o_notes, _ = builds_teams_o.o_files(doc, store, lex)
+    files |= {builds_teams.TEAMS: teams_md, TRAIN / "seen_teams_o.json": o_text}
     by_day: dict[str, list[dict]] = collections.defaultdict(list)
     for t in teams:
         by_day[t["date"]].append(t)
     for day, day_teams in sorted(by_day.items()):
         files[EXPORTS / f"{day}.json"] = json_text(day_teams)
         files[EXPORTS / f"{day}.md"] = markdown(day, day_teams, store)
-    return files, dropped + [f"team {x}" for x in left]
+    return files, dropped + [f"team {x}" for x in left] + [f"O {x}" for x in o_notes]
 
 
 def main(argv: list[str] | None = None) -> int:

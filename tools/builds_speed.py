@@ -4,13 +4,29 @@ Not run on its own. CardTracker is pcsa.network.evidence.Tracker (items seen, fo
 Tailwind, Trick Room) that also keeps, for every turn both sides moved, a turn-order fact with the reasons it
 may not reflect speed (caveats), and for each of our attacks the HP% it took from theirs. speed_bounds turns
 the usable facts of one opposing Pokémon into the speed stat range its build can have.
+
+A turn's order says nothing of speed (the fact is kept, unusable, with the caveat) under Trick Room, a called move,
+unequal priority (Grassy Glide is +1 in Grassy Terrain), an ability or item that changes order, our speed unknown,
+an ability theirs may have that gives their move priority though it never showed (Prankster on a status move, Gale
+Wings on a Flying move, Triage on a healing move), one that may have doubled their Speed though it never showed
+(Unburden, once their item was consumed or removed, until it leaves the field: only when they moved first, as a
+doubled Speed only makes them faster), a Speed boost of theirs the events
+missed (Shell Smash used with no Speed boost row after it, until it leaves the field) and Illusion (a Zoroark's
+turns as another species). A boost_reset changes only the stages it resets (White Herb keeps a Shell Smash's +2). A
+Mega's facts from its Mega Evolution's turn on use the Mega form's base Speed (the events are prepared by
+tools/builds_events.py, which fills a formless Mega's form).
 """
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+import functools
+import json
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
+from builds_events import item_how
+
+from pcsa.common.paths import assets_dir
 from pcsa.network.builds import Dex
 from pcsa.network.evidence import ORDER_ABILITIES, ORDER_ITEMS, SPEED_ITEMS, Tracker, effective, to_id
 
@@ -19,14 +35,38 @@ SCREENS = ("reflect", "lightscreen", "auroraveil")
 STAT_MOVES = {"bodypress": "def"}  # attacks that use another of our stats
 NOT_OURS = {"foulplay"}  # attacks that use their stat, not ours
 # caveats after which a turn's order says nothing of speed
-BLOCKING = ("trick room", "called move", "priority", "order effect", "our speed unknown")
+BLOCKING = ("trick room", "called move", "priority", "order effect", "our speed unknown", "possible priority",
+            "illusion", "speed boost not seen", "possible unburden")  # fmt: skip
+# abilities that give a move priority without showing, by the moves they apply to
+PRIORITY_ABILITIES: dict[str, Callable[[dict], bool]] = {
+    "prankster": lambda m: m.get("category") == "status",
+    "galewings": lambda m: m.get("type") == "flying",
+    "triage": lambda m: "heal" in (m.get("flags") or []),
+}
+SPEED_ABILITIES = ("unburden",)  # double Speed once the item is gone, without showing
+TERRAIN_PRIORITY = {"grassyglide": "grassyterrain"}  # +1 priority in that terrain
+# moves that raise the user's Speed (Flame Charge and the like only when they hit)
+SPEED_UP = frozenset({"shellsmash", "dragondance", "quiverdance", "agility", "rockpolish", "autotomize", "flamecharge",
+                      "trailblaze", "rapidspin", "shiftgear", "clangoroussoul", "noretreat", "victorydance", "tidyup",
+                      "aquastep", "esperwing", "nitrocharge", "geargrind"})  # fmt: skip
+NO_BOOST = ("fail", "miss", "protect")  # rows after a Speed-raising move that explain its missing boost
+
+
+@functools.cache
+def game_table(name: str) -> dict:
+    """CG's table assets/game/cg/<name>.json."""
+    return json.loads((assets_dir() / "game" / "cg" / f"{name}.json").read_text(encoding="utf-8"))[name]
+
+
+def legal_abilities(sid: str) -> set[str]:
+    return {to_id(a) for a in ((game_table("species").get(sid) or {}).get("abilities") or {}).values()}
 
 
 @dataclass
 class CardTracker(Tracker):
     """Tracker plus every turn's order fact and our attacks' damage."""
 
-    moves: dict[str, dict] = field(default_factory=dict)  # CG's moves table (category)
+    moves: dict[str, dict] = field(default_factory=lambda: game_table("moves"))  # CG's moves table
     facts: list[dict] = field(default_factory=list)
     damage: list[dict] = field(default_factory=list)
     turn_no: int = 0
@@ -34,6 +74,11 @@ class CardTracker(Tracker):
     own_boost: dict[str, int] = field(default_factory=dict)
     hit: dict | None = None  # our attack the next HP loss of theirs belongs to
     snap: dict[str, dict] = field(default_factory=dict)  # per side, the speed state at its first move this turn
+    terrain: str = ""
+    shown_ability: dict[str, str] = field(default_factory=dict)  # their mon -> the ability it showed last
+    boosting: tuple[str, str, int] | None = None  # their (mon, Speed-raising move, turn) awaiting its boost row
+    unseen_boost: dict[str, str] = field(default_factory=dict)  # their mon -> the boost the events missed
+    item_lost: dict[str, str] = field(default_factory=dict)  # their mon -> the item it lost in this stay
 
     def feed(self, events: Sequence[dict]) -> None:
         for e in events:
@@ -54,6 +99,7 @@ class CardTracker(Tracker):
         self._close_turn()
 
     def _close_turn(self) -> None:
+        self._settle_boost()
         fact = order_fact(self, self.turn)
         if fact is not None:
             self.facts.append(fact)
@@ -64,7 +110,7 @@ class CardTracker(Tracker):
         """The speed state as this side's first move of the turn starts (before what the move itself changes)."""
         mon = to_id(e.get("mon"))
         if e.get("side") == "own":
-            return {"mon": mon, "speed": self._our_speed(mon), "trick_room": self.trick_room}
+            return {"mon": mon, "speed": self._our_speed(mon), "trick_room": self.trick_room, "terrain": self.terrain}
         return {
             "mon": mon,
             "form": self.form.get(("opp", mon), mon),
@@ -72,10 +118,27 @@ class CardTracker(Tracker):
             "par": ("opp", mon) in self.par,
             "tailwind": "opp" in self.tailwind,
             "trick_room": self.trick_room,
+            "terrain": self.terrain,
+            "unseen_boost": self.unseen_boost.get(mon),
+            "item_lost": self.item_lost.get(mon),
         }
+
+    def _speed_state(self, e: dict, k: object, side: object, mon: str) -> None:
+        """Tracker's, but a boost_reset keeps the stages it does not touch (White Herb only the lowered ones)."""
+        if k != "boost_reset":
+            super()._speed_state(e, k, side, mon)
+            return
+        what, stage = e.get("what"), self.stage
+        if what == "swap" and (not e.get("stats") or "spe" in e["stats"]):
+            stage["own"], stage["opp"] = stage.get("opp", 0), stage.get("own", 0)
+        for s in [str(side)] if side in ("own", "opp") else ["own", "opp"]:
+            now, other = stage.get(s, 0), stage.get("opp" if s == "own" else "own", 0)
+            new = {"negative": max(now, 0), "positive": min(now, 0), "invert": -now, "copy": other, "swap": now}
+            stage[s] = new.get(str(what), 0)
 
     def _watch(self, e: dict) -> None:
         k, side = e.get("k"), e.get("side")
+        self._watch_order(e, k, side)
         if k == "side" and side == "opp" and to_id(e.get("effect")) in SCREENS:
             (self.screens.add if e.get("what") == "start" else self.screens.discard)(to_id(e.get("effect")))
         elif k == "enter" and side == "own":
@@ -93,6 +156,38 @@ class CardTracker(Tracker):
             self.hit = None
         elif k not in ("crit", "result", "hits", "hp"):
             self.hit = None
+
+    def _watch_order(self, e: dict, k: object, side: object) -> None:
+        """Terrain, the abilities they showed and the Speed boosts the events may have missed."""
+        mon = to_id(e.get("mon"))
+        if k == "field" and "terrain" in to_id(e.get("effect")):
+            on = e.get("what") == "start"
+            self.terrain = (
+                to_id(e.get("effect")) if on else ("" if self.terrain == to_id(e.get("effect")) else self.terrain)
+            )
+        elif k == "ability" and side == "opp" and e.get("ability"):
+            self.shown_ability[mon] = to_id(e.get("ability"))
+        elif k == "enter" and side == "opp":
+            self.unseen_boost.pop(mon, None)
+            self.item_lost.pop(mon, None)
+        elif k == "item" and side == "opp" and e.get("item"):
+            if e.get("what") in ("received", "found"):
+                self.item_lost.pop(mon, None)
+            elif item_how(to_id(e["item"]), e.get("what")) in ("consumed", "removed"):
+                self.item_lost[mon] = f"{to_id(e['item'])} on turn {self.turn_no}"
+        elif self.boosting and (k in NO_BOOST or (k in ("boost", "boost_limit") and side == "opp"
+                                                    and "spe" in (e.get("stats") or []))):  # fmt: skip
+            self.boosting = None
+        if k == "move":
+            self._settle_boost()
+            if side == "opp" and to_id(e.get("move")) in SPEED_UP and not e.get("called_by"):
+                self.boosting = (mon, to_id(e.get("move")), self.turn_no)
+
+    def _settle_boost(self) -> None:
+        if self.boosting is not None:
+            mon, move, turn = self.boosting
+            self.unseen_boost[mon] = f"{move} on turn {turn}"
+            self.boosting = None
 
     def _attack(self, e: dict) -> dict | None:
         move = to_id(e.get("move"))
@@ -124,9 +219,14 @@ def order_fact(tr: CardTracker, events: list[dict]) -> dict | None:
         caveats.append("trick room")
     if any(first[s].get("called_by") for s in first):
         caveats.append("called move")
-    prio = {s: int(first[s].get("priority", tr.dex.priority.get(to_id(first[s].get("move")), 0))) for s in first}
+    prio = {s: priority(tr, first[s], tr.snap[s]) for s in first}
     if prio["own"] != prio["opp"]:
         caveats.append(f"priority: theirs {prio['opp']}, ours {prio['own']}")
+    caveats += hidden_priority(tr, first["opp"], opp) + (hidden_speed(tr, opp) if order[0] == "opp" else [])
+    if first["opp"].get("disguised_as"):
+        caveats.append(f"illusion: {opp['mon']} disguised as {first['opp']['disguised_as']}")
+    if opp.get("unseen_boost"):
+        caveats.append(f"speed boost not seen: {opp['unseen_boost']}")
     caveats += [f"order effect: {to_id(e.get('item') or e.get('ability'))}" for e in events if _order_event(e)]
     if own["speed"] is None:
         caveats.append("our speed unknown (or our ability or item changes order)")
@@ -136,6 +236,37 @@ def order_fact(tr: CardTracker, events: list[dict]) -> dict | None:
             "their_form": opp["form"], "they_moved_first": order[0] == "opp", "their_stage": opp["stage"],
             "their_par": opp["par"], "their_tailwind": opp["tailwind"], "caveats": caveats,
             "usable": not any(c.startswith(BLOCKING) for c in caveats)}  # fmt: skip
+
+
+def priority(tr: CardTracker, e: dict, snap: dict) -> int:
+    """A move's priority: the event's, else the table's; Grassy Glide +1 in Grassy Terrain."""
+    move = to_id(e.get("move"))
+    base = int(e.get("priority", tr.dex.priority.get(move, 0)))
+    return base + int(bool(TERRAIN_PRIORITY.get(move)) and snap.get("terrain") == TERRAIN_PRIORITY.get(move))
+
+
+def hidden_priority(tr: CardTracker, e: dict, snap: dict) -> list[str]:
+    """Their move may have had priority from an ability of theirs that never shows (Prankster and the like): one
+    their form can have, unless it showed another of that form's abilities."""
+    move = tr.moves.get(to_id(e.get("move"))) or {}
+    mon, form = snap["mon"], snap["form"]
+    can = legal_abilities(form) or legal_abilities(mon)
+    shown = tr.shown_ability.get(mon)
+    return [f"possible priority: {ability} on {move.get('name') or to_id(e.get('move'))}"
+            for ability, applies in PRIORITY_ABILITIES.items()
+            if ability in can and applies(move) and not (shown and shown != ability and shown in can)]  # fmt: skip
+
+
+def hidden_speed(tr: CardTracker, snap: dict) -> list[str]:
+    """Their Speed may have doubled by an ability that never shows (Unburden, once its item is gone): one their
+    form can have, unless it showed another of that form's abilities."""
+    if not snap.get("item_lost"):
+        return []
+    mon, form = snap["mon"], snap["form"]
+    can = legal_abilities(form) or legal_abilities(mon)
+    shown = tr.shown_ability.get(mon)
+    return [f"possible {ability}: lost {snap['item_lost']}" for ability in SPEED_ABILITIES
+            if ability in can and not (shown and shown != ability and shown in can)]  # fmt: skip
 
 
 def _order_event(e: dict) -> bool:
@@ -181,6 +312,7 @@ def speed_bounds(facts: list[dict], dex: Dex, species: str, item: str | None, ab
         by_class[cls] = [ok[0], ok[-1]] if ok else None
         speeds += [s for p in ok if (s := dex.speed(species, nature, (0, 0, 0, 0, 0, p))) is not None]
     out["points_by_nature"] = by_class
+    out["forms"] = sorted({f["their_form"] for f in use})
     out["contradiction"] = not speeds
     if speeds and any(f["they_moved_first"] for f in use):
         out["min_speed"] = min(speeds)

@@ -51,7 +51,7 @@ def pool_common() -> dict[str, dict]:
     """The gym's most common pool set per species id."""
     counts: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     for team in json.loads(Path(cg.TEAMS).read_text(encoding="utf-8")):
-        for m in team:
+        for m in team["team"] if isinstance(team, dict) else team:  # CG 0.9.0.dev11: dated team objects too
             counts[ident(m["species"])][json.dumps(m, sort_keys=True)] += 1
     return {sp: json.loads(c.most_common(1)[0][0]) for sp, c in counts.items()}
 
@@ -147,13 +147,21 @@ def main() -> None:
                 made["left out"] += 1
                 print(f"{Path(run).name}/{battle.name}: left out {source}")
                 continue
-            teams.append({"date": f"{bid[:4]}-{bid[4:6]}-{bid[6:8]}", "source": "pcsa-ladder", "id": bid, "team": team})
+            teams.append(
+                {"date": f"{bid[:4]}-{bid[4:6]}-{bid[6:8]}", "source": "pcsa-ladder", "id": bid, "team": team}
+            )
             made["teams"] += 1
             made.update(source.values())
             print(f"{Path(run).name}/{battle.name}: {', '.join(f'{sp}:{how}' for sp, how in source.items())}")
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "seen_teams.json").write_text(json.dumps(teams, indent=1), encoding="utf-8")
-    merged = json.loads(Path(cg.TEAMS).read_text(encoding="utf-8")) + teams
+    ours = {t["id"] for t in teams}  # from dev11 CG's pool holds the ladder teams pcsa handed over: once is enough
+    pool = [
+        t
+        for t in json.loads(Path(cg.TEAMS).read_text(encoding="utf-8"))
+        if not (isinstance(t, dict) and t.get("id") in ours)
+    ]
+    merged = pool + teams
     if not loads(merged):
         raise SystemExit("the gym refused the merged teams file")
     (DATA / "teams.json").write_text(json.dumps(merged), encoding="utf-8")

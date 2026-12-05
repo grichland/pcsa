@@ -163,7 +163,7 @@ def produce_builds(sets_dir: Path = SETS) -> tuple[str, list[str]]:
         import builds_export  # noqa: PLC0415  (the store's writer; it loads CG's names)
 
         return builds_export.lookahead_text(store, sets_dir / CATALOG.name)
-    pool = json.loads(Path(cg.TEAMS).read_text(encoding="utf-8"))
+    pool = [t["team"] if isinstance(t, dict) else t for t in json.loads(Path(cg.TEAMS).read_text(encoding="utf-8"))]
     path = sets_dir / SEEN.name
     seen = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     table, dropped = builds_table(pool, seen)

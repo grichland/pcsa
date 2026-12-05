@@ -18,11 +18,21 @@ BUILD RULES (the owner's; follow exactly):
 - Speed facts are constraints: if the card says they moved first against our Pokemon at a known speed (no priority/Trick Room/Scarf/Tailwind caveat), the build must be faster (compute with the card's points_by_nature / CG's stat formula); if they moved second, slower. A build that breaks a hard speed fact is wrong. If no known spread fits, use the most plausible spread that does (e.g. max Speed with a + Speed nature, or Choice Scarf) and say why.
 - Coherent spreads: attackers put 32 in their attacking stat and 32 in Speed (or HP if slow/bulky) with a matching nature (Timid/Modest for special, Jolly/Adamant for physical); special movesets use SpA, physical use Atk; no points in an attacking stat the moveset does not use; bulky/support sets invest HP and defences with a defensive nature; Trick Room sets use minimum-speed natures. The leftover 2 points go to HP or a defence.
 - Moves: four distinct legal moves the species learns in Champions; the moveset should do the job the confirmed parts suggest (e.g. a Choice item means four attacks, no status moves; Assault Vest means no status moves; a setup move implies a matching attacking stat).
-- Item clause: within one battle's six, held items must all differ (Mega stones count as items). At most one Mega per our usage doesn't apply to them, but two Megas on one opposing team is unusual: only keep it if confirmed.
+- Item clause: within one battle's six, held items must all differ (Mega stones count as items). MEGA RULE (owner): a team may carry any number of Mega stones; only ONE Pokemon Mega Evolves per battle. A teammate having Mega Evolved does NOT rule out a stone (it keeps the stone but cannot evolve). Mega stones still count for the Item Clause (two different stones are fine).
 - Unrevealed parts: fill from data first, in this order: the card's world_builds (what Champions Gym believed, weighted), pool_matches (CG pool + our ladder data), then championsbattledata.com usage pages (WebFetch/WebSearch: https://championsbattledata.com), then Smogon/op.gg. Fix incoherent data builds (e.g. a Modest set with 0 SpA) instead of copying them.
 - Several plausible builds per record are welcome when the battle cannot separate them (e.g. Choice Scarf vs Focus Sash). Give each a share; shares of one record sum to 1; the most likely first.
 - Every build records the source of each part: source = {"moves": "...", "item": "...", "ability": "...", "nature": "...", "points": "..."} with values confirmed | world | pool | ladder | web:<url> | authored, and a one-line reason.
 - Unbrought preview members (brought=false) still need builds (they complete the team of six): use the species' most plausible build that fits the team (item clause).
+- LESSONS from earlier sweeps (see the skill's Lessons; the checker fixed these 384 times on 5 Dec):
+  * confirmed.min_speed/max_speed are the CARD's bounds, never our Pokemon's speed.
+  * Read the battle log for opposing "mega"/"mega_stone" events the card missed; a teammate's Mega Evolution does NOT remove a Mega-stone build (many stones, one evolution); a Pokemon that stayed in without evolving while its team had not yet evolved makes a stone less likely: lower its share, do not drop it.
+  * Choice item = four attacks (no Trick/Healing Wish/Memento copied from data). Assault Vest = no status moves.
+  * Full spreads only (32 attack stat / 32 Speed or HP / 2 leftover in HP or a defence); data spreads like 14-30 SpA or Jolly with 2 Speed are noise. A setup move (Calm Mind, Bulk Up, Coil, Shell Smash) or three or more attacks of one kind needs points in that attacking stat.
+  * Speed facts can be void: Grassy Glide priority in Grassy Terrain, Prankster status moves, a boost the card missed, Illusion (Zoroark-Hisui shows as another species; "illusion wore off" in the log). Check the log before treating a fact as hard.
+  * Infer items that would have shown and did not: no Sitrus Berry/Leftovers at low HP, no Focus Sash on a one-hit KO from full, no White Herb when a stat drop stayed.
+  * A species with no evidence and no world builds gets the same distribution in every battle (minus what that battle's Item Clause rules out).
+  * Do not copy another battle's team context into a reason.
+  * Sources are web:<url>, never plain web. championsbattledata.com Pokemon pages show doubles; singles data is https://championsbattledata.com/api/battle/Singles/<species id>.
 `
 
 const RECORD = `
@@ -32,10 +42,10 @@ OUTPUT FILE FORMAT (JSON, UTF-8, no BOM), write it with the Write tool or python
   "confirmed": {"moves": [...], "item": str|null, "ability": str|null, "mega": str|null, "min_speed": int|null, "max_speed": int|null},
   "builds": [{"share": float, "item": str, "ability": str, "nature": str, "points": {"hp":..,"atk":..,"def":..,"spa":..,"spd":..,"spe":..},
               "moves": [4 names], "level": 50, "source": {...}, "reason": str}],
-  "reviewed_by": "<agent label>", "updated": "2026-12-05"}}}
+  "reviewed_by": "<agent label>", "updated": "<today, YYYY-MM-DD>"}}}
 Names: species, items, abilities, natures and moves spelled as CG's pool spells them (display names, e.g. "Focus Sash", "Toxic Debris", "Sludge Wave"). Before writing, validate each build with CG: run
   ${PY} -c "import champions_gym as cg, json, sys; s=json.load(open(sys.argv[1])); print(cg.check_teams(json.dumps([[s]*6])))" <one-set.json>
-(or validate all builds of the batch in one python script you write under the scratch folder C:\\Users\\grich\\AppData\\Local\\Temp\\claude\\a26761ed2291e947\\214fc733-cc77-4106-962f-675423e13131\\scratchpad\\sweep). A set CG refuses is wrong: fix it.
+(or validate all builds of the batch in one python script you write under YOUR OWN scratch subfolder ${ROOT}\\output\\builds_sweep\\scratch\\<your label> — never a folder another agent uses). A set CG refuses is wrong: fix it.
 `
 
 const REVIEW_SCHEMA = {
@@ -99,7 +109,7 @@ const CHECK_SCHEMA = {
 }
 const check = await agent(
 `You audit the reviewed builds of pcsa's builds sweep for coherence and fix them in place. Files: ${OUT}\\batch-*.json and ${OUT}\\catalog.json. Do not touch the phone or any pcsa run; edit only those files. Never edit Champions Gym.
-Write a python script (under C:\\Users\\grich\\AppData\\Local\\Temp\\claude\\a26761ed2291e947\\214fc733-cc77-4106-962f-675423e13131\\scratchpad\\sweep) that checks EVERY record mechanically, then fix what it finds, then re-run until clean:
+Write a python script (under ${ROOT}\\output\\builds_sweep\\scratch\\checker) that checks EVERY record mechanically, then fix what it finds, then re-run until clean:
 - schema as below; 4 distinct moves; shares sum to 1 (+-0.01); points each <=32, total <=66 and >=60 unless a reason says otherwise;
 - confirmed moves/item/ability present in every build of the record; speed bounds respected (compute Speed with CG's formula: ${PY} -c "import champions_gym as cg; help(cg)" to find a stat helper, or src\\pcsa\\network\\evidence.py stat_from_points);
 - nature/spread/moveset coherence (special moves with SpA investment and a SpA or neutral-SpA nature, physical with Atk, no points in an unused attacking stat, Choice/Assault Vest with no status moves);

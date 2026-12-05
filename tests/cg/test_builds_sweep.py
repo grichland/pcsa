@@ -109,6 +109,16 @@ def test_a_member_never_brought_is_no_sighting() -> None:
     assert build["species"] not in table
 
 
+def test_a_ladder_team_already_in_cgs_pool_is_counted_once(monkeypatch) -> None:
+    """From CG 0.9.0.dev11 its pool holds the ladder teams pcsa handed over, as dated objects with the battle id."""
+    export = _tool("builds_export")
+    team = _pool_team()
+    ours = {"date": "2026-12-05", "source": "pcsa-ladder", "id": BID, "team": team}
+    other = {"date": "2026-12-05", "source": "pcsa-ladder", "id": "20261205T000000-00000000", "team": team}
+    monkeypatch.setattr(export, "pool_teams", lambda: [team, ours, other])
+    assert export.cg_pool({"records": {f"{BID}/x": _record(team[0])}}) == [team, other]
+
+
 def test_a_team_takes_the_alternatives_that_keep_its_items_apart() -> None:
     """CG's check of the first export (5 Dec): 37 teams held one item twice. The team now takes, among each
     member's builds, the choice with the most share whose items all differ, and is left out when none does."""

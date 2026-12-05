@@ -3,12 +3,14 @@
     uv run python tools/builds_store.py seed [--cards output/builds_sweep] [--dry-run]
     uv run python tools/builds_store.py merge REVIEWED.json [...] [--dry-run]
     uv run python tools/builds_store.py gaps [--json]
+    uv run python tools/builds_store.py refresh [--cards output/builds_sweep] [--dry-run]
+    uv run python tools/builds_store.py conflicts [--cards output/builds_sweep] [--out FILE]
 
 One record per opposing Pokémon of every battle's preview, keyed "<battle_id>/<species_id>":
 {"battle_id", "date", "slot" (preview order), "species", "brought", "confirmed": {"moves", "item", "item_how",
-"ability", "mega", "speed": {"min_speed", "max_speed"}}, "builds": [{"share", "item", "ability", "nature",
-"points", "moves", "level", "source": {"moves", "item", "ability", "nature", "points"}, "reason"}],
-"reviewed_by", "updated"}. The shares of one record sum to 1; a source is one of confirmed, world, pool, ladder,
+"ability", "mega", "speed": {"min_speed", "max_speed"}, "ruled_out": [item names], "illusion": the card's or null},
+"builds": [{"share", "item", "ability", "nature", "points", "moves", "level", "source": {"moves", "item", "ability",
+"nature", "points"}, "reason"}], "reviewed_by", "updated"}. The shares of one record sum to 1; a source is one of confirmed, world, pool, ladder,
 web, authored.
 
 seed: each card (tools/builds_cards.py) not yet in the store becomes a record with a data-only first guess: the
@@ -20,11 +22,14 @@ for has no builds (a gap).
 merge: reviewed records (a file of {"records": {key: record}}, keys already in the store) replace the store's
 builds once every build is complete (four distinct moves, item, ability, nature, points within 32 each and 66 in
 all, level 50), legal under CG's singles ruleset (cg.team_problems on a team of six copies), holds the confirmed
-parts, and the shares are positive and sum to 1; a record failing any check is refused with its reasons and the
-others are merged. A build whose speed falls outside the confirmed bounds is reported, not refused (an unseen
+parts (and the stone of a confirmed Mega), holds no item the battle ruled out, and the shares are positive and sum to
+1; a record failing any check is refused with its reasons and the others are merged. A build whose speed falls outside the confirmed bounds is reported, not refused (an unseen
 Choice Scarf or ability can explain it). The store is written sorted and stable.
 
 gaps: the records without a complete build, by species.
+
+refresh and conflicts (tools/builds_refresh.py): rebuild every record's confirmed parts from the current cards, and
+list the records whose builds contradict them.
 """
 
 from __future__ import annotations
@@ -56,14 +61,16 @@ from builds_common import (
     today,
     write_text,
 )
+from builds_refresh import (
+    confirmed_of,
+    conflicts,
+    mega_stone,
+    refresh,
+    speed_fits,
+    speed_notes,
+)
 
 from pcsa.network.builds import Dex
-
-
-def confirmed_of(card: dict) -> dict:
-    r, bounds = card["revealed"], card["speed"]["bounds"]
-    return {"moves": list(r["moves"]), "item": r["item"], "item_how": r["item_how"], "ability": r["ability"],
-            "mega": r["mega"], "speed": {"min_speed": bounds.get("min_speed"), "max_speed": bounds.get("max_speed")}}  # fmt: skip
 
 
 def candidates(card: dict) -> list[tuple[dict, str, str]]:
@@ -163,35 +170,14 @@ def build_problems(b: dict, confirmed: dict, lex: Lex) -> tuple[dict | None, lis
         problems.append(
             f"does not hold the confirmed parts {confirmed['moves']}, {confirmed['item']}, {confirmed['ability']}"
         )
+    if norm is not None and to_id(norm["item"]) in {to_id(i) for i in confirmed.get("ruled_out") or []}:
+        problems.append(f"item {norm['item']}: the battle ruled it out")
+    stone = mega_stone(confirmed, lex)
+    if norm is not None and stone and to_id(norm["item"]) != to_id(stone):
+        problems.append(f"item {norm['item']}: its confirmed Mega {confirmed['mega']} needs {stone}")
     if norm is None or problems:
         return None, problems
     return {"share": float(share), **norm, "source": dict(src), "reason": b["reason"]}, []
-
-
-def speed_of(b: dict, confirmed: dict, dex: Dex) -> int | None:
-    """The build's speed as the confirmed bounds count it: x1.5 with a Choice Scarf the battle did not show (the
-    bounds then assumed none)."""
-    spe = dex.speed(
-        to_id(b["species"]), to_id(b["nature"]), [b["points"][k] for k in ("hp", "atk", "def", "spa", "spd", "spe")]
-    )
-    if spe is not None and to_id(b["item"]) == "choicescarf" and not confirmed.get("item"):
-        spe = int(spe * 1.5)
-    return spe
-
-
-def speed_fits(b: dict, confirmed: dict, dex: Dex) -> bool:
-    lo, hi = (confirmed.get("speed") or {}).get("min_speed"), (confirmed.get("speed") or {}).get("max_speed")
-    spe = speed_of(b, confirmed, dex)
-    return spe is None or ((lo is None or spe >= lo) and (hi is None or spe <= hi))
-
-
-def speed_notes(b: dict, confirmed: dict, dex: Dex) -> list[str]:
-    if speed_fits(b, confirmed, dex):
-        return []
-    lo, hi = confirmed["speed"]["min_speed"], confirmed["speed"]["max_speed"]
-    return [
-        f"{b['item']} {b['nature']} {b['points']['spe']} Speed points: speed {speed_of(b, confirmed, dex)} outside {lo}..{hi}"
-    ]
 
 
 def review(key: str, rec: dict, store: dict, lex: Lex) -> tuple[dict | None, list[str]]:
@@ -292,8 +278,15 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--dry-run", action="store_true")
     g = sub.add_parser("gaps", help="records without a complete build")
     g.add_argument("--json", action="store_true")
+    r = sub.add_parser("refresh", help="rebuild every record's confirmed parts from the current cards")
+    r.add_argument("--cards", type=Path, default=SWEEP)
+    r.add_argument("--dry-run", action="store_true")
+    c = sub.add_parser("conflicts", help="records whose builds contradict their confirmed parts or evidence")
+    c.add_argument("--cards", type=Path, default=SWEEP)
+    c.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
-    return {"seed": seed, "merge": merge, "gaps": gaps}[args.command](args)
+    commands = {"seed": seed, "merge": merge, "gaps": gaps, "refresh": refresh, "conflicts": conflicts}
+    return commands[args.command](args)
 
 
 if __name__ == "__main__":

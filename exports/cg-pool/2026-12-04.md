@@ -8,64 +8,64 @@ the highest-share build of each, with what the battle confirmed and where the ot
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Ninetales-Alola | yes | Light Clay | Snow Warning | Timid | 2/0/0/32/0/32 | Aurora Veil, Ice Beam, Freeze-Dry, Moonblast | moves Aurora Veil, Ice Beam; ability Snow Warning; speed 142..? | moves ladder, item ladder, ability confirmed, nature ladder, points ladder (60% of 2) | batch-1 reviewer (Claude) |
-| Rhyperior | no | Assault Vest | Solid Rock | Adamant | 32/32/2/0/0/0 | Earthquake, Stone Edge, Ice Punch, Temper Flare | - | moves web:https://championsbattledata.com/api/battle/Singles/rhyperior, item web:https://championsbattledata.com/api/battle/Singles/rhyperior, ability web:https://championsbattledata.com/api/battle/Singles/rhyperior, nature web:https://championsbattledata.com/api/battle/Singles/rhyperior, points web:https://championsbattledata.com/api/battle/Singles/rhyperior (50% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Bellibolt | no | Leftovers | Electromorphosis | Calm | 32/0/2/0/32/0 | Parabolic Charge, Volt Switch, Slack Off, Soak | - | moves pool, item pool, ability pool, nature pool, points authored (53% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Rhyperior | no | Assault Vest | Solid Rock | Adamant | 32/32/2/0/0/0 | Earthquake, Stone Edge, Ice Punch, Temper Flare | - | moves web:https://championsbattledata.com/api/battle/Singles/rhyperior, item web:https://championsbattledata.com/api/battle/Singles/rhyperior, ability web:https://championsbattledata.com/api/battle/Singles/rhyperior, nature web:https://championsbattledata.com/api/battle/Singles/rhyperior, points web:https://championsbattledata.com/api/battle/Singles/rhyperior (45% of 3) | consistency-4 |
+| Bellibolt | no | Leftovers | Electromorphosis | Calm | 32/0/2/0/32/0 | Parabolic Charge, Volt Switch, Slack Off, Soak | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 4) | consistency-4 |
 | Gyarados | yes | Gyaradosite | Intimidate | Adamant | 32/32/0/0/2/0 | Waterfall, Outrage, Dragon Dance, Earthquake | moves Waterfall, Outrage; item Gyaradosite (mega stone); ability Intimidate; Mega Gyarados-Mega; speed ?..146 | moves pool, item confirmed, ability confirmed, nature pool, points authored (55% of 2) | batch-1 reviewer (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-4 |
 | Regice | yes | Chople Berry | Clear Body | Modest | 32/0/0/32/2/0 | Ice Beam, Thunderbolt, Focus Blast, Flash Cannon | moves Ice Beam, Thunderbolt; item Chople Berry (consumed); speed ?..112 | moves pool, item confirmed, ability pool, nature pool, points pool (65% of 2) | batch-1 reviewer (Claude) |
 
 ## 20261204T150600-e1fdf808
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Sableye | yes | Light Clay | Prankster | Bold | 32/0/19/0/15/0 | Reflect, Light Screen, Encore, Foul Play | moves Reflect, Light Screen, Encore | moves world, item world, ability world, nature world, points world (75% of 2) | batch-1 reviewer (Claude) |
-| Blaziken | no | Leftovers | Speed Boost | Adamant | 2/32/0/0/0/32 | Close Combat, Flare Blitz, Swords Dance, Protect | - | moves pool, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
-| Mimikyu | no | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Shadow Claw, Play Rough, Shadow Sneak, Swords Dance | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Lucario | yes | Lucarionite Z | Justified | Timid | 2/0/0/32/0/32 | Nasty Plot, Aura Sphere, Flash Cannon, Dark Pulse | moves Nasty Plot, Aura Sphere, Flash Cannon; item Lucarionite Z (mega stone) | moves world, item confirmed, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Ninetales-Alola | no | Icy Rock | Snow Warning | Timid | 2/0/0/32/0/32 | Aurora Veil, Freeze-Dry, Moonblast, Encore | - | moves world, item authored, ability world, nature world, points world | batch-1 reviewer (Claude) |
-| Garchomp | no | Focus Sash | Rough Skin | Jolly | 2/32/0/0/0/32 | Earthquake, Scale Shot, Rock Slide, Stealth Rock | - | moves world, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
+| Sableye | yes | Sablenite | Prankster | Bold | 32/0/32/0/2/0 | Reflect, Light Screen, Foul Play, Encore | moves Reflect, Light Screen, Encore | moves pool, item pool, ability pool, nature pool, points pool (10% of 3) | mega-rereview-1 |
+| Blaziken | no | Blazikenite | Speed Boost | Adamant | 2/32/0/0/0/32 | Flare Blitz, Close Combat, Detect, Counter | - | moves ladder, item ladder, ability ladder, nature world, points world (28% of 6) | consistency-6 |
+| Mimikyu | no | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Shadow Claw, Play Rough, Shadow Sneak, Swords Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 6) | consistency-6 |
+| Lucario | yes | Lucarionite Z | Justified | Timid | 2/0/0/32/0/32 | Nasty Plot, Aura Sphere, Flash Cannon, Dark Pulse | moves Nasty Plot, Aura Sphere, Flash Cannon; item Lucarionite Z (mega stone); Mega Lucario-Mega-Z; speed 124..? | moves world, item confirmed, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Ninetales-Alola | no | Light Clay | Snow Warning | Timid | 2/0/0/32/0/32 | Aurora Veil, Freeze-Dry, Moonblast, Encore | - | moves world, item world, ability ladder, nature world, points world (45% of 4) | consistency-6 |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-6 |
 
 ## 20261204T151812-dd2b7673
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Regidrago | yes | Choice Specs | Dragon's Maw | Modest | 32/0/0/32/2/0 | Dragon Energy, Draco Meteor, Earth Power, Dragon Pulse | moves Dragon Energy; speed ?..122 | moves world, item world, ability world, nature world, points authored (70% of 2) | batch-1 reviewer (Claude) |
-| Meowscarada | yes | Life Orb | Protean | Jolly | 2/32/0/0/0/32 | Low Kick, Flower Trick, Triple Axel, Sucker Punch | moves Low Kick, Flower Trick; ability Protean; speed 128..? | moves ladder, item ladder, ability confirmed, nature ladder, points ladder | batch-1 reviewer (Claude) |
+| Meowscarada | yes | Choice Scarf | Protean | Jolly | 2/32/0/0/0/32 | Flower Trick, Low Kick, Knock Off, U-turn | moves Low Kick, Flower Trick; ability Protean; speed 128..? | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/meowscarada, ability confirmed, nature world, points world (40% of 3) | consistency-6 |
 | Heracross | yes | Heracronite | Swarm | Adamant | 32/32/0/0/2/0 | Rock Blast, Bullet Seed, Pin Missile, Close Combat | - | moves world, item world, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) |
-| Sylveon | no | Leftovers | Pixilate | Bold | 32/0/32/0/2/0 | Hyper Voice, Yawn, Wish, Protect | - | moves pool, item pool, ability pool, nature pool, points pool (70% of 2) | batch-1 reviewer (Claude) |
-| Lucario | no | Focus Sash | Justified | Timid | 2/0/0/32/0/32 | Aura Sphere, Dark Pulse, Flash Cannon, Nasty Plot | - | moves pool, item authored, ability pool, nature pool, points pool (47% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Gyarados | no | Rocky Helmet | Intimidate | Adamant | 32/32/2/0/0/0 | Waterfall, Earthquake, Power Whip, Avalanche | - | moves pool, item pool, ability pool, nature authored, points authored (60% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Sylveon | no | Leftovers | Pixilate | Bold | 32/0/32/0/2/0 | Hyper Voice, Yawn, Wish, Protect | - | moves world, item world, ability world, nature world, points world (40% of 5) | consistency-6 |
+| Lucario | no | Lucarionite Z | Inner Focus | Timid | 2/0/0/32/0/32 | Aura Sphere, Dark Pulse, Flash Cannon, Nasty Plot | - | moves ladder, item ladder, ability world, nature world, points world (30% of 5) | consistency-6 |
+| Gyarados | no | Rocky Helmet | Intimidate | Adamant | 32/32/2/0/0/0 | Power Whip, Avalanche, Temper Flare, Earthquake | - | moves ladder, item ladder, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/gyarados (30% of 6) | consistency-6 |
 
 ## 20261204T152344-b978db65
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Latios | no | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Draco Meteor, Luster Purge, Aura Sphere, Flip Turn | - | moves pool, item pool, ability pool, nature pool, points pool (58% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-5 |
+| Latios | no | Life Orb | Levitate | Timid | 2/0/0/32/0/32 | Luster Purge, Thunderbolt, Draco Meteor, Aura Sphere | - | moves ladder, item ladder, ability world, nature world, points world (30% of 7) | consistency-5 |
 | Runerigus | yes | Rocky Helmet | Wandering Spirit | Relaxed | 32/0/32/0/2/0 | Will-O-Wisp, Memento, Trick Room, Earthquake | moves Will-O-Wisp, Memento; speed ?..90 | moves ladder, item ladder, ability ladder, nature authored, points authored | batch-1 reviewer (Claude) |
-| Greninja | yes | Life Orb | Protean | Timid | 2/0/0/32/0/32 | Sludge Wave, Dark Pulse, Ice Beam, Surf | moves Sludge Wave, Dark Pulse; ability Protean; speed 127..? | moves pool, item pool, ability confirmed, nature pool, points pool (70% of 2) | batch-1 reviewer (Claude) |
-| Golisopod | no | Assault Vest | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Liquidation, Sucker Punch | - | moves pool, item authored, ability pool, nature pool, points pool (34% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Greninja | yes | Focus Sash | Protean | Timid | 2/0/0/32/0/32 | Sludge Wave, Dark Pulse, Ice Beam, Surf | moves Sludge Wave, Dark Pulse; ability Protean; speed 127..? | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/greninja, ability confirmed, nature web:https://championsbattledata.com/api/battle/Singles/greninja, points pool (40% of 3) | mega-rereview-1 |
+| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | consistency-5 |
 | Meganium | yes | Meganiumite | Leaf Guard | Modest | 2/0/0/32/0/32 | Solar Beam, Weather Ball, Dazzling Gleam, Synthesis | moves Solar Beam; item Meganiumite (mega stone); Mega Meganium-Mega | moves world, item confirmed, ability world, nature world, points world (55% of 2) | batch-1 reviewer (Claude) |
 
 ## 20261204T153000-479188aa
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Latias | no | Choice Scarf | Levitate | Timid | 2/0/0/32/0/32 | Draco Meteor, Mist Ball, Thunderbolt, Ice Beam | - | moves authored, item pool, ability pool, nature pool, points pool (40% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Meowscarada | yes | Life Orb | Protean | Jolly | 2/32/0/0/0/32 | U-turn, Flower Trick, Knock Off, Triple Axel | moves U-turn; ability Protean; speed 128..? | moves world, item world, ability confirmed, nature world, points world (80% of 2) | batch-1 reviewer (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Latias | no | Latiasite | Levitate | Timid | 2/0/0/32/0/32 | Mist Ball, Draco Meteor, Mystical Fire, Recover | - | moves ladder, item ladder, ability world, nature world, points world (22% of 6) | consistency-1 |
+| Meowscarada | yes | Choice Scarf | Protean | Jolly | 2/32/0/0/0/32 | U-turn, Flower Trick, Knock Off, Triple Axel | moves U-turn; ability Protean; speed 128..? | moves world, item world, ability confirmed, nature world, points world (40% of 3) | consistency-1 |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-1 |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | Swords Dance, Leech Life, Sucker Punch, Drill Run | moves Swords Dance, Leech Life; item Golisopite (mega stone); Mega Golisopod-Mega; speed ?..101 | moves world, item confirmed, ability world, nature world, points world (75% of 2) | batch-1 reviewer (Claude) |
-| Primarina | no | Leftovers | Torrent | Modest | 32/0/0/32/0/2 | Moonblast, Sparkling Aria, Aqua Jet, Encore | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Primarina | no | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Sparkling Aria, Aqua Jet, Flip Turn | - | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (40% of 7) | consistency-1 |
 | Gliscor | yes | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves world, item world, ability world, nature world, points world (45% of 3) | batch-1 reviewer (Claude) |
 
 ## 20261204T153713-74c39e32
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Lopunny | no | Lopunnite | Limber | Jolly | 2/32/0/0/0/32 | Fake Out, Close Combat, Triple Axel, U-turn | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Rillaboom | yes | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Grassy Glide, Drum Beating, U-turn, High Horsepower | moves Grassy Glide; ability Grassy Surge | moves world, item world, ability confirmed, nature world, points world (55% of 2) | batch-1 reviewer (Claude) |
-| Farigiraf | no | Rocky Helmet | Armor Tail | Quiet | 32/0/2/32/0/0 | Twin Beam, Trick Room, Dazzling Gleam, Thunderbolt | - | moves pool, item pool, ability pool, nature authored, points authored | batch-1 reviewer (Claude) |
-| Garchomp | no | Focus Sash | Rough Skin | Adamant | 2/32/0/0/0/32 | Earthquake, Dragon Tail, Rock Tomb, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool (85% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Lopunny | no | Lopunnite | Limber | Jolly | 2/32/0/0/0/32 | Fake Out, Close Combat, Triple Axel, U-turn | - | moves ladder, item ladder, ability world, nature world, points world (45% of 4) | consistency-4 |
+| Rillaboom | yes | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Grassy Glide, Drum Beating, U-turn, High Horsepower | moves Grassy Glide; ability Grassy Surge; speed ?..141 | moves world, item world, ability confirmed, nature world, points world (55% of 2) | batch-1 reviewer (Claude) |
+| Farigiraf | no | Rocky Helmet | Armor Tail | Quiet | 32/0/2/32/0/0 | Twin Beam, Trick Room, Dazzling Gleam, Thunderbolt | - | moves pool, item pool, ability pool, nature web:https://championsbattledata.com/api/battle/Singles/farigiraf, points web:https://championsbattledata.com/api/battle/Singles/farigiraf (50% of 3) | consistency-4 |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-4 |
 | Milotic | yes | Leftovers | Competitive | Bold | 32/0/32/0/2/0 | Coil, Hypnosis, Scald, Recover | moves Coil; item Leftovers (shown); speed ?..117 | moves world, item confirmed, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
 | Torkoal | yes | Heat Rock | Drought | Sassy | 32/0/0/32/2/0 | Scorching Sands, Ancient Power, Lava Plume, Rapid Spin | moves Scorching Sands, Ancient Power; ability Drought; speed ?..79 | moves ladder, item ladder, ability confirmed, nature ladder, points authored | batch-1 reviewer (Claude) + coherence audit (Claude) |
 
@@ -74,97 +74,97 @@ the highest-share build of each, with what the battle confirmed and where the ot
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Venusaur | yes | Life Orb | Chlorophyll | Modest | 32/0/0/32/2/0 | Giga Drain, Sludge Bomb, Growth, Solar Beam | moves Giga Drain; item Life Orb (shown); speed ?..117 | moves ladder, item confirmed, ability ladder, nature ladder, points authored (60% of 2) | batch-1 reviewer (Claude) |
-| Golisopod | no | Assault Vest | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Liquidation, Sucker Punch | - | moves pool, item authored, ability pool, nature pool, points pool (40% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Tyranitar | no | Smooth Rock | Sand Stream | Careful | 32/0/2/0/32/0 | Rock Tomb, Knock Off, Roar, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Grimmsnarl | yes | Light Clay | Prankster | Impish | 32/0/32/0/2/0 | Reflect, Light Screen, Parting Shot, Swagger | moves Reflect, Light Screen, Parting Shot; speed 122..? | moves world, item world, ability world, nature world, points world (55% of 2) | batch-1 reviewer (Claude) |
-| Hatterene | no | Sitrus Berry | Magic Bounce | Quiet | 32/0/2/32/0/0 | Draining Kiss, Healing Wish, Psychic Noise, Trick Room | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Charizard | yes | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Air Slash, Ancient Power, Solar Beam, Flamethrower | moves Air Slash, Ancient Power, Solar Beam; item Charizardite Y (mega stone); speed 142..? | moves ladder, item confirmed, ability ladder, nature ladder, points ladder | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | consistency-5 |
+| Tyranitar | no | Tyranitarite | Sand Stream | Adamant | 32/32/2/0/0/0 | Dragon Dance, Ice Punch, Knock Off, Stone Edge | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 6) | consistency-5 |
+| Grimmsnarl | yes | Light Clay | Prankster | Impish | 32/0/32/0/2/0 | Reflect, Light Screen, Parting Shot, Swagger | moves Reflect, Light Screen, Parting Shot | moves world, item world, ability world, nature world, points world (55% of 2) | batch-1 reviewer (Claude) |
+| Hatterene | no | Sitrus Berry | Magic Bounce | Quiet | 32/0/2/32/0/0 | Draining Kiss, Healing Wish, Psychic Noise, Trick Room | - | moves world, item world, ability world, nature world, points world (35% of 4) | consistency-5 |
+| Charizard | yes | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Air Slash, Ancient Power, Solar Beam, Flamethrower | moves Air Slash, Ancient Power, Solar Beam; item Charizardite Y (mega stone); Mega Charizard-Mega-Y; speed 142..? | moves ladder, item confirmed, ability ladder, nature ladder, points ladder | batch-1 reviewer (Claude) + coherence audit (Claude) |
 
 ## 20261204T155326-a84f42a0
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Delphox | yes | Delphoxite | Blaze | Timid | 2/0/0/32/0/32 | Flamethrower, Psyshock, Nasty Plot, Substitute | - | moves world, item world, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) |
-| Incineroar | no | Sitrus Berry | Intimidate | Impish | 32/0/32/0/2/0 | Will-O-Wisp, Darkest Lariat, Parting Shot, Aerial Ace | - | moves pool, item pool, ability pool, nature pool, points authored | batch-1 reviewer (Claude) |
-| Grimmsnarl | no | Light Clay | Prankster | Impish | 32/0/32/0/2/0 | Parting Shot, Reflect, Light Screen, Spirit Break | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Archaludon | yes | Leftovers | Stamina | Modest | 2/0/0/32/0/32 | Electro Shot, Draco Meteor, Flash Cannon, Thunderbolt | moves Electro Shot; ability Stamina | moves world, item world, ability confirmed, nature world, points world | batch-1 reviewer (Claude) |
+| Incineroar | no | Leftovers | Intimidate | Adamant | 32/32/2/0/0/0 | Darkest Lariat, Fake Out, Fire Fang, Parting Shot | - | moves ladder, item ladder, ability ladder, nature pool, points web:https://championsbattledata.com/api/battle/Singles/incineroar (30% of 4) | consistency-2 |
+| Grimmsnarl | no | Light Clay | Prankster | Impish | 32/0/32/0/2/0 | Parting Shot, Reflect, Light Screen, Spirit Break | - | moves ladder, item world, ability world, nature world, points world (45% of 4) | consistency-2 |
+| Archaludon | yes | Sitrus Berry | Stamina | Modest | 32/0/2/32/0/0 | Electro Shot, Draco Meteor, Flash Cannon, Stealth Rock | moves Electro Shot; ability Stamina | moves world, item ladder, ability confirmed, nature world, points web:https://championsbattledata.com/api/battle/Singles/archaludon (35% of 5) | consistency-2 |
 | Whimsicott | yes | Focus Sash | Prankster | Timid | 2/0/0/32/0/32 | Giga Drain, Moonblast, Tailwind, Encore | moves Giga Drain; item Focus Sash (consumed); speed ?..184 | moves ladder, item confirmed, ability ladder, nature ladder, points ladder | batch-1 reviewer (Claude) |
-| Garchomp | no | Rocky Helmet | Rough Skin | Jolly | 2/32/0/0/0/32 | Earthquake, Endure, Outrage, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool (47% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (28% of 7) | consistency-2 |
 
 ## 20261204T155849-eb208014
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Absol | yes | Absolite Z | Justified | Jolly | 2/32/0/0/0/32 | Close Combat, Shadow Claw, Sucker Punch, Swords Dance | moves Close Combat; item Absolite Z (mega stone) | moves world, item confirmed, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Terrakion | no | Choice Band | Justified | Jolly | 2/32/0/0/0/32 | Close Combat, Stone Edge, Earthquake, Quick Attack | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Metagross | yes | Life Orb | Clear Body | Adamant | 2/32/0/0/0/32 | Psychic Fangs, Ice Punch, Thunder Punch, Bullet Punch | - | moves world, item authored, ability world, nature world, points world | batch-1 reviewer (Claude) |
-| Zoroark-Hisui | no | Focus Sash | Illusion | Modest | 2/0/0/32/0/32 | Bitter Malice, Flamethrower, Icy Wind, Shadow Ball | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Gyarados | no | Rocky Helmet | Intimidate | Adamant | 32/32/2/0/0/0 | Waterfall, Earthquake, Power Whip, Avalanche | - | moves pool, item pool, ability pool, nature authored, points authored (60% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Absol | yes | Absolite Z | Justified | Jolly | 2/32/0/0/0/32 | Close Combat, Shadow Claw, Sucker Punch, Swords Dance | moves Close Combat; item Absolite Z (mega stone); Mega Absol-Mega-Z | moves world, item confirmed, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Terrakion | no | Choice Band | Justified | Jolly | 2/32/0/0/0/32 | Close Combat, Stone Edge, Earthquake, Quick Attack | - | moves pool, item pool, ability pool, nature pool, points pool (20% of 6) | consistency-6 |
+| Metagross | yes | Metagrossite | Clear Body | Adamant | 2/32/0/0/0/32 | Psychic Fangs, Ice Punch, Thunder Punch, Bullet Punch | - | moves pool, item pool, ability pool, nature pool, points pool (90% of 2) | mega-rereview-1 |
+| Zoroark-Hisui | no | Focus Sash | Illusion | Timid | 2/0/0/32/0/32 | Bitter Malice, Flamethrower, Icy Wind, Shadow Ball | - | moves ladder, item world, ability world, nature world, points world (45% of 5) | consistency-6 |
+| Gyarados | no | Rocky Helmet | Intimidate | Adamant | 32/32/2/0/0/0 | Power Whip, Avalanche, Temper Flare, Earthquake | - | moves ladder, item ladder, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/gyarados (30% of 6) | consistency-6 |
 | Rotom-Mow | yes | Sitrus Berry | Levitate | Modest | 32/0/0/32/2/0 | Leaf Storm, Thunderbolt, Volt Switch, Will-O-Wisp | moves Leaf Storm; item Sitrus Berry (consumed); speed ?..151 | moves authored, item confirmed, ability authored, nature authored, points authored (65% of 2) | batch-1 reviewer (Claude) |
 
 ## 20261204T162202-94b82c0d
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Blaziken | no | Leftovers | Speed Boost | Adamant | 2/32/0/0/0/32 | Close Combat, Flare Blitz, Swords Dance, Protect | - | moves pool, item authored, ability pool, nature pool, points pool (59% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Blaziken | no | Blazikenite | Speed Boost | Adamant | 2/32/0/0/0/32 | Flare Blitz, Close Combat, Detect, Counter | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 5) | consistency-1 |
 | Mimikyu | yes | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Play Rough, Shadow Claw, Shadow Sneak, Swords Dance | moves Play Rough; item Life Orb (shown); ability Disguise; speed 122..162 | moves world, item confirmed, ability confirmed, nature world, points world (70% of 2) | batch-1 reviewer (Claude) |
-| Gengar | yes | Focus Sash | Cursed Body | Modest | 2/0/0/32/0/32 | Shadow Ball, Sludge Wave, Destiny Bond, Icy Wind | moves Shadow Ball; speed 117..? | moves world, item world, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) |
-| Inteleon | no | Scope Lens | Sniper | Timid | 2/0/0/32/0/32 | Snipe Shot, Air Slash, Ice Beam, Focus Energy | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
+| Gengar | yes | Focus Sash | Cursed Body | Modest | 2/0/0/32/0/32 | Shadow Ball, Sludge Wave, Destiny Bond, Icy Wind | moves Shadow Ball; speed 117..? | moves world, item world, ability world, nature world, points world (42% of 3) | mega-rereview-1 |
+| Inteleon | no | Scope Lens | Sniper | Timid | 2/0/0/32/0/32 | Snipe Shot, Air Slash, Ice Beam, Focus Energy | - | moves ladder, item world, ability world, nature world, points world (65% of 3) | consistency-1 |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | Leech Life, First Impression, Iron Head, Sucker Punch | moves Leech Life; item Golisopite (mega stone); Mega Golisopod-Mega | moves pool, item confirmed, ability pool, nature pool, points pool (60% of 2) | batch-1 reviewer (Claude) |
-| Dragonite | no | Choice Band | Multiscale | Adamant | 2/32/0/0/0/32 | Extreme Speed, Outrage, Earthquake, Fire Punch | - | moves authored, item web:https://championsbattledata.com/pokemon/dragonite/, ability pool, nature authored, points authored (60% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Dragonite | no | Dragoninite | Multiscale | Modest | 2/0/0/32/0/32 | Dragon Pulse, Thunderbolt, Flamethrower, Extreme Speed | - | moves ladder, item ladder, ability world, nature world, points world (30% of 6) | consistency-1 |
 
 ## 20261204T162926-baf8efa3
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Charizard | yes | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Air Slash, Solar Beam, Flamethrower | - | moves world, item world, ability world, nature world, points world (70% of 2) | batch-1 reviewer (Claude) |
-| Whimsicott | no | Focus Sash | Prankster | Timid | 2/0/0/32/0/32 | Moonblast, Tailwind, Encore, Protect | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Slowbro | yes | Leftovers | Regenerator | Bold | 32/0/2/32/0/0 | Slack Off, Scald, Ice Beam, Flamethrower | - | moves world, item authored, ability world, nature world, points authored (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Steelix | no | Life Orb | Sheer Force | Adamant | 32/32/2/0/0/0 | Earthquake, Iron Tail, Ice Fang, Rock Slide | - | moves web:https://championsbattledata.com/api/battle/Singles/steelix, item web:https://championsbattledata.com/api/battle/Singles/steelix, ability web:https://championsbattledata.com/api/battle/Singles/steelix, nature web:https://championsbattledata.com/api/battle/Singles/steelix, points web:https://championsbattledata.com/api/battle/Singles/steelix (50% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Flygon | no | Choice Scarf | Levitate | Jolly | 2/32/0/0/0/32 | Earthquake, Outrage, U-turn, Stone Edge | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
+| Whimsicott | no | Focus Sash | Prankster | Timid | 2/0/0/32/0/32 | Giga Drain, Moonblast, Tailwind, Encore | - | moves ladder, item ladder, ability pool, nature pool, points pool (35% of 6) | consistency-3 |
+| Slowbro | yes | Leftovers | Regenerator | Bold | 32/0/2/32/0/0 | Slack Off, Scald, Ice Beam, Flamethrower | - | moves world, item authored, ability world, nature world, points authored (60% of 2) | consistency-3 |
+| Steelix | no | Steelixite | Sturdy | Impish | 32/0/32/0/2/0 | Body Press, Iron Defense, Earthquake, Stealth Rock | - | moves web:https://championsbattledata.com/api/battle/Singles/steelix, item web:https://championsbattledata.com/api/battle/Singles/steelix, ability web:https://championsbattledata.com/api/battle/Singles/steelix, nature web:https://championsbattledata.com/api/battle/Singles/steelix, points web:https://championsbattledata.com/api/battle/Singles/steelix (35% of 4) | consistency-3 |
+| Flygon | no | Choice Scarf | Levitate | Jolly | 2/32/0/0/0/32 | Earthquake, Outrage, U-turn, Stone Edge | - | moves pool, item pool, ability pool, nature pool, points pool (40% of 5) | consistency-3 |
 | Inteleon | yes | Scope Lens | Sniper | Timid | 2/0/0/32/0/32 | Snipe Shot, Air Slash, Ice Beam, Focus Energy | moves Snipe Shot; speed 126..? | moves world, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
 
 ## 20261204T163742-da521d53
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Golisopod | no | Assault Vest | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Aqua Jet, Liquidation, Iron Head | - | moves world, item authored, ability world, nature world, points world | batch-1 reviewer (Claude) |
-| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves pool, item pool, ability pool, nature pool, points pool (60% of 2) | batch-1 reviewer (Claude) |
+| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | consistency-audit |
+| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 5) | consistency-audit |
 | Latias | yes | Light Clay | Levitate | Timid | 32/0/2/0/0/32 | Reflect, Light Screen, Mist Ball, Recover | moves Reflect, Light Screen; speed 117..178 | moves authored, item authored, ability authored, nature authored, points authored (60% of 2) | batch-1 reviewer (Claude) |
-| Armarouge | no | Focus Sash | Weak Armor | Modest | 2/0/0/32/0/32 | Armor Cannon, Psychic Terrain, Expanding Force, Destiny Bond | - | moves world, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
-| Charizard | no | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Solar Beam, Dragon Pulse, Flamethrower | - | moves world, item world, ability world, nature world, points world (50% of 2) | batch-1 reviewer (Claude) |
+| Armarouge | no | Focus Sash | Weak Armor | Modest | 2/0/0/32/0/32 | Armor Cannon, Psychic Terrain, Expanding Force, Destiny Bond | - | moves world, item world, ability world, nature world, points world (56% of 3) | consistency-audit |
+| Charizard | no | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Air Slash, Solar Beam, Flamethrower | - | moves ladder, item ladder, ability world, nature world, points world (27% of 5) | consistency-audit |
 | Gholdengo | yes | Air Balloon | Good as Gold | Timid | 2/0/0/32/0/32 | Shadow Ball, Make It Rain, Recover, Nasty Plot | item Air Balloon (shown) | moves world, item confirmed, ability world, nature world, points authored (70% of 2) | batch-1 reviewer (Claude) |
 
 ## 20261204T164223-60e6a1ad
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Lucario | no | Focus Sash | Justified | Timid | 2/0/0/32/0/32 | Aura Sphere, Dark Pulse, Flash Cannon, Nasty Plot | - | moves pool, item authored, ability pool, nature pool, points pool (50% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Latios | no | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Draco Meteor, Luster Purge, Aura Sphere, Flip Turn | - | moves pool, item pool, ability pool, nature pool, points pool (85% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Lucario | no | Lucarionite Z | Inner Focus | Timid | 2/0/0/32/0/32 | Aura Sphere, Dark Pulse, Flash Cannon, Nasty Plot | - | moves ladder, item ladder, ability world, nature world, points world (30% of 5) | consistency-2 |
+| Latios | no | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Thunderbolt, Draco Meteor, Luster Purge, Aura Sphere | - | moves ladder, item world, ability world, nature world, points world (48% of 5) | consistency-2 |
 | Mimikyu | yes | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Swords Dance, Shadow Sneak, Play Rough, Shadow Claw | moves Swords Dance, Shadow Sneak; item Life Orb (shown); ability Disguise; speed 117..? | moves world, item confirmed, ability confirmed, nature world, points world (40% of 3) | batch-1 reviewer (Claude) |
-| Ninetales-Alola | no | Light Clay | Snow Warning | Timid | 2/0/0/32/0/32 | Aurora Veil, Freeze-Dry, Moonblast, Encore | - | moves pool, item pool, ability pool, nature pool, points pool (70% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Blaziken | yes | Leftovers | Speed Boost | Adamant | 2/32/0/0/0/32 | Close Combat, Flare Blitz, Protect, Swords Dance | moves Close Combat; ability Speed Boost | moves pool, item authored, ability confirmed, nature pool, points pool (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Ninetales-Alola | no | Light Clay | Snow Warning | Timid | 2/0/0/32/0/32 | Aurora Veil, Freeze-Dry, Moonblast, Encore | - | moves world, item world, ability ladder, nature world, points world (45% of 4) | consistency-2 |
+| Blaziken | yes | Leftovers | Speed Boost | Adamant | 2/32/0/0/0/32 | Close Combat, Flare Blitz, Protect, Swords Dance | moves Close Combat; ability Speed Boost | moves pool, item authored, ability confirmed, nature pool, points pool (48% of 3) | mega-rereview-1 |
 | Serperior | yes | Kebia Berry | Contrary | Timid | 2/0/0/32/0/32 | Leaf Storm, Glare, Leech Seed, Taunt | moves Leaf Storm; speed ?..181 | moves world, item world, ability world, nature world, points world (65% of 2) | batch-1 reviewer (Claude) |
 
 ## 20261204T165013-c7a962f9
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Sableye | no | Light Clay | Prankster | Bold | 32/0/19/0/15/0 | Reflect, Light Screen, Encore, Foul Play | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Maushold-Four | no | Wide Lens | Technician | Jolly | 2/32/0/0/0/32 | Population Bomb, Tidy Up, Encore, Bite | - | moves web:https://championsbattledata.com/api/battle/Singles/mausholdfour, item web:https://championsbattledata.com/api/battle/Singles/mausholdfour, ability web:https://championsbattledata.com/api/battle/Singles/mausholdfour, nature web:https://championsbattledata.com/api/battle/Singles/mausholdfour, points web:https://championsbattledata.com/api/battle/Singles/mausholdfour (70% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Sableye | no | Light Clay | Prankster | Bold | 32/0/32/0/2/0 | Reflect, Light Screen, Encore, Foul Play | - | moves ladder, item world, ability world, nature world, points world (40% of 4) | consistency-audit |
+| Maushold-Four | no | Wide Lens | Technician | Jolly | 2/32/0/0/0/32 | Population Bomb, Tidy Up, Encore, Bite | - | moves web:https://championsbattledata.com/api/battle/Singles/mausholdfour, item web:https://championsbattledata.com/api/battle/Singles/mausholdfour, ability web:https://championsbattledata.com/api/battle/Singles/mausholdfour, nature web:https://championsbattledata.com/api/battle/Singles/mausholdfour, points world (73% of 2) | consistency-1 |
 | Mimikyu | yes | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Swords Dance, Play Rough, Wood Hammer, Shadow Sneak | moves Swords Dance, Play Rough, Wood Hammer; item Life Orb (shown); ability Disguise; speed 112..162 | moves world, item confirmed, ability confirmed, nature world, points world (60% of 2) | batch-1 reviewer (Claude) |
-| Indeedee | no | Terrain Extender | Psychic Surge | Timid | 2/0/0/32/0/32 | Expanding Force, Mystical Fire, Healing Wish, Encore | - | moves pool, item pool, ability pool, nature pool, points pool (60% of 2) | batch-1 reviewer (Claude) |
-| Metagross | no | Assault Vest | Clear Body | Adamant | 32/32/0/0/2/0 | Meteor Mash, Psychic Fangs, Ice Punch, Bullet Punch | - | moves world, item authored, ability world, nature world, points authored | batch-1 reviewer (Claude) |
-| Charizard | no | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Air Slash, Solar Beam, Flamethrower | - | moves world, item world, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) |
+| Indeedee | no | Terrain Extender | Psychic Surge | Timid | 2/0/0/32/0/32 | Expanding Force, Mystical Fire, Healing Wish, Encore | - | moves ladder, item world, ability ladder, nature world, points world (45% of 4) | consistency-audit |
+| Metagross | no | Metagrossite | Clear Body | Jolly | 2/32/0/0/0/32 | Psychic Fangs, Earthquake, Ice Punch, Bullet Punch | - | moves ladder, item ladder, ability world, nature world, points world (35% of 4) | consistency-audit |
+| Charizard | no | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Air Slash, Solar Beam, Flamethrower | - | moves ladder, item ladder, ability world, nature world, points world (27% of 5) | consistency-audit |
 
 ## 20261204T171130-6c695f7b
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Garchomp | no | Focus Sash | Rough Skin | Adamant | 2/32/0/0/0/32 | Earthquake, Dragon Tail, Rock Tomb, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool (85% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Latios | yes | Choice Scarf | Levitate | Timid | 2/0/0/32/0/32 | Luster Purge, Draco Meteor, Shadow Ball, Aura Sphere | moves Luster Purge; speed 117..? | moves authored, item world, ability world, nature world, points world (55% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Cinderace | no | Life Orb | Libero | Jolly | 2/32/0/0/0/32 | Pyro Ball, High Jump Kick, Gunk Shot, Sucker Punch | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-5 |
+| Latios | yes | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Draco Meteor, Luster Purge, Aura Sphere, Flip Turn | moves Luster Purge; speed 117..? | moves ladder, item ladder, ability pool, nature pool, points pool (80% of 3) | consistency-5 |
+| Cinderace | no | Life Orb | Libero | Jolly | 2/32/0/0/0/32 | Pyro Ball, High Jump Kick, Gunk Shot, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 5) | consistency-5 |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-5 |
 | Primarina | yes | Chesto Berry | Liquid Voice | Modest | 32/0/0/32/2/0 | Moonblast, Sparkling Aria, Calm Mind, Rest | moves Moonblast, Sparkling Aria; speed ?..122 | moves world, item world, ability world, nature world, points world (55% of 2) | batch-1 reviewer (Claude) |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Iron Head, Aqua Jet, Drill Run | - | moves world, item world, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) |
 
@@ -172,10 +172,10 @@ the highest-share build of each, with what the battle confirmed and where the ot
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Swampert | no | Assault Vest | Torrent | Adamant | 32/32/0/0/2/0 | Earthquake, Wave Crash, Flip Turn, Poison Jab | - | moves world, item authored, ability world, nature authored, points authored | batch-1 reviewer (Claude) |
-| Umbreon | no | Leftovers | Inner Focus | Bold | 32/0/32/0/2/0 | Foul Play, Toxic, Protect, Wish | - | moves world, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
-| Steelix | no | Life Orb | Sheer Force | Adamant | 32/32/2/0/0/0 | Earthquake, Iron Tail, Ice Fang, Rock Slide | - | moves web:https://championsbattledata.com/api/battle/Singles/steelix, item web:https://championsbattledata.com/api/battle/Singles/steelix, ability web:https://championsbattledata.com/api/battle/Singles/steelix, nature web:https://championsbattledata.com/api/battle/Singles/steelix, points web:https://championsbattledata.com/api/battle/Singles/steelix (50% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Charizard | no | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Air Slash, Solar Beam, Flamethrower | - | moves world, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
+| Swampert | no | Swampertite | Torrent | Adamant | 32/32/2/0/0/0 | Earthquake, Wave Crash, Flip Turn, Poison Jab | - | moves world, item world, ability world, nature pool, points authored (40% of 5) | consistency-6 |
+| Umbreon | no | Leftovers | Inner Focus | Bold | 32/0/32/0/2/0 | Foul Play, Toxic, Protect, Wish | - | moves ladder, item ladder, ability world, nature world, points world (45% of 5) | consistency-6 |
+| Steelix | no | Steelixite | Sturdy | Impish | 32/0/32/0/2/0 | Body Press, Iron Defense, Earthquake, Stealth Rock | - | moves web:https://championsbattledata.com/api/battle/Singles/steelix, item web:https://championsbattledata.com/api/battle/Singles/steelix, ability web:https://championsbattledata.com/api/battle/Singles/steelix, nature web:https://championsbattledata.com/api/battle/Singles/steelix, points web:https://championsbattledata.com/api/battle/Singles/steelix (35% of 4) | consistency-6 |
+| Charizard | no | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Air Slash, Solar Beam, Flamethrower | - | moves ladder, item ladder, ability world, nature world, points world (27% of 5) | consistency-6 |
 | Salamence | yes | Shell Bell | Intimidate | Adamant | 2/32/0/0/0/32 | Outrage, Earthquake, Dual Wingbeat, Temper Flare | moves Outrage; item Shell Bell (shown); ability Intimidate; speed 122..? | moves ladder, item confirmed, ability confirmed, nature ladder, points ladder | batch-1 reviewer (Claude) |
 | Cobalion | yes | Focus Sash | Justified | Jolly | 2/32/0/0/0/32 | Stealth Rock, Iron Head, Close Combat, Taunt | - | moves world, item world, ability world, nature world, points world (80% of 2) | batch-1 reviewer (Claude) |
 
@@ -183,10 +183,10 @@ the highest-share build of each, with what the battle confirmed and where the ot
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Regigigas | no | Chople Berry | Slow Start | Adamant | 32/32/0/0/2/0 | Crush Grip, Drain Punch, High Horsepower, Thunder Wave | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Regigigas | no | Leftovers | Slow Start | Careful | 32/32/0/0/2/0 | Crush Grip, Knock Off, Substitute, Protect | - | moves pool, item pool, ability pool, nature pool, points pool (45% of 3) | consistency-3 |
 | Kecleon | yes | Assault Vest | Protean | Adamant | 32/32/2/0/0/0 | Knock Off, Drain Punch, Shadow Sneak, Sucker Punch | - | moves world, item world, ability world, nature world, points world (60% of 3) | batch-1 reviewer (Claude) |
-| Porygon-Z | no | Choice Specs | Adaptability | Modest | 2/0/0/32/0/32 | Tri Attack, Ice Beam, Thunderbolt, Shadow Ball | - | moves pool, item pool, ability pool, nature pool, points pool (68% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Kangaskhan | no | Rocky Helmet | Early Bird | Adamant | 2/32/0/0/0/32 | Fake Out, Double-Edge, Fire Punch, Last Resort | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
+| Porygon-Z | no | Choice Scarf | Download | Timid | 2/0/0/32/0/32 | Tri Attack, Ice Beam, Thunderbolt, Shadow Ball | - | moves ladder, item world, ability ladder, nature world, points world (35% of 5) | consistency-3 |
+| Kangaskhan | no | Kangaskhanite | Scrappy | Adamant | 2/32/0/0/0/32 | Fake Out, Double-Edge, Earthquake, Sucker Punch | - | moves web:https://championsbattledata.com/api/battle/Singles/kangaskhan, item pool, ability web:https://championsbattledata.com/api/battle/Singles/kangaskhan, nature pool, points pool (45% of 4) | consistency-3 |
 | Staraptor | yes | Staraptite | Intimidate | Jolly | 2/32/0/0/0/32 | Close Combat, Brave Bird, Blaze Kick, Roost | moves Close Combat; item Staraptite (mega stone); ability Intimidate; Mega Staraptor-Mega; speed 108..? | moves world, item confirmed, ability confirmed, nature world, points world (70% of 2) | batch-1 reviewer (Claude) |
 | Arboliva | yes | Grassy Seed | Seed Sower | Bold | 32/0/20/0/14/0 | Giga Drain, Strength Sap, Leech Seed, Substitute | moves Giga Drain; speed ?..100 | moves world, item world, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) |
 
@@ -194,122 +194,122 @@ the highest-share build of each, with what the battle confirmed and where the ot
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Garganacl | no | Sitrus Berry | Purifying Salt | Careful | 32/0/2/0/32/0 | Earthquake, Iron Defense, Protect, Smack Down | - | moves pool, item authored, ability pool, nature pool, points authored | batch-1 reviewer (Claude) |
-| Scovillain | no | Leftovers | Moody | Bold | 32/0/32/0/2/0 | Flamethrower, Leech Seed, Protect, Substitute | - | moves pool, item pool, ability pool, nature authored, points authored | batch-1 reviewer (Claude) |
+| Garganacl | no | Leftovers | Purifying Salt | Impish | 32/0/32/0/2/0 | Salt Cure, Recover, Iron Defense, Body Press | - | moves web:https://championsbattledata.com/api/battle/Singles/garganacl, item pool, ability pool, nature web:https://championsbattledata.com/api/battle/Singles/garganacl, points web:https://championsbattledata.com/api/battle/Singles/garganacl (45% of 3) | consistency-4 |
+| Scovillain | no | Scovillainite | Moody | Modest | 32/0/2/32/0/0 | Flamethrower, Giga Drain, Leech Seed, Protect | - | moves ladder, item ladder, ability ladder, nature world, points authored (40% of 4) | consistency-4 |
 | Archaludon | yes | Shell Bell | Stamina | Modest | 32/0/0/32/2/0 | Dark Pulse, Draco Meteor, Flash Cannon, Thunderbolt | moves Dark Pulse; item Shell Bell (shown); ability Stamina; speed ?..122 | moves pool, item confirmed, ability confirmed, nature pool, points pool | batch-1 reviewer (Claude) |
 | Milotic | yes | Rocky Helmet | Cute Charm | Impish | 32/32/2/0/0/0 | Coil, Dragon Tail, Attract, Aqua Ring | moves Coil, Dragon Tail; item Rocky Helmet (shown); speed ?..117 | moves pool, item confirmed, ability pool, nature pool, points authored (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Mimikyu | no | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Shadow Claw, Play Rough, Shadow Sneak, Swords Dance | - | moves pool, item pool, ability pool, nature pool, points pool (74% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Mimikyu | no | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Shadow Claw, Play Rough, Shadow Sneak, Swords Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (48% of 5) | consistency-4 |
 | Gliscor | yes | Toxic Orb | Poison Heal | Impish | 32/0/28/0/2/4 | Toxic Spikes, Earthquake, Knock Off, Protect | moves Toxic Spikes; speed 117..? | moves pool, item pool, ability pool, nature pool, points authored (70% of 2) | batch-1 reviewer (Claude) |
 
 ## 20261204T173430-717dfd0f
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Weavile | yes | Choice Scarf | Pressure | Jolly | 2/32/0/0/0/32 | Throat Chop, Ice Shard, Triple Axel, Brick Break | moves Throat Chop; ability Pressure; speed 130..? | moves ladder, item ladder, ability confirmed, nature ladder, points ladder (65% of 2) | batch-1 reviewer (Claude) |
-| Kleavor | no | Focus Sash | Sharpness | Jolly | 2/32/0/0/0/32 | Stone Axe, X-Scissor, Close Combat, Tailwind | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Altaria | yes | Altarianite | Cloud Nine | Bold | 32/0/32/0/2/0 | Cotton Guard, Moonblast, Roost, Dragon Pulse | moves Cotton Guard, Moonblast, Roost; item Altarianite (mega stone); ability Cloud Nine; Mega Altaria-Mega; speed ?..112 | moves world, item confirmed, ability confirmed, nature world, points authored | batch-1 reviewer (Claude) |
-| Blaziken | no | Leftovers | Speed Boost | Adamant | 2/32/0/0/0/32 | Close Combat, Flare Blitz, Swords Dance, Protect | - | moves pool, item authored, ability pool, nature pool, points pool (55% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Greninja | yes | Life Orb | Battle Bond | Timid | 2/0/0/32/0/32 | Sludge Wave, Dark Pulse, Ice Beam, Water Shuriken | moves Sludge Wave; ability Battle Bond; speed 128..? | moves authored, item authored, ability confirmed, nature authored, points authored | batch-1 reviewer (Claude) |
-| Garchomp | no | Rocky Helmet | Rough Skin | Jolly | 2/32/0/0/0/32 | Earthquake, Endure, Outrage, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool (47% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Weavile | yes | Choice Scarf | Pressure | Jolly | 2/32/0/0/0/32 | Throat Chop, Ice Shard, Triple Axel, Brick Break | moves Throat Chop; ability Pressure; speed 130..? | moves ladder, item ladder, ability confirmed, nature ladder, points ladder (60% of 2) | consistency-1 |
+| Kleavor | no | Focus Sash | Sharpness | Jolly | 2/32/0/0/0/32 | Stone Axe, X-Scissor, Close Combat, Tailwind | - | moves web:https://championsbattledata.com/api/battle/Singles/kleavor, item pool, ability pool, nature pool, points pool (40% of 3) | consistency-1 |
+| Altaria | yes | Altarianite | Cloud Nine | Bold | 32/0/32/0/2/0 | Cotton Guard, Moonblast, Roost, Dragon Pulse | moves Cotton Guard, Moonblast, Roost; item Altarianite (mega stone); ability Cloud Nine; Mega Altaria-Mega; speed ?..122 | moves world, item confirmed, ability confirmed, nature world, points authored | batch-1 reviewer (Claude) |
+| Blaziken | no | Blazikenite | Speed Boost | Adamant | 2/32/0/0/0/32 | Flare Blitz, Close Combat, Detect, Counter | - | moves ladder, item ladder, ability ladder, nature world, points world (28% of 6) | consistency-1 |
+| Greninja | yes | Choice Specs | Battle Bond | Timid | 2/0/0/32/0/32 | Sludge Wave, Dark Pulse, Ice Beam, Hydro Pump | moves Sludge Wave; ability Battle Bond; speed 128..? | moves web:https://championsbattledata.com/api/battle/Singles/greninja, item web:https://championsbattledata.com/api/battle/Singles/greninja, ability confirmed, nature web:https://championsbattledata.com/api/battle/Singles/greninja, points pool (50% of 4) | mega-rereview-1 |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-1 |
 
 ## 20261204T180811-f26670fa
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Indeedee | yes | Choice Scarf | Psychic Surge | Timid | 2/0/0/32/0/32 | Expanding Force, Dazzling Gleam, Mystical Fire, Shadow Ball | moves Expanding Force, Dazzling Gleam; ability Psychic Surge; speed 122..? | moves authored, item world, ability confirmed, nature world, points world (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Metagross | no | Metagrossite | Clear Body | Adamant | 2/32/0/0/0/32 | Psychic Fangs, Ice Punch, Thunder Punch, Bullet Punch | - | moves pool, item pool, ability pool, nature pool, points pool (80% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Metagross | no | Metagrossite | Clear Body | Jolly | 2/32/0/0/0/32 | Psychic Fangs, Earthquake, Ice Punch, Bullet Punch | - | moves ladder, item ladder, ability world, nature world, points world (35% of 4) | consistency-5 |
 | Pawmot | yes | Focus Sash | Iron Fist | Jolly | 2/32/0/0/0/32 | Fake Out, Double Shock, Mach Punch, Revival Blessing | moves Fake Out; item Focus Sash (consumed) | moves world, item confirmed, ability world, nature world, points world | batch-1 reviewer (Claude) |
 | Primarina | yes | Leftovers | Torrent | Modest | 32/0/0/32/2/0 | Moonblast, Sparkling Aria, Aqua Jet, Encore | moves Moonblast; item Leftovers (shown); speed ?..122 | moves world, item confirmed, ability world, nature world, points world (70% of 2) | batch-1 reviewer (Claude) |
-| Gyarados | no | Rocky Helmet | Intimidate | Adamant | 32/32/2/0/0/0 | Waterfall, Earthquake, Power Whip, Avalanche | - | moves pool, item pool, ability pool, nature authored, points authored (60% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves pool, item pool, ability pool, nature pool, points pool (78% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Gyarados | no | Rocky Helmet | Intimidate | Adamant | 32/32/2/0/0/0 | Power Whip, Avalanche, Temper Flare, Earthquake | - | moves ladder, item ladder, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/gyarados (30% of 6) | consistency-5 |
+| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 5) | consistency-5 |
 
 ## 20261204T181625-04356bb5
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Overqwil | no | Black Belt | Swift Swim | Adamant | 6/32/0/0/0/28 | Swords Dance, Crunch, Poison Jab, Liquidation | - | moves world, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
+| Overqwil | no | Black Belt | Swift Swim | Adamant | 2/32/0/0/0/32 | Swords Dance, Crunch, Poison Jab, Liquidation | - | moves world, item world, ability world, nature world, points pool | consistency-2 |
 | Scolipede | yes | Leftovers | Speed Boost | Bold | 32/0/32/0/2/0 | Iron Defense, Protect, Substitute, Baton Pass | moves Protect, Iron Defense; ability Speed Boost | moves world, item authored, ability confirmed, nature world, points authored | batch-1 reviewer (Claude) |
 | Grafaiai | yes | Focus Sash | Prankster | Jolly | 2/32/0/0/0/32 | Toxic Spikes, Taunt, Gunk Shot, U-turn | moves Toxic Spikes; item Focus Sash (consumed) | moves world, item confirmed, ability world, nature world, points world | batch-1 reviewer (Claude) |
-| Beedrill | no | Beedrillite | Swarm | Jolly | 2/32/0/0/0/32 | Poison Jab, U-turn, Fell Stinger, Agility | - | moves authored, item world, ability world, nature world, points authored | batch-1 reviewer (Claude) |
-| Salazzle | no | Sitrus Berry | Corrosion | Calm | 32/0/2/0/32/0 | Toxic, Will-O-Wisp, Acid Spray, Flamethrower | - | moves world, item world, ability world, nature world, points authored | batch-1 reviewer (Claude) |
-| Venusaur | no | Life Orb | Chlorophyll | Modest | 2/0/0/32/0/32 | Giga Drain, Sludge Bomb, Earth Power, Growth | - | moves authored, item authored, ability authored, nature authored, points authored | batch-1 reviewer (Claude) |
+| Beedrill | no | Beedrillite | Swarm | Jolly | 2/32/0/0/0/32 | Poison Jab, Drill Run, U-turn, Knock Off | - | moves web:https://championsbattledata.com/api/battle/Singles/beedrill, item world, ability world, nature world, points world (55% of 3) | consistency-2 |
+| Salazzle | no | Sitrus Berry | Corrosion | Calm | 32/0/2/0/32/0 | Acid Spray, Toxic, Flamethrower, Will-O-Wisp | - | moves world, item world, ability world, nature world, points authored | consistency-2 |
+| Venusaur | no | Venusaurite | Overgrow | Bold | 32/0/32/0/2/0 | Leech Seed, Earth Power, Giga Drain, Synthesis | - | moves ladder, item ladder, ability world, nature world, points world (35% of 5) | consistency-2 |
 
 ## 20261204T182057-b267b987
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Meganium | yes | Meganiumite | Leaf Guard | Modest | 2/0/0/32/0/32 | Solar Beam, Weather Ball, Dazzling Gleam, Synthesis | - | moves world, item world, ability world, nature world, points world (55% of 2) | batch-1 reviewer (Claude) |
-| Greninja | no | Life Orb | Protean | Timid | 2/0/0/32/0/32 | Ice Beam, Sludge Wave, Surf, Dark Pulse | - | moves pool, item pool, ability pool, nature pool, points pool (72% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Greninja | no | Greninjite | Protean | Timid | 2/0/0/32/0/32 | Flip Turn, Sludge Wave, Dark Pulse, Hydro Cannon | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 6) | consistency-6 |
 | Skeledirge | yes | Sitrus Berry | Unaware | Modest | 32/0/0/32/2/0 | Torch Song, Hex, Slack Off, Will-O-Wisp | - | moves world, item world, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) |
-| Staraptor | yes | Choice Band | Intimidate | Jolly | 2/32/0/0/0/32 | Brave Bird, Close Combat, Double-Edge, U-turn | ability Intimidate | moves authored, item authored, ability confirmed, nature authored, points authored | batch-1 reviewer (Claude) |
-| Latios | no | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Draco Meteor, Luster Purge, Aura Sphere, Flip Turn | - | moves pool, item pool, ability pool, nature pool, points pool (58% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | batch-1 reviewer (Claude) + coherence audit (Claude) |
+| Staraptor | yes | Staraptite | Intimidate | Jolly | 2/32/0/0/0/32 | Brave Bird, Close Combat, Blaze Kick, Roost | ability Intimidate | moves pool, item world, ability confirmed, nature world, points world (50% of 3) | mega-rereview-1 |
+| Latios | no | Life Orb | Levitate | Timid | 2/0/0/32/0/32 | Luster Purge, Thunderbolt, Draco Meteor, Aura Sphere | - | moves ladder, item ladder, ability world, nature world, points world (30% of 7) | consistency-6 |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-6 |
 
 ## 20261204T182429-f385baba
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Garchomp | no | Choice Scarf | Rough Skin | Jolly | 2/32/0/0/0/32 | Earthquake, Outrage, Rock Tomb, Scale Shot | - | moves authored, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
-| Tyranitar | no | Smooth Rock | Sand Stream | Careful | 32/0/2/0/32/0 | Rock Tomb, Knock Off, Roar, Stealth Rock | - | moves world, item world, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude) |
-| Latias | no | Latiasite | Levitate | Timid | 2/0/0/32/0/32 | Calm Mind, Mist Ball, Dragon Pulse, Recover | - | moves world, item world, ability world, nature world, points authored | batch-1 reviewer (Claude) |
-| Goodra-Hisui | no | Shuca Berry | Gooey | Modest | 32/0/0/32/2/0 | Thunderbolt, Flamethrower, Ice Beam, Flash Cannon | - | moves world, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-2 |
+| Tyranitar | no | Tyranitarite | Sand Stream | Adamant | 32/32/2/0/0/0 | Dragon Dance, Ice Punch, Knock Off, Stone Edge | - | moves ladder, item ladder, ability ladder, nature world, points world (32% of 5) | consistency-2 |
+| Latias | no | Latiasite | Levitate | Timid | 2/0/0/32/0/32 | Mist Ball, Draco Meteor, Mystical Fire, Recover | - | moves ladder, item ladder, ability world, nature world, points world (24% of 5) | consistency-2 |
+| Goodra-Hisui | no | Shuca Berry | Gooey | Modest | 32/0/2/32/0/0 | Flamethrower, Flash Cannon, Ice Beam, Thunderbolt | - | moves ladder, item world, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/goodrahisui (50% of 2) | consistency-2 |
 | Scovillain | yes | Leftovers | Moody | Bold | 32/0/32/0/2/0 | Leech Seed, Protect, Giga Drain, Substitute | moves Leech Seed, Protect, Giga Drain; item Leftovers (shown); ability Moody; speed 85..139 | moves pool, item confirmed, ability confirmed, nature authored, points authored (55% of 2) | batch-1 reviewer (Claude) |
-| Basculegion | no | Focus Sash | Adaptability | Jolly | 2/32/0/0/0/32 | Last Respects, Wave Crash, Flip Turn, Aqua Jet | - | moves world, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
+| Basculegion | no | Choice Scarf | Adaptability | Jolly | 2/32/0/0/0/32 | Wave Crash, Aqua Jet, Flip Turn, Last Respects | - | moves ladder, item world, ability world, nature world, points world (35% of 5) | consistency-2 |
 
 ## 20261204T183638-0fe44151
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Heatran | no | Choice Specs | Flash Fire | Modest | 2/0/0/32/0/32 | Magma Storm, Earth Power, Flash Cannon, Dark Pulse | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
-| Gliscor | no | Rocky Helmet | Hyper Cutter | Adamant | 32/32/0/0/2/0 | Dual Wingbeat, High Horsepower, Rock Slide, Tailwind | - | moves world, item world, ability world, nature world, points world | batch-1 reviewer (Claude) |
-| Latias | no | Leftovers | Levitate | Bold | 32/0/32/0/2/0 | Mist Ball, Recover, Thunder Wave, Draco Meteor | - | moves pool, item pool, ability pool, nature pool, points authored | batch-1 reviewer (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-audit |
+| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 5) | consistency-audit |
+| Latias | no | Latiasite | Levitate | Timid | 2/0/0/32/0/32 | Mist Ball, Draco Meteor, Mystical Fire, Recover | - | moves ladder, item ladder, ability world, nature world, points world (22% of 6) | consistency-audit |
 | Porygon-Z | yes | Choice Scarf | Download | Timid | 2/0/0/32/0/32 | Tri Attack, Ice Beam, Thunderbolt, Shadow Ball | moves Tri Attack; ability Download | moves authored, item world, ability confirmed, nature world, points world (70% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
 | Milotic | yes | Flame Orb | Marvel Scale | Bold | 32/0/32/0/2/0 | Recover, Scald, Ice Beam, Mirror Coat | moves Recover, Scald, Ice Beam; item Flame Orb (shown); speed ?..122 | moves world, item confirmed, ability authored, nature world, points world (60% of 2) | batch-1 reviewer (Claude) + coherence audit (Claude) |
-| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves pool, item pool, ability pool, nature pool, points pool | batch-1 reviewer (Claude) |
+| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | consistency-audit |
 
 ## 20261204T184615-5a635f14
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Zangoose | yes | Toxic Orb | Toxic Boost | Jolly | 2/32/0/0/0/32 | Fake Out, Quick Attack, Facade, Close Combat | moves Fake Out, Quick Attack, Facade; item Toxic Orb (shown); speed 117..? | moves world, item confirmed, ability world, nature world, points world (70% of 2) | builds-review batch 2 (Claude) |
-| Regieleki | no | Choice Specs | Transistor | Timid | 2/0/0/32/0/32 | Thunderbolt, Thunder Cage, Volt Switch, Thunder | - | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Maushold-Four | no | Wide Lens | Technician | Jolly | 2/32/0/0/0/32 | Population Bomb, Tidy Up, Bite, Encore | - | moves web:https://championsbattledata.com/pokemon/maushold-four/, item authored, ability authored, nature authored, points authored | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Regieleki | no | Choice Specs | Transistor | Timid | 2/0/0/32/0/32 | Thunderbolt, Thunder Cage, Volt Switch, Thunder | - | moves ladder, item world, ability world, nature world, points world (38% of 5) | consistency-audit |
+| Maushold-Four | no | Wide Lens | Technician | Jolly | 2/32/0/0/0/32 | Population Bomb, Tidy Up, Encore, Bite | - | moves web:https://championsbattledata.com/api/battle/Singles/mausholdfour, item web:https://championsbattledata.com/api/battle/Singles/mausholdfour, ability web:https://championsbattledata.com/api/battle/Singles/mausholdfour, nature web:https://championsbattledata.com/api/battle/Singles/mausholdfour, points world (55% of 3) | consistency-audit |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves pool, item pool, ability pool, nature pool, points pool (45% of 3) | builds-review batch 2 (Claude) |
-| Ditto | no | Choice Scarf | Imposter | Sassy | 32/0/2/0/32/0 | Transform | - | moves web:https://championsbattledata.com/api/battle/Singles/ditto, item web:https://championsbattledata.com/api/battle/Singles/ditto, ability confirmed, nature web:https://championsbattledata.com/api/battle/Singles/ditto, points web:https://championsbattledata.com/api/battle/Singles/ditto (60% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Basculegion | no | Focus Sash | Adaptability | Jolly | 2/32/0/0/0/32 | Last Respects, Wave Crash, Flip Turn, Aqua Jet | - | moves pool, item pool, ability pool, nature pool, points pool (45% of 3) | builds-review batch 2 (Claude) |
+| Ditto | no | Choice Scarf | Imposter | Sassy | 32/0/2/0/32/0 | Transform | - | moves ladder, item pool, ability ladder, nature pool, points pool (65% of 3) | consistency-4 |
+| Basculegion | no | Focus Sash | Adaptability | Jolly | 2/32/0/0/0/32 | Last Respects, Wave Crash, Flip Turn, Aqua Jet | - | moves ladder, item world, ability world, nature world, points world (25% of 5) | consistency-audit |
 
 ## 20261204T185043-0f4e6f7a
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Mawile | yes | Mawilite | Intimidate | Adamant | 6/32/0/0/0/28 | Play Rough, Fire Fang, Thunder Punch, Sucker Punch | ability Intimidate | moves world, item world, ability confirmed, nature world, points world (55% of 3) | builds-review batch 2 (Claude) |
-| Latias | no | Choice Scarf | Levitate | Timid | 2/0/0/32/0/32 | Draco Meteor, Mist Ball, Thunderbolt, Ice Beam | - | moves authored, item world, ability world, nature world, points world | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Mimikyu | no | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Shadow Claw, Play Rough, Shadow Sneak, Swords Dance | - | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Rotom-Wash | no | Leftovers | Levitate | Calm | 32/0/2/0/32/0 | Volt Switch, Will-O-Wisp, Hydro Pump, Pain Split | - | moves pool, item pool, ability pool, nature pool, points pool (55% of 2) | builds-review batch 2 (Claude) |
-| Golisopod | no | Assault Vest | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Liquidation, Sucker Punch | - | moves authored, item authored, ability world, nature world, points world (65% of 2) | builds-review batch 2 (Claude) |
-| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves world, item world, ability world, nature world, points world (65% of 2) | builds-review batch 2 (Claude) |
+| Latias | no | Latiasite | Levitate | Timid | 2/0/0/32/0/32 | Mist Ball, Draco Meteor, Mystical Fire, Recover | - | moves ladder, item ladder, ability world, nature world, points world (22% of 6) | consistency-audit |
+| Mimikyu | no | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Shadow Claw, Play Rough, Shadow Sneak, Swords Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 6) | consistency-audit |
+| Rotom-Wash | no | Sitrus Berry | Levitate | Bold | 32/0/32/0/2/0 | Hydro Pump, Volt Switch, Will-O-Wisp, Reflect | - | moves ladder, item ladder, ability world, nature world, points world (30% of 5) | consistency-audit |
+| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | consistency-audit |
+| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 5) | consistency-audit |
 
 ## 20261204T191659-aaee8d5e
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Hatterene | no | Sitrus Berry | Magic Bounce | Quiet | 32/0/1/32/1/0 | Draining Kiss, Healing Wish, Psychic Noise, Trick Room | - | moves pool, item pool, ability pool, nature pool, points pool (55% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Aggron | no | Smooth Rock | Sturdy | Jolly | 32/0/0/0/2/32 | Sandstorm, Scary Face, Metal Burst, Heavy Slam | - | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Salamence | no | Salamencite | Intimidate | Adamant | 1/32/1/0/0/32 | Double-Edge, Earthquake, Roost, Dragon Dance | - | moves pool, item pool, ability pool, nature pool, points pool (70% of 2) | builds-review batch 2 (Claude) |
+| Hatterene | no | Sitrus Berry | Magic Bounce | Quiet | 32/0/2/32/0/0 | Draining Kiss, Healing Wish, Psychic Noise, Trick Room | - | moves world, item world, ability world, nature world, points world (35% of 4) | consistency-audit |
+| Aggron | no | Aggronite | Sturdy | Impish | 32/0/32/0/2/0 | Body Press, Iron Defense, Heavy Slam, Rest | - | moves web:https://championsbattledata.com/api/battle/Singles/aggron, item web:https://championsbattledata.com/api/battle/Singles/aggron, ability world, nature web:https://championsbattledata.com/api/battle/Singles/aggron, points web:https://championsbattledata.com/api/battle/Singles/aggron (40% of 3) | consistency-5 |
+| Salamence | no | Salamencite | Intimidate | Adamant | 2/32/0/0/0/32 | Double-Edge, Earthquake, Roost, Dragon Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 6) | consistency-audit |
 | Zangoose | yes | Toxic Orb | Toxic Boost | Jolly | 2/32/0/0/0/32 | Fake Out, Close Combat, Facade, Quick Attack | moves Fake Out, Close Combat; item Toxic Orb (shown); speed ?..156 | moves ladder, item confirmed, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
 | Milotic | yes | Flame Orb | Marvel Scale | Bold | 32/0/2/32/0/0 | Draining Kiss, Recover, Scald, Ice Beam | moves Draining Kiss, Recover; item Flame Orb (shown); speed 90..146 | moves world, item confirmed, ability authored, nature world, points authored | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Polteageist | no | White Herb | Cursed Body | Timid | 2/0/0/32/0/32 | Shadow Ball, Shell Smash, Strength Sap, Baton Pass | - | moves world, item world, ability world, nature world, points authored (50% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Polteageist | no | White Herb | Cursed Body | Timid | 2/0/0/32/0/32 | Shadow Ball, Shell Smash, Strength Sap, Baton Pass | - | moves world, item ladder, ability world, nature world, points pool (40% of 3) | consistency-audit |
 
 ## 20261204T192630-295c8e6e
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Latios | yes | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Thunderbolt, Draco Meteor, Luster Purge, Aura Sphere | moves Thunderbolt, Draco Meteor; speed 117..? | moves world, item world, ability world, nature world, points world (65% of 2) | builds-review batch 2 (Claude) |
+| Latios | yes | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Thunderbolt, Draco Meteor, Luster Purge, Aura Sphere | moves Thunderbolt, Draco Meteor; speed 117..? | moves world, item world, ability world, nature world, points world (62% of 3) | mega-rereview-1 |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | ability Emergency Exit | moves pool, item pool, ability confirmed, nature pool, points pool (45% of 3) | builds-review batch 2 (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Primarina | no | Leftovers | Torrent | Modest | 32/0/0/32/0/2 | Moonblast, Sparkling Aria, Aqua Jet, Encore | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-1 |
+| Primarina | no | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Sparkling Aria, Aqua Jet, Flip Turn | - | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (40% of 7) | consistency-1 |
 | Rillaboom | yes | Choice Band | Grassy Surge | Adamant | 32/32/2/0/0/0 | Grassy Glide, Superpower, Drum Beating, High Horsepower | moves Grassy Glide, Superpower; ability Grassy Surge; speed ?..150 | moves ladder, item authored, ability confirmed, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Lucario | no | Focus Sash | Justified | Timid | 2/0/0/32/0/32 | Aura Sphere, Dark Pulse, Flash Cannon, Nasty Plot | - | moves pool, item authored, ability pool, nature pool, points pool (47% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Lucario | no | Lucarionite Z | Inner Focus | Timid | 2/0/0/32/0/32 | Aura Sphere, Dark Pulse, Flash Cannon, Nasty Plot | - | moves ladder, item ladder, ability world, nature world, points world (30% of 5) | consistency-1 |
 
 ## 20261204T193357-5d7bfcf2
 
@@ -317,32 +317,32 @@ the highest-share build of each, with what the battle confirmed and where the ot
 |---|---|---|---|---|---|---|---|---|---|
 | Dragapult | yes | Focus Sash | Infiltrator | Jolly | 2/32/0/0/0/32 | Dragon Darts, Phantom Force, Sucker Punch, U-turn | moves Dragon Darts, U-turn; speed 213..? | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
 | Dondozo | yes | Sitrus Berry | Unaware | Impish | 32/2/32/0/0/0 | Curse, Avalanche, Wave Crash, Rest | moves Curse, Avalanche; item Sitrus Berry (consumed); speed ?..95 | moves world, item confirmed, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Umbreon | no | Leftovers | Inner Focus | Bold | 32/0/32/0/2/0 | Foul Play, Yawn, Protect, Wish | - | moves pool, item pool, ability pool, nature pool, points pool (38% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Regieleki | no | Choice Specs | Transistor | Timid | 2/0/0/32/0/32 | Thunderbolt, Thunder Cage, Volt Switch, Thunder | - | moves pool, item pool, ability pool, nature pool, points pool (58% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Umbreon | no | Leftovers | Inner Focus | Bold | 32/0/32/0/2/0 | Foul Play, Toxic, Protect, Wish | - | moves ladder, item ladder, ability world, nature world, points world (45% of 5) | consistency-2 |
+| Regieleki | no | Choice Specs | Transistor | Timid | 2/0/0/32/0/32 | Thunderbolt, Thunder Cage, Volt Switch, Thunder | - | moves ladder, item world, ability world, nature world, points world (38% of 5) | consistency-2 |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves pool, item pool, ability pool, nature pool, points pool (45% of 3) | builds-review batch 2 (Claude) |
-| Latias | no | Choice Scarf | Levitate | Timid | 2/0/0/32/0/32 | Draco Meteor, Mist Ball, Thunderbolt, Ice Beam | - | moves authored, item pool, ability pool, nature pool, points pool (40% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Latias | no | Latiasite | Levitate | Timid | 2/0/0/32/0/32 | Mist Ball, Draco Meteor, Mystical Fire, Recover | - | moves ladder, item ladder, ability world, nature world, points world (22% of 6) | consistency-2 |
 
 ## 20261204T194158-a0c14958
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Zangoose | yes | Toxic Orb | Toxic Boost | Jolly | 2/32/0/0/0/32 | Agility, Facade, Close Combat, Quick Attack | moves Agility; item Toxic Orb (shown); speed 117..? | moves world, item confirmed, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Seviper | yes | Life Orb | Infiltrator | Modest | 2/0/0/32/0/32 | Sludge Bomb, Flamethrower, Giga Drain, Glare | moves Glare; speed ?..117 | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Goodra-Hisui | no | Shuca Berry | Gooey | Modest | 20/0/0/32/0/14 | Thunder, Flamethrower, Ice Spinner, Flash Cannon | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Seviper | yes | Life Orb | Infiltrator | Modest | 2/0/0/32/0/32 | Sludge Bomb, Flamethrower, Giga Drain, Glare | moves Glare; speed ?..117 | moves world, item world, ability world, nature world, points world (60% of 2) | consistency-6 |
+| Goodra-Hisui | no | Shuca Berry | Gooey | Modest | 32/0/2/32/0/0 | Flamethrower, Flash Cannon, Ice Beam, Thunderbolt | - | moves ladder, item world, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/goodrahisui (35% of 3) | consistency-6 |
 | Aurorus | yes | Light Clay | Snow Warning | Modest | 2/0/0/32/0/32 | Aurora Veil, Stealth Rock, Freeze-Dry, Blizzard | moves Aurora Veil, Stealth Rock; ability Snow Warning; speed ?..117 | moves authored, item authored, ability confirmed, nature authored, points authored (60% of 2) | builds-review batch 2 (Claude) |
-| Mawile | no | Mawilite | Intimidate | Adamant | 6/32/0/0/0/28 | Play Rough, Fire Fang, Thunder Punch, Sucker Punch | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
-| Meowscarada | no | Focus Sash | Protean | Adamant | 2/32/0/0/0/32 | Flower Trick, Knock Off, Triple Axel, Sucker Punch | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Mawile | no | Mawilite | Intimidate | Adamant | 32/32/0/0/2/0 | Play Rough, Fire Fang, Thunder Punch, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/mawile (45% of 3) | consistency-6 |
+| Meowscarada | no | Choice Scarf | Protean | Jolly | 2/32/0/0/0/32 | Flower Trick, Knock Off, Triple Axel, U-turn | - | moves ladder, item world, ability ladder, nature world, points world (25% of 5) | consistency-6 |
 
 ## 20261204T195003-e169c54e
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Zangoose | no | Toxic Orb | Toxic Boost | Jolly | 2/32/0/0/0/32 | Swords Dance, Facade, Close Combat, Quick Attack | - | moves pool, item pool, ability pool, nature pool, points pool (80% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Zangoose | no | Toxic Orb | Toxic Boost | Jolly | 2/32/0/0/0/32 | Fake Out, Quick Attack, Facade, Close Combat | - | moves ladder, item ladder, ability world, nature world, points world (45% of 5) | consistency-1 |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Iron Head, Leech Life, Sucker Punch | moves Iron Head, First Impression; item Golisopite (mega stone); Mega Golisopod-Mega; speed ?..88 | moves world, item confirmed, ability world, nature world, points world (45% of 3) | builds-review batch 2 (Claude) |
-| Primarina | yes | Sitrus Berry | Torrent | Modest | 32/0/0/32/0/2 | Aqua Jet, Encore, Moonblast, Sparkling Aria | moves Sparkling Aria; speed ?..123 | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Raichu | no | Focus Sash | Static | Timid | 2/0/0/32/0/32 | Thunderbolt, Focus Blast, Grass Knot, Fake Out | - | moves authored, item authored, ability pool, nature pool, points pool (50% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Primarina | yes | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Sparkling Aria, Aqua Jet, Flip Turn | moves Sparkling Aria; speed ?..123 | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (40% of 5) | consistency-1 |
+| Raichu | no | Raichunite Y | Static | Timid | 2/0/0/32/0/32 | Focus Blast, Zap Cannon, Fake Out, Grass Knot | - | moves world, item world, ability world, nature world, points world (45% of 4) | consistency-1 |
 | Basculegion | yes | Choice Scarf | Adaptability | Jolly | 2/32/0/0/0/32 | Wave Crash, Aqua Jet, Flip Turn, Last Respects | moves Flip Turn; speed 88..? | moves pool, item pool, ability pool, nature pool, points pool (55% of 2) | builds-review batch 2 (Claude) |
-| Archaludon | no | Leftovers | Stamina | Modest | 2/0/0/32/0/32 | Draco Meteor, Electro Shot, Flash Cannon, Thunderbolt | - | moves pool, item pool, ability pool, nature pool, points pool (73% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Archaludon | no | Sitrus Berry | Stamina | Modest | 32/0/2/32/0/0 | Draco Meteor, Flash Cannon, Thunderbolt, Stealth Rock | - | moves world, item ladder, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/archaludon (28% of 6) | consistency-1 |
 
 ## 20261204T195845-1cbc5af6
 
@@ -350,30 +350,30 @@ the highest-share build of each, with what the battle confirmed and where the ot
 |---|---|---|---|---|---|---|---|---|---|
 | Gliscor | yes | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | moves Knock Off; ability Poison Heal; speed ?..161 | moves world, item world, ability confirmed, nature world, points world | builds-review batch 2 (Claude) |
 | Rotom-Wash | yes | Assault Vest | Levitate | Modest | 32/0/0/32/2/0 | Hydro Pump, Discharge, Dark Pulse, Volt Switch | moves Hydro Pump, Discharge, Dark Pulse, Volt Switch; speed ?..117 | moves confirmed, item authored, ability world, nature authored, points authored (75% of 2) | builds-review batch 2 (Claude) |
-| Cinderace | no | Life Orb | Libero | Jolly | 2/32/0/0/0/32 | Pyro Ball, High Jump Kick, Gunk Shot, Sucker Punch | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
-| Meowscarada | no | Focus Sash | Protean | Adamant | 2/32/0/0/0/32 | Flower Trick, Knock Off, Triple Axel, Sucker Punch | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Sableye | yes | Light Clay | Prankster | Bold | 32/0/19/0/15/0 | Will-O-Wisp, Light Screen, Reflect, Taunt | moves Will-O-Wisp, Light Screen, Reflect, Taunt | moves confirmed, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Indeedee | no | Terrain Extender | Psychic Surge | Timid | 2/0/0/32/0/32 | Expanding Force, Mystical Fire, Healing Wish, Encore | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
+| Cinderace | no | Life Orb | Libero | Jolly | 2/32/0/0/0/32 | Pyro Ball, High Jump Kick, Gunk Shot, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 5) | consistency-2 |
+| Meowscarada | no | Choice Scarf | Protean | Jolly | 2/32/0/0/0/32 | Flower Trick, Knock Off, Triple Axel, U-turn | - | moves ladder, item world, ability ladder, nature world, points world (25% of 5) | consistency-2 |
+| Sableye | yes | Light Clay | Prankster | Bold | 32/0/19/0/15/0 | Will-O-Wisp, Light Screen, Reflect, Taunt | moves Will-O-Wisp, Light Screen, Reflect, Taunt | moves confirmed, item world, ability world, nature world, points world | consistency-2 |
+| Indeedee | no | Terrain Extender | Psychic Surge | Timid | 2/0/0/32/0/32 | Expanding Force, Mystical Fire, Healing Wish, Encore | - | moves ladder, item world, ability ladder, nature world, points world (45% of 4) | consistency-2 |
 
 ## 20261204T201341-08849289
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Garchomp | no | Focus Sash | Rough Skin | Adamant | 2/32/0/0/0/32 | Earthquake, Dragon Tail, Rock Tomb, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool (85% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Primarina | no | Leftovers | Torrent | Modest | 32/0/0/32/0/2 | Moonblast, Sparkling Aria, Aqua Jet, Encore | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-3 |
+| Primarina | no | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Sparkling Aria, Aqua Jet, Flip Turn | - | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (40% of 7) | consistency-3 |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | moves Sucker Punch, First Impression; item Golisopite (mega stone); Mega Golisopod-Mega | moves world, item confirmed, ability world, nature world, points world (60% of 3) | builds-review batch 2 (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Latios | yes | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Thunderbolt, Luster Purge, Draco Meteor, Aura Sphere | moves Thunderbolt | moves world, item world, ability world, nature world, points world (70% of 2) | builds-review batch 2 (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-3 |
+| Latios | yes | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Thunderbolt, Luster Purge, Draco Meteor, Aura Sphere | moves Thunderbolt | moves world, item world, ability world, nature world, points world (67% of 3) | mega-rereview-1 |
 | Rillaboom | yes | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Drum Beating, U-turn, Grassy Glide, High Horsepower | moves Grassy Glide; ability Grassy Surge | moves world, item world, ability confirmed, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
 
 ## 20261204T202207-c9d09356
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Blaziken | no | Blazikenite | Speed Boost | Jolly | 2/32/0/0/0/32 | Flare Blitz, Close Combat, Thunder Punch, Protect | - | moves pool, item pool, ability pool, nature pool, points pool (77% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Blaziken | no | Blazikenite | Speed Boost | Adamant | 2/32/0/0/0/32 | Flare Blitz, Close Combat, Detect, Counter | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 5) | consistency-4 |
 | Mimikyu | yes | Red Card | Disguise | Adamant | 2/32/0/0/0/32 | Swords Dance, Play Rough, Shadow Claw, Shadow Sneak | moves Swords Dance, Shadow Sneak; ability Disguise; speed 117..? | moves world, item world, ability confirmed, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Golisopod | no | Life Orb | Emergency Exit | Adamant | 32/32/0/0/2/0 | Liquidation, Aqua Jet, Leech Life, First Impression | - | moves pool, item pool, ability pool, nature pool, points pool (60% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Garchomp | no | Focus Sash | Rough Skin | Adamant | 2/32/0/0/0/32 | Earthquake, Dragon Tail, Rock Tomb, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool (85% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | consistency-4 |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-4 |
 | Regice | yes | Mirror Herb | Clear Body | Calm | 32/0/32/2/0/0 | Ice Beam, Thunderbolt, Thunder Wave, Rest | moves Ice Beam; speed ?..112 | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
 | Sylveon | yes | Leftovers | Pixilate | Bold | 32/0/32/0/2/0 | Hyper Voice, Yawn, Wish, Protect | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
 
@@ -381,23 +381,23 @@ the highest-share build of each, with what the battle confirmed and where the ot
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Salamence | no | Choice Scarf | Intimidate | Adamant | 1/32/1/0/0/32 | Dual Wingbeat, Earthquake, Outrage, Temper Flare | - | moves pool, item pool, ability pool, nature pool, points pool (62% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Salamence | no | Salamencite | Intimidate | Adamant | 2/32/0/0/0/32 | Double-Edge, Earthquake, Roost, Dragon Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 6) | consistency-5 |
 | Hippowdon | yes | Rocky Helmet | Sand Stream | Impish | 32/0/32/0/2/0 | Earthquake, Yawn, Stealth Rock, Slack Off | moves Yawn; ability Sand Stream; speed ?..108 | moves world, item world, ability confirmed, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Gholdengo | no | Air Balloon | Good as Gold | Timid | 1/0/1/32/0/32 | Shadow Ball, Make It Rain, Recover, Nasty Plot | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
+| Gholdengo | no | Leftovers | Good as Gold | Modest | 32/0/2/32/0/0 | Make It Rain, Nasty Plot, Shadow Ball, Substitute | - | moves ladder, item world, ability world, nature world, points authored (30% of 5) | consistency-5 |
 | Floette-Eternal | yes | Floettite | Flower Veil | Timid | 2/0/0/32/0/32 | Calm Mind, Draining Kiss, Moonblast, Substitute | moves Substitute, Calm Mind, Moonblast; item Floettite (mega stone); Mega Floette-Mega; speed 108..? | moves world, item confirmed, ability world, nature world, points world (80% of 2) | builds-review batch 2 (Claude) |
 | Samurott-Hisui | yes | Sitrus Berry | Sharpness | Adamant | 18/32/2/0/6/8 | Ceaseless Edge, Sucker Punch, Aqua Cutter, Flip Turn | item Sitrus Berry (consumed) | moves world, item confirmed, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-5 |
 
 ## 20261204T203705-1f3b9983
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Kingambit | yes | Black Glasses | Supreme Overlord | Adamant | 32/32/0/0/2/0 | Sucker Punch, Kowtow Cleave, Iron Head, Swords Dance | moves Sucker Punch; ability Supreme Overlord | moves pool, item pool, ability confirmed, nature pool, points pool (60% of 2) | builds-review batch 2 (Claude) |
-| Indeedee | no | Terrain Extender | Psychic Surge | Timid | 2/0/0/32/0/32 | Expanding Force, Mystical Fire, Healing Wish, Encore | - | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Blastoise | no | White Herb | Torrent | Modest | 2/0/0/32/0/32 | Shell Smash, Hydro Pump, Ice Beam, Dark Pulse | - | moves authored, item authored, ability world, nature authored, points authored | builds-review batch 2 (Claude) |
+| Indeedee | no | Terrain Extender | Psychic Surge | Timid | 2/0/0/32/0/32 | Expanding Force, Mystical Fire, Healing Wish, Encore | - | moves ladder, item world, ability ladder, nature world, points world (45% of 4) | consistency-6 |
+| Blastoise | no | Blastoisinite | Torrent | Modest | 2/0/0/32/0/32 | Terrain Pulse, Dark Pulse, Aura Sphere, Shell Smash | - | moves pool, item ladder, ability world, nature world, points world (40% of 4) | consistency-6 |
 | Dragapult | yes | Light Clay | Cursed Body | Timid | 32/0/0/0/2/32 | Light Screen, Reflect, Curse, Shadow Ball | moves Light Screen, Reflect, Curse; speed 145..? | moves world, item world, ability world, nature world, points authored | builds-review batch 2 (Claude) + coherence audit (Claude) |
 | Staraptor | yes | Staraptite | Intimidate | Jolly | 2/32/0/0/0/32 | Brave Bird, Close Combat, Blaze Kick, Roost | moves Close Combat, Roost, Brave Bird; item Staraptite (mega stone); ability Intimidate; Mega Staraptor-Mega; speed 108..167 | moves world, item confirmed, ability confirmed, nature world, points world | builds-review batch 2 (Claude) |
-| Garchomp | no | Focus Sash | Rough Skin | Adamant | 2/32/0/0/0/32 | Earthquake, Dragon Tail, Rock Tomb, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-6 |
 
 ## 20261204T204752-2d62bb0a
 
@@ -405,86 +405,86 @@ the highest-share build of each, with what the battle confirmed and where the ot
 |---|---|---|---|---|---|---|---|---|---|
 | Vaporeon | yes | Assault Vest | Water Absorb | Modest | 32/0/2/32/0/0 | Ice Beam, Hydro Pump, Flip Turn, Shadow Ball | moves Ice Beam, Hydro Pump; speed ?..128 | moves authored, item authored, ability world, nature authored, points authored (60% of 2) | builds-review batch 2 (Claude) |
 | Jolteon | yes | Choice Specs | Volt Absorb | Timid | 2/0/0/32/0/32 | Shadow Ball, Thunderbolt, Volt Switch, Alluring Voice | moves Shadow Ball | moves web:https://championsbattledata.com/pokemon/jolteon/, item authored, ability world, nature authored, points world (60% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Flareon | no | Toxic Orb | Guts | Adamant | 2/32/0/0/0/32 | Flare Blitz, Facade, Superpower, Play Rough | - | moves web:https://championsbattledata.com/api/battle/Singles/flareon, item web:https://championsbattledata.com/api/battle/Singles/flareon, ability web:https://championsbattledata.com/api/battle/Singles/flareon, nature web:https://championsbattledata.com/api/battle/Singles/flareon, points web:https://championsbattledata.com/api/battle/Singles/flareon (55% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Espeon | no | Choice Scarf | Magic Bounce | Timid | 2/0/0/32/0/32 | Psychic, Shadow Ball, Dazzling Gleam, Psyshock | - | moves authored, item pool, ability pool, nature pool, points authored (60% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Flareon | no | Toxic Orb | Guts | Adamant | 2/32/0/0/0/32 | Flare Blitz, Facade, Superpower, Play Rough | - | moves web:https://championsbattledata.com/api/battle/Singles/flareon, item web:https://championsbattledata.com/api/battle/Singles/flareon, ability web:https://championsbattledata.com/api/battle/Singles/flareon, nature web:https://championsbattledata.com/api/battle/Singles/flareon, points web:https://championsbattledata.com/api/battle/Singles/flareon (55% of 3) | consistency-1 |
+| Espeon | no | Choice Scarf | Magic Bounce | Timid | 2/0/0/32/0/32 | Psychic, Shadow Ball, Alluring Voice, Power Gem | - | moves web:https://championsbattledata.com/api/battle/Singles/espeon, item pool, ability pool, nature pool, points web:https://championsbattledata.com/api/battle/Singles/espeon (39% of 4) | consistency-1 |
 | Umbreon | yes | Leftovers | Inner Focus | Bold | 32/0/32/0/2/0 | Wish, Toxic, Protect, Foul Play | moves Wish, Toxic, Protect; item Leftovers (shown); speed ?..117 | moves world, item confirmed, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Sylveon | no | Life Orb | Pixilate | Modest | 1/0/1/32/0/32 | Hyper Voice, Shadow Ball, Hyper Beam, Quick Attack | - | moves pool, item pool, ability pool, nature pool, points pool (77% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Sylveon | no | Life Orb | Pixilate | Modest | 2/0/0/32/0/32 | Hyper Voice, Shadow Ball, Hyper Beam, Quick Attack | - | moves world, item world, ability world, nature world, points authored (33% of 3) | consistency-1 |
 
 ## 20261204T205635-c773b647
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Latios | yes | Life Orb | Levitate | Timid | 2/0/0/32/0/32 | Calm Mind, Luster Purge, Draco Meteor, Recover | moves Draco Meteor; item Life Orb (shown); speed 117..? | moves world, item confirmed, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Tyranitar | no | Smooth Rock | Sand Stream | Careful | 32/0/2/0/32/0 | Rock Tomb, Knock Off, Roar, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-2 |
+| Tyranitar | no | Tyranitarite | Sand Stream | Adamant | 32/32/2/0/0/0 | Dragon Dance, Ice Punch, Knock Off, Stone Edge | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 6) | consistency-2 |
 | Venusaur | yes | Venusaurite | Overgrow | Modest | 32/0/0/32/2/0 | Leaf Storm, Earth Power, Sludge Bomb, Synthesis | moves Leaf Storm; item Venusaurite (mega stone); Mega Venusaur-Mega; speed ?..145 | moves world, item confirmed, ability world, nature authored, points authored (60% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Gyarados | yes | Expert Belt | Intimidate | Adamant | 31/32/3/0/0/0 | Aqua Tail, Power Whip, Earthquake, Avalanche | moves Earthquake, Aqua Tail; ability Intimidate; speed ?..117 | moves ladder, item ladder, ability confirmed, nature ladder, points ladder (55% of 2) | builds-review batch 2 (Claude) |
-| Archaludon | no | Leftovers | Stamina | Modest | 2/0/0/32/0/32 | Draco Meteor, Electro Shot, Flash Cannon, Thunderbolt | - | moves pool, item pool, ability pool, nature pool, points pool (73% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Gyarados | yes | Expert Belt | Intimidate | Adamant | 31/32/3/0/0/0 | Aqua Tail, Power Whip, Earthquake, Avalanche | moves Earthquake, Aqua Tail; ability Intimidate; speed ?..117 | moves ladder, item ladder, ability confirmed, nature ladder, points ladder (55% of 3) | mega-rereview-2 |
+| Archaludon | no | Sitrus Berry | Stamina | Modest | 32/0/2/32/0/0 | Draco Meteor, Flash Cannon, Thunderbolt, Stealth Rock | - | moves world, item ladder, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/archaludon (28% of 6) | consistency-2 |
 
 ## 20261204T210759-591cd47d
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Archaludon | yes | Choice Specs | Stamina | Timid | 2/0/0/32/0/32 | Draco Meteor, Flash Cannon, Thunderbolt, Aura Sphere | moves Draco Meteor, Flash Cannon; ability Stamina; speed ?..150 | moves world, item authored, ability confirmed, nature world, points world (55% of 2) | builds-review batch 2 (Claude) |
+| Archaludon | yes | Choice Specs | Stamina | Timid | 2/0/0/32/0/32 | Draco Meteor, Flash Cannon, Thunderbolt, Aura Sphere | moves Draco Meteor, Flash Cannon; ability Stamina; speed ?..150 | moves world, item authored, ability confirmed, nature world, points world (55% of 2) | mega-rereview-2 |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | Swords Dance, Sucker Punch, Leech Life, Drill Run | moves Swords Dance, Sucker Punch; item Golisopite (mega stone); Mega Golisopod-Mega; speed ?..101 | moves world, item confirmed, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
 | Rillaboom | yes | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Drum Beating, U-turn, Grassy Glide, High Horsepower | moves Grassy Glide, Drum Beating; ability Grassy Surge | moves world, item world, ability confirmed, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Pawmot | no | Focus Sash | Iron Fist | Jolly | 2/32/0/0/0/32 | Double Shock, Mach Punch, Ice Punch, Revival Blessing | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
-| Latios | no | Life Orb | Levitate | Timid | 2/0/0/32/0/32 | Calm Mind, Luster Purge, Dragon Pulse, Recover | - | moves pool, item pool, ability pool, nature pool, points pool (80% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Charizard | no | Choice Scarf | Blaze | Timid | 2/0/0/32/0/32 | Flamethrower, Air Slash, Dragon Pulse, Focus Blast | - | moves authored, item authored, ability pool, nature authored, points pool (34% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Pawmot | no | Focus Sash | Iron Fist | Jolly | 2/32/0/0/0/32 | Close Combat, Double Shock, Ice Punch, Revival Blessing | - | moves ladder, item ladder, ability world, nature world, points world (40% of 5) | consistency-3 |
+| Latios | no | Life Orb | Levitate | Timid | 2/0/0/32/0/32 | Luster Purge, Thunderbolt, Draco Meteor, Aura Sphere | - | moves ladder, item ladder, ability world, nature world, points world (30% of 7) | consistency-3 |
+| Charizard | no | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Air Slash, Solar Beam, Flamethrower | - | moves ladder, item ladder, ability world, nature world, points world (27% of 5) | consistency-3 |
 
 ## 20261204T215113-7f2cb691
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Regice | no | Assault Vest | Ice Body | Modest | 32/0/2/32/0/0 | Ice Beam, Thunderbolt, Focus Blast, Charge Beam | - | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Pawmot | no | Focus Sash | Iron Fist | Jolly | 2/32/0/0/0/32 | Close Combat, Double Shock, Ice Punch, Revival Blessing | - | moves world, item world, ability world, nature world, points world (50% of 2) | builds-review batch 2 (Claude) |
-| Archaludon | no | Sitrus Berry | Stamina | Modest | 32/0/0/32/0/2 | Draco Meteor, Flash Cannon, Stealth Rock, Thunderbolt | - | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
+| Regice | no | Assault Vest | Clear Body | Modest | 32/0/2/32/0/0 | Ice Beam, Thunderbolt, Focus Blast, Flash Cannon | - | moves ladder, item world, ability world, nature world, points world (40% of 4) | consistency-audit |
+| Pawmot | no | Focus Sash | Iron Fist | Jolly | 2/32/0/0/0/32 | Close Combat, Double Shock, Ice Punch, Revival Blessing | - | moves ladder, item ladder, ability world, nature world, points world (40% of 5) | consistency-audit |
+| Archaludon | no | Sitrus Berry | Stamina | Modest | 32/0/2/32/0/0 | Draco Meteor, Flash Cannon, Thunderbolt, Stealth Rock | - | moves world, item ladder, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/archaludon (28% of 6) | consistency-audit |
 | Rillaboom | yes | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Drum Beating, U-turn, Grassy Glide, High Horsepower | moves Drum Beating; ability Grassy Surge | moves world, item world, ability confirmed, nature world, points world (65% of 2) | builds-review batch 2 (Claude) |
-| Grimmsnarl | yes | Light Clay | Prankster | Impish | 32/0/32/0/2/0 | Parting Shot, Reflect, Light Screen, Spirit Break | moves Spirit Break, Reflect, Parting Shot | moves world, item world, ability world, nature world, points world (75% of 2) | builds-review batch 2 (Claude) |
-| Dragonite | no | Dragoninite | Multiscale | Modest | 1/0/1/32/0/32 | Draco Meteor, Flamethrower, Thunderbolt, Roost | - | moves pool, item pool, ability pool, nature pool, points pool (60% of 2) | builds-review batch 2 (Claude) |
+| Grimmsnarl | yes | Light Clay | Prankster | Impish | 32/0/32/0/2/0 | Parting Shot, Reflect, Light Screen, Spirit Break | moves Spirit Break, Reflect, Parting Shot; speed ?..123 | moves world, item world, ability world, nature world, points world (75% of 2) | builds-review batch 2 (Claude) |
+| Dragonite | no | Dragoninite | Multiscale | Modest | 2/0/0/32/0/32 | Dragon Pulse, Thunderbolt, Flamethrower, Extreme Speed | - | moves ladder, item ladder, ability world, nature world, points world (30% of 6) | consistency-audit |
 
 ## 20261204T220423-56f89896
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Primarina | no | Leftovers | Torrent | Modest | 32/0/0/32/0/2 | Moonblast, Sparkling Aria, Aqua Jet, Encore | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Lucario | no | Focus Sash | Justified | Timid | 2/0/0/32/0/32 | Aura Sphere, Dark Pulse, Flash Cannon, Nasty Plot | - | moves pool, item authored, ability pool, nature pool, points pool (50% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Primarina | no | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Sparkling Aria, Aqua Jet, Flip Turn | - | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (40% of 7) | consistency-4 |
+| Lucario | no | Lucarionite Z | Inner Focus | Timid | 2/0/0/32/0/32 | Aura Sphere, Dark Pulse, Flash Cannon, Nasty Plot | - | moves ladder, item ladder, ability world, nature world, points world (30% of 5) | consistency-4 |
 | Rillaboom | yes | Life Orb | Grassy Surge | Adamant | 32/32/0/0/2/0 | Grassy Glide, Drum Beating, High Horsepower, U-turn | moves Grassy Glide; item Life Orb (shown); ability Grassy Surge | moves world, item confirmed, ability confirmed, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Archaludon | yes | Choice Specs | Stamina | Timid | 2/0/0/32/0/32 | Thunderbolt, Draco Meteor, Aura Sphere, Flash Cannon | ability Stamina | moves world, item authored, ability confirmed, nature world, points world (55% of 2) | builds-review batch 2 (Claude) |
-| Slowking-Galar | no | Shuca Berry | Regenerator | Quiet | 32/0/2/32/0/0 | Sludge Bomb, Flamethrower, Ice Beam, Trick Room | - | moves pool, item pool, ability pool, nature authored, points authored | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Archaludon | yes | Choice Specs | Stamina | Timid | 2/0/0/32/0/32 | Thunderbolt, Draco Meteor, Aura Sphere, Flash Cannon | ability Stamina | moves world, item authored, ability confirmed, nature world, points world (55% of 2) | mega-rereview-2 |
+| Slowking-Galar | no | Shuca Berry | Regenerator | Quiet | 32/0/2/32/0/0 | Sludge Bomb, Flamethrower, Ice Beam, Trick Room | - | moves pool, item world, ability world, nature pool, points web:https://championsbattledata.com/api/battle/Singles/slowkinggalar (40% of 4) | consistency-4 |
 | Garchomp | yes | Garchompite Z | Rough Skin | Jolly | 2/32/0/0/0/32 | Earthquake, Scale Shot, Swords Dance, Substitute | - | moves world, item world, ability world, nature world, points world (50% of 2) | builds-review batch 2 (Claude) |
 
 ## 20261204T220835-2913b9bc
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Clefable | yes | Red Card | Unaware | Bold | 32/0/32/0/2/0 | Cosmic Power, Moonlight, Flamethrower, Moonblast | moves Cosmic Power, Moonlight; item Red Card (shown); speed ?..123 | moves world, item confirmed, ability world, nature world, points world (55% of 2) | builds-review batch 2 (Claude) |
-| Aegislash | no | Spell Tag | Stance Change | Adamant | 32/32/0/0/2/0 | Poltergeist, Shadow Sneak, Swords Dance, King's Shield | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
-| Primarina | no | Leftovers | Torrent | Modest | 32/0/0/32/0/2 | Moonblast, Sparkling Aria, Aqua Jet, Encore | - | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Gliscor | no | Toxic Orb | Poison Heal | Jolly | 2/32/0/0/0/32 | Swords Dance, Earthquake, Facade, Protect | - | moves world, item world, ability world, nature world, points authored | builds-review batch 2 (Claude) |
-| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/0/2 | Drill Run, First Impression, Leech Life, Sucker Punch | - | moves world, item world, ability world, nature world, points world (50% of 2) | builds-review batch 2 (Claude) |
-| Blaziken | yes | Focus Sash | Speed Boost | Adamant | 2/32/0/0/0/32 | Detect, Baton Pass, Swords Dance, Close Combat | moves Detect, Baton Pass; ability Speed Boost; speed 90..? | moves world, item authored, ability confirmed, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
+| Clefable | yes | Red Card | Unaware | Bold | 32/0/32/0/2/0 | Cosmic Power, Moonlight, Flamethrower, Moonblast | moves Cosmic Power, Moonlight; item Red Card (consumed); speed ?..123 | moves world, item confirmed, ability world, nature world, points world (55% of 2) | builds-review batch 2 (Claude) |
+| Aegislash | no | Weakness Policy | Stance Change | Adamant | 32/32/0/0/2/0 | Poltergeist, Shadow Sneak, King's Shield, Swords Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 4) | consistency-audit |
+| Primarina | no | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Sparkling Aria, Aqua Jet, Flip Turn | - | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (40% of 7) | consistency-audit |
+| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 5) | consistency-audit |
+| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | consistency-audit |
+| Blaziken | yes | Focus Sash | Speed Boost | Adamant | 2/32/0/0/0/32 | Detect, Baton Pass, Swords Dance, Close Combat | moves Detect, Baton Pass; ability Speed Boost; speed 90..? | moves world, item authored, ability confirmed, nature world, points world (42% of 3) | mega-rereview-2 |
 
 ## 20261204T221957-af72ae41
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Latias | no | Latiasite | Levitate | Timid | 2/0/0/32/0/32 | Mist Ball, Draco Meteor, Mystical Fire, Recover | - | moves world, item world, ability world, nature world, points world (50% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Latias | no | Latiasite | Levitate | Timid | 2/0/0/32/0/32 | Mist Ball, Draco Meteor, Mystical Fire, Recover | - | moves ladder, item ladder, ability world, nature world, points world (22% of 6) | consistency-audit |
 | Regieleki | yes | Choice Specs | Transistor | Timid | 2/0/0/32/0/32 | Thunderbolt, Thunder Cage, Volt Switch, Thunder | - | moves world, item world, ability world, nature world, points world (40% of 3) | builds-review batch 2 (Claude) |
 | Weavile | yes | Life Orb | Pressure | Jolly | 2/32/0/0/0/32 | Triple Axel, Knock Off, Ice Shard, Swords Dance | ability Pressure | moves authored, item world, ability confirmed, nature authored, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Scizor | no | Rocky Helmet | Technician | Impish | 32/2/32/0/0/0 | Bullet Punch, U-turn, Knock Off, Roost | - | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
+| Gliscor | no | Toxic Orb | Poison Heal | Impish | 32/0/32/0/2/0 | Earthquake, Knock Off, Protect, Toxic | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 5) | consistency-audit |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-audit |
+| Scizor | no | Scizorite | Technician | Adamant | 32/32/2/0/0/0 | Bullet Punch, Swords Dance, Knock Off, U-turn | - | moves ladder, item ladder, ability world, nature world, points world (30% of 5) | consistency-audit |
 
 ## 20261204T222255-ebd53f59
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Arcanine-Hisui | no | Focus Sash | Rock Head | Jolly | 2/32/0/0/0/32 | Head Smash, Flare Blitz, Extreme Speed, Protect | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
-| Rillaboom | no | Life Orb | Grassy Surge | Adamant | 32/32/0/0/2/0 | Grassy Glide, Drum Beating, High Horsepower, U-turn | - | moves pool, item pool, ability pool, nature pool, points pool (60% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Arcanine-Hisui | no | Focus Sash | Rock Head | Jolly | 2/32/0/0/0/32 | Head Smash, Flare Blitz, Extreme Speed, Protect | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 3) | consistency-5 |
+| Rillaboom | no | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Drum Beating, U-turn, Grassy Glide, High Horsepower | - | moves ladder, item world, ability ladder, nature world, points world (30% of 5) | consistency-5 |
 | Empoleon | yes | Shuca Berry | Competitive | Modest | 32/0/2/32/0/0 | Surf, Vacuum Wave, Flash Cannon, Ice Beam | moves Ice Beam; speed ?..123 | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Salamence | no | Choice Scarf | Intimidate | Adamant | 1/32/1/0/0/32 | Dual Wingbeat, Earthquake, Outrage, Temper Flare | - | moves pool, item pool, ability pool, nature pool, points pool (62% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Scizor | yes | Occa Berry | Technician | Adamant | 32/32/2/0/0/0 | Swords Dance, Bullet Punch, U-turn, Knock Off | moves Knock Off, U-turn; speed ?..123 | moves world, item world, ability world, nature world, points world | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Salamence | no | Salamencite | Intimidate | Adamant | 2/32/0/0/0/32 | Double-Edge, Earthquake, Roost, Dragon Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 6) | consistency-5 |
+| Scizor | yes | Scizorite | Technician | Adamant | 32/32/2/0/0/0 | Bullet Punch, Swords Dance, Knock Off, U-turn | moves Knock Off, U-turn; speed ?..123 | moves world, item world, ability pool, nature world, points pool (55% of 2) | mega-rereview-2 |
 | Sceptile | yes | Sceptilite | Overgrow | Timid | 2/0/0/32/0/32 | Leaf Storm, Dragon Pulse, Earth Power, Shed Tail | moves Leaf Storm; item Sceptilite (mega stone); Mega Sceptile-Mega | moves world, item confirmed, ability world, nature world, points world (80% of 2) | builds-review batch 2 (Claude) |
 
 ## 20261204T223338-a5355586
@@ -492,21 +492,21 @@ the highest-share build of each, with what the battle confirmed and where the ot
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
 | Latios | yes | Life Orb | Levitate | Timid | 2/0/0/32/0/32 | Calm Mind, Luster Purge, Dragon Pulse, Recover | moves Luster Purge; item Life Orb (shown); speed 162..? | moves world, item confirmed, ability world, nature world, points world | builds-review batch 2 (Claude) |
-| Tyranitar | no | Smooth Rock | Sand Stream | Careful | 32/0/2/0/32/0 | Rock Tomb, Knock Off, Roar, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
+| Tyranitar | no | Tyranitarite | Sand Stream | Adamant | 32/32/2/0/0/0 | Dragon Dance, Ice Punch, Knock Off, Stone Edge | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 6) | consistency-6 |
 | Gengar | yes | Gengarite | Cursed Body | Modest | 2/0/0/32/0/32 | Destiny Bond, Icy Wind, Shadow Ball, Sludge Wave | moves Destiny Bond, Icy Wind; item Gengarite (mega stone); ability Cursed Body; Mega Gengar-Mega; speed 117..? | moves world, item confirmed, ability confirmed, nature world, points world | builds-review batch 2 (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Blaziken | no | Focus Sash | Speed Boost | Adamant | 2/32/0/0/0/32 | Flare Blitz, Close Combat, Protect, Swords Dance | - | moves pool, item authored, ability pool, nature pool, points pool (71% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-6 |
+| Blaziken | no | Blazikenite | Speed Boost | Adamant | 2/32/0/0/0/32 | Flare Blitz, Close Combat, Detect, Counter | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 5) | consistency-6 |
 | Primarina | yes | Leftovers | Torrent | Modest | 32/0/0/32/0/2 | Moonblast, Sparkling Aria, Aqua Jet, Encore | - | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
 
 ## 20261204T224220-96019e1b
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Basculegion | no | Choice Scarf | Adaptability | Jolly | 2/32/0/0/0/32 | Wave Crash, Aqua Jet, Flip Turn, Last Respects | - | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Volcarona | no | Sitrus Berry | Flame Body | Timid | 2/0/0/32/0/32 | Mystical Fire, Giga Drain, Quiver Dance, Morning Sun | - | moves world, item world, ability world, nature world, points authored (60% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | Swords Dance, Sucker Punch, Leech Life, Drill Run | - | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Garchomp | no | Rocky Helmet | Rough Skin | Adamant | 2/32/0/0/0/32 | Earthquake, Dragon Tail, Rock Tomb, Stealth Rock | - | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Annihilape | no | Leftovers | Defiant | Adamant | 32/32/0/0/0/2 | Bulk Up, Drain Punch, Encore, Rage Fist | - | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
+| Basculegion | no | Choice Scarf | Adaptability | Jolly | 2/32/0/0/0/32 | Wave Crash, Aqua Jet, Flip Turn, Last Respects | - | moves ladder, item world, ability world, nature world, points world (35% of 5) | consistency-audit |
+| Volcarona | no | Sitrus Berry | Flame Body | Bold | 32/0/2/32/0/0 | Fiery Dance, Giga Drain, Quiver Dance, Morning Sun | - | moves world, item world, ability world, nature web:https://championsbattledata.com/api/battle/Singles/volcarona, points authored (40% of 5) | consistency-audit |
+| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | consistency-audit |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-audit |
+| Annihilape | no | Leftovers | Defiant | Adamant | 32/32/2/0/0/0 | Bulk Up, Drain Punch, Rage Fist, Taunt | - | moves world, item world, ability world, nature world, points web:https://championsbattledata.com/api/battle/Singles/annihilape (50% of 3) | consistency-audit |
 | Mimikyu | yes | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Shadow Claw, Play Rough, Shadow Sneak, Swords Dance | - | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
 
 ## 20261204T224717-00d9a77e
@@ -516,20 +516,20 @@ the highest-share build of each, with what the battle confirmed and where the ot
 | Garchomp | yes | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves world, item world, ability world, nature world, points world (50% of 2) | builds-review batch 2 (Claude) |
 | Blaziken | yes | Air Balloon | Speed Boost | Adamant | 2/32/0/0/0/32 | Close Combat, Baton Pass, Flare Blitz, Protect | moves Close Combat, Baton Pass; item Air Balloon (shown); ability Speed Boost; speed 102..? | moves world, item confirmed, ability confirmed, nature world, points world (50% of 2) | builds-review batch 2 (Claude) |
 | Mimikyu | yes | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Play Rough, Wood Hammer, Swords Dance, Shadow Sneak | moves Play Rough, Wood Hammer; item Life Orb (shown); ability Disguise | moves world, item confirmed, ability confirmed, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Snorlax | no | Sitrus Berry | Thick Fat | Impish | 32/0/32/0/2/0 | Counter, Yawn, Ice Punch, Body Slam | - | moves pool, item pool, ability pool, nature pool, points pool | builds-review batch 2 (Claude) |
-| Meowscarada | no | Focus Sash | Protean | Adamant | 2/32/0/0/0/32 | Flower Trick, Knock Off, Triple Axel, Sucker Punch | - | moves pool, item pool, ability pool, nature pool, points pool (81% of 2) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Primarina | no | Leftovers | Torrent | Modest | 32/0/0/32/0/2 | Moonblast, Sparkling Aria, Aqua Jet, Encore | - | moves pool, item pool, ability pool, nature pool, points pool (50% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Snorlax | no | Leftovers | Thick Fat | Impish | 32/0/32/0/2/0 | Earthquake, Ice Punch, Protect, Yawn | - | moves ladder, item ladder, ability world, nature world, points world (45% of 4) | consistency-1 |
+| Meowscarada | no | Choice Scarf | Protean | Jolly | 2/32/0/0/0/32 | Flower Trick, Knock Off, Triple Axel, U-turn | - | moves ladder, item world, ability ladder, nature world, points world (40% of 3) | consistency-1 |
+| Primarina | no | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Sparkling Aria, Aqua Jet, Flip Turn | - | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (40% of 7) | consistency-1 |
 
 ## 20261204T225301-50899c27
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Primarina | yes | Sitrus Berry | Torrent | Modest | 32/0/0/32/0/2 | Moonblast, Energy Ball, Sparkling Aria, Encore | moves Moonblast, Energy Ball; speed ?..123 | moves world, item world, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
-| Gyarados | no | Rocky Helmet | Intimidate | Adamant | 32/32/2/0/0/0 | Waterfall, Earthquake, Power Whip, Avalanche | - | moves pool, item pool, ability pool, nature authored, points authored (60% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
-| Regieleki | no | Choice Specs | Transistor | Timid | 2/0/0/32/0/32 | Thunderbolt, Thunder Cage, Volt Switch, Thunder | - | moves pool, item pool, ability pool, nature pool, points pool (58% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Primarina | yes | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Energy Ball, Sparkling Aria, Flip Turn | moves Moonblast, Energy Ball; speed ?..123 | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (65% of 2) | consistency-6 |
+| Gyarados | no | Rocky Helmet | Intimidate | Adamant | 32/32/2/0/0/0 | Power Whip, Avalanche, Temper Flare, Earthquake | - | moves ladder, item ladder, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/gyarados (30% of 6) | consistency-6 |
+| Regieleki | no | Choice Specs | Transistor | Timid | 2/0/0/32/0/32 | Thunderbolt, Thunder Cage, Volt Switch, Thunder | - | moves ladder, item world, ability world, nature world, points world (38% of 5) | consistency-6 |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | Liquidation, Iron Head, Sucker Punch, First Impression | moves Liquidation, Iron Head, Sucker Punch; item Golisopite (mega stone); Mega Golisopod-Mega; speed ?..101 | moves ladder, item confirmed, ability world, nature world, points world (60% of 2) | builds-review batch 2 (Claude) |
 | Meowscarada | yes | Choice Scarf | Protean | Jolly | 2/32/0/0/0/32 | Flower Trick, Brick Break, Knock Off, Triple Axel | moves Triple Axel; ability Protean | moves world, item world, ability confirmed, nature world, points world (50% of 2) | builds-review batch 2 (Claude) |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | builds-review batch 2 (Claude) + coherence audit (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (47% of 6) | consistency-6 |
 
 ## 20261204T230135-0ab436ce
 
@@ -537,31 +537,31 @@ the highest-share build of each, with what the battle confirmed and where the ot
 |---|---|---|---|---|---|---|---|---|---|
 | Floette-Eternal | yes | Floettite | Flower Veil | Timid | 2/0/0/32/0/32 | Moonblast, Synthesis, Calm Mind, Light of Ruin | moves Moonblast, Synthesis; item Floettite (mega stone); Mega Floette-Mega; speed 134..? | moves world, item confirmed, ability world, nature world, points world (70% of 2) | builds-sweep batch-3 reviewer |
 | Garchomp | yes | Sitrus Berry | Rough Skin | Adamant | 2/32/0/0/0/32 | Earthquake, Dragon Tail, Stealth Rock, Spikes | moves Earthquake, Dragon Tail, Stealth Rock; item Sitrus Berry (consumed); ability Rough Skin; speed ?..162 | moves world, item confirmed, ability confirmed, nature ladder, points world (60% of 2) | builds-sweep batch-3 reviewer |
-| Gholdengo | no | Air Balloon | Good as Gold | Timid | 1/0/1/32/0/32 | Shadow Ball, Make It Rain, Recover, Nasty Plot | - | moves pool, item pool, ability pool, nature pool, points pool | builds-sweep batch-3 reviewer + coherence audit (Claude) |
+| Gholdengo | no | Leftovers | Good as Gold | Modest | 32/0/2/32/0/0 | Make It Rain, Nasty Plot, Shadow Ball, Substitute | - | moves ladder, item world, ability world, nature world, points authored (30% of 5) | consistency-2 |
 | Rotom-Heat | yes | Rocky Helmet | Levitate | Calm | 32/0/19/0/15/0 | Volt Switch, Will-O-Wisp, Pain Split, Overheat | moves Will-O-Wisp; item Rocky Helmet (shown); speed ?..145 | moves world, item confirmed, ability world, nature world, points world (80% of 2) | builds-sweep batch-3 reviewer |
-| Gengar | no | Focus Sash | Cursed Body | Timid | 2/0/0/32/0/32 | Sludge Bomb, Shadow Ball, Icy Wind, Toxic Spikes | - | moves pool, item pool, ability pool, nature pool, points pool (72% of 3) | builds-sweep batch-3 reviewer + coherence audit (Claude) |
-| Samurott-Hisui | no | Lum Berry | Sharpness | Adamant | 18/32/2/0/6/8 | Ceaseless Edge, Aqua Cutter, Sucker Punch, Swords Dance | - | moves pool, item pool, ability pool, nature pool, points pool (60% of 2) | builds-sweep batch-3 reviewer |
+| Gengar | no | Gengarite | Cursed Body | Modest | 2/0/0/32/0/32 | Destiny Bond, Icy Wind, Shadow Ball, Sludge Wave | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | consistency-2 |
+| Samurott-Hisui | no | Focus Sash | Sharpness | Adamant | 2/32/0/0/0/32 | Aqua Jet, Ceaseless Edge, Razor Shell, Sacred Sword | - | moves world, item world, ability world, nature world, points pool (29% of 5) | consistency-2 |
 
 ## 20261204T233704-1781a2ee
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Gallade | yes | Life Orb | Sharpness | Adamant | 2/32/0/0/0/32 | Leaf Blade, Psycho Cut, Sacred Sword, Shadow Sneak | - | moves world, item world, ability world, nature authored, points world (80% of 2) | builds-sweep batch-3 reviewer |
-| Lucario | yes | Lucarionite | Justified | Jolly | 2/32/0/0/0/32 | Blaze Kick, Meteor Mash, Close Combat, Swords Dance | moves Blaze Kick, Meteor Mash; item Lucarionite (mega stone) | moves world, item confirmed, ability world, nature world, points world (55% of 2) | builds-sweep batch-3 reviewer + coherence audit (Claude) |
-| Rillaboom | no | Rocky Helmet | Grassy Surge | Adamant | 32/32/0/0/0/2 | Drum Beating, Grassy Glide, Leech Seed, U-turn | - | moves world, item world, ability world, nature world, points world (70% of 2) | builds-sweep batch-3 reviewer |
-| Garchomp | no | Focus Sash | Rough Skin | Adamant | 2/32/0/0/0/32 | Earthquake, Dragon Tail, Rock Tomb, Stealth Rock | - | moves pool, item pool, ability pool, nature pool, points pool (65% of 2) | builds-sweep batch-3 reviewer |
-| Primarina | no | Sitrus Berry | Torrent | Modest | 32/0/2/32/0/0 | Psychic Noise, Encore, Flip Turn, Sparkling Aria | - | moves world, item world, ability world, nature world, points authored (60% of 2) | builds-sweep batch-3 reviewer + coherence audit (Claude) |
-| Hippowdon | no | Leftovers | Sand Stream | Impish | 32/0/32/0/2/0 | Yawn, Earthquake, Stealth Rock, Slack Off | - | moves pool, item pool, ability pool, nature pool, points pool | builds-sweep batch-3 reviewer |
+| Gallade | yes | Life Orb | Sharpness | Adamant | 2/32/0/0/0/32 | Leaf Blade, Psycho Cut, Sacred Sword, Shadow Sneak | - | moves world, item world, ability world, nature authored, points world (72% of 3) | mega-rereview-2+mega-checker |
+| Lucario | yes | Lucarionite | Justified | Jolly | 2/32/0/0/0/32 | Blaze Kick, Meteor Mash, Close Combat, Swords Dance | moves Blaze Kick, Meteor Mash; item Lucarionite (mega stone); Mega Lucario-Mega | moves world, item confirmed, ability world, nature world, points world (55% of 2) | builds-sweep batch-3 reviewer + coherence audit (Claude) |
+| Rillaboom | no | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Drum Beating, U-turn, Grassy Glide, High Horsepower | - | moves ladder, item world, ability ladder, nature world, points world (30% of 5) | consistency-audit |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | consistency-audit |
+| Primarina | no | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Sparkling Aria, Aqua Jet, Flip Turn | - | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (40% of 7) | consistency-audit |
+| Hippowdon | no | Sitrus Berry | Sand Stream | Impish | 32/0/32/0/2/0 | Earthquake, Yawn, Stealth Rock, Slack Off | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 5) | consistency-audit |
 
 ## 20261204T234120-309c5749
 
 | Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
 |---|---|---|---|---|---|---|---|---|---|
-| Hippowdon | no | Leftovers | Sand Stream | Impish | 32/0/32/0/2/0 | Yawn, Earthquake, Stealth Rock, Slack Off | - | moves pool, item pool, ability pool, nature pool, points pool (84% of 2) | builds-sweep batch-3 reviewer + coherence audit (Claude) |
+| Hippowdon | no | Sitrus Berry | Sand Stream | Impish | 32/0/32/0/2/0 | Earthquake, Yawn, Stealth Rock, Slack Off | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 5) | consistency-3 |
 | Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | moves Leech Life, Iron Head, Sucker Punch; item Golisopite (mega stone); Mega Golisopod-Mega; speed ?..84 | moves world, item confirmed, ability world, nature world, points world (80% of 2) | builds-sweep batch-3 reviewer |
-| Heatran | no | Shuca Berry | Flash Fire | Modest | 32/0/0/32/2/0 | Fire Blast, Earth Power, Flash Cannon, Will-O-Wisp | - | moves world, item authored, ability pool, nature pool, points pool (39% of 3) | builds-sweep batch-3 reviewer + coherence audit (Claude) |
-| Porygon-Z | yes | Choice Scarf | Download | Timid | 2/0/0/32/0/32 | Tri Attack, Ice Beam, Thunderbolt, Shadow Ball | moves Ice Beam; ability Download; speed ?..109 | moves authored, item world, ability confirmed, nature world, points world (65% of 2) | builds-sweep batch-3 reviewer |
-| Charizard | no | Choice Specs | Blaze | Modest | 2/0/0/32/0/32 | Fire Blast, Air Slash, Dragon Pulse, Focus Blast | - | moves authored, item web:https://championsbattledata.com/pokemon/charizard/, ability pool, nature pool, points pool (50% of 2) | builds-sweep batch-3 reviewer + coherence audit (Claude) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | consistency-3 |
+| Porygon-Z | yes | Choice Scarf | Download | Timid | 2/0/0/32/0/32 | Tri Attack, Ice Beam, Thunderbolt, Shadow Ball | moves Ice Beam; ability Download | moves authored, item world, ability confirmed, nature world, points world (65% of 2) | builds-sweep batch-3 reviewer |
+| Charizard | no | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Air Slash, Solar Beam, Flamethrower | - | moves ladder, item ladder, ability world, nature world, points world (27% of 5) | consistency-3 |
 | Regieleki | yes | Focus Sash | Transistor | Modest | 2/0/0/32/0/32 | Thunderbolt, Thunder Cage, Volt Switch, Explosion | moves Volt Switch | moves world, item world, ability world, nature world, points world (60% of 2) | builds-sweep batch-3 reviewer |
 
 ## 20261204T235331-e01e92bd
@@ -571,6 +571,6 @@ the highest-share build of each, with what the battle confirmed and where the ot
 | Gengar | yes | Gengarite | Cursed Body | Modest | 2/0/0/32/0/32 | Shadow Ball, Destiny Bond, Sludge Wave, Will-O-Wisp | moves Destiny Bond; item Gengarite (mega stone); Mega Gengar-Mega; speed 117..? | moves world, item confirmed, ability world, nature world, points world (60% of 2) | builds-sweep batch-3 reviewer |
 | Pawmot | yes | Focus Sash | Iron Fist | Jolly | 2/32/0/0/0/32 | Double Shock, Close Combat, Nuzzle, Revival Blessing | moves Revival Blessing, Double Shock, Close Combat; speed 152..? | moves world, item world, ability world, nature world, points world (75% of 2) | builds-sweep batch-3 reviewer |
 | Ditto | yes | Choice Scarf | Imposter | Sassy | 32/0/2/0/32/0 | Transform | ability Imposter | moves pool, item pool, ability confirmed, nature pool, points pool | builds-sweep batch-3 reviewer |
-| Latios | no | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Draco Meteor, Luster Purge, Aura Sphere, Flip Turn | - | moves pool, item pool, ability pool, nature pool, points pool (58% of 2) | builds-sweep batch-3 reviewer + coherence audit (Claude) |
-| Araquanid | no | Mystic Water | Water Bubble | Modest | 32/0/0/32/2/0 | Ice Beam, Hydro Pump, Sticky Web, Poison Jab | - | moves pool, item pool, ability pool, nature pool, points authored (50% of 3) | builds-sweep batch-3 reviewer + coherence audit (Claude) |
-| Skarmory | no | Rocky Helmet | Sturdy | Bold | 32/0/32/0/2/0 | Stealth Rock, Roost, Body Press, Whirlwind | - | moves pool, item pool, ability pool, nature pool, points pool (60% of 2) | builds-sweep batch-3 reviewer |
+| Latios | no | Choice Specs | Levitate | Timid | 2/0/0/32/0/32 | Thunderbolt, Draco Meteor, Luster Purge, Aura Sphere | - | moves ladder, item world, ability world, nature world, points world (38% of 5) | consistency-4 |
+| Araquanid | no | Sitrus Berry | Water Bubble | Adamant | 32/32/2/0/0/0 | Liquidation, Leech Life, Sticky Web, Mirror Coat | - | moves web:https://championsbattledata.com/api/battle/Singles/araquanid, item pool, ability pool, nature pool, points web:https://championsbattledata.com/api/battle/Singles/araquanid (45% of 3) | consistency-4 |
+| Skarmory | no | Skarmorite | Weak Armor | Jolly | 2/32/0/0/0/32 | Iron Head, Drill Run, Brave Bird, Swords Dance | - | moves ladder, item ladder, ability world, nature world, points pool (40% of 5) | consistency-4 |

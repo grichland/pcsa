@@ -419,6 +419,59 @@ filtered by age.
 Until then pcsa can write the dated objects only where CG accepts them (a team object would be refused today;
 a `date` key inside a set is ignored).
 
+## O. Weighted teams with build alternatives, for training on the teams seen live (added 5 Dec 2026)
+
+The owner plans to have training focus on the teams pcsa meets on the ladder, the most important first. pcsa now
+keeps every opposing team it meets:
+- `assets/sets/teams_md.json`: one entry per distinct team (the same player's team met again is one entry);
+- for each team: the battles it appeared in, which three it brought and which one led, the outcome, and the
+  rating;
+- for each member: the reviewed builds with shares, and which parts the battle confirmed.
+
+Today a teams file can only give one fixed set per member, and BatchEnv draws teams uniformly (or by
+`recent=`/`since=`). Fixing one build per member makes training learn pcsa's guesses as facts. And with about 150
+ladder teams against CG's 874, uniform draws can't put the weight where the owner wants it.
+
+**pcsa proposes:**
+
+1. **A team weight.** A team object may carry `"weight": <float >= 0>` (default 1). Every reader that draws teams
+   (BatchEnv, DoublesEnv, play_games, neural.evaluate and the training readers) draws in proportion to it, after
+   `recent=`/`since=`. **CG decides the weights** (owner, 5 Dec 2026: pcsa sends the pools, CG manages everything for training and inference); pcsa sends the facts per team (battles with date, outcome, our team, rating, brings).
+   Weight 0 keeps a team in the file but never draws it.
+2. **Build alternatives per member.** In a team object, a member may be a plain set, as today, or
+   `{"species": ..., "builds": [{<full set>, "share": f}, ...], "confirmed": {"moves": [...], "item": ..., "ability": ...}}`.
+   - Each game draws one build per member in proportion to its shares.
+   - The six draws must keep the team's items distinct (Item Clause): redraw, or draw the team's choice jointly.
+   - `confirmed` is information only. Every build already holds the confirmed parts, and pcsa's merge checks
+     that.
+   - CG's checker (`check_teams`, `check_export.py`) validates every alternative.
+3. **The opponent's own bring and lead (optional).** A team object may carry `"brought": [[slot, slot, slot], ...]`
+   and `"leads": [slot, ...]`: what that team did in each battle pcsa saw. A scripted or snapshot opponent playing
+   that team at team preview could bring and lead like the real player in proportion. If this belongs elsewhere
+   (F's bring rates), say so.
+4. **Reporting what was drawn.** The game's info, or the episode records training reads, say which team id and
+   which build index per member were drawn, so pcsa can measure what training actually saw.
+5. **Builds files** (`builds=`): no change. lookahead's table stays as M and N made it.
+
+**Agreed with CG (5 Dec 2026):**
+- `weight`: the file's weights apply when no `team_weights=` is given; an explicit `team_weights=` replaces them.
+  Filters come first; a zero total is an error.
+- Shares: CG normalises them per member, and a share of 0 is allowed.
+- Each alternative must be the member's species. `confirmed` is checked as a subset of every alternative, and a
+  mismatch is an error.
+- Item Clause: CG draws the six jointly, weighting each distinct-item combination by the product of its shares,
+  with draws from the episode seed. A team with no distinct-item combination is rejected.
+- Bring and lead: `"brings": [{"battle": id, "brought": [slots], "lead": slot|null}]`, with slots 0-5 in member
+  order. A new `picker="observed"` uses them, falling back to the given picker.
+- Reporting: `team_builds()` gives [games, 2, 6] (-1 for a plain set), and `team_ids_str()` gives the team ids.
+- lookahead's table comes from `builds=` only. O's alternatives would count the same battles twice.
+
+**pcsa side:**
+- `tools/builds_export.py` writes the team file in this format: alternatives, confirmed parts, brings, and per
+  battle its date, outcome, our team and rating. No weights: those are CG's.
+- Until CG reads it, pcsa also keeps writing the flat file (one build per member).
+- How training weights teams is CG's decision.
+
 ## Order, and what pcsa does
 
 Most useful first for pcsa: F and G, then E.1, E.3, E.2, then H, then the rest of E.
