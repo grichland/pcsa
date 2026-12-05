@@ -10,7 +10,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   command: ['{python}', -m, pcsa.cg.serve]  # subprocess: {python} is this environment's interpreter
   entry: null             # inprocess: "package.module:name", a handle(message) callable or a class with .handle
   args: {}                # inprocess: keyword arguments for the entry class
-  player: lookahead@depth=2,worlds=5,blend=0.5,rules=1,onemega=1,unseen=1,budget_ms=9000
+  player: lookahead@depth=2,worlds=5,blend=0.5,rules=1,onemega=1,unseen=1,budget_ms=9000,previewdraws=3
   # budget_ms=9000: under cg.timeout_s (12 s). From 0.9.0.dev7 CG predicts the scorer's time and prunes or drops a
   # level that would not fit (notes.search.budget); the scorer call already under way is never cut, hence the margin.
   # CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): depth=2, two turns
