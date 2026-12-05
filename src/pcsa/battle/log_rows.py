@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
-from pcsa.battle import battle_text
+from pcsa.battle import battle_text, type_names
 from pcsa.battle.log_ocr import ocr_boost_row
 from pcsa.battle.log_patterns import (
     APOS,
@@ -251,8 +251,8 @@ def _item_rows(msg: str, ev: Maker) -> Event | None:
 
 def _form_rows(msg: str, ev: Maker) -> Event | None:
     if m := re.fullmatch(r"(.+?) transformed into the (.+?) type!", msg):  # Protean / Libero
-        side, name = who(m[1])
-        return ev("typechange", side, name, type=m[2].strip())
+        found = type_names.type_name(m[2])  # a clipped read ("ce") is its type, none fitting is not one
+        return ev("typechange", *who(m[1]), type=found.capitalize()) if found else None
     m = re.fullmatch(r"(.+?) transformed into (.+?)!", msg)  # Transform / Imposter (Power Construct: a template)
     if m and m[2] != "its Complete Forme":
         side, name = who(m[1])

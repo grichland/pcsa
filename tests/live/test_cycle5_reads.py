@@ -71,3 +71,15 @@ def test_a_move_list_caught_sliding_in_is_read_again() -> None:
     assert settled_moves(phone, clock, full) is full and phone.reads == 0  # a full list: no extra read
     phone = Phone(moves(3), moves(3))
     assert len(settled_moves(phone, clock, moves(2)).fields["moves"]) == 3 and phone.reads == 2  # bounded
+
+
+def test_a_message_read_without_a_space_is_the_same_message() -> None:
+    """Run 20261204-223310-run battle 4 turn 8: "Dragonite fainted!" three times, once as "Dragonitefainted!"."""
+    assert message_key("Dragonitefainted!") == message_key("Dragonite fainted!")
+
+
+def test_a_clipped_type_name_is_its_one_type() -> None:
+    from pcsa.battle.type_names import type_name
+
+    assert type_name("ce") == "ice" and type_name("Ice") == "ice" and type_name("ire") == "fire"
+    assert type_name("r") is None and type_name("zz") is None and type_name("") is None

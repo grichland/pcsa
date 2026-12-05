@@ -134,7 +134,7 @@ def message_key(text: str) -> str:
     to frame, so one message came in up to six times (run 20261204-191607-run battle 6: five "withdrew Sableye!",
     each a CG anomaly)."""
     key = TRAINER_BEFORE.sub(r"\1", text.strip())
-    return TRAINER_AFTER.sub(r"\1", key).lower()
+    return re.sub(r"\s+", "", TRAINER_AFTER.sub(r"\1", key).lower())  # "Dragonitefainted!" is "Dragonite fainted!"
 
 
 def own_faint_since(reader: MidTurnReader | None, at: float) -> bool:
