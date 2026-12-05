@@ -153,6 +153,7 @@ class CGConfig(Strict):
     env: dict[str, str]
     run_log_dir: str | None  # a folder inside the run folder for CG's logs
     timeout_s: float = Field(gt=0)  # per call; also capped by the decision's deadline
+    preview_timeout_s: float = Field(gt=0)  # the team preview call (previewplayouts: previewms plus a margin)
     start_timeout_s: float = Field(gt=0)
     mid_turn_events: bool  # the battle messages read before a replacement go to CG as screen_messages
 

@@ -10,7 +10,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   command: ['{python}', -m, pcsa.cg.serve]  # subprocess: {python} is this environment's interpreter
   entry: null             # inprocess: "package.module:name", a handle(message) callable or a class with .handle
   args: {}                # inprocess: keyword arguments for the entry class
-  player: lookahead@depth=3,worlds=24,blend=0.5,rules=1,onemega=1,unseen=1,budget_ms=9000,previewdraws=3
+  player: lookahead@depth=3,worlds=24,blend=0.5,rules=1,onemega=1,unseen=1,budget_ms=9000,previewdraws=3,previewplayouts=1,previewms=25000
   # budget_ms=9000: under cg.timeout_s (12 s). From 0.9.0.dev7 CG predicts the scorer's time and prunes or drops a
   # level that would not fit (notes.search.budget); the scorer call already under way is never cut, hence the margin.
   # CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): depth=3, three turns
@@ -38,6 +38,8 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   timeout_s: 12.0         # per call, and never past the decision's deadline less the tap reserve. 12, not 8: CG
                           # 0.9.0.dev6 at depth 2 takes up to 9.1 s on a 10-world first turn (its budget_ms is not yet
                           # enforced inside a level); 8 would hand such a turn to max damage
+  preview_timeout_s: 30.0 # the team preview call: previewplayouts plays out our threes for previewms (25 s) plus a
+                          # margin; the selection timer's deadline still caps it
   start_timeout_s: 60.0   # CG is made and its status checked before the first battle
   mid_turn_events: true   # on: the battle messages read before a replacement (live/midturn.py) go to Champions
                           # Gym as a screen_messages message ahead of the request; it answers from a provisional
