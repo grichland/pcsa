@@ -1,0 +1,708 @@
+{
+ "schema": "pcsa-catalog-unseen/1",
+ "species": {
+  "Ditto": [
+   {
+    "share": 0.6,
+    "item": "Choice Scarf",
+    "ability": "Imposter",
+    "nature": "Sassy",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Transform"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/ditto",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/ditto",
+     "ability": "confirmed",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/ditto",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/ditto"
+    },
+    "reason": "Imposter confirmed (20261204T235331-e01e92bd); Scarf 59% on Singles ladder; Transform is its only move; copies all stats but HP, so HP 32 and the top ladder spread"
+   },
+   {
+    "share": 0.28,
+    "item": "Red Card",
+    "ability": "Imposter",
+    "nature": "Relaxed",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Transform"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/ditto",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/ditto",
+     "ability": "confirmed",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/ditto",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/ditto"
+    },
+    "reason": "Red Card 27.5% on Singles ladder with the Relaxed/HP-Def spread"
+   },
+   {
+    "share": 0.12,
+    "item": "Focus Sash",
+    "ability": "Imposter",
+    "nature": "Sassy",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Transform"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/ditto",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/ditto",
+     "ability": "confirmed",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/ditto",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/ditto"
+    },
+    "reason": "Focus Sash 7.7% on Singles ladder; survives a hit to copy and strike back"
+   }
+  ],
+  "Flareon": [
+   {
+    "share": 0.55,
+    "item": "Toxic Orb",
+    "ability": "Guts",
+    "nature": "Adamant",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Flare Blitz",
+     "Facade",
+     "Superpower",
+     "Play Rough"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/flareon"
+    },
+    "reason": "Guts + Toxic Orb is the dominant Singles set (Guts 63%, Toxic Orb 59%); top attacking moves, max Atk/Spe Adamant"
+   },
+   {
+    "share": 0.25,
+    "item": "Choice Band",
+    "ability": "Flash Fire",
+    "nature": "Adamant",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Flare Blitz",
+     "Superpower",
+     "Play Rough",
+     "Quick Attack"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/flareon"
+    },
+    "reason": "Choice Band 10% with Flash Fire (37%); four attacks as Choice needs"
+   },
+   {
+    "share": 0.2,
+    "item": "Toxic Orb",
+    "ability": "Guts",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Flare Blitz",
+     "Facade",
+     "Superpower",
+     "Quick Attack"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/flareon",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/flareon"
+    },
+    "reason": "Jolly 22% variant of the Guts set with Quick Attack priority"
+   }
+  ],
+  "Glaceon": [
+   {
+    "share": 0.55,
+    "item": "Assault Vest",
+    "ability": "Snow Cloak",
+    "nature": "Modest",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Freeze-Dry",
+     "Mud Shot",
+     "Frost Breath",
+     "Mirror Coat"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "points": "authored"
+    },
+    "reason": "Assault Vest 57% Modest 79%; top four non-status moves (Mirror Coat is Special, legal under AV); slow bulky attacker so HP+SpA"
+   },
+   {
+    "share": 0.3,
+    "item": "Focus Sash",
+    "ability": "Snow Cloak",
+    "nature": "Modest",
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Freeze-Dry",
+     "Frost Breath",
+     "Mirror Coat",
+     "Ice Shard"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/glaceon"
+    },
+    "reason": "Focus Sash 23% with the max SpA/Spe spread (top ladder spread); Ice Shard priority to finish"
+   },
+   {
+    "share": 0.15,
+    "item": "Never-Melt Ice",
+    "ability": "Snow Cloak",
+    "nature": "Modest",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Freeze-Dry",
+     "Ice Beam",
+     "Shadow Ball",
+     "Mud Shot"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/glaceon",
+     "points": "authored"
+    },
+    "reason": "Never-Melt Ice 7% all-out special attacker"
+   }
+  ],
+  "Maushold-Four": [
+   {
+    "share": 0.7,
+    "item": "Wide Lens",
+    "ability": "Technician",
+    "nature": "Jolly",
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Population Bomb",
+     "Tidy Up",
+     "Encore",
+     "Bite"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour"
+    },
+    "reason": "Wide Lens 78%, Technician 86%, Jolly 71%, hp2/atk32/spe32 54%: the standard Tidy Up sweeper"
+   },
+   {
+    "share": 0.15,
+    "item": "King's Rock",
+    "ability": "Technician",
+    "nature": "Adamant",
+    "points": {
+     "hp": 0,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Population Bomb",
+     "Tidy Up",
+     "Encore",
+     "Bite"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour"
+    },
+    "reason": "King's Rock 5% flinch variant, Adamant 18%"
+   },
+   {
+    "share": 0.15,
+    "item": "Sitrus Berry",
+    "ability": "Cheek Pouch",
+    "nature": "Impish",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 0,
+     "spe": 2
+    },
+    "moves": [
+     "Population Bomb",
+     "Encore",
+     "Taunt",
+     "Thunder Wave"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/mausholdfour"
+    },
+    "reason": "Sitrus 13% + Cheek Pouch 13% + Impish/HP-Def 7-10%: support set with Encore/Taunt/Thunder Wave"
+   }
+  ],
+  "Rhyperior": [
+   {
+    "share": 0.5,
+    "item": "Assault Vest",
+    "ability": "Solid Rock",
+    "nature": "Adamant",
+    "points": {
+     "hp": 32,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Earthquake",
+     "Stone Edge",
+     "Ice Punch",
+     "Temper Flare"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/rhyperior"
+    },
+    "reason": "Assault Vest 34%, Solid Rock 98%, Adamant 78%, hp32/atk32/def2 25%: top four attacks"
+   },
+   {
+    "share": 0.25,
+    "item": "Focus Sash",
+    "ability": "Solid Rock",
+    "nature": "Adamant",
+    "points": {
+     "hp": 32,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Earthquake",
+     "Rock Blast",
+     "Metal Burst",
+     "Endeavor"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/rhyperior"
+    },
+    "reason": "Focus Sash 19% with Metal Burst/Endeavor punishing (both in top 10)"
+   },
+   {
+    "share": 0.25,
+    "item": "Choice Band",
+    "ability": "Solid Rock",
+    "nature": "Adamant",
+    "points": {
+     "hp": 32,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Earthquake",
+     "Stone Edge",
+     "Ice Punch",
+     "Supercell Slam"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/rhyperior",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/rhyperior"
+    },
+    "reason": "Choice Band 12%; four attacks"
+   }
+  ],
+  "Rotom-Mow": [
+   {
+    "share": 0.6,
+    "item": "Sitrus Berry",
+    "ability": "Levitate",
+    "nature": "Modest",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Leaf Storm",
+     "Volt Switch",
+     "Thunderbolt",
+     "Will-O-Wisp"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/rotommow",
+     "item": "confirmed",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/rotommow",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/rotommow",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/rotommow"
+    },
+    "reason": "Leaf Storm + Sitrus Berry confirmed (20261204T155849-eb208014, slower than 191: any spread fits); non-Choice so Will-O-Wisp (27%); hp32/spa32 Modest fits Greninja's Ice Beam doing 90%"
+   },
+   {
+    "share": 0.25,
+    "item": "Sitrus Berry",
+    "ability": "Levitate",
+    "nature": "Modest",
+    "points": {
+     "hp": 19,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 13,
+     "spe": 0
+    },
+    "moves": [
+     "Leaf Storm",
+     "Volt Switch",
+     "Thunderbolt",
+     "Shadow Ball"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/rotommow",
+     "item": "confirmed",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/rotommow",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/rotommow",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/rotommow"
+    },
+    "reason": "Ladder spread hp19/def2/spa32/spd13 (13%) is the bulky Sitrus spread; all attacks"
+   },
+   {
+    "share": 0.15,
+    "item": "Sitrus Berry",
+    "ability": "Levitate",
+    "nature": "Timid",
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Leaf Storm",
+     "Volt Switch",
+     "Thunderbolt",
+     "Will-O-Wisp"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/rotommow",
+     "item": "confirmed",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/rotommow",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/rotommow",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/rotommow"
+    },
+    "reason": "Timid 27% fast variant (max 151 speed, still slower than 191 as seen)"
+   }
+  ],
+  "Runerigus": [
+   {
+    "share": 0.55,
+    "item": "Sitrus Berry",
+    "ability": "Wandering Spirit",
+    "nature": "Impish",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Earthquake",
+     "Stealth Rock",
+     "Will-O-Wisp",
+     "Memento"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/runerigus"
+    },
+    "reason": "Will-O-Wisp + Memento confirmed (20261204T152344-b978db65, slower than 117); Impish hp32/def32/spd2 is the top ladder spread and fits Pelipper Hurricane doing 56% (a SpD-invested spread would take ~40%); Sitrus 38%"
+   },
+   {
+    "share": 0.25,
+    "item": "Rocky Helmet",
+    "ability": "Wandering Spirit",
+    "nature": "Impish",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Poltergeist",
+     "Stealth Rock",
+     "Will-O-Wisp",
+     "Memento"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/runerigus"
+    },
+    "reason": "Rocky Helmet 12% physical wall; Poltergeist 52% as the STAB attack"
+   },
+   {
+    "share": 0.2,
+    "item": "Leftovers",
+    "ability": "Wandering Spirit",
+    "nature": "Relaxed",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Poltergeist",
+     "Trick Room",
+     "Will-O-Wisp",
+     "Memento"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/runerigus",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/runerigus"
+    },
+    "reason": "Trick Room (27%) + Memento lead with minimum-speed Relaxed (12%); Leftovers 23%"
+   }
+  ],
+  "Steelix": [
+   {
+    "share": 0.4,
+    "item": "Steelixite",
+    "ability": "Sturdy",
+    "nature": "Impish",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Body Press",
+     "Iron Defense",
+     "Earthquake",
+     "Stealth Rock"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/steelix"
+    },
+    "reason": "Steelixite 33%, Impish 38%, hp32/def32/spd2 23%: Iron Defense + Body Press Mega wall (Sturdy before Mega)"
+   },
+   {
+    "share": 0.3,
+    "item": "Life Orb",
+    "ability": "Sheer Force",
+    "nature": "Adamant",
+    "points": {
+     "hp": 32,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Earthquake",
+     "Iron Tail",
+     "Ice Fang",
+     "Rock Slide"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/steelix"
+    },
+    "reason": "Life Orb 17% + Sheer Force 30%, Adamant 39%: Iron Tail/Ice Fang/Rock Slide gain Sheer Force with no Life Orb recoil"
+   },
+   {
+    "share": 0.3,
+    "item": "Sitrus Berry",
+    "ability": "Sturdy",
+    "nature": "Impish",
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Body Press",
+     "Iron Defense",
+     "Heavy Slam",
+     "Stealth Rock"
+    ],
+    "level": 50,
+    "source": {
+     "moves": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "item": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "ability": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "nature": "web:https://championsbattledata.com/api/battle/Singles/steelix",
+     "points": "web:https://championsbattledata.com/api/battle/Singles/steelix"
+    },
+    "reason": "Sitrus 17% non-Mega wall for teams whose Mega slot is taken (both sightings had Charizard)"
+   }
+  ]
+ }
+}

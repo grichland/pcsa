@@ -9,8 +9,13 @@ Per species of their preview, the build carried by the most world weight is kept
 the gym's most common pool build for it. A battle whose six cannot all be filled is left out.
 
 Writes trainer/data/seen_teams.json (only these teams) and trainer/data/teams.json (the gym's shipped pool, then
-these teams), the teams file training plays from (trainer.league.LeagueConfig.teams). Run make_build_table.py
-afterwards: the heuristic build table is counted from that same file.
+these teams), the teams file training plays from (trainer.league.LeagueConfig.teams). Each ladder team is a dated
+object {"date", "source": "pcsa-ladder", "id": battle id, "team": [six sets]} (CG 0.9.0.dev9). Run
+make_build_table.py afterwards: the heuristic build table is counted from that same file.
+
+tools/builds_export.py writes the same two files from the canonical store of reviewed builds
+(assets/sets/builds_md.json) and is the files' usual writer; this script's replay (`replay`) feeds
+tools/builds_cards.py the worlds of a battle whose recorded replies carry none.
 
 Run: python make_seen_teams.py [--since 20261204] [--runs ..\\output\\runs]
 """
@@ -62,8 +67,13 @@ def world_set(m: dict) -> dict | None:
 
 def replay(battle: Path, brings: str) -> tuple[list[str], dict | None]:
     """(their preview six as ids, the last search notes) of one battle replayed through the player."""
+    return replay_with_id(battle, brings)[:2]
+
+
+def replay_with_id(battle: Path, brings: str) -> tuple[list[str], dict | None, str]:
+    """replay, and the battle's id."""
     server = Server(load_player(PLAYER, {"brings": brings}))
-    preview, last = [], None
+    preview, last, bid = [], None, ""
     for line in (battle / "cg-messages.jsonl").read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
         if row.get("dir") != "sent":
@@ -71,11 +81,12 @@ def replay(battle: Path, brings: str) -> tuple[list[str], dict | None]:
         msg = row["message"]
         if msg.get("type") == "battle_start":
             preview = [ident(s) for s in msg.get("opp_preview") or []]
+            bid = str(msg.get("battle") or "")
         reply = server.handle(msg)
         search = ((reply or {}).get("notes") or {}).get("search") if isinstance(reply, dict) else None
         if search and search.get("worlds"):
             last = search
-    return preview, last
+    return preview, last, bid
 
 
 def team_of(preview: list[str], search: dict | None, common: dict[str, dict]) -> tuple[list[dict] | None, dict]:
@@ -127,7 +138,7 @@ def main() -> None:
         for battle in sorted(Path(run).glob("battle-*")):
             if not (battle / "cg-messages.jsonl").exists():
                 continue
-            preview, search = replay(battle, Path(args.brings).as_posix())
+            preview, search, bid = replay_with_id(battle, Path(args.brings).as_posix())
             if len(preview) != 6:
                 made["no preview"] += 1
                 continue
@@ -136,7 +147,7 @@ def main() -> None:
                 made["left out"] += 1
                 print(f"{Path(run).name}/{battle.name}: left out {source}")
                 continue
-            teams.append(team)
+            teams.append({"date": f"{bid[:4]}-{bid[4:6]}-{bid[6:8]}", "source": "pcsa-ladder", "id": bid, "team": team})
             made["teams"] += 1
             made.update(source.values())
             print(f"{Path(run).name}/{battle.name}: {', '.join(f'{sp}:{how}' for sp, how in source.items())}")

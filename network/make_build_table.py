@@ -3,9 +3,10 @@
 Ids are the observation's (contracts/MODEL.md section 3): moves and abilities as in cg-publish/data/ids.json,
 species and items one higher (0 is pad / unknown, item 1 is "holds nothing"). The wheel carries no names, so the
 names come from the CG repository's data folder (--data). The table records the pool it was counted from, and
-trainer.builds refuses a table whose pool or vocabulary is not the installed gym's: run this again then.
+trainer.builds refuses a table whose pool or vocabulary is not the installed gym's: run this again then. A team of the
+teams file is a list of six sets or a dated object holding them under "team" (CG 0.9.0.dev9, README "Dated teams").
 
-Run: python make_build_table.py
+Run: python make_build_table.py [--data ..\\..\\poke-champions-gym\\data]
 """
 
 from __future__ import annotations
@@ -28,7 +29,7 @@ def ident(name: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(HERE.parent.parent / "cg-publish" / "data"), help="CG's data folder (ids.json, species.json)")
-    seen = HERE / "trainer" / "data" / "teams.json"  # the gym's pool and the teams pcsa met (make_seen_teams.py)
+    seen = HERE / "trainer" / "data" / "teams.json"  # the gym's pool and the teams pcsa met (tools/builds_export.py)
     ap.add_argument("--teams", default=str(seen) if seen.exists() else cg.TEAMS)
     ap.add_argument("--out", default=str(HERE / "trainer" / "data" / "build_table.json"))
     args = ap.parse_args()
@@ -38,7 +39,7 @@ def main() -> None:
     teams = json.loads(Path(args.teams).read_text(encoding="utf-8"))
     counts: dict[int, dict[tuple, int]] = {}
     for team in teams:
-        for m in team:
+        for m in team["team"] if isinstance(team, dict) else team:
             sp = ident(m["species"])
             item = ident(m.get("item") or "")
             build = (

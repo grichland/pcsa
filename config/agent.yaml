@@ -23,10 +23,11 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   # sent out, so their switches get the network's odds (CG's default 0 allows only those that have entered). The evidence checks (choice_lock, entry, leftovers, life_orb,
   # rocky_helmet, speed, speedfix) are on by default; ",checks=0" in the name turns them off. Append
   # ",lead=<species id>" to lead with it when it is brought. history: 15, CG sends each world's 15 earlier requests.
-  # Their builds: Champions Gym's shipped pool plus the builds seen on the ladder since Reg M-D, each sighting
-  # counted 5 times (lookahead_builds.json). The way back, CG's own reward without torch:
-  # "lookahead@depth=4,worlds=2,rules=1,onemega=1" with only brings and builds in player_args. Rerun
-  # tools/seen_builds.py --out assets/sets/seen_builds_md.json, then tools/lookahead_files.py, after new battles.
+  # Their builds: Champions Gym's shipped pool plus every reviewed build of a Pokemon brought against us since Reg
+  # M-D, each sighting counted 5 times (lookahead_builds.json, made by tools/builds_export.py from the store
+  # assets/sets/builds_md.json). The way back, CG's own reward without torch:
+  # "lookahead@depth=4,worlds=2,rules=1,onemega=1" with only brings and builds in player_args. After a day of
+  # play, run the builds sweep (.claude/skills/builds-sweep).
   player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # their bring rates at preview
     builds: assets/sets/lookahead_builds.json   # their builds: CG's pool, live sightings weighted 5x

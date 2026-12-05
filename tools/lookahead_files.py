@@ -8,12 +8,14 @@ Brings are opponent_preview_rates.json's brought rates (smoothed towards 0.5, CG
 file lacks), by CG species id. Champions Gym refuses a brings file with an unknown species, and the player name
 with it: such a species is left out, with its reason printed.
 
-Builds are Champions Gym's shipped pool (each set counted as often as the pool holds it) plus the builds pcsa saw
-on the ladder under Reg M-D (seen_builds_md.json, kept by tools/seen_builds.py --out), each counted SEEN_WEIGHT
-times its sightings: lookahead draws a build in proportion to its count, so a build seen live outweighs one the
-pool merely lists. Only complete sets (four moves, item, ability, nature, points) that Champions Gym accepts are
-taken; the others are printed. Output is sorted and stable; --check compares the files with what would be written
-and writes nothing.
+Builds come from the canonical store of Reg M-D builds (assets/sets/builds_md.json) as tools/builds_export.py
+writes them: CG's shipped pool, every store build at five pool sets per sighting split by its share, dated, and the
+catalog of unseen species (builds_export.py's docstring has the counts). While the store is empty they are the
+shipped pool (each set counted as often as the pool holds it) plus the builds pcsa saw on the ladder under Reg M-D
+(seen_builds_md.json, kept by tools/seen_builds.py --out), each counted SEEN_WEIGHT times its sightings: lookahead
+draws a build in proportion to its count, so a build seen live outweighs one the pool merely lists. Only complete
+sets (four moves, item, ability, nature, points) that Champions Gym accepts are taken; the others are printed.
+Output is sorted and stable; --check compares the files with what would be written and writes nothing.
 """
 
 from __future__ import annotations
@@ -29,7 +31,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SETS = ROOT / "assets" / "sets"
 BRINGS = SETS / "lookahead_brings.json"
 BUILDS = SETS / "lookahead_builds.json"
-SEEN = SETS / "seen_builds_md.json"  # sightings since Reg M-D began (2 Dec 2026)
+SEEN = SETS / "seen_builds_md.json"  # sightings since Reg M-D began (2 Dec 2026): used while the store is empty
+STORE = SETS / "builds_md.json"  # the canonical store of Reg M-D builds (tools/builds_store.py)
+CATALOG = SETS / "catalog_unseen.json"  # sets for species no Reg M-D battle showed
 SEEN_WEIGHT = 5  # one live sighting counts as this many pool sets
 TEAM = 6  # CG reads teams of six
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")
@@ -76,7 +80,13 @@ def _key(s: dict) -> str:
 def seen_set(b: dict) -> dict | None:
     """A sighting as a teams.json set, or None when it is not complete."""
     moves, points = b.get("moves") or [], b.get("points") or {}
-    if len(moves) != 4 or not b.get("item") or not b.get("ability") or not b.get("nature") or set(points) != set(STATS):
+    if (
+        len(moves) != 4
+        or not b.get("item")
+        or not b.get("ability")
+        or not b.get("nature")
+        or set(points) != set(STATS)
+    ):
         return None
     return {"species": b["species"], "item": b["item"], "ability": b["ability"], "nature": b["nature"],
             "evs": {k: int(points[k]) for k in STATS}, "moves": list(moves), "level": 50}  # fmt: skip
@@ -102,7 +112,11 @@ def completed(b: dict, pool_sets: dict[str, int]) -> dict | None:
         return None
     s = json.loads(max(sorted(pool_sets.items()), key=agree)[0])
     moves = list(shown) + [m for m in s["moves"] if _id(m) not in {_id(x) for x in shown}][: 4 - len(shown)]
-    return {**s, "moves": moves, "item": item or s["item"], "ability": ability or s["ability"]} if len(moves) == 4 else None
+    return (
+        {**s, "moves": moves, "item": item or s["item"], "ability": ability or s["ability"]}
+        if len(moves) == 4
+        else None
+    )
 
 
 def builds_table(pool: list, seen: dict, weight: int = SEEN_WEIGHT) -> tuple[dict[str, list[dict]], list[str]]:
@@ -123,7 +137,9 @@ def builds_table(pool: list, seen: dict, weight: int = SEEN_WEIGHT) -> tuple[dic
                 name = by_id.get(_id(b.get("species") or species))
                 s = completed(b, only_pool[name]) if name else None
             if s is None:
-                dropped.append(f"builds {species}: incomplete ({b.get('item')}, {len(b.get('moves') or [])} moves) and not in the pool")
+                dropped.append(
+                    f"builds {species}: incomplete ({b.get('item')}, {len(b.get('moves') or [])} moves) and not in the pool"
+                )
                 continue
             why = cg.check_teams(json.dumps([[dict(s, gender="M")] * TEAM]))[1]
             if why:
@@ -139,7 +155,14 @@ def builds_table(pool: list, seen: dict, weight: int = SEEN_WEIGHT) -> tuple[dic
 
 
 def produce_builds(sets_dir: Path = SETS) -> tuple[str, list[str]]:
-    """(the builds file's text, what was left out) from CG's pool and seen_builds_md.json in `sets_dir`."""
+    """(the builds file's text, what was left out): from the store in `sets_dir` (tools/builds_export.py), or while
+    it has no records, from CG's pool and seen_builds_md.json."""
+    store = sets_dir / STORE.name
+    if store.is_file() and json.loads(store.read_text(encoding="utf-8")).get("records"):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import builds_export  # noqa: PLC0415  (the store's writer; it loads CG's names)
+
+        return builds_export.lookahead_text(store, sets_dir / CATALOG.name)
     pool = json.loads(Path(cg.TEAMS).read_text(encoding="utf-8"))
     path = sets_dir / SEEN.name
     seen = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
