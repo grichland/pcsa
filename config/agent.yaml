@@ -10,14 +10,14 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   command: ['{python}', -m, pcsa.cg.serve]  # subprocess: {python} is this environment's interpreter
   entry: null             # inprocess: "package.module:name", a handle(message) callable or a class with .handle
   args: {}                # inprocess: keyword arguments for the entry class
-  player: lookahead@depth=3,worlds=24,blend=0.5,rules=1,onemega=1,unseen=1,budget_ms=9000,previewdraws=3,previewplayouts=1,previewms=25000
+  player: lookahead@depth=3,worlds=24,blend=0.5,rules=1,maxsame=4,maxswitches=2,onemega=1,unseen=1,budget_ms=9000,previewdraws=3,previewplayouts=1,previewms=25000
   # budget_ms=9000: under cg.timeout_s (12 s). From 0.9.0.dev7 CG predicts the scorer's time and prunes or drops a
   # level that would not fit (notes.search.budget); the scorer call already under way is never cut, hence the margin.
   # CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): depth=3, three turns
   # searched and the positions scored by the network (CG 0.9.0.dev5, SCORER.md 0.4: depth 1 to 4 with a scorer, one
   # scorer call per turn, the deeper turns pruned by the network's odds of both sides; budget_ms 7000). worlds=24: at
   # least one guess of their three and builds per possible three (10 while only their lead is out); blend=0.5: the
-  # reply odds' mean against the worst reply; rules=1: CG's port of the rule masks (limits 3, mirrors=primarina);
+  # reply odds' mean against the worst reply; rules=1: CG's port of the rule masks (limits 3, mirrors=primarina); maxsame=4 and maxswitches=2 (owner, 5 Dec 2026: in battle 6 of run 20261205-170015 maxsame=3 closed a Shadow Ball that had just KOd, then we switched three times in a row while Golisopod set up);
   # onemega=1: our three hold exactly one Mega stone, when such a three exists. megaonly stays 0: each move is
   # searched plain and with Mega Evolution. unseen=1: in each world the opponent may switch to its members not yet
   # sent out, so their switches get the network's odds (CG's default 0 allows only those that have entered). The evidence checks (choice_lock, entry, leftovers, life_orb,
