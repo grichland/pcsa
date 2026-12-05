@@ -1,0 +1,5 @@
+# generated: collected games, runs, logs, results (kept on disk, not in git)
+/data/
+/runs/
+/logs/
+/output/
