@@ -63,7 +63,11 @@ scratchpad as `uvenv`) or `.venv\Scripts\python.exe`.
    - 1 checker, after all of them, which mechanically audits and fixes every reviewed file and reports recurring
      mistakes.
    - The script is `review-workflow.js` next to this file: run it with the Workflow tool (`scriptPath`) and new
-     `args`: `{batches: [[battle ids]...], gaps: [species]}`. The battle ids are in `output/builds_sweep/cards-*.json`.
+     `args`: `{label: "YYYY-MM-DD-N", batches: [[battle ids]...], gaps: [species]}`. The battle ids to review are the
+     store's unreviewed records (`reviewed_by` null) after `seed`. It writes to
+     `output/builds_sweep/reviewed/<label>/`. **Merge only that folder:** an older sweep's files were merged already,
+     and merging them again would undo later fixes. Its `catalog.json` is for species never seen in M-D. A species
+     that now has M-D battles gets its builds in the store records, not in `catalog_unseen.json`.
      Improve the script when a lesson calls for it.
 4. **Merge**: `python tools/builds_store.py merge output/builds_sweep/reviewed/batch-*.json`. Fix every refused
    record and merge again. Copy the researcher's builds into `assets/sets/catalog_unseen.json` after checking
@@ -185,3 +189,15 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
 - championsbattledata.com: the Pokémon pages show doubles usage. The singles data is at
   `https://championsbattledata.com/api/battle/Singles/<species id>`, which the gap researcher used.
 - Running `ruff format tools` reformats unrelated files: format only the files you changed.
+- 5 Dec 2026, evening sweep (9 battles):
+  - **Damage pins builds.** Calculated with CG's formula (HP = base + points + 75; other stats = (base + points +
+    20) times the nature), damage taken and dealt identified Assault Vest Primarina, a 32 HP Mega Lucario Z, a 32
+    Atk Gyarados, a 32 HP/32 Def Bold Milotic and a 0-2 HP Mega Salamence. CG's live worlds had all five partly
+    wrong. The card extractor could run these calculations itself.
+  - **Card bugs.** A damage note's `our_stat` is the base form's even when we Mega Evolved, and a Mega's speed bounds
+    are computed from the base form. Use the Mega's stats.
+  - **Speed-coverage gaps decided a game.** No world gave Dragapult a Choice Scarf, and it knocked out our Scarf
+    Garchomp first. The Emboar case is the same gap.
+  - **CG checks.** `cg.check_teams` on six copies needs a gender, and the `regmd-singles` ruleset applies the species
+    and Item Clauses. Check one set at a time with no ruleset, and each battle's six with the ruleset.
+  - **A battle that never got past team preview** gets only the shared no-evidence builds.

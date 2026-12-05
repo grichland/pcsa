@@ -9,7 +9,7 @@ export const meta = {
 
 const ROOT = 'C:\\Users\\grich\\Code\\pcsa'
 const PY = ROOT + '\\.venv\\Scripts\\python.exe'
-const OUT = ROOT + '\\output\\builds_sweep\\reviewed'
+const OUT = ROOT + '\\output\\builds_sweep\\reviewed\\' + (args.label || 'unlabelled')  // one folder per sweep: an older sweep's batch files must never be merged again
 
 const RULES = `
 BUILD RULES (the owner's; follow exactly):
@@ -32,6 +32,7 @@ BUILD RULES (the owner's; follow exactly):
   * Infer items that would have shown and did not: no Sitrus Berry/Leftovers at low HP, no Focus Sash on a one-hit KO from full, no White Herb when a stat drop stayed.
   * A species with no evidence and no world builds gets the same distribution in every battle (minus what that battle's Item Clause rules out).
   * Do not copy another battle's team context into a reason.
+  * SPEED COVERAGE (5 Dec, Mega Emboar): when every build a species has (pool, ladder, store) shares one speed class (e.g. all Adamant 0 Spe), check championsbattledata singles and the battle's own turn order for the faster/slower variants players run, and add them with a share; a world set where every build is slow made the live player certain it outsped a Mega Emboar that then OHKO'd it.
   * Sources are web:<url>, never plain web. championsbattledata.com Pokemon pages show doubles; singles data is https://championsbattledata.com/api/battle/Singles/<species id>.
 `
 

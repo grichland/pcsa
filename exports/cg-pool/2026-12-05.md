@@ -1014,3 +1014,102 @@ the highest-share build of each, with what the battle confirmed and where the ot
 | Garchomp | yes | Rocky Helmet | Rough Skin | Adamant | 2/32/0/0/0/32 | Dragon Tail, Stealth Rock, Fire Blast, Spikes | moves Dragon Tail, Stealth Rock, Fire Blast; item Rocky Helmet (shown); ability Rough Skin | moves world, item confirmed, ability confirmed, nature world, points world (55% of 2) | batch-6 reviewer |
 | Rotom-Wash | no | Sitrus Berry | Levitate | Bold | 32/0/32/0/2/0 | Hydro Pump, Volt Switch, Will-O-Wisp, Reflect | - | moves ladder, item ladder, ability world, nature world, points world (35% of 4) | consistency-3 |
 | Dragonite | no | Dragoninite | Multiscale | Modest | 2/0/0/32/0/32 | Dragon Pulse, Thunderbolt, Flamethrower, Extreme Speed | - | moves ladder, item ladder, ability world, nature world, points world (33% of 5) | consistency-3 |
+
+## 20261205T140145-fa69f075
+
+| Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
+|---|---|---|---|---|---|---|---|---|---|
+| Salamence | no | Salamencite | Intimidate | Adamant | 2/32/0/0/0/32 | Double-Edge, Earthquake, Roost, Dragon Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 6) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Kingambit | no | Black Glasses | Supreme Overlord | Adamant | 32/32/0/0/2/0 | Sucker Punch, Kowtow Cleave, Iron Head, Swords Dance | - | moves ladder, item pool, ability ladder, nature world, points world (32% of 5) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Rillaboom | no | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Drum Beating, U-turn, Grassy Glide, High Horsepower | - | moves ladder, item world, ability ladder, nature world, points world (30% of 6) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Basculegion | no | Choice Scarf | Adaptability | Jolly | 2/32/0/0/0/32 | Wave Crash, Aqua Jet, Flip Turn, Last Respects | - | moves ladder, item world, ability world, nature world, points world (35% of 5) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Rotom-Heat | no | Rocky Helmet | Levitate | Bold | 32/0/32/0/2/0 | Volt Switch, Will-O-Wisp, Pain Split, Overheat | - | moves ladder, item ladder, ability world, nature world, points web:https://championsbattledata.com/api/battle/Singles/rotomheat (40% of 4) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Floette-Eternal | no | Floettite | Flower Veil | Timid | 2/0/0/32/0/32 | Calm Mind, Draining Kiss, Moonblast, Substitute | - | moves ladder, item ladder, ability world, nature world, points world (40% of 3) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+
+## 20261205T170107-025511aa
+
+| Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
+|---|---|---|---|---|---|---|---|---|---|
+| Excadrill | no | Excadrite | Mold Breaker | Adamant | 2/32/0/0/0/32 | Earthquake, Horn Drill, Brick Break, Iron Head | - | moves world, item world, ability world, nature world, points world (40% of 3) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Salamence | yes | Salamencite | Intimidate | Adamant | 2/32/0/0/0/32 | Double-Edge, Outrage, Earthquake, Dragon Dance | moves Outrage; item Salamencite (mega stone); ability Intimidate; Mega Salamence-Mega; speed 108..? | moves world, item confirmed, ability confirmed, nature world, points world (45% of 3) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Scizor | no | Scizorite | Technician | Adamant | 32/32/2/0/0/0 | Bullet Punch, Swords Dance, Knock Off, U-turn | - | moves ladder, item ladder, ability world, nature world, points world (30% of 5) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Primarina | yes | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Sparkling Aria, Moonblast, Aqua Jet, Flip Turn | moves Sparkling Aria; speed ?..123 | moves world, item world, ability world, nature world, points world (60% of 2) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Blaziken | yes | Life Orb | Speed Boost | Adamant | 2/32/0/0/0/32 | Flare Blitz, Protect, Close Combat, Thunder Punch | moves Flare Blitz, Protect; item Life Orb (shown); ability Speed Boost | moves pool, item confirmed, ability confirmed, nature pool, points pool (40% of 3) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+
+## 20261205T170945-390cc0c2
+
+| Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
+|---|---|---|---|---|---|---|---|---|---|
+| Garchomp | no | Garchompite Z | Rough Skin | Timid | 2/0/0/32/0/32 | Earth Power, Draco Meteor, Flamethrower, Dragon Pulse | - | moves ladder, item ladder, ability ladder, nature world, points world (25% of 8) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Lucario | yes | Lucarionite Z | Justified | Modest | 32/0/2/32/0/0 | Dark Pulse, Aura Sphere, Flash Cannon, Nasty Plot | moves Dark Pulse; item Lucarionite Z (mega stone); Mega Lucario-Mega-Z; speed ?..128 | moves world, item confirmed, ability world, nature web:https://championsbattledata.com/api/battle/Singles/lucario, points authored (60% of 2) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Rillaboom | no | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Drum Beating, U-turn, Grassy Glide, High Horsepower | - | moves ladder, item world, ability ladder, nature world, points world (30% of 6) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Glimmora | yes | Focus Sash | Toxic Debris | Timid | 2/0/0/32/0/32 | Power Gem, Sludge Wave, Earth Power, Stealth Rock | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 5) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Aegislash | no | Weakness Policy | Stance Change | Adamant | 32/32/0/0/2/0 | Poltergeist, Shadow Sneak, King's Shield, Swords Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 4) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Gyarados | yes | Rocky Helmet | Intimidate | Adamant | 32/32/2/0/0/0 | Earthquake, Power Whip, Avalanche, Temper Flare | moves Earthquake; ability Intimidate | moves world, item world, ability confirmed, nature world, points authored (40% of 5) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+
+## 20261205T171504-3d54224d
+
+| Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
+|---|---|---|---|---|---|---|---|---|---|
+| Latias | yes | Latiasite | Levitate | Timid | 2/0/0/32/0/32 | Calm Mind, Mist Ball, Dragon Pulse, Recover | moves Calm Mind; item Latiasite (mega stone); Mega Latias-Mega; speed 117..? | moves world, item confirmed, ability world, nature world, points world (45% of 3) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Golisopod | no | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | First Impression, Leech Life, Iron Head, Sucker Punch | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 4) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Regieleki | yes | Choice Specs | Transistor | Timid | 2/0/0/32/0/32 | Thunderbolt, Thunder Cage, Volt Switch, Thunder | - | moves ladder, item world, ability world, nature world, points world (45% of 4) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Milotic | yes | Flame Orb | Marvel Scale | Bold | 32/0/32/0/2/0 | Scald, Recover, Ice Beam, Mirror Coat | moves Scald; item Flame Orb (shown); speed 90..? | moves world, item confirmed, ability world, nature world, points world (50% of 3) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Rillaboom | no | Miracle Seed | Grassy Surge | Adamant | 32/32/2/0/0/0 | Drum Beating, U-turn, Grassy Glide, High Horsepower | - | moves ladder, item world, ability ladder, nature world, points world (30% of 6) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+
+## 20261205T172025-b0893497
+
+| Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
+|---|---|---|---|---|---|---|---|---|---|
+| Salamence | no | Salamencite | Intimidate | Adamant | 2/32/0/0/0/32 | Double-Edge, Earthquake, Roost, Dragon Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 6) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Blaziken | yes | Life Orb | Speed Boost | Adamant | 2/32/0/0/0/32 | Flare Blitz, Detect, Close Combat, Protect | moves Flare Blitz, Detect; item Life Orb (shown); ability Speed Boost | moves world, item confirmed, ability confirmed, nature world, points world (35% of 3) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Gengar | yes | Focus Sash | Cursed Body | Modest | 2/0/0/32/0/32 | Shadow Ball, Sludge Wave, Destiny Bond, Icy Wind | moves Shadow Ball; item Focus Sash (consumed); ability Cursed Body; speed ?..178 | moves world, item confirmed, ability confirmed, nature world, points world (40% of 3) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Primarina | no | Assault Vest | Torrent | Modest | 32/0/2/32/0/0 | Moonblast, Sparkling Aria, Aqua Jet, Flip Turn | - | moves ladder, item web:https://championsbattledata.com/api/battle/Singles/primarina, ability world, nature world, points world (40% of 7) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Corviknight | no | Rocky Helmet | Pressure | Impish | 32/0/32/0/2/0 | Body Press, Iron Defense, Roost, U-turn | - | moves ladder, item ladder, ability ladder, nature world, points world (55% of 4) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+| Hippowdon | no | Sitrus Berry | Sand Stream | Impish | 32/0/32/0/2/0 | Earthquake, Yawn, Stealth Rock, Slack Off | - | moves ladder, item ladder, ability ladder, nature world, points world (40% of 5) | batch-1 reviewer (Claude), sweep of 5 Dec 2026 battles |
+
+## 20261205T172710-d46d433a
+
+| Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
+|---|---|---|---|---|---|---|---|---|---|
+| Volcarona | yes | Focus Sash | Flame Body | Modest | 2/0/0/32/0/32 | Fiery Dance, Bug Buzz, Quiver Dance, Giga Drain | moves Bug Buzz, Quiver Dance; item Focus Sash (consumed); speed ?..156 | moves world, item confirmed, ability web:https://championsbattledata.com/api/battle/Singles/volcarona, nature world, points world (60% of 2) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Metagross | no | Metagrossite | Clear Body | Jolly | 2/32/0/0/0/32 | Psychic Fangs, Earthquake, Ice Punch, Bullet Punch | - | moves ladder, item ladder, ability world, nature world, points world (35% of 4) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Ninetales-Alola | no | Light Clay | Snow Warning | Timid | 2/0/0/32/0/32 | Aurora Veil, Freeze-Dry, Moonblast, Encore | - | moves world, item world, ability ladder, nature world, points world (45% of 4) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Meowscarada | yes | Choice Scarf | Protean | Adamant | 2/32/0/0/0/32 | Flower Trick, Knock Off, Triple Axel, U-turn | moves Triple Axel; ability Protean | moves world, item authored, ability confirmed, nature authored, points world (60% of 2) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Sneasler | no | Normal Gem | Unburden | Jolly | 2/32/0/0/0/32 | Dire Claw, Fake Out, Close Combat, Acrobatics | - | moves world, item world, ability world, nature world, points world (35% of 5) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Greninja | yes | Greninjite | Protean | Timid | 2/0/0/32/0/32 | Flip Turn, Sludge Wave, Dark Pulse, Hydro Cannon | - | moves ladder, item ladder, ability ladder, nature world, points world (33% of 4) | builds-review batch 2 (Claude, 5 Dec rerun) |
+
+## 20261205T173318-7eabd8f1
+
+| Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
+|---|---|---|---|---|---|---|---|---|---|
+| Swampert | no | Swampertite | Torrent | Adamant | 32/32/2/0/0/0 | Earthquake, Wave Crash, Flip Turn, Poison Jab | - | moves world, item world, ability world, nature pool, points authored (40% of 5) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Dragapult | yes | Choice Scarf | Infiltrator | Adamant | 2/32/0/0/0/32 | Dragon Darts, Phantom Force, U-turn, Sucker Punch | moves Dragon Darts | moves world, item authored, ability world, nature authored, points world (65% of 2) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Dragonite | no | Dragoninite | Multiscale | Modest | 2/0/0/32/0/32 | Dragon Pulse, Thunderbolt, Flamethrower, Extreme Speed | - | moves ladder, item ladder, ability world, nature world, points world (30% of 6) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Gyarados | yes | Gyaradosite | Intimidate | Adamant | 32/32/2/0/0/0 | Dragon Dance, Taunt, Waterfall, Earthquake | moves Taunt; ability Intimidate; speed ?..146 | moves web:https://championsbattledata.com/api/battle/Singles/gyarados, item web:https://championsbattledata.com/api/battle/Singles/gyarados, ability confirmed, nature web:https://championsbattledata.com/api/battle/Singles/gyarados, points web:https://championsbattledata.com/api/battle/Singles/gyarados (40% of 3) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Golisopod | yes | Golisopite | Emergency Exit | Adamant | 32/32/0/0/2/0 | Swords Dance, First Impression, Iron Head, Sucker Punch | moves Swords Dance, Sucker Punch, Iron Head; item Golisopite (mega stone); Mega Golisopod-Mega; speed ?..101 | moves world, item confirmed, ability world, nature world, points world (60% of 3) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Tyranitar | no | Tyranitarite | Sand Stream | Adamant | 32/32/2/0/0/0 | Dragon Dance, Ice Punch, Knock Off, Stone Edge | - | moves ladder, item ladder, ability ladder, nature world, points world (30% of 6) | builds-review batch 2 (Claude, 5 Dec rerun) |
+
+## 20261205T174818-1a9038f4
+
+| Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
+|---|---|---|---|---|---|---|---|---|---|
+| Emboar | yes | Emboarite | Blaze | Adamant | 20/32/0/0/0/14 | Flare Blitz, Drain Punch, Sucker Punch, Wild Charge | moves Flare Blitz; item Emboarite (mega stone); Mega Emboar-Mega | moves web:https://championsbattledata.com/api/battle/Singles/emboar, item confirmed, ability world, nature web:https://championsbattledata.com/api/battle/Singles/emboar, points web:https://championsbattledata.com/api/battle/Singles/emboar (55% of 3) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Ninetales-Alola | yes | Light Clay | Snow Warning | Timid | 2/0/0/32/0/32 | Aurora Veil, Blizzard, Freeze-Dry, Encore | moves Aurora Veil, Blizzard; ability Snow Warning; speed 116..? | moves world, item world, ability confirmed, nature world, points world (60% of 3) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Sneasler | yes | Normal Gem | Unburden | Jolly | 2/32/0/0/0/32 | Dire Claw, Fake Out, Close Combat, Acrobatics | moves Dire Claw; speed 126..? | moves world, item world, ability world, nature world, points world (30% of 5) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Mimikyu | no | Life Orb | Disguise | Adamant | 2/32/0/0/0/32 | Shadow Claw, Play Rough, Shadow Sneak, Swords Dance | - | moves ladder, item ladder, ability ladder, nature world, points world (45% of 6) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Baxcalibur | no | Baxcalibrite | Thermal Exchange | Adamant | 2/32/0/0/0/32 | Glaive Rush, Earthquake, Ice Shard, Swords Dance | - | moves pool, item world, ability world, nature world, points web:https://championsbattledata.com/api/battle/Singles/baxcalibur (40% of 4) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Indeedee | no | Terrain Extender | Psychic Surge | Timid | 2/0/0/32/0/32 | Expanding Force, Mystical Fire, Healing Wish, Encore | - | moves ladder, item world, ability ladder, nature world, points world (45% of 4) | builds-review batch 2 (Claude, 5 Dec rerun) |
+
+## 20261205T175420-c8cceac0
+
+| Pokémon | brought | item | ability | nature | points | moves | confirmed | sources | reviewed |
+|---|---|---|---|---|---|---|---|---|---|
+| Basculegion | yes | Choice Scarf | Adaptability | Jolly | 2/32/0/0/0/32 | Wave Crash, Aqua Jet, Flip Turn, Last Respects | moves Wave Crash | moves world, item world, ability world, nature world, points world (60% of 3) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Archaludon | no | Sitrus Berry | Stamina | Modest | 32/0/2/32/0/0 | Draco Meteor, Flash Cannon, Thunderbolt, Stealth Rock | - | moves world, item ladder, ability ladder, nature world, points web:https://championsbattledata.com/api/battle/Singles/archaludon (28% of 6) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Heatran | no | Air Balloon | Flash Fire | Modest | 2/0/0/32/0/32 | Flash Cannon, Magma Storm, Earth Power, Dark Pulse | - | moves ladder, item ladder, ability world, nature world, points world (45% of 7) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Charizard | no | Charizardite Y | Blaze | Modest | 2/0/0/32/0/32 | Weather Ball, Air Slash, Solar Beam, Flamethrower | - | moves ladder, item ladder, ability world, nature world, points world (27% of 5) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Sneasler | yes | Normal Gem | Unburden | Adamant | 2/32/0/0/0/32 | Dire Claw, Close Combat, Throat Chop, Fake Out | moves Fake Out, Close Combat; item Normal Gem (consumed) | moves world, item confirmed, ability world, nature authored, points world (55% of 2) | builds-review batch 2 (Claude, 5 Dec rerun) |
+| Lucario | yes | Lucarionite Z | Inner Focus | Timid | 2/0/0/32/0/32 | Vacuum Wave, Dark Pulse, Aura Sphere, Flash Cannon | moves Vacuum Wave, Dark Pulse, Aura Sphere; item Lucarionite Z (mega stone); Mega Lucario-Mega-Z | moves world, item confirmed, ability web:https://championsbattledata.com/api/battle/Singles/lucario, nature world, points world (45% of 3) | builds-review batch 2 (Claude, 5 Dec rerun) |

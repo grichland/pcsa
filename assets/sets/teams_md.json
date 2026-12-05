@@ -18127,6 +18127,1121 @@
     }
    ],
    "notes": []
+  },
+  {
+   "id": "basculegion-floetteeternal-kingambit-rillaboom-rotomheat-salamence",
+   "stats": {
+    "appearances": 1,
+    "wins": 0,
+    "losses": 0,
+    "forfeits": 0,
+    "first": "2026-12-05",
+    "last": "2026-12-05"
+   },
+   "members": [
+    {
+     "species": "Salamence",
+     "records": [
+      "20261205T140145-fa69f075/salamence"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Kingambit",
+     "records": [
+      "20261205T140145-fa69f075/kingambit"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Rillaboom",
+     "records": [
+      "20261205T140145-fa69f075/rillaboom"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Basculegion",
+     "records": [
+      "20261205T140145-fa69f075/basculegion"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Rotom-Heat",
+     "records": [
+      "20261205T140145-fa69f075/rotomheat"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Floette-Eternal",
+     "records": [
+      "20261205T140145-fa69f075/floetteeternal"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261205T140145-fa69f075",
+     "date": "2026-12-05",
+     "run": "20261205-140054-run",
+     "our_team": null,
+     "outcome": "unknown",
+     "outcome_source": null,
+     "rating_before": null,
+     "turns": null,
+     "brought": [],
+     "lead": null,
+     "ruled_out": {},
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "blaziken-excadrill-garchomp-primarina-salamence-scizor",
+   "stats": {
+    "appearances": 1,
+    "wins": 1,
+    "losses": 0,
+    "forfeits": 0,
+    "first": "2026-12-05",
+    "last": "2026-12-05"
+   },
+   "members": [
+    {
+     "species": "Excadrill",
+     "records": [
+      "20261205T170107-025511aa/excadrill"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Salamence",
+     "records": [
+      "20261205T170107-025511aa/salamence"
+     ],
+     "confirmed": {
+      "moves": [
+       "outrage"
+      ],
+      "item": "salamencite",
+      "ability": "intimidate",
+      "mega": "salamencemega"
+     }
+    },
+    {
+     "species": "Scizor",
+     "records": [
+      "20261205T170107-025511aa/scizor"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Primarina",
+     "records": [
+      "20261205T170107-025511aa/primarina"
+     ],
+     "confirmed": {
+      "moves": [
+       "sparklingaria"
+      ],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Blaziken",
+     "records": [
+      "20261205T170107-025511aa/blaziken"
+     ],
+     "confirmed": {
+      "moves": [
+       "flareblitz",
+       "protect"
+      ],
+      "item": "lifeorb",
+      "ability": "speedboost",
+      "mega": null
+     }
+    },
+    {
+     "species": "Garchomp",
+     "records": [
+      "20261205T170107-025511aa/garchomp"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261205T170107-025511aa",
+     "date": "2026-12-05",
+     "run": "20261205-170015-run",
+     "our_team": "Team 2",
+     "outcome": "win",
+     "outcome_source": "log",
+     "rating_before": 1613.533,
+     "turns": 11,
+     "brought": [
+      3,
+      1,
+      4
+     ],
+     "lead": 3,
+     "ruled_out": {
+      "primarina": [
+       "Leftovers",
+       "Life Orb",
+       "Oran Berry",
+       "Sitrus Berry"
+      ]
+     },
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "aegislash-garchomp-glimmora-gyarados-lucario-rillaboom",
+   "stats": {
+    "appearances": 1,
+    "wins": 0,
+    "losses": 0,
+    "forfeits": 1,
+    "first": "2026-12-05",
+    "last": "2026-12-05"
+   },
+   "members": [
+    {
+     "species": "Garchomp",
+     "records": [
+      "20261205T170945-390cc0c2/garchomp"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Lucario",
+     "records": [
+      "20261205T170945-390cc0c2/lucario"
+     ],
+     "confirmed": {
+      "moves": [
+       "darkpulse"
+      ],
+      "item": "lucarionitez",
+      "ability": null,
+      "mega": "lucariomegaz"
+     }
+    },
+    {
+     "species": "Rillaboom",
+     "records": [
+      "20261205T170945-390cc0c2/rillaboom"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Glimmora",
+     "records": [
+      "20261205T170945-390cc0c2/glimmora"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Aegislash",
+     "records": [
+      "20261205T170945-390cc0c2/aegislash"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Gyarados",
+     "records": [
+      "20261205T170945-390cc0c2/gyarados"
+     ],
+     "confirmed": {
+      "moves": [
+       "earthquake"
+      ],
+      "item": null,
+      "ability": "intimidate",
+      "mega": null
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261205T170945-390cc0c2",
+     "date": "2026-12-05",
+     "run": "20261205-170015-run",
+     "our_team": "Team 2",
+     "outcome": "opponent_forfeit",
+     "outcome_source": "log",
+     "rating_before": 1628.239,
+     "turns": 5,
+     "brought": [
+      3,
+      5,
+      1
+     ],
+     "lead": 3,
+     "ruled_out": {
+      "gyarados": [
+       "Focus Sash",
+       "Life Orb"
+      ]
+     },
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "golisopod-heatran-latias-milotic-regieleki-rillaboom",
+   "stats": {
+    "appearances": 1,
+    "wins": 0,
+    "losses": 0,
+    "forfeits": 1,
+    "first": "2026-12-05",
+    "last": "2026-12-05"
+   },
+   "members": [
+    {
+     "species": "Latias",
+     "records": [
+      "20261205T171504-3d54224d/latias"
+     ],
+     "confirmed": {
+      "moves": [
+       "calmmind"
+      ],
+      "item": "latiasite",
+      "ability": null,
+      "mega": "latiasmega"
+     }
+    },
+    {
+     "species": "Golisopod",
+     "records": [
+      "20261205T171504-3d54224d/golisopod"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Regieleki",
+     "records": [
+      "20261205T171504-3d54224d/regieleki"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Milotic",
+     "records": [
+      "20261205T171504-3d54224d/milotic"
+     ],
+     "confirmed": {
+      "moves": [
+       "scald"
+      ],
+      "item": "flameorb",
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Heatran",
+     "records": [
+      "20261205T171504-3d54224d/heatran"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Rillaboom",
+     "records": [
+      "20261205T171504-3d54224d/rillaboom"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261205T171504-3d54224d",
+     "date": "2026-12-05",
+     "run": "20261205-170015-run",
+     "our_team": "Team 2",
+     "outcome": "opponent_forfeit",
+     "outcome_source": "log",
+     "rating_before": null,
+     "turns": 5,
+     "brought": [
+      2,
+      3,
+      0
+     ],
+     "lead": 2,
+     "ruled_out": {
+      "regieleki": [
+       "Focus Sash",
+       "Rocky Helmet"
+      ]
+     },
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "blaziken-corviknight-gengar-hippowdon-primarina-salamence",
+   "stats": {
+    "appearances": 1,
+    "wins": 0,
+    "losses": 1,
+    "forfeits": 0,
+    "first": "2026-12-05",
+    "last": "2026-12-05"
+   },
+   "members": [
+    {
+     "species": "Salamence",
+     "records": [
+      "20261205T172025-b0893497/salamence"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Blaziken",
+     "records": [
+      "20261205T172025-b0893497/blaziken"
+     ],
+     "confirmed": {
+      "moves": [
+       "flareblitz",
+       "detect"
+      ],
+      "item": "lifeorb",
+      "ability": "speedboost",
+      "mega": null
+     }
+    },
+    {
+     "species": "Gengar",
+     "records": [
+      "20261205T172025-b0893497/gengar"
+     ],
+     "confirmed": {
+      "moves": [
+       "shadowball"
+      ],
+      "item": "focussash",
+      "ability": "cursedbody",
+      "mega": null
+     }
+    },
+    {
+     "species": "Primarina",
+     "records": [
+      "20261205T172025-b0893497/primarina"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Corviknight",
+     "records": [
+      "20261205T172025-b0893497/corviknight"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Hippowdon",
+     "records": [
+      "20261205T172025-b0893497/hippowdon"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261205T172025-b0893497",
+     "date": "2026-12-05",
+     "run": "20261205-170015-run",
+     "our_team": "Team 2",
+     "outcome": "loss",
+     "outcome_source": "log",
+     "rating_before": 1658.826,
+     "turns": 5,
+     "brought": [
+      2,
+      1
+     ],
+     "lead": 2,
+     "ruled_out": {},
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "greninja-meowscarada-metagross-ninetalesalola-sneasler-volcarona",
+   "stats": {
+    "appearances": 1,
+    "wins": 1,
+    "losses": 0,
+    "forfeits": 0,
+    "first": "2026-12-05",
+    "last": "2026-12-05"
+   },
+   "members": [
+    {
+     "species": "Volcarona",
+     "records": [
+      "20261205T172710-d46d433a/volcarona"
+     ],
+     "confirmed": {
+      "moves": [
+       "bugbuzz",
+       "quiverdance"
+      ],
+      "item": "focussash",
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Metagross",
+     "records": [
+      "20261205T172710-d46d433a/metagross"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Ninetales-Alola",
+     "records": [
+      "20261205T172710-d46d433a/ninetalesalola"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Meowscarada",
+     "records": [
+      "20261205T172710-d46d433a/meowscarada"
+     ],
+     "confirmed": {
+      "moves": [
+       "tripleaxel"
+      ],
+      "item": null,
+      "ability": "protean",
+      "mega": null
+     }
+    },
+    {
+     "species": "Sneasler",
+     "records": [
+      "20261205T172710-d46d433a/sneasler"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Greninja",
+     "records": [
+      "20261205T172710-d46d433a/greninja"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261205T172710-d46d433a",
+     "date": "2026-12-05",
+     "run": "20261205-170015-run",
+     "our_team": "Team 2",
+     "outcome": "win",
+     "outcome_source": "log",
+     "rating_before": null,
+     "turns": 7,
+     "brought": [
+      5,
+      3,
+      0
+     ],
+     "lead": 5,
+     "ruled_out": {
+      "meowscarada": [
+       "Leftovers"
+      ]
+     },
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "dragapult-dragonite-golisopod-gyarados-swampert-tyranitar",
+   "stats": {
+    "appearances": 1,
+    "wins": 0,
+    "losses": 1,
+    "forfeits": 0,
+    "first": "2026-12-05",
+    "last": "2026-12-05"
+   },
+   "members": [
+    {
+     "species": "Swampert",
+     "records": [
+      "20261205T173318-7eabd8f1/swampert"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Dragapult",
+     "records": [
+      "20261205T173318-7eabd8f1/dragapult"
+     ],
+     "confirmed": {
+      "moves": [
+       "dragondarts"
+      ],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Dragonite",
+     "records": [
+      "20261205T173318-7eabd8f1/dragonite"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Gyarados",
+     "records": [
+      "20261205T173318-7eabd8f1/gyarados"
+     ],
+     "confirmed": {
+      "moves": [
+       "taunt"
+      ],
+      "item": null,
+      "ability": "intimidate",
+      "mega": null
+     }
+    },
+    {
+     "species": "Golisopod",
+     "records": [
+      "20261205T173318-7eabd8f1/golisopod"
+     ],
+     "confirmed": {
+      "moves": [
+       "swordsdance",
+       "suckerpunch",
+       "ironhead"
+      ],
+      "item": "golisopite",
+      "ability": null,
+      "mega": "golisopodmega"
+     }
+    },
+    {
+     "species": "Tyranitar",
+     "records": [
+      "20261205T173318-7eabd8f1/tyranitar"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261205T173318-7eabd8f1",
+     "date": "2026-12-05",
+     "run": "20261205-170015-run",
+     "our_team": "Team 2",
+     "outcome": "loss",
+     "outcome_source": "log",
+     "rating_before": null,
+     "turns": 13,
+     "brought": [
+      4,
+      1,
+      3
+     ],
+     "lead": 4,
+     "ruled_out": {
+      "dragapult": [
+       "Leftovers",
+       "Life Orb",
+       "Oran Berry",
+       "Sitrus Berry"
+      ],
+      "gyarados": [
+       "Assault Vest",
+       "Leftovers",
+       "Oran Berry",
+       "Sitrus Berry"
+      ]
+     },
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "baxcalibur-emboar-indeedee-mimikyu-ninetalesalola-sneasler",
+   "stats": {
+    "appearances": 1,
+    "wins": 1,
+    "losses": 0,
+    "forfeits": 0,
+    "first": "2026-12-05",
+    "last": "2026-12-05"
+   },
+   "members": [
+    {
+     "species": "Emboar",
+     "records": [
+      "20261205T174818-1a9038f4/emboar"
+     ],
+     "confirmed": {
+      "moves": [
+       "flareblitz"
+      ],
+      "item": "emboarite",
+      "ability": null,
+      "mega": "emboarmega"
+     }
+    },
+    {
+     "species": "Ninetales-Alola",
+     "records": [
+      "20261205T174818-1a9038f4/ninetalesalola"
+     ],
+     "confirmed": {
+      "moves": [
+       "auroraveil",
+       "blizzard"
+      ],
+      "item": null,
+      "ability": "snowwarning",
+      "mega": null
+     }
+    },
+    {
+     "species": "Sneasler",
+     "records": [
+      "20261205T174818-1a9038f4/sneasler"
+     ],
+     "confirmed": {
+      "moves": [
+       "direclaw"
+      ],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Mimikyu",
+     "records": [
+      "20261205T174818-1a9038f4/mimikyu"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Baxcalibur",
+     "records": [
+      "20261205T174818-1a9038f4/baxcalibur"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Indeedee",
+     "records": [
+      "20261205T174818-1a9038f4/indeedee"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261205T174818-1a9038f4",
+     "date": "2026-12-05",
+     "run": "20261205-174747-run",
+     "our_team": "Team 2",
+     "outcome": "win",
+     "outcome_source": "log",
+     "rating_before": 1638.45,
+     "turns": 7,
+     "brought": [
+      2,
+      1,
+      0
+     ],
+     "lead": 2,
+     "ruled_out": {
+      "ninetalesalola": [
+       "Assault Vest",
+       "Choice Band",
+       "Choice Scarf",
+       "Choice Specs",
+       "Leftovers",
+       "Life Orb"
+      ],
+      "sneasler": [
+       "Focus Sash",
+       "Rocky Helmet"
+      ]
+     },
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "archaludon-basculegion-charizard-heatran-lucario-sneasler",
+   "stats": {
+    "appearances": 1,
+    "wins": 0,
+    "losses": 1,
+    "forfeits": 0,
+    "first": "2026-12-05",
+    "last": "2026-12-05"
+   },
+   "members": [
+    {
+     "species": "Basculegion",
+     "records": [
+      "20261205T175420-c8cceac0/basculegion"
+     ],
+     "confirmed": {
+      "moves": [
+       "wavecrash"
+      ],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Archaludon",
+     "records": [
+      "20261205T175420-c8cceac0/archaludon"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Heatran",
+     "records": [
+      "20261205T175420-c8cceac0/heatran"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Charizard",
+     "records": [
+      "20261205T175420-c8cceac0/charizard"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Sneasler",
+     "records": [
+      "20261205T175420-c8cceac0/sneasler"
+     ],
+     "confirmed": {
+      "moves": [
+       "fakeout",
+       "closecombat"
+      ],
+      "item": "normalgem",
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Lucario",
+     "records": [
+      "20261205T175420-c8cceac0/lucario"
+     ],
+     "confirmed": {
+      "moves": [
+       "vacuumwave",
+       "darkpulse",
+       "aurasphere"
+      ],
+      "item": "lucarionitez",
+      "ability": null,
+      "mega": "lucariomegaz"
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261205T175420-c8cceac0",
+     "date": "2026-12-05",
+     "run": "20261205-174747-run",
+     "our_team": "Team 2",
+     "outcome": "loss",
+     "outcome_source": "log",
+     "rating_before": 1656.651,
+     "turns": 9,
+     "brought": [
+      4,
+      5,
+      0
+     ],
+     "lead": 4,
+     "ruled_out": {
+      "basculegion": [
+       "Leftovers",
+       "Oran Berry",
+       "Rocky Helmet",
+       "Sitrus Berry"
+      ]
+     },
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
   }
  ]
 }
