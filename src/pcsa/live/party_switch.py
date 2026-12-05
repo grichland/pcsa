@@ -32,11 +32,16 @@ def _merge(total: ExecResult, part: ExecResult) -> None:
     total.error = total.error or part.error
 
 
+OPENING = (Screen.FORCED, Screen.WAIT, Screen.TRANSITION)  # the party menu not drawn yet
+
+
 def _opened(pipeline, b: BattleRecord, slot: int):
-    """The screen after the Pokemon tap, read again while it shows party rows without Back."""
+    """The screen after the Pokemon tap, read again while the party menu is still on its way: party rows without
+    Back, or the battle field behind it (run 20261204-201308-run battle 6: a "battle HUD clocks" wait read first was
+    taken as the switch done; the menu came up 11 s later as a stray)."""
     obs, _ = pipeline.phone.observe("switch")
     for _ in range(OPENING_POLLS):
-        if obs.screen != Screen.FORCED:
+        if obs.screen not in OPENING:
             break
         log.event("party_opening", battle=b.index, slot=slot)
         pipeline.clock.sleep(pipeline.cfg.timing.party_settle_s)
@@ -51,8 +56,8 @@ def switch(pipeline, b: BattleRecord, slot: int) -> tuple[ExecResult, bool]:
     result = executor.execute([executor.point("pokemon")], Screen.ACTION, device, clock, 0.0)
     clock.sleep(timing.party_settle_s)
     obs = _opened(pipeline, b, slot)
-    if obs.screen == Screen.FORCED:  # never settled: tap nothing, the session reads the screen again
-        log.warning("party_not_settled", battle=b.index, slot=slot)
+    if obs.screen in OPENING:  # never settled: tap nothing, the session reads the screen again
+        log.warning("party_not_settled", battle=b.index, slot=slot, screen=str(obs.screen))
         return result, False
     if obs.screen == Screen.ACTION:  # the tap did not take: the blind plan from the tracked order
         log.warning("party_not_opened", battle=b.index, slot=slot)

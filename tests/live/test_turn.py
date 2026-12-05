@@ -185,6 +185,21 @@ def test_a_party_screen_still_opening_is_read_again_before_the_row_tap(config: C
     assert rig.battle.visible_order == [1, 0, 2]
 
 
+def test_the_battle_field_before_the_party_menu_is_read_again(config: Config, tmp_path: Path, rigs) -> None:
+    """Run 20261204-201308-run battle 6: a "battle HUD clocks" wait read right after the Pokemon tap was taken as the
+    switch done (no row tapped); the party menu came up later as a stray."""
+    steps = [
+        Step(Screen.ACTION, accept=("pokemon",)),
+        Step(Screen.WAIT, after_s=1.5),
+        Step(Screen.PARTY, {"party": OPENING}, accept=("party_rows", "switch_in"), advance_on=("switch_in",)),
+        Step(Screen.WAIT),
+    ]
+    rig = make(rigs, config, tmp_path, steps, [START], Choose(Order.switch("Garchomp")), move_peek="when_needed",
+               party_settle_s=0.9)  # fmt: skip
+    rig.pipeline.action(rig.battle, action_obs(), rig.clock.now())
+    assert rig.taps() == ["pokemon", "party_rows1", "party_rows1", "switch_in"]
+
+
 def test_a_party_screen_that_never_settles_is_not_booked_as_a_switch(config: Config, tmp_path: Path, rigs) -> None:
     steps = [Step(Screen.ACTION, accept=("pokemon",)), Step(Screen.FORCED, {"party": OPENING})]
     rig = make(rigs, config, tmp_path, steps, [START], Choose(Order.switch("Garchomp")), move_peek="when_needed",
