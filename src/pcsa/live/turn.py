@@ -24,7 +24,7 @@ from pcsa.live.log_reader import LogReader, LogVisit
 from pcsa.live.midturn import MidTurnReader
 from pcsa.live.taps import ExecResult
 from pcsa.live.team_check import check_team
-from pcsa.live.turn_sync import check_identity, faints_from_log, leaving_slot, resync_party
+from pcsa.live.turn_sync import check_identity, faints_from_log, leaving_slot, resync_party, undo_unregistered_swap
 from pcsa.run.battle_state import BattleRecord, action_detail, same_name
 from pcsa.run.recorder import Recorder
 
@@ -293,9 +293,10 @@ class TurnPipeline:
         """Party rows, the slot leaving on a pivot (else None), and the replacement deadline."""
         party = tuple(obs.fields.get("party", ()))
         check_team(b, party=[m.name for m in party])
+        repeated = previous_forced and b.forced_choice is not None and b.forced_choice.get("turn") == b.current_turn()
+        undo_unregistered_swap(b, repeated)
         leaving = leaving_slot(b, party)
         resync_party(b, party)
-        repeated = previous_forced and b.forced_choice is not None and b.forced_choice.get("turn") == b.current_turn()
         b.forced_attempts = b.forced_attempts + 1 if repeated else 1
         faints_from_log(b)
         if b.forced_attempts == 1:
@@ -349,6 +350,7 @@ class TurnPipeline:
         b.actions.setdefault(b.current_turn(), []).append(f"forced replacement: sent in {order.name}")
         visible = b.visible_order
         visible[0], visible[row] = visible[row], visible[0]
+        b.forced_choice["swapped"] = row  # undone if the replacement screen comes back (_begin_forced)
         self.clock.sleep(self.cfg.timing.post_action_wait_s)
 
     def _screen_messages(self, b: BattleRecord, events: BattleEvents, messages: list[str]) -> dict | None:

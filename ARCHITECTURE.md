@@ -109,7 +109,7 @@ start when a file is missing. CG refuses a whole file for one species it does no
 file with CG.
 
 `network/scorer/` is a scorer for `lookahead` (Champions Gym's scorer contract, `contracts/SCORER.md` in its
-repository): `pcsa.network.scorer:Scorer`, made from a checkpoint (`assets/models/phase-b-w16-iter-00200.pt`), a
+repository): `pcsa.network.scorer:Scorer`, made from a checkpoint (`assets/models/league-trained-00400.pt`), a
 device and a thread count, inside the player process. Lookahead calls it once per searched decision with every
 position of its search as the network's observation arrays: one root per world (a guess of their three and their
 builds), one leaf per line (a pair of our action and their choice, played on to our next turn), and our replace

@@ -113,6 +113,6 @@ def test_the_shipped_player_starts_in_a_session() -> None:
     cfg = configs.on_cpu(startup.resolved(load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg))
     assert cfg.player is not None
     search = _first_turn(cfg.player, cfg.player_args)
-    assert search["depth"] == 3 and search["world_count"] == 16 and "closed" in search
+    assert search["depth"] == 3 and search["world_count"] == 24 and "closed" in search
     assert search["answered_by"] == "scorer" and search["scorer"]["positions"] > 0
     assert all(len(w["odds"]) == len(w["theirs"]) == len(w["opp_actions"]) for w in search["worlds"])

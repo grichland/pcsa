@@ -17,6 +17,14 @@ def leaving_slot(b: BattleRecord, party: tuple) -> int | None:
     return active if alive else None
 
 
+def undo_unregistered_swap(b: BattleRecord, repeated: bool) -> None:
+    """A replacement screen that came back: the last tap did not register, so the member it sent in never left the
+    bench and is not the one leaving (run 20261205-014827, battle 49). Undoes the order swap that tap booked."""
+    row = b.forced_choice.pop("swapped", None) if repeated and b.forced_choice else None
+    if row is not None:
+        b.visible_order[0], b.visible_order[row] = b.visible_order[row], b.visible_order[0]
+
+
 def check_identity(b: BattleRecord, active: str | None) -> bool:
     """True when the screen named another active member than the bookkeeping (which is then resynced)."""
     expected = b.names[b.visible_order[0]] if b.names else None

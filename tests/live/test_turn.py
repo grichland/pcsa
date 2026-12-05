@@ -229,6 +229,27 @@ def test_a_forced_replacement_after_a_faint(config: Config, tmp_path: Path, rigs
     assert 0 in b.fainted and b.visible_order[0] == 1
 
 
+def test_a_replacement_tap_that_did_not_register_is_retried_as_the_same_faint(
+    config: Config, tmp_path: Path, rigs
+) -> None:
+    """Run 20261205-014827, battle 49: the replacement screen came back after Gholdengo was chosen, and the retry took
+    Gholdengo, still on the bench, for a member leaving by a pivot and dropped the player's choice."""
+    party = (PartyMember(0, "Mamoswine", (0, 195), fainted=True), PartyMember(1, "Garchomp", (180, 180)),
+             PartyMember(2, "Golisopod", (160, 160)))  # fmt: skip
+    forced = Step(Screen.FORCED, {"party": party}, accept=("party_rows", "switch_in"), advance_on=())
+    rig = make(rigs, config, tmp_path, [ACTION, forced], [START], move_peek="when_needed")
+    b = rig.battle
+    rig.pipeline.action(b, action_obs(), rig.clock.now())
+    rig.device.index = 1
+    obs = Observation(Screen.FORCED, (2340, 1080), fields={"party": party})
+    rig.pipeline.forced(b, obs, previous_forced=False)
+    rig.pipeline.forced(b, obs, previous_forced=True)
+    first, second = rig.records()[-2:]
+    assert second["attempt"] == 2 and second["offer"]["forced"] == "faint" and second["pivot"] is False
+    assert second["order"] == first["order"] == "/choose switch Garchomp" and second["degrade"] == "player"
+    assert b.visible_order[0] == 1
+
+
 def test_a_new_pipeline_sends_the_full_rows_and_events_again(config: Config, tmp_path: Path, rigs) -> None:
     player = Choose(Order.move(1))
     rig = make(rigs, config, tmp_path, [ACTION], [START, TURN1], player, move_peek="when_needed")
@@ -252,12 +273,12 @@ def test_a_pivot_offers_the_others_and_a_repeat_is_a_retry(config: Config, tmp_p
     b = rig.battle
     obs = Observation(Screen.FORCED, (2340, 1080), fields={"party": party})
     rig.pipeline.forced(b, obs, previous_forced=False)
-    b.visible_order = [0, 1, 2]  # the screen is still up: the replacement did not go through
-    rig.pipeline.forced(b, obs, previous_forced=True)
+    rig.pipeline.forced(b, obs, previous_forced=True)  # the screen is still up: the replacement did not go through
     first, second = rig.records()
     assert first["offer"]["forced"] == "pivot" and first["offer"]["leaving"] == "Mamoswine" and first["pivot"]
     assert [s["name"] for s in first["offer"]["switches"]] == ["Garchomp", "Golisopod"]
-    assert second["attempt"] == 2
+    assert second["attempt"] == 2 and second["offer"]["leaving"] == "Mamoswine"
+    assert [s["name"] for s in second["offer"]["switches"]] == ["Garchomp", "Golisopod"]
     assert not any(e.get("k") == "refused" for e in second["events"])  # the game cannot refuse a healthy member
     assert second["live"]["decision_request"]["retry"] is True
 
