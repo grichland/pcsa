@@ -10,7 +10,9 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   command: ['{python}', -m, pcsa.cg.serve]  # subprocess: {python} is this environment's interpreter
   entry: null             # inprocess: "package.module:name", a handle(message) callable or a class with .handle
   args: {}                # inprocess: keyword arguments for the entry class
-  player: lookahead@depth=2,worlds=5,blend=0.5,rules=1,onemega=1,unseen=1
+  player: lookahead@depth=2,worlds=5,blend=0.5,rules=1,onemega=1,unseen=1,budget_ms=9000
+  # budget_ms=9000: under cg.timeout_s (12 s). From 0.9.0.dev7 CG predicts the scorer's time and prunes or drops a
+  # level that would not fit (notes.search.budget); the scorer call already under way is never cut, hence the margin.
   # CG's built-in search with pcsa-modeling's network as its scorer (pcsa.network.scorer): depth=2, two turns
   # searched and the positions scored by the network (CG 0.9.0.dev5, SCORER.md 0.4: depth 1 to 4 with a scorer, one
   # scorer call per turn, the deeper turns pruned by the network's odds of both sides; budget_ms 7000). worlds=5: at
@@ -27,7 +29,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   player_args:            # lookahead's bring rates (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # their bring rates at preview
     scorer: pcsa.network.scorer:Scorer
-    scorer_args: {checkpoint: assets/models/phase-b-w16-iter-00100.pt, device: cpu, threads: 4, history: 15}
+    scorer_args: {checkpoint: assets/models/phase-b-w16-iter-00100.pt, device: cpu, threads: 6, history: 15}
   python_path: []         # directories first on sys.path (inprocess) or in the child's PYTHONPATH; relative: repo root
   env: {}                 # subprocess: extra environment variables
   run_log_dir: cg         # CG's log folder inside the run folder; null: none
@@ -158,5 +160,5 @@ ocr:
   rec_model: en_PP-OCRv5_rec_mobile.onnx
   det_limit_side_len: 736
   det_limit_type: min     # max: the long side is shrunk to the limit
-  threads: 8              # a whole frame is read in about 1.8 s
+  threads: 6              # a whole frame is read in about 1.8 s (8 threads); 6 since 4 Dec 2026: the laptop crashed with the scorer on the GPU
   min_confidence: 0.80

@@ -123,6 +123,15 @@ def forfeit_since(reader: MidTurnReader | None, at: float) -> bool:
     return reader is not None and any(FORFEIT.search(m.text) for m in reader.since(at))
 
 
+OWN_FAINT = re.compile(r"(?!the opposing ).+ fainted!", re.IGNORECASE)
+
+
+def own_faint_since(reader: MidTurnReader | None, at: float) -> bool:
+    """One of ours fainted, read after `at`: party rows then are the forced replacement even with Back up and the
+    fainted one not in the first row (run 20261204-180742-run frame 00546: read as the party menu, Back tapped)."""
+    return reader is not None and any(OWN_FAINT.fullmatch(m.text) for m in reader.since(at))
+
+
 def outcome_since(reader: MidTurnReader | None, at: float) -> str | None:
     """Win or loss from the last outcome message read after `at`: run 20261203-093959-tower read "The battle has ended
     due to a forfeit." and "You defeated Y!" while our last taps went in, and the next screen was the rewards."""

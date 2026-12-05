@@ -20,6 +20,7 @@ from pcsa.common.types import IN_BATTLE, Flag, Observation, Screen
 from pcsa.decide.runner import Runner
 from pcsa.live import handlers, reconnect
 from pcsa.live.log_save import rewrite_rank_after
+from pcsa.live.midturn import own_faint_since
 from pcsa.live.phone import LivePhone as Phone
 from pcsa.live.rank_carry import previous_run_rank
 from pcsa.phone.texts import Texts
@@ -217,13 +218,16 @@ class Session:
             self.unknown_rounds = 0
 
     def persistent_party_without_back(self, obs: Observation) -> bool:
-        """A party menu without Back on two consecutive polls is a forced replacement the rule missed."""
-        return (
-            obs.screen == Screen.PARTY
-            and bool(obs.fields.get("no_back"))
-            and self.previous is not None
-            and self.previous.screen == Screen.PARTY
-        )
+        """A party menu is a forced replacement the rule missed: without Back on two consecutive polls, or right after
+        one of ours fainted (the session never opens the party menu itself: party_switch reads its own screens)."""
+        if obs.screen != Screen.PARTY:
+            return False
+        turns, b = getattr(self, "turns", None), self.battle
+        if turns is not None and b is not None:  # a faint our last replacement already answered does not count
+            since = max(getattr(turns, "submitted_at", 0.0), b.forced_at)
+            if own_faint_since(getattr(turns, "midturn", None), since):
+                return True
+        return bool(obs.fields.get("no_back")) and self.previous is not None and self.previous.screen == Screen.PARTY
 
     def in_battle(self) -> bool:
         """A battle this run started is on (and its team submitted): the turn pipeline takes the screen."""

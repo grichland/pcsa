@@ -21,6 +21,7 @@ from pcsa.cg import startup  # noqa: E402
 from pcsa.cg.stream import Stream  # noqa: E402
 from pcsa.common.config import load_config  # noqa: E402
 from pcsa.common.paths import repo_root  # noqa: E402
+from tests import configs  # noqa: E402
 from tests.cg.helpers import PREVIEW, START, TAG, TURN1, request  # noqa: E402
 
 BRINGS = repo_root() / "assets" / "sets" / "lookahead_brings.json"
@@ -91,8 +92,8 @@ def test_a_session_draws_their_builds_from_cgs_pool_and_weighs_the_worlds_by_bri
 
 
 def test_the_shipped_player_starts_in_a_session() -> None:
-    """The shipped player, the network scoring a two-turn search in every world (Champions Gym 0.9.0.dev5)."""
-    cfg = startup.resolved(load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg)
+    """The shipped player, the network scoring a two-turn search in every world (on the CPU here: tests hide the GPU)."""
+    cfg = configs.on_cpu(startup.resolved(load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg))
     assert cfg.player is not None
     search = _first_turn(cfg.player, cfg.player_args)
     assert search["depth"] == 2 and search["world_count"] == 10 and "closed" in search

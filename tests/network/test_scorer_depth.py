@@ -198,3 +198,21 @@ def test_a_call_that_does_not_follow_is_refused(net, games):  # noqa: F811
     empty["positions"] = {k: v[:0] for k, v in empty["positions"].items()}
     empty["obs"] = {k: v[:0] for k, v in empty["obs"].items()}
     assert score(s, empty)["values"].shape == (0,) and s.decision.call == 3
+
+
+def test_a_team_preview_batch_gets_each_positions_first_decision_value(net, games):  # noqa: F811
+    """SCORER.md 0.5 (CG 0.9.0.dev7): a preview batch holds many roots per world and no history; each position is
+    valued as a game's first decision, odds are zeros (pcsa's scorer refused it: "every world needs exactly one
+    root", so CG fell back to the matchup preview)."""
+    g = games[0]
+    obs = [g[0], g[1], g[2], g[3]]
+    b = batch(0, 0, list(WORLDS[:2]), [obs[0], obs[2]], [(0, obs[1]), (1, obs[3])])
+    b["preview"], b["call"], b["offset"] = True, 1, 0
+    b["positions"]["root"] = np.ones(len(b["obs"]["mask"]), bool)  # every position a root
+    s = make_scorer(net)
+    answer = score(s, b)
+    n = len(b["obs"]["mask"])
+    assert answer["values"].shape == (n,) and not answer["odds"].any() and answer["notes"]["preview"] == n
+    for row in range(n):
+        alone, _, _ = fresh(net, [{k: b["obs"][k][row] for k in INPUTS}])
+        assert abs(answer["values"][row] - alone) < TOL

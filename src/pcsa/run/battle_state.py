@@ -75,6 +75,9 @@ class BattleRecord:
     outcome: str | None = None
     outcome_hint: str | None = None
     clock_started: float = float("-inf")  # the session clock at the start: the battle's mid-turn messages follow it
+    forced_at: float = float(
+        "-inf"
+    )  # the session clock at our last replacement's taps: faints read before are answered
     outcome_source: str | None = None
     observed: dict = field(default_factory=dict)
     failures: list[str] = field(default_factory=list)

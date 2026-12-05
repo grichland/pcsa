@@ -359,6 +359,7 @@ class TurnPipeline:
         result = self.phone.executor.execute(
             plan, Screen.FORCED, self.phone.device, self.clock, self.cfg.timing.inter_tap_s
         )
+        b.forced_at = self.clock.now()
         if result.error:
             decision_record.unconfirmed(b, req.request_id, result.error)
         label = decision_record.choice_label(b, order)

@@ -103,12 +103,18 @@ def clean(text: str) -> str:
     return ARROW.sub(" → ", text)
 
 
+CLIPPED_ENDS = ((re.compile(r" fel$"), " fell"), (re.compile(r" ros$"), " rose"))  # a last letter the reader lost
+
+
 def bodies(message: str) -> list[tuple[str, bool]]:
-    """(body, last letter was a misread "!") candidates with the sentence end taken off."""
+    """(body, last letter was a misread "!") candidates with the sentence end taken off; a stat change's verb with its
+    last letter lost is also tried whole ("Sp. Def fel!", run 20261204-180742-run battle 4: the row went unread)."""
     stripped = TAIL.sub("", message)
     out = [(stripped, False)]
     if stripped == message and stripped[-1:] in BANG_MISREAD and len(stripped) > 1:
         out.append((stripped[:-1].rstrip(), True))
+    for clipped, whole in CLIPPED_ENDS:
+        out += [(clipped.sub(whole, body), bang) for body, bang in list(out) if clipped.search(body)]
     return out
 
 

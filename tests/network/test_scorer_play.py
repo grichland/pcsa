@@ -31,6 +31,7 @@ from pcsa.network.scorer import Scorer, model  # noqa: E402
 from pcsa.network.scorer import checkpoint as ckpt  # noqa: E402
 from pcsa.network.scorer.contract import INPUTS  # noqa: E402
 from pcsa.network.scorer.scorer import soft_clip  # noqa: E402
+from tests import configs  # noqa: E402
 from tests.cg.helpers import START, TAG, TURN1, request  # noqa: E402
 
 CHECKPOINT = repo_root() / "assets" / "models" / "phase-b-w16-iter-00100.pt"
@@ -59,6 +60,7 @@ class Recorder:
             "between": np.array(b.between).astype(bool),
             "obs": {k: np.array(getattr(b.obs, k)) for k in INPUTS}, "values": values.copy(), "odds": odds.copy(),
             "notes": notes, "ours": answer["ours"].copy() if dict_answer else None,
+            "preview": bool(getattr(b, "preview", False)),
         })  # fmt: skip
         return answer
 
@@ -102,6 +104,8 @@ def test_lookahead_games_with_the_scorer_match_a_fresh_pass() -> None:
     assert player.errors == [] and len(rec.calls) > 10
     longest, checked, chained, full = 0, 0, 0, 0
     for call in rec.calls:
+        if call["preview"]:  # team preview (CG 0.9.0.dev7): first-decision values, odds not read
+            continue
         p, obs = call["positions"], call["obs"]
         entry, root, between = p["history"].astype(bool), p["root"].astype(bool), call["between"]
         leaf = ~root & ~entry & ~between
@@ -162,8 +166,9 @@ def test_a_live_reply_carries_the_scorers_notes() -> None:
     rec = Recorder(Scorer(net=network(), threads=2))
     reply, player = first_turn(rec)
     notes = reply["notes"]
-    assert len(notes["legal"]) > 1 and len(rec.calls) == 1 and player.errors == []
-    assert notes["search"]["scorer"]["notes"] == rec.calls[0]["notes"]
+    turn_calls = [c for c in rec.calls if not c["preview"]]  # CG 0.9.0.dev7 also asks the scorer at team preview
+    assert len(notes["legal"]) > 1 and len(turn_calls) == 1 and player.errors == []
+    assert notes["search"]["scorer"]["notes"] == turn_calls[0]["notes"]
     assert search_failure(notes) is None
 
 
@@ -172,8 +177,10 @@ def test_a_failed_search_is_answered_by_max_damage_and_seen_by_pcsa() -> None:
     `reason`; the error is in the player's `errors`, its counts and its status (SCORER.md section 9)."""
     reply, player = first_turn(Failing())
     notes, cause = reply["notes"], "scorer: RuntimeError: the scorer failed on purpose"
-    assert player.errors == [cause] and player.error_count == 1
-    assert player.counts()["scorer_errors"] == 1 and player.counts()["fallback"] == 1
+    assert player.errors == [f"preview: {cause}", cause] and player.error_count == 2  # the preview failed first
+    counts = player.counts()
+    assert counts["scorer_errors"] == 1 and counts["fallback"] == 1
+    assert counts["preview_fallback"] == 1 and counts["scorer_preview_errors"] == 1  # CG 0.9.0.dev7
     status = player.status()
     assert status["scorer_errors"] == 1 and status["fallback"] == 1 and status["last_error"] == cause
     assert notes["anomalies"] == 0  # not counted as an anomaly
@@ -218,8 +225,9 @@ def test_the_scorer_loads_by_name() -> None:
 
 def test_the_start_up_check_reads_a_real_status() -> None:
     """pcsa's start-up check (pcsa.cg.startup.status_problems) on a live Session's status answer with the scorer's
-    player_status (SCORER.md 0.3 section 9), for the shipped config/agent.yaml player; a wrong checkpoint is refused."""
-    cfg = startup.resolved(load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg)
+    player_status (SCORER.md 0.3 section 9), for the shipped config/agent.yaml player (its scorer on the CPU: tests
+    hide the GPU); a wrong checkpoint is refused."""
+    cfg = configs.on_cpu(startup.resolved(load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg))
     reply = Session(**startup.session_args(cfg)).handle(dict(startup.STATUS))
     assert reply is not None
     found = reply["status"]["player_status"]

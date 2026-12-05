@@ -21,6 +21,14 @@ def _agent() -> AgentConfig:
     return shipped().agent
 
 
+def on_cpu(cfg: CGConfig) -> CGConfig:
+    """`cfg` with its scorer on the CPU: the shipped config puts the network on the GPU, and tests hide it."""
+    args = dict(cfg.player_args or {})
+    if isinstance(args.get("scorer_args"), dict):
+        args["scorer_args"] = {**args["scorer_args"], "device": "cpu"}
+    return cfg.model_copy(update={"player_args": args})
+
+
 def section(name: str, **changes: Any) -> Any:
     """One section of the shipped agent config (e.g. "degrade"), with `changes` checked by its class."""
     value = getattr(_agent(), name)

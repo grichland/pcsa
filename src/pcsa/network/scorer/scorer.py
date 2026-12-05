@@ -40,7 +40,7 @@ from pcsa.common.clock import precise_now
 
 from . import checkpoint as ckpt
 from . import contract, heads, model
-from .batch import Batch
+from .batch import Batch, _get
 from .contract import ACTIONS, INPUTS
 from .deeper import Decision
 from .history import SAME_REQUEST, History
@@ -48,6 +48,7 @@ from .windows import Windows
 
 ARRAYS = ("rows", "row_ids", "field", "last", "last_ids", "mask", "opp_prior", "opp_preview", "opp_preview_seen")
 CHUNK = 256  # leaves or between positions stepped together
+PREVIEW_CHUNK = 1024  # team preview positions through the network together
 NO_CHOICE = 3  # obs kind of a leaf where we have no choice (SCORER.md section 6)
 SOFT_MARGIN = 0.1  # the top and bottom tenth of the scale take every value beyond it, in order
 
@@ -121,6 +122,8 @@ class Scorer:
         """Every position's value on `scale` (a value that is not finite stays so; 0 at history entries and between
         positions), the odds of their 14 actions (at the roots; with SCORER.md 0.4 at the leaves too; zeros elsewhere)
         and the call's notes (`call_notes`). With 0.4 a dict that also has `ours`, our 14 actions' odds."""
+        if bool(_get(batch, "preview")):
+            return self._preview(batch)
         with self.lock:
             b = Batch.read(batch)
             values, odds, ours = self._score(b) if len(b.root) else self._nothing(b)
@@ -131,6 +134,26 @@ class Scorer:
         if not b.call:  # SCORER.md 0.3: no `ours`, the tuple
             return values, odds.astype(np.float32), notes
         return {"values": values, "odds": odds.astype(np.float32), "ours": ours.astype(np.float32), "notes": notes}
+
+    def _preview(self, batch: Any) -> dict[str, Any]:
+        """SCORER.md 0.5 team preview (CG 0.9.0.dev7): every position a pairing's first turn request, many roots per
+        world and no history; one value each, as a game's first decision, in chunks. Odds are not read (zeros)."""
+        source = _get(batch, "obs")
+        source = batch if source is None else source
+        obs = {k: np.asarray(_get(source, k)) for k in INPUTS}
+        n = len(obs["mask"])
+        values = np.zeros(n, np.float32)
+        start = precise_now()
+        with self.lock:
+            for lo in range(0, n, PREVIEW_CHUNK):
+                part = {k: v[lo : lo + PREVIEW_CHUNK] for k, v in obs.items()}
+                value = self.net(self._inputs(part))["value"]  # no history: each row a game's first decision
+                values[lo : lo + PREVIEW_CHUNK] = (torch.tanh(value) if self.net.cfg.bounded else value).cpu().numpy()
+        bottom, top = self.scale
+        values = np.where(np.isfinite(values), soft_clip(values, bottom, top), values).astype(np.float32)
+        zeros = np.zeros((n, ACTIONS), np.float32)
+        notes = {"preview": n, "net_ms": round((precise_now() - start) * 1000.0, 2)}
+        return {"values": values, "odds": zeros, "ours": zeros.copy(), "notes": notes}
 
     def _nothing(self, b: Batch) -> tuple[np.ndarray, ...]:
         """An empty call: nothing to score; a deeper one still counts as the decision's next call."""
