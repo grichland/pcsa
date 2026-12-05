@@ -388,6 +388,37 @@ a sighting with fewer than four moves is completed from the pool set that agrees
 3. **A separate weight for live builds**, if CG prefers it to pcsa's counts: for example `seen=FILE,seenweight=W`,
    live builds drawn first when they agree with the reveals. pcsa is fine with the counts if CG is.
 
+## N. Dated teams and builds, and a filter to the most recent (added 5 Dec 2026)
+
+The owner: "keep track of builds / full team sets [and the] date of data entry. We need the gym to be able to
+filter down to the most recent 500 teams for example."
+
+The ladder moves: what was common a week ago (or under Reg M-C) should stop weighing as much as what is played
+now. Today neither CG's pool nor a `builds=` file says when a team or a build was seen, so nothing can be
+filtered by age.
+
+**pcsa proposes:**
+
+1. **A date on every team.** In teams.json a team may be an object as well as today's list of six:
+   `{"date": "2026-12-05", "source": "pcsa-ladder", "id": "20261205T013408-5104eb96", "team": [six sets]}`.
+   A plain list stays valid and counts as undated (oldest). `date` is the day the data was entered (ISO date,
+   or date-time); `source` and `id` are free text for where it came from (pcsa's ladder battles carry the
+   battle id). CG's shipped pool gets the date each team was added, where CG knows it.
+2. **A date on every build in a builds file**, for files given as an object of species: each set may carry
+   `dates` (one per sighting, so `count` follows from it) or `first` and `last` with `count`.
+3. **A filter to the most recent:** an option on every reader of a pool:
+   - `recent=N`: only the N most recent teams (by `date`; ties keep file order; undated teams last). For a
+     builds file of sets, the N most recent sightings.
+   - `since=YYYY-MM-DD`: only teams or sightings on or after that day.
+   - Where: lookahead's build table (`lookahead@recent=500` and with `builds=`), `champions_gym.BatchEnv` and
+     the training readers (the pool games are drawn from), and `cg.check_teams` reports the dates it read.
+4. **Notes:** the search notes say how many teams or sightings the table was built from and the date range.
+
+**pcsa side:** `network/make_seen_teams.py` writes each ladder team with its battle's date and id, and
+`tools/seen_builds.py` keeps one date per sighting, so both files can be filtered once CG reads the dates.
+Until then pcsa can write the dated objects only where CG accepts them (a team object would be refused today;
+a `date` key inside a set is ignored).
+
 ## Order, and what pcsa does
 
 Most useful first for pcsa: F and G, then E.1, E.3, E.2, then H, then the rest of E.
