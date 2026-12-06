@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
 from typing import Any
 
 import champions_gym as cg
@@ -35,6 +34,7 @@ from pcsa.network.scorer.contract import INPUTS  # noqa: E402
 from pcsa.network.scorer.scorer import soft_clip  # noqa: E402
 from tests import configs  # noqa: E402
 from tests.cg.helpers import START, TAG, TURN1, request  # noqa: E402
+from tests.network.test_scorer import POOL  # noqa: E402
 
 CHECKPOINT = repo_root() / "assets" / "models" / "phase-b-w16-iter-00100.pt"
 PLAYER = "lookahead@worlds=5,blend=0.8"
@@ -102,12 +102,12 @@ def test_lookahead_games_with_the_scorer_match_a_fresh_pass(tmp_path) -> None:
     net = network()
     rec = Recorder(Scorer(net=net, threads=2))
     player = cg_scorer.ScorerPlayer(GAMES, scorer=rec)
-    # CG's 874 plain pool teams, pinned: from 0.9.0.dev11 the shipped pool also holds dated ladder teams, which
-    # change the games seed 2 draws (and made them too short to reach 15 history entries; CG, 5 Dec 2026)
-    pool = [t for t in json.loads(Path(cg.TEAMS).read_text(encoding="utf-8")) if isinstance(t, list)]
+    # CG 0.9.0.dev11's 874 plain pool teams, pinned: each release's pool changes the games a seed draws. Seed 5:
+    # on dev13 seed 2's games no longer chained leaves after a between position with a full history
+    pool = [t for t in json.loads(POOL.read_text(encoding="utf-8")) if isinstance(t, list)]
     teams = tmp_path / "teams.json"
     teams.write_text(json.dumps(pool), encoding="utf-8")
-    cg.play_games(player, "pilot_stall", 6, teams=str(teams), seed=2, batch=6)  # games past 16 requests of ours
+    cg.play_games(player, "pilot_stall", 6, teams=str(teams), seed=5, batch=6)  # games past 16 requests of ours
     assert player.errors == [] and len(rec.calls) > 10
     longest, checked, chained, full = 0, 0, 0, 0
     for call in rec.calls:

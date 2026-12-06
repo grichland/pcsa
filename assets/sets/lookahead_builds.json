@@ -3106,11 +3106,11 @@
    "count": 10,
    "evs": {
     "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
+    "def": 24,
+    "hp": 32,
+    "spa": 0,
+    "spd": 10,
+    "spe": 0
    },
    "item": "Audinite",
    "level": 50,
@@ -3120,7 +3120,7 @@
     "Wish",
     "Yawn"
    ],
-   "nature": "Naive",
+   "nature": "Sassy",
    "species": "Audino"
   },
   {
@@ -5111,9 +5111,9 @@
    "ability": "Swarm",
    "count": 10,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 2,
+    "hp": 32,
     "spa": 0,
     "spd": 0,
     "spe": 32
@@ -5136,11 +5136,11 @@
    "count": 40,
    "evs": {
     "atk": 0,
-    "def": 2,
+    "def": 0,
     "hp": 32,
-    "spa": 0,
-    "spd": 32,
-    "spe": 0
+    "spa": 32,
+    "spd": 0,
+    "spe": 2
    },
    "item": "Leftovers",
    "level": 50,
@@ -5274,12 +5274,12 @@
     "spd": 0,
     "spe": 2
    },
-   "item": "Shuca Berry",
+   "item": "Red Card",
    "level": 50,
    "moves": [
     "Parabolic Charge",
-    "Slack Off",
     "Soak",
+    "Toxic",
     "Volt Switch"
    ],
    "nature": "Modest",
@@ -5290,18 +5290,18 @@
    "count": 10,
    "evs": {
     "atk": 0,
-    "def": 2,
+    "def": 0,
     "hp": 32,
-    "spa": 0,
-    "spd": 32,
-    "spe": 0
+    "spa": 32,
+    "spd": 0,
+    "spe": 2
    },
-   "item": "Red Card",
+   "item": "Shuca Berry",
    "level": 50,
    "moves": [
     "Parabolic Charge",
+    "Slack Off",
     "Soak",
-    "Toxic",
     "Volt Switch"
    ],
    "nature": "Modest",
@@ -25284,10 +25284,76 @@
    "item": "Light Clay",
    "level": 50,
    "moves": [
+    "Foul Play",
+    "Light Screen",
+    "Parting Shot",
+    "Reflect"
+   ],
+   "nature": "Impish",
+   "species": "Grimmsnarl"
+  },
+  {
+   "ability": "Prankster",
+   "count": 10,
+   "evs": {
+    "atk": 0,
+    "def": 24,
+    "hp": 32,
+    "spa": 0,
+    "spd": 10,
+    "spe": 0
+   },
+   "item": "Light Clay",
+   "level": 50,
+   "moves": [
+    "Foul Play",
+    "Light Screen",
+    "Reflect",
+    "Taunt"
+   ],
+   "nature": "Impish",
+   "species": "Grimmsnarl"
+  },
+  {
+   "ability": "Prankster",
+   "count": 10,
+   "evs": {
+    "atk": 0,
+    "def": 24,
+    "hp": 32,
+    "spa": 0,
+    "spd": 10,
+    "spe": 0
+   },
+   "item": "Light Clay",
+   "level": 50,
+   "moves": [
     "Parting Shot",
     "Reflect",
     "Foul Play",
     "Light Screen"
+   ],
+   "nature": "Impish",
+   "species": "Grimmsnarl"
+  },
+  {
+   "ability": "Prankster",
+   "count": 10,
+   "evs": {
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 2,
+    "spe": 0
+   },
+   "item": "Light Clay",
+   "level": 50,
+   "moves": [
+    "Light Screen",
+    "Parting Shot",
+    "Reflect",
+    "Swagger"
    ],
    "nature": "Impish",
    "species": "Grimmsnarl"
@@ -25334,72 +25400,6 @@
     "Reflect"
    ],
    "nature": "Impish",
-   "species": "Grimmsnarl"
-  },
-  {
-   "ability": "Prankster",
-   "count": 10,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Light Clay",
-   "level": 50,
-   "moves": [
-    "Foul Play",
-    "Light Screen",
-    "Parting Shot",
-    "Reflect"
-   ],
-   "nature": "Naive",
-   "species": "Grimmsnarl"
-  },
-  {
-   "ability": "Prankster",
-   "count": 10,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Light Clay",
-   "level": 50,
-   "moves": [
-    "Foul Play",
-    "Light Screen",
-    "Reflect",
-    "Taunt"
-   ],
-   "nature": "Naive",
-   "species": "Grimmsnarl"
-  },
-  {
-   "ability": "Prankster",
-   "count": 10,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Light Clay",
-   "level": 50,
-   "moves": [
-    "Light Screen",
-    "Parting Shot",
-    "Reflect",
-    "Swagger"
-   ],
-   "nature": "Naive",
    "species": "Grimmsnarl"
   },
   {
@@ -28561,6 +28561,28 @@
   {
    "ability": "Sand Stream",
    "count": 20,
+   "evs": {
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 2,
+    "spe": 0
+   },
+   "item": "Leftovers",
+   "level": 50,
+   "moves": [
+    "Protect",
+    "Stealth Rock",
+    "Whirlwind",
+    "Yawn"
+   ],
+   "nature": "Impish",
+   "species": "Hippowdon"
+  },
+  {
+   "ability": "Sand Stream",
+   "count": 20,
    "dates": [
     "2026-12-05"
    ],
@@ -28581,28 +28603,6 @@
     "Earthquake"
    ],
    "nature": "Impish",
-   "species": "Hippowdon"
-  },
-  {
-   "ability": "Sand Stream",
-   "count": 20,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Protect",
-    "Stealth Rock",
-    "Whirlwind",
-    "Yawn"
-   ],
-   "nature": "Naive",
    "species": "Hippowdon"
   },
   {
@@ -37808,7 +37808,7 @@
     "Expanding Force",
     "Psychic Terrain"
    ],
-   "nature": "Brave",
+   "nature": "Quiet",
    "species": "Musharna"
   }
  ],
@@ -38302,12 +38302,12 @@
    "ability": "Earth Eater",
    "count": 10,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 15,
+    "hp": 31,
     "spa": 0,
-    "spd": 0,
-    "spe": 32
+    "spd": 17,
+    "spe": 3
    },
    "item": "Sitrus Berry",
    "level": 50,
@@ -38317,7 +38317,7 @@
     "Shed Tail",
     "Stealth Rock"
    ],
-   "nature": "Naive",
+   "nature": "Bold",
    "species": "Orthworm"
   }
  ],
@@ -46783,12 +46783,12 @@
    "ability": "Keen Eye",
    "count": 10,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
     "spa": 0,
-    "spd": 0,
-    "spe": 32
+    "spd": 2,
+    "spe": 0
    },
    "item": "Leftovers",
    "level": 50,
@@ -46798,19 +46798,19 @@
     "Metal Burst",
     "Will-O-Wisp"
    ],
-   "nature": "Naive",
+   "nature": "Bold",
    "species": "Sableye"
   },
   {
    "ability": "Keen Eye",
    "count": 10,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
     "spa": 0,
-    "spd": 0,
-    "spe": 32
+    "spd": 2,
+    "spe": 0
    },
    "item": "Sablenite",
    "level": 50,
@@ -46820,19 +46820,19 @@
     "Metal Burst",
     "Recover"
    ],
-   "nature": "Naive",
+   "nature": "Bold",
    "species": "Sableye"
   },
   {
    "ability": "Keen Eye",
    "count": 10,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
     "spa": 0,
-    "spd": 0,
-    "spe": 32
+    "spd": 2,
+    "spe": 0
    },
    "item": "Sablenite",
    "level": 50,
@@ -46842,7 +46842,7 @@
     "Recover",
     "Will-O-Wisp"
    ],
-   "nature": "Naive",
+   "nature": "Bold",
    "species": "Sableye"
   },
   {
@@ -49438,7 +49438,7 @@
     "Protect",
     "Toxic Spikes"
    ],
-   "nature": "Bold",
+   "nature": "Impish",
    "species": "Scolipede"
   },
   {
@@ -49912,10 +49912,10 @@
    "item": "Scovillainite",
    "level": 50,
    "moves": [
-    "Protect",
-    "Super Fang",
     "Leech Seed",
-    "Substitute"
+    "Protect",
+    "Substitute",
+    "Super Fang"
    ],
    "nature": "Timid",
    "species": "Scovillain"
@@ -49924,22 +49924,22 @@
    "ability": "Moody",
    "count": 10,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 32,
+    "hp": 5,
     "spa": 0,
-    "spd": 0,
-    "spe": 32
+    "spd": 18,
+    "spe": 11
    },
    "item": "Scovillainite",
    "level": 50,
    "moves": [
-    "Leech Seed",
     "Protect",
-    "Substitute",
-    "Super Fang"
+    "Super Fang",
+    "Leech Seed",
+    "Substitute"
    ],
-   "nature": "Naive",
+   "nature": "Timid",
    "species": "Scovillain"
   }
  ],
@@ -50404,6 +50404,28 @@
    "item": "Red Card",
    "level": 50,
    "moves": [
+    "Roost",
+    "Stealth Rock",
+    "Taunt",
+    "Whirlwind"
+   ],
+   "nature": "Impish",
+   "species": "Skarmory"
+  },
+  {
+   "ability": "Sturdy",
+   "count": 20,
+   "evs": {
+    "atk": 0,
+    "def": 20,
+    "hp": 31,
+    "spa": 0,
+    "spd": 12,
+    "spe": 3
+   },
+   "item": "Red Card",
+   "level": 50,
+   "moves": [
     "Stealth Rock",
     "Roost",
     "Taunt",
@@ -50432,28 +50454,6 @@
     "Whirlwind"
    ],
    "nature": "Bold",
-   "species": "Skarmory"
-  },
-  {
-   "ability": "Sturdy",
-   "count": 20,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Red Card",
-   "level": 50,
-   "moves": [
-    "Roost",
-    "Stealth Rock",
-    "Taunt",
-    "Whirlwind"
-   ],
-   "nature": "Naive",
    "species": "Skarmory"
   },
   {
@@ -55236,10 +55236,10 @@
    "item": "Leftovers",
    "level": 50,
    "moves": [
-    "Icy Wind",
-    "Toxic",
     "Baneful Bunker",
-    "Haze"
+    "Light Screen",
+    "Recover",
+    "Toxic"
    ],
    "nature": "Careful",
    "species": "Toxapex"
@@ -55248,22 +55248,22 @@
    "ability": "Regenerator",
    "count": 20,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 2,
+    "hp": 32,
     "spa": 0,
-    "spd": 0,
-    "spe": 32
+    "spd": 32,
+    "spe": 0
    },
    "item": "Leftovers",
    "level": 50,
    "moves": [
+    "Icy Wind",
+    "Toxic",
     "Baneful Bunker",
-    "Light Screen",
-    "Recover",
-    "Toxic"
+    "Haze"
    ],
-   "nature": "Naive",
+   "nature": "Careful",
    "species": "Toxapex"
   },
   {
@@ -56244,14 +56244,14 @@
   },
   {
    "ability": "Synchronize",
-   "count": 40,
+   "count": 50,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
     "spa": 0,
-    "spd": 0,
-    "spe": 32
+    "spd": 2,
+    "spe": 0
    },
    "item": "Leftovers",
    "level": 50,
@@ -56261,7 +56261,7 @@
     "Toxic",
     "Wish"
    ],
-   "nature": "Naive",
+   "nature": "Bold",
    "species": "Umbreon"
   },
   {
@@ -56292,6 +56292,50 @@
   {
    "ability": "Inner Focus",
    "count": 30,
+   "evs": {
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 2,
+    "spe": 0
+   },
+   "item": "Leftovers",
+   "level": 50,
+   "moves": [
+    "Baton Pass",
+    "Calm Mind",
+    "Foul Play",
+    "Light Screen"
+   ],
+   "nature": "Bold",
+   "species": "Umbreon"
+  },
+  {
+   "ability": "Inner Focus",
+   "count": 30,
+   "evs": {
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 2,
+    "spe": 0
+   },
+   "item": "Leftovers",
+   "level": 50,
+   "moves": [
+    "Foul Play",
+    "Moonlight",
+    "Protect",
+    "Yawn"
+   ],
+   "nature": "Bold",
+   "species": "Umbreon"
+  },
+  {
+   "ability": "Inner Focus",
+   "count": 30,
    "dates": [
     "2026-12-04"
    ],
@@ -56315,59 +56359,15 @@
    "species": "Umbreon"
   },
   {
-   "ability": "Inner Focus",
-   "count": 30,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Baton Pass",
-    "Calm Mind",
-    "Foul Play",
-    "Light Screen"
-   ],
-   "nature": "Naive",
-   "species": "Umbreon"
-  },
-  {
-   "ability": "Inner Focus",
-   "count": 30,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Foul Play",
-    "Moonlight",
-    "Protect",
-    "Yawn"
-   ],
-   "nature": "Naive",
-   "species": "Umbreon"
-  },
-  {
    "ability": "Synchronize",
    "count": 30,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
     "spa": 0,
-    "spd": 0,
-    "spe": 32
+    "spd": 2,
+    "spe": 0
    },
    "item": "Leftovers",
    "level": 50,
@@ -56377,19 +56377,19 @@
     "Protect",
     "Yawn"
    ],
-   "nature": "Naive",
+   "nature": "Bold",
    "species": "Umbreon"
   },
   {
    "ability": "Inner Focus",
    "count": 20,
    "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
     "spa": 0,
-    "spd": 0,
-    "spe": 32
+    "spd": 2,
+    "spe": 0
    },
    "item": "Leftovers",
    "level": 50,
@@ -56399,7 +56399,29 @@
     "Toxic",
     "Wish"
    ],
-   "nature": "Naive",
+   "nature": "Bold",
+   "species": "Umbreon"
+  },
+  {
+   "ability": "Synchronize",
+   "count": 20,
+   "evs": {
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 2,
+    "spe": 0
+   },
+   "item": "Leftovers",
+   "level": 50,
+   "moves": [
+    "Foul Play",
+    "Protect",
+    "Wish",
+    "Yawn"
+   ],
+   "nature": "Bold",
    "species": "Umbreon"
   },
   {
@@ -56488,6 +56510,28 @@
    "item": "Leftovers",
    "level": 50,
    "moves": [
+    "Foul Play",
+    "Protect",
+    "Wish",
+    "Yawn"
+   ],
+   "nature": "Bold",
+   "species": "Umbreon"
+  },
+  {
+   "ability": "Inner Focus",
+   "count": 10,
+   "evs": {
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 2,
+    "spe": 0
+   },
+   "item": "Leftovers",
+   "level": 50,
+   "moves": [
     "Toxic",
     "Protect",
     "Yawn",
@@ -56519,28 +56563,6 @@
    "species": "Umbreon"
   },
   {
-   "ability": "Inner Focus",
-   "count": 10,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Foul Play",
-    "Protect",
-    "Wish",
-    "Yawn"
-   ],
-   "nature": "Naive",
-   "species": "Umbreon"
-  },
-  {
    "ability": "Synchronize",
    "count": 10,
    "evs": {
@@ -56554,30 +56576,8 @@
    "item": "Leftovers",
    "level": 50,
    "moves": [
+    "Detect",
     "Foul Play",
-    "Protect",
-    "Toxic",
-    "Wish"
-   ],
-   "nature": "Bold",
-   "species": "Umbreon"
-  },
-  {
-   "ability": "Synchronize",
-   "count": 10,
-   "evs": {
-    "atk": 0,
-    "def": 32,
-    "hp": 32,
-    "spa": 0,
-    "spd": 2,
-    "spe": 0
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Foul Play",
-    "Protect",
     "Wish",
     "Yawn"
    ],
@@ -56780,50 +56780,6 @@
     "Yawn"
    ],
    "nature": "Bold",
-   "species": "Umbreon"
-  },
-  {
-   "ability": "Synchronize",
-   "count": 10,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Detect",
-    "Foul Play",
-    "Wish",
-    "Yawn"
-   ],
-   "nature": "Naive",
-   "species": "Umbreon"
-  },
-  {
-   "ability": "Synchronize",
-   "count": 10,
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Foul Play",
-    "Protect",
-    "Wish",
-    "Yawn"
-   ],
-   "nature": "Naive",
    "species": "Umbreon"
   }
  ],

@@ -29,6 +29,9 @@ from pcsa.network.scorer.scorer import soft_clip  # noqa: E402
 
 CHECKPOINT = repo_root() / "assets" / "models" / "phase-b-w16-iter-00100.pt"
 TOL = 1e-4
+# CG 0.9.0.dev11's shipped pool, pinned: each release's pool changes the games a seed draws (dev13 repaired 42 sets
+# and the first game fell from 20+ requests to 10), and these tests need long games, not the newest pool
+POOL = repo_root() / "tests" / "fixtures" / "cg_pool" / "teams-0.9.0.dev11.json"
 WORLDS = ("c012-d0-r0", "c345-d0-r0", "c135-d1-r2")
 
 
@@ -52,7 +55,7 @@ def games() -> list[list[dict]]:
     """Seat 0's requests of six tower games in the live order, the opponent's rows filled with their true builds
     (oracle), longest first."""
     n = 6
-    env = cg.BatchEnv(cg.TEAMS, n, seed=7, replace_before_rows=True)
+    env = cg.BatchEnv(str(POOL), n, seed=7, replace_before_rows=True)
     seqs: list[list[dict]] = [[] for _ in range(n)]
     done: set = set()
     for _ in range(600):
