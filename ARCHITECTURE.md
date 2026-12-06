@@ -87,7 +87,7 @@ violation ends a run.
 
 ## Champions Gym
 
-The dependency is the release wheel pinned in `pyproject.toml` and `tools.lock.json` (0.9.0.dev10; LIVE
+The dependency is the release wheel pinned in `pyproject.toml` and `tools.lock.json` (0.9.0.dev11; LIVE
 contract 0.10, the version in `events/live_ids.py`). `cg/adapter.py` speaks LIVE messages: `battle_start`
 with our six sets and their preview, `preview_request`, `events`, `decision_request`, `battle_end`. Before
 the first battle it asks for CG's status and refuses to start if CG speaks an older LIVE contract than pcsa
