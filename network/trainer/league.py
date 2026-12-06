@@ -72,8 +72,9 @@ class LeagueConfig:
     eval_opponents: tuple = ()  # empty: every scripted player of the gym (cg.BUILTIN_PLAYERS)
     eval_time_limit: float = 120.0  # seconds per evaluation line
     seed: int = 7
-    teams: str = "seen"  # the teams games are played with: "seen" (trainer/data/teams.json: the gym's pool and the
-    # teams pcsa met on the ladder, make_seen_teams.py), "pool" (the gym's shipped pool), or a teams file
+    teams: str = "ladder"  # the teams games are played with: "ladder" (trainer/data/seen_teams.json: only the teams
+    # pcsa met on the Reg M-D ladder, tools/builds_export.py), "seen" (trainer/data/teams.json: the gym's pool, then
+    # those ladder teams), "pool" (the gym's shipped pool), or a teams file
     seen_share: float = 0.0  # with teams "seen": the share of each seat's team draws that are a ladder team
     # (trainer/data/seen_teams.json); 0: every team of the file is equally likely
     loss: losses.LossConfig = field(default_factory=lambda: losses.LossConfig(bc=False))
@@ -85,7 +86,12 @@ LADDER_TEAMS = SEEN_TEAMS.parent / "seen_teams.json"  # the ladder teams alone: 
 
 def teams_file(cfg: LeagueConfig) -> str | None:
     """The teams file of `cfg.teams` for the gym (None: its shipped pool); "seen" falls back to the pool until
-    make_seen_teams.py has written trainer/data/teams.json."""
+    make_seen_teams.py has written trainer/data/teams.json. "ladder" never falls back: training on the pool instead
+    of the ladder teams is refused, not done quietly."""
+    if cfg.teams == "ladder":
+        if not LADDER_TEAMS.exists():
+            raise FileNotFoundError(f"{LADDER_TEAMS} is missing: run tools/builds_export.py (or train with --teams seen or pool)")
+        return str(LADDER_TEAMS)
     if cfg.teams == "pool" or (cfg.teams == "seen" and not SEEN_TEAMS.exists()):
         return None
     return str(SEEN_TEAMS) if cfg.teams == "seen" else cfg.teams
@@ -98,7 +104,7 @@ def team_weights(cfg: LeagueConfig) -> tuple[float, ...] | None:
     if cfg.seen_share <= 0:
         return None
     if cfg.seen_share >= 1:
-        raise ValueError(f"seen_share {cfg.seen_share}: below 1 (the pool's teams need some share)")
+        raise ValueError(f"seen_share {cfg.seen_share}: below 1 (--teams ladder trains on the ladder teams alone)")
     if teams_file(cfg) != str(SEEN_TEAMS):
         raise ValueError(f"seen_share needs --teams seen and {SEEN_TEAMS} (teams is {cfg.teams!r})")
     every = json.loads(SEEN_TEAMS.read_text(encoding="utf-8"))

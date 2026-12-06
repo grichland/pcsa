@@ -19,8 +19,11 @@ The network's code (model, input contract, action choice, checkpoint loader) is 
 With no arguments this starts from the most trained network in `..\assets\models` as run `league`, or goes on with
 that run after its last finished iteration if it exists already. `python train.py --help` lists the rest; the usual
 ones are `--name`, `--iterations` (default 200) and `--start <file.pt>`. Games draw their teams from
-`trainer\data\teams.json` (`--teams seen`: the gym's pool, then the teams pcsa met on the ladder), every team equally
-likely; `--seen-share 0.5` makes half of each seat's draws a ladder team.
+`trainer\data\seen_teams.json` (`--teams ladder`, the default): only the teams pcsa met on the Reg M-D ladder, one
+per battle, every team equally likely, written by `tools\builds_export.py` from the reviewed builds. `--teams seen`
+plays `trainer\data\teams.json` instead (the gym's pool, then those ladder teams), where `--seen-share 0.5` makes half
+of each seat's draws a ladder team; `--teams pool` plays the gym's shipped pool alone. A resumed run keeps its own
+teams setting unless `--teams` is given.
 
 Each iteration:
 

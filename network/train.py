@@ -11,6 +11,10 @@ then a PPO update. Every 10 iterations: a new snapshot, a kept checkpoint and 30
 player, with true and with heuristic builds. Each setting of trainer.league.LeagueConfig is a flag (--games,
 --collectors, --lr, ...); when a run goes on, a flag named here replaces the run's saved setting.
 
+Games are played with the teams pcsa met on the Reg M-D ladder alone (--teams ladder, trainer/data/seen_teams.json);
+--teams seen adds the gym's pool (with --seen-share), --teams pool is the pool alone. To move a run made before this
+default onto the ladder teams: python train.py --teams ladder (its seen_share goes to 0 with it).
+
 Writes runs/<name>/ (config.json, metrics.jsonl, last.pt, league.json, snapshot-*.pt, iter-*.pt) and the games of
 every iteration under data/<name>/iter-*/. To pass a network on, copy an iter-*.pt into ..\\assets\\models.
 """
@@ -47,6 +51,30 @@ def named(d) -> set:
     return {f.name for f in fields(d) if given & {f"--{f.name}", f"--{f.name.replace('_', '-')}"}}
 
 
+def resumed(args: argparse.Namespace, saved: dict, given: set) -> dict:
+    """Puts a run's saved settings in `args`, except the length and the ones `given` on this command line; returns
+    {setting: [saved, new]} for the given ones that differ. --teams other than "seen" without --seen-share also sets
+    seen_share to 0, as a share of the pool's file means nothing once the run leaves that file."""
+    changed = {}
+    for f in fields(league.LeagueConfig):
+        if f.name in ("iterations", "loss"):
+            continue
+        if f.name not in saved:  # a setting newer than the run
+            if f.name in given:
+                changed[f.name] = [None, getattr(args, f.name)]
+            continue
+        v = saved[f.name]
+        v = tuple(tuple(x) if isinstance(x, list) else x for x in v) if isinstance(v, list) else v
+        reset = f.name == "seen_share" and f.name not in given and "teams" in given and args.teams != "seen"
+        if reset:
+            args.seen_share = 0.0
+        if (f.name in given or reset) and getattr(args, f.name) != v:
+            changed[f.name] = [saved[f.name], getattr(args, f.name)]
+        else:
+            setattr(args, f.name, v)
+    return changed
+
+
 def main() -> None:
     d = league.LeagueConfig()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -62,7 +90,7 @@ def main() -> None:
             ap.add_argument(f"--{f.name}", type=pairs, default=v)
         elif f.name == "eval_opponents":
             ap.add_argument("--eval-opponents", type=lambda s: tuple(filter(None, s.split(","))), default=v)
-        elif isinstance(v, str):  # --teams seen | pool | <teams file>
+        elif isinstance(v, str):  # --teams ladder | seen | pool | <teams file>
             ap.add_argument(f"--{f.name.replace('_', '-')}", default=v)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
@@ -73,20 +101,7 @@ def main() -> None:
             raise SystemExit(f"{out} holds a run already: leave --start out to go on with it, or give another --name")
         config = json.loads((out / "config.json").read_text(encoding="utf-8"))
         saved, start, base = config["league"], out / "last.pt", int(config.get("base", 0))
-        changed = {}
-        for f in fields(d):  # the run's own settings, except the length and the ones named on this command line
-            if f.name in ("iterations", "loss"):
-                continue
-            if f.name not in saved:  # a setting newer than the run
-                if f.name in named(d):
-                    changed[f.name] = [None, getattr(args, f.name)]
-                continue
-            v = saved[f.name]
-            v = tuple(tuple(x) if isinstance(x, list) else x for x in v) if isinstance(v, list) else v
-            if f.name in named(d) and getattr(args, f.name) != v:
-                changed[f.name] = [saved[f.name], getattr(args, f.name)]
-            else:
-                setattr(args, f.name, v)
+        changed = resumed(args, saved, named(d))
         if changed:  # kept with the run, so it goes on with them next time too
             after = json.loads((out / "league.json").read_text(encoding="utf-8"))["iteration"]
             config["league"].update({k: new for k, (_, new) in changed.items()})
