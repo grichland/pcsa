@@ -33,7 +33,7 @@ Champions Gym and the player it runs (pcsa.cg)
 | `cg.player_args.brings` | `assets/sets/lookahead_brings.json` | their bring rates at preview |
 | `cg.player_args.builds` | `assets/sets/lookahead_builds.json` | their builds: CG's pool, live sightings weighted 5x |
 | `cg.player_args.scorer` | `pcsa.network.scorer:Scorer` |  |
-| `cg.player_args.scorer_args` | `{checkpoint: assets/models/league-trained-00400.pt, device: cpu, threads: 6, history: 15}` |  |
+| `cg.player_args.scorer_args` | `{checkpoint: assets/models/ladder-trained-00600.pt, device: cpu, threads: 6, history: 15}` |  |
 | `cg.python_path` | `[]` | directories first on sys.path (inprocess) or in the child's PYTHONPATH; relative: repo root |
 | `cg.env` | `{}` | subprocess: extra environment variables |
 | `cg.run_log_dir` | `cg` | CG's log folder inside the run folder; null: none |

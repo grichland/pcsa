@@ -178,7 +178,7 @@ def test_the_agent_config_starts_lookahead_with_its_brings_rules_and_scorer() ->
     assert set(args) == {"brings", "builds", "scorer", "scorer_args"} and args["scorer"] == "pcsa.network.scorer:Scorer"
     files = [args["brings"], args["scorer_args"]["checkpoint"], args["builds"]]  # builds: CG's pool + live sightings
     assert all(Path(p).is_absolute() and "\\" not in p and Path(p).is_file() for p in files)
-    assert Path(files[1]).name == "league-trained-00400.pt"
+    assert Path(files[1]).name == "ladder-trained-00600.pt"
     assert args["scorer_args"]["history"] == startup.MAX_HISTORY and args["scorer_args"]["device"] == "cpu"
 
 
