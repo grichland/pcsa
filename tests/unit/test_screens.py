@@ -265,3 +265,18 @@ def test_vs_cards_at_any_ball_tier_are_a_transition() -> None:
              box("Ultra Ball Tier", 2150, 960), box("pcsa", 650, 1000)]  # fmt: skip
     obs = classify(boxes, frame(), 0.8)
     assert obs.screen == Screen.TRANSITION and obs.reason == "VS intro trainer cards"
+
+
+def test_team_details_with_the_team_number_unread() -> None:
+    """Run 20261205-234829-run: live OCR read Team 4's header as "Team" on every frame, and the page went unknown."""
+    boxes = [
+        TextBox("Team", 1.0, (870, 108, 950, 152)),
+        TextBox("pcsa", 0.999, (1434, 112, 1508, 157)),
+        TextBox("Moves & More", 0.958, (912, 219, 1090, 266)),
+        TextBox("Stats", 1.0, (1307, 224, 1373, 262)),
+        TextBox("Heatran", 1.0, (463, 295, 592, 343)),
+        TextBox("Magma Storm", 1.0, (884, 301, 1039, 347)),
+        TextBox("Rillaboom", 1.0, (1270, 294, 1422, 343)),
+    ]
+    assert classify(boxes, frame(), 0.8).screen == Screen.TEAM_DETAILS
+    assert classify(boxes[1:], frame(), 0.8).screen != Screen.TEAM_DETAILS  # no header at all: not the page

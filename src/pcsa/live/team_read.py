@@ -155,6 +155,8 @@ class TeamReadSession:
         sheet = self.reader.read_details(to_reference(frame.image, self.phone.profile.viewport), list(obs.texts))
         if sheet is None:
             raise Recoverable("the team details page could not be read")
+        if sheet.team_name is None:  # the header's number unread ("Team" alone): the lobby's label named it
+            sheet = replace(sheet, team_name=team_name)
         self._tap_label(obs, r"stats", STATS_TAB_REGION, "stats_tab")
         try:
             obs, frame, _ = self._capture({"stats"})

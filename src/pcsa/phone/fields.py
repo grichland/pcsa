@@ -241,7 +241,8 @@ def team_page(t: Texts) -> str | None:
     if t.has(r"view details|edit team|select this team|cancel|yes|no|ok", (600, 170, 1800, 1000)):
         return None
     header = t.has(r"moves\s*&\s*more", (780, 200, 1210, 280)) and t.has(r"stats", (1200, 200, 1560, 280))
-    if header and t.has(r"team\s+\d+", (600, 70, 1200, 180)):
+    # "Team" alone counts: live OCR dropped the 4 of "Team 4" on every frame of run 20261205-234829-run
+    if header and t.has(r"team(?:\s+\d+)?", (600, 70, 1200, 180)):
         return "stats" if len(t.find(r"sp\.?\s*(?:atk|def)", (330, 280, 2000, 960))) >= TEAM_ROWS else "details"
     if len(t.find(r"team\s+\d+", (330, 120, 2100, 210))) >= 2:
         return "list"
