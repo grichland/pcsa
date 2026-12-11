@@ -1,6 +1,6 @@
-# pcsa
+# Pokémon Champions Singles Agent (PCSA)
 
-Pokémon Champions Singles Agent (PCSA) plays Pokémon Champions Ranked Singles from the screen of a real Android
+The agent in this repo plays Pokémon Champions ranked singles ladder from the screen of a real Android
 phone. It reads every screen from screenshots (text by OCR, Pokémon by a small sprite network, screens by a rule
 table), sends each row of the in-game battle log as an event to [Champions Gym](https://github.com/grichland/poke-champions-gym), and taps the
 choice of Champions Gym's `lookahead` search, which scores its positions with a network trained by self-play in
