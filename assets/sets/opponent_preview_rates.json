@@ -1,0 +1,1277 @@
+{
+ "what": "opposing species' bring rates at team preview, from recorded live battles",
+ "rule": "brought_rate = (brought + 0.5 * weight) / (brought_seen + weight); species = CG ids",
+ "weight": 2.0,
+ "battles": 329,
+ "first": "20261204T142945-7f9c63f4",
+ "last": "20261207T022859-701da74e",
+ "default": {
+  "brought_rate": 0.5
+ },
+ "species": {
+  "absol": {
+   "previews": 6,
+   "brought_seen": 3,
+   "brought": 1,
+   "lead_seen": 6,
+   "lead": 0,
+   "brought_rate": 0.4
+  },
+  "aegislash": {
+   "previews": 22,
+   "brought_seen": 19,
+   "brought": 10,
+   "lead_seen": 22,
+   "lead": 2,
+   "brought_rate": 0.5238
+  },
+  "aggron": {
+   "previews": 1,
+   "brought_seen": 0,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "altaria": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "annihilape": {
+   "previews": 6,
+   "brought_seen": 4,
+   "brought": 2,
+   "lead_seen": 6,
+   "lead": 1,
+   "brought_rate": 0.5
+  },
+  "araquanid": {
+   "previews": 4,
+   "brought_seen": 4,
+   "brought": 0,
+   "lead_seen": 4,
+   "lead": 0,
+   "brought_rate": 0.1667
+  },
+  "arboliva": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 2,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.75
+  },
+  "arcaninehisui": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 1,
+   "brought_rate": 0.5
+  },
+  "archaludon": {
+   "previews": 37,
+   "brought_seen": 31,
+   "brought": 18,
+   "lead_seen": 37,
+   "lead": 9,
+   "brought_rate": 0.5758
+  },
+  "armarouge": {
+   "previews": 3,
+   "brought_seen": 2,
+   "brought": 2,
+   "lead_seen": 3,
+   "lead": 1,
+   "brought_rate": 0.75
+  },
+  "aurorus": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.6667
+  },
+  "azumarill": {
+   "previews": 8,
+   "brought_seen": 8,
+   "brought": 6,
+   "lead_seen": 8,
+   "lead": 2,
+   "brought_rate": 0.7
+  },
+  "banette": {
+   "previews": 4,
+   "brought_seen": 4,
+   "brought": 2,
+   "lead_seen": 4,
+   "lead": 2,
+   "brought_rate": 0.5
+  },
+  "barbaracle": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "basculegion": {
+   "previews": 34,
+   "brought_seen": 25,
+   "brought": 18,
+   "lead_seen": 33,
+   "lead": 6,
+   "brought_rate": 0.7037
+  },
+  "basculegionf": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 1,
+   "brought_rate": 0.5
+  },
+  "baxcalibur": {
+   "previews": 16,
+   "brought_seen": 16,
+   "brought": 7,
+   "lead_seen": 16,
+   "lead": 5,
+   "brought_rate": 0.4444
+  },
+  "beedrill": {
+   "previews": 2,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "bellibolt": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.25
+  },
+  "blastoise": {
+   "previews": 6,
+   "brought_seen": 6,
+   "brought": 3,
+   "lead_seen": 6,
+   "lead": 1,
+   "brought_rate": 0.5
+  },
+  "blaziken": {
+   "previews": 30,
+   "brought_seen": 27,
+   "brought": 18,
+   "lead_seen": 30,
+   "lead": 7,
+   "brought_rate": 0.6552
+  },
+  "ceruledge": {
+   "previews": 6,
+   "brought_seen": 5,
+   "brought": 4,
+   "lead_seen": 6,
+   "lead": 3,
+   "brought_rate": 0.7143
+  },
+  "charizard": {
+   "previews": 33,
+   "brought_seen": 26,
+   "brought": 20,
+   "lead_seen": 33,
+   "lead": 5,
+   "brought_rate": 0.75
+  },
+  "cinderace": {
+   "previews": 19,
+   "brought_seen": 17,
+   "brought": 9,
+   "lead_seen": 19,
+   "lead": 3,
+   "brought_rate": 0.5263
+  },
+  "clefable": {
+   "previews": 13,
+   "brought_seen": 12,
+   "brought": 7,
+   "lead_seen": 13,
+   "lead": 0,
+   "brought_rate": 0.5714
+  },
+  "cobalion": {
+   "previews": 3,
+   "brought_seen": 3,
+   "brought": 2,
+   "lead_seen": 3,
+   "lead": 0,
+   "brought_rate": 0.6
+  },
+  "conkeldurr": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 2,
+   "lead_seen": 2,
+   "lead": 1,
+   "brought_rate": 0.75
+  },
+  "corviknight": {
+   "previews": 28,
+   "brought_seen": 26,
+   "brought": 15,
+   "lead_seen": 28,
+   "lead": 1,
+   "brought_rate": 0.5714
+  },
+  "cryogonal": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "delphox": {
+   "previews": 4,
+   "brought_seen": 3,
+   "brought": 2,
+   "lead_seen": 4,
+   "lead": 1,
+   "brought_rate": 0.6
+  },
+  "ditto": {
+   "previews": 7,
+   "brought_seen": 4,
+   "brought": 2,
+   "lead_seen": 7,
+   "lead": 1,
+   "brought_rate": 0.5
+  },
+  "dondozo": {
+   "previews": 21,
+   "brought_seen": 19,
+   "brought": 16,
+   "lead_seen": 21,
+   "lead": 3,
+   "brought_rate": 0.8095
+  },
+  "dragalge": {
+   "previews": 4,
+   "brought_seen": 3,
+   "brought": 2,
+   "lead_seen": 4,
+   "lead": 1,
+   "brought_rate": 0.6
+  },
+  "dragapult": {
+   "previews": 14,
+   "brought_seen": 12,
+   "brought": 6,
+   "lead_seen": 14,
+   "lead": 4,
+   "brought_rate": 0.5
+  },
+  "dragonite": {
+   "previews": 40,
+   "brought_seen": 37,
+   "brought": 25,
+   "lead_seen": 40,
+   "lead": 8,
+   "brought_rate": 0.6667
+  },
+  "emboar": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "empoleon": {
+   "previews": 7,
+   "brought_seen": 7,
+   "brought": 4,
+   "lead_seen": 7,
+   "lead": 0,
+   "brought_rate": 0.5556
+  },
+  "espathra": {
+   "previews": 5,
+   "brought_seen": 5,
+   "brought": 4,
+   "lead_seen": 5,
+   "lead": 1,
+   "brought_rate": 0.7143
+  },
+  "espeon": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.25
+  },
+  "excadrill": {
+   "previews": 4,
+   "brought_seen": 3,
+   "brought": 1,
+   "lead_seen": 4,
+   "lead": 0,
+   "brought_rate": 0.4
+  },
+  "farigiraf": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "flareon": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "floetteeternal": {
+   "previews": 12,
+   "brought_seen": 7,
+   "brought": 4,
+   "lead_seen": 11,
+   "lead": 2,
+   "brought_rate": 0.5556
+  },
+  "flygon": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.25
+  },
+  "froslass": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "gallade": {
+   "previews": 3,
+   "brought_seen": 3,
+   "brought": 2,
+   "lead_seen": 3,
+   "lead": 2,
+   "brought_rate": 0.6
+  },
+  "garchomp": {
+   "previews": 116,
+   "brought_seen": 96,
+   "brought": 44,
+   "lead_seen": 116,
+   "lead": 16,
+   "brought_rate": 0.4592
+  },
+  "garganacl": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "gengar": {
+   "previews": 20,
+   "brought_seen": 17,
+   "brought": 10,
+   "lead_seen": 20,
+   "lead": 7,
+   "brought_rate": 0.5789
+  },
+  "gholdengo": {
+   "previews": 19,
+   "brought_seen": 17,
+   "brought": 5,
+   "lead_seen": 19,
+   "lead": 0,
+   "brought_rate": 0.3158
+  },
+  "glaceon": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "glimmora": {
+   "previews": 11,
+   "brought_seen": 9,
+   "brought": 5,
+   "lead_seen": 11,
+   "lead": 5,
+   "brought_rate": 0.5455
+  },
+  "gliscor": {
+   "previews": 31,
+   "brought_seen": 22,
+   "brought": 8,
+   "lead_seen": 31,
+   "lead": 3,
+   "brought_rate": 0.375
+  },
+  "golisopod": {
+   "previews": 122,
+   "brought_seen": 104,
+   "brought": 62,
+   "lead_seen": 122,
+   "lead": 31,
+   "brought_rate": 0.5943
+  },
+  "goodra": {
+   "previews": 1,
+   "brought_seen": 0,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "goodrahisui": {
+   "previews": 15,
+   "brought_seen": 13,
+   "brought": 8,
+   "lead_seen": 15,
+   "lead": 0,
+   "brought_rate": 0.6
+  },
+  "grafaiai": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 2,
+   "lead_seen": 2,
+   "lead": 2,
+   "brought_rate": 0.75
+  },
+  "grapploct": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.6667
+  },
+  "greninja": {
+   "previews": 32,
+   "brought_seen": 28,
+   "brought": 17,
+   "lead_seen": 32,
+   "lead": 6,
+   "brought_rate": 0.6
+  },
+  "grimmsnarl": {
+   "previews": 17,
+   "brought_seen": 16,
+   "brought": 12,
+   "lead_seen": 17,
+   "lead": 8,
+   "brought_rate": 0.7222
+  },
+  "gyarados": {
+   "previews": 25,
+   "brought_seen": 24,
+   "brought": 16,
+   "lead_seen": 25,
+   "lead": 6,
+   "brought_rate": 0.6538
+  },
+  "hatterene": {
+   "previews": 5,
+   "brought_seen": 4,
+   "brought": 1,
+   "lead_seen": 5,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "heatran": {
+   "previews": 96,
+   "brought_seen": 85,
+   "brought": 42,
+   "lead_seen": 96,
+   "lead": 13,
+   "brought_rate": 0.4943
+  },
+  "heracross": {
+   "previews": 4,
+   "brought_seen": 4,
+   "brought": 3,
+   "lead_seen": 4,
+   "lead": 0,
+   "brought_rate": 0.6667
+  },
+  "hippowdon": {
+   "previews": 41,
+   "brought_seen": 34,
+   "brought": 15,
+   "lead_seen": 41,
+   "lead": 4,
+   "brought_rate": 0.4444
+  },
+  "hydreigon": {
+   "previews": 6,
+   "brought_seen": 5,
+   "brought": 2,
+   "lead_seen": 6,
+   "lead": 1,
+   "brought_rate": 0.4286
+  },
+  "incineroar": {
+   "previews": 5,
+   "brought_seen": 4,
+   "brought": 3,
+   "lead_seen": 5,
+   "lead": 0,
+   "brought_rate": 0.6667
+  },
+  "indeedee": {
+   "previews": 18,
+   "brought_seen": 16,
+   "brought": 8,
+   "lead_seen": 18,
+   "lead": 2,
+   "brought_rate": 0.5
+  },
+  "indeedeef": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.6667
+  },
+  "infernape": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "inteleon": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 1,
+   "brought_rate": 0.5
+  },
+  "jolteon": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.6667
+  },
+  "kangaskhan": {
+   "previews": 2,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "kecleon": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 1,
+   "brought_rate": 0.6667
+  },
+  "kingambit": {
+   "previews": 13,
+   "brought_seen": 9,
+   "brought": 6,
+   "lead_seen": 12,
+   "lead": 1,
+   "brought_rate": 0.6364
+  },
+  "kleavor": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.25
+  },
+  "kommoo": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "latias": {
+   "previews": 38,
+   "brought_seen": 29,
+   "brought": 11,
+   "lead_seen": 38,
+   "lead": 4,
+   "brought_rate": 0.3871
+  },
+  "latios": {
+   "previews": 60,
+   "brought_seen": 53,
+   "brought": 16,
+   "lead_seen": 60,
+   "lead": 10,
+   "brought_rate": 0.3091
+  },
+  "lopunny": {
+   "previews": 6,
+   "brought_seen": 6,
+   "brought": 4,
+   "lead_seen": 6,
+   "lead": 3,
+   "brought_rate": 0.625
+  },
+  "lucario": {
+   "previews": 30,
+   "brought_seen": 24,
+   "brought": 10,
+   "lead_seen": 30,
+   "lead": 2,
+   "brought_rate": 0.4231
+  },
+  "lycanrocdusk": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "mamoswine": {
+   "previews": 12,
+   "brought_seen": 9,
+   "brought": 3,
+   "lead_seen": 12,
+   "lead": 1,
+   "brought_rate": 0.3636
+  },
+  "mausholdfour": {
+   "previews": 4,
+   "brought_seen": 2,
+   "brought": 0,
+   "lead_seen": 4,
+   "lead": 0,
+   "brought_rate": 0.25
+  },
+  "mawile": {
+   "previews": 11,
+   "brought_seen": 10,
+   "brought": 7,
+   "lead_seen": 11,
+   "lead": 3,
+   "brought_rate": 0.6667
+  },
+  "meganium": {
+   "previews": 20,
+   "brought_seen": 17,
+   "brought": 9,
+   "lead_seen": 20,
+   "lead": 1,
+   "brought_rate": 0.5263
+  },
+  "meowscarada": {
+   "previews": 33,
+   "brought_seen": 26,
+   "brought": 13,
+   "lead_seen": 33,
+   "lead": 7,
+   "brought_rate": 0.5
+  },
+  "metagross": {
+   "previews": 17,
+   "brought_seen": 12,
+   "brought": 4,
+   "lead_seen": 17,
+   "lead": 2,
+   "brought_rate": 0.3571
+  },
+  "milotic": {
+   "previews": 11,
+   "brought_seen": 11,
+   "brought": 10,
+   "lead_seen": 11,
+   "lead": 3,
+   "brought_rate": 0.8462
+  },
+  "mimikyu": {
+   "previews": 41,
+   "brought_seen": 33,
+   "brought": 18,
+   "lead_seen": 41,
+   "lead": 6,
+   "brought_rate": 0.5429
+  },
+  "mudsdale": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 1,
+   "brought_rate": 0.6667
+  },
+  "ninetalesalola": {
+   "previews": 16,
+   "brought_seen": 13,
+   "brought": 7,
+   "lead_seen": 16,
+   "lead": 3,
+   "brought_rate": 0.5333
+  },
+  "noivern": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 1,
+   "brought_rate": 0.5
+  },
+  "overqwil": {
+   "previews": 2,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.6667
+  },
+  "pawmot": {
+   "previews": 6,
+   "brought_seen": 5,
+   "brought": 3,
+   "lead_seen": 6,
+   "lead": 0,
+   "brought_rate": 0.5714
+  },
+  "pelipper": {
+   "previews": 3,
+   "brought_seen": 3,
+   "brought": 3,
+   "lead_seen": 3,
+   "lead": 0,
+   "brought_rate": 0.8
+  },
+  "polteageist": {
+   "previews": 6,
+   "brought_seen": 4,
+   "brought": 2,
+   "lead_seen": 6,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "porygonz": {
+   "previews": 13,
+   "brought_seen": 12,
+   "brought": 4,
+   "lead_seen": 13,
+   "lead": 2,
+   "brought_rate": 0.3571
+  },
+  "primarina": {
+   "previews": 154,
+   "brought_seen": 134,
+   "brought": 77,
+   "lead_seen": 154,
+   "lead": 27,
+   "brought_rate": 0.5735
+  },
+  "qwilfish": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "raichu": {
+   "previews": 7,
+   "brought_seen": 6,
+   "brought": 2,
+   "lead_seen": 7,
+   "lead": 2,
+   "brought_rate": 0.375
+  },
+  "regice": {
+   "previews": 7,
+   "brought_seen": 5,
+   "brought": 3,
+   "lead_seen": 7,
+   "lead": 1,
+   "brought_rate": 0.5714
+  },
+  "regidrago": {
+   "previews": 5,
+   "brought_seen": 5,
+   "brought": 2,
+   "lead_seen": 5,
+   "lead": 0,
+   "brought_rate": 0.4286
+  },
+  "regieleki": {
+   "previews": 27,
+   "brought_seen": 23,
+   "brought": 9,
+   "lead_seen": 27,
+   "lead": 5,
+   "brought_rate": 0.4
+  },
+  "regigigas": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.25
+  },
+  "registeel": {
+   "previews": 4,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 4,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "reuniclus": {
+   "previews": 1,
+   "brought_seen": 0,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "rhyperior": {
+   "previews": 3,
+   "brought_seen": 3,
+   "brought": 0,
+   "lead_seen": 3,
+   "lead": 0,
+   "brought_rate": 0.2
+  },
+  "rillaboom": {
+   "previews": 54,
+   "brought_seen": 43,
+   "brought": 18,
+   "lead_seen": 53,
+   "lead": 7,
+   "brought_rate": 0.4222
+  },
+  "rotomheat": {
+   "previews": 12,
+   "brought_seen": 9,
+   "brought": 4,
+   "lead_seen": 11,
+   "lead": 1,
+   "brought_rate": 0.4545
+  },
+  "rotommow": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 1,
+   "brought_rate": 0.6667
+  },
+  "rotomwash": {
+   "previews": 23,
+   "brought_seen": 21,
+   "brought": 14,
+   "lead_seen": 23,
+   "lead": 7,
+   "brought_rate": 0.6522
+  },
+  "runerigus": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 1,
+   "brought_rate": 0.6667
+  },
+  "sableye": {
+   "previews": 4,
+   "brought_seen": 3,
+   "brought": 3,
+   "lead_seen": 4,
+   "lead": 2,
+   "brought_rate": 0.8
+  },
+  "salamence": {
+   "previews": 64,
+   "brought_seen": 55,
+   "brought": 35,
+   "lead_seen": 63,
+   "lead": 5,
+   "brought_rate": 0.6316
+  },
+  "salazzle": {
+   "previews": 1,
+   "brought_seen": 0,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "samurotthisui": {
+   "previews": 8,
+   "brought_seen": 6,
+   "brought": 2,
+   "lead_seen": 8,
+   "lead": 1,
+   "brought_rate": 0.375
+  },
+  "sceptile": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 2,
+   "lead_seen": 2,
+   "lead": 1,
+   "brought_rate": 0.75
+  },
+  "scizor": {
+   "previews": 12,
+   "brought_seen": 8,
+   "brought": 4,
+   "lead_seen": 12,
+   "lead": 2,
+   "brought_rate": 0.5
+  },
+  "scolipede": {
+   "previews": 3,
+   "brought_seen": 3,
+   "brought": 2,
+   "lead_seen": 3,
+   "lead": 0,
+   "brought_rate": 0.6
+  },
+  "scovillain": {
+   "previews": 4,
+   "brought_seen": 4,
+   "brought": 3,
+   "lead_seen": 4,
+   "lead": 2,
+   "brought_rate": 0.6667
+  },
+  "serperior": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "seviper": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 1,
+   "brought_rate": 0.6667
+  },
+  "skarmory": {
+   "previews": 8,
+   "brought_seen": 8,
+   "brought": 5,
+   "lead_seen": 8,
+   "lead": 0,
+   "brought_rate": 0.6
+  },
+  "skeledirge": {
+   "previews": 7,
+   "brought_seen": 6,
+   "brought": 5,
+   "lead_seen": 7,
+   "lead": 0,
+   "brought_rate": 0.75
+  },
+  "slowbro": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 2,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.75
+  },
+  "slowking": {
+   "previews": 3,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 3,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "slowkinggalar": {
+   "previews": 8,
+   "brought_seen": 7,
+   "brought": 4,
+   "lead_seen": 8,
+   "lead": 1,
+   "brought_rate": 0.5556
+  },
+  "slurpuff": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 2,
+   "lead_seen": 2,
+   "lead": 2,
+   "brought_rate": 0.75
+  },
+  "sneasler": {
+   "previews": 11,
+   "brought_seen": 10,
+   "brought": 5,
+   "lead_seen": 11,
+   "lead": 2,
+   "brought_rate": 0.5
+  },
+  "snorlax": {
+   "previews": 6,
+   "brought_seen": 5,
+   "brought": 3,
+   "lead_seen": 6,
+   "lead": 1,
+   "brought_rate": 0.5714
+  },
+  "spiritomb": {
+   "previews": 1,
+   "brought_seen": 0,
+   "brought": 0,
+   "lead_seen": 1,
+   "lead": 0,
+   "brought_rate": 0.5
+  },
+  "staraptor": {
+   "previews": 8,
+   "brought_seen": 8,
+   "brought": 8,
+   "lead_seen": 8,
+   "lead": 1,
+   "brought_rate": 0.9
+  },
+  "starmie": {
+   "previews": 5,
+   "brought_seen": 5,
+   "brought": 3,
+   "lead_seen": 5,
+   "lead": 2,
+   "brought_rate": 0.5714
+  },
+  "steelix": {
+   "previews": 2,
+   "brought_seen": 1,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "swampert": {
+   "previews": 10,
+   "brought_seen": 8,
+   "brought": 4,
+   "lead_seen": 10,
+   "lead": 3,
+   "brought_rate": 0.5
+  },
+  "sylveon": {
+   "previews": 4,
+   "brought_seen": 4,
+   "brought": 1,
+   "lead_seen": 4,
+   "lead": 0,
+   "brought_rate": 0.3333
+  },
+  "tatsugiri": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 1,
+   "brought_rate": 0.5
+  },
+  "tatsugiridroopy": {
+   "previews": 3,
+   "brought_seen": 3,
+   "brought": 0,
+   "lead_seen": 3,
+   "lead": 0,
+   "brought_rate": 0.2
+  },
+  "tatsugiristretchy": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 1,
+   "lead_seen": 2,
+   "lead": 1,
+   "brought_rate": 0.5
+  },
+  "taurospaldeablaze": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 2,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.75
+  },
+  "terrakion": {
+   "previews": 5,
+   "brought_seen": 3,
+   "brought": 0,
+   "lead_seen": 5,
+   "lead": 0,
+   "brought_rate": 0.2
+  },
+  "torkoal": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 1,
+   "brought_rate": 0.6667
+  },
+  "torterra": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.25
+  },
+  "toucannon": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 1,
+   "brought_rate": 0.6667
+  },
+  "toxapex": {
+   "previews": 4,
+   "brought_seen": 4,
+   "brought": 3,
+   "lead_seen": 4,
+   "lead": 2,
+   "brought_rate": 0.6667
+  },
+  "tyranitar": {
+   "previews": 21,
+   "brought_seen": 17,
+   "brought": 5,
+   "lead_seen": 21,
+   "lead": 1,
+   "brought_rate": 0.3158
+  },
+  "umbreon": {
+   "previews": 11,
+   "brought_seen": 9,
+   "brought": 2,
+   "lead_seen": 11,
+   "lead": 1,
+   "brought_rate": 0.2727
+  },
+  "vanilluxe": {
+   "previews": 3,
+   "brought_seen": 3,
+   "brought": 1,
+   "lead_seen": 3,
+   "lead": 0,
+   "brought_rate": 0.4
+  },
+  "vaporeon": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 2,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.75
+  },
+  "venusaur": {
+   "previews": 9,
+   "brought_seen": 8,
+   "brought": 5,
+   "lead_seen": 9,
+   "lead": 0,
+   "brought_rate": 0.6
+  },
+  "victreebel": {
+   "previews": 1,
+   "brought_seen": 1,
+   "brought": 1,
+   "lead_seen": 1,
+   "lead": 1,
+   "brought_rate": 0.6667
+  },
+  "vivillonhighplains": {
+   "previews": 2,
+   "brought_seen": 2,
+   "brought": 0,
+   "lead_seen": 2,
+   "lead": 0,
+   "brought_rate": 0.25
+  },
+  "volcarona": {
+   "previews": 10,
+   "brought_seen": 9,
+   "brought": 5,
+   "lead_seen": 10,
+   "lead": 1,
+   "brought_rate": 0.5455
+  },
+  "weavile": {
+   "previews": 3,
+   "brought_seen": 3,
+   "brought": 2,
+   "lead_seen": 3,
+   "lead": 1,
+   "brought_rate": 0.6
+  },
+  "whimsicott": {
+   "previews": 4,
+   "brought_seen": 4,
+   "brought": 2,
+   "lead_seen": 4,
+   "lead": 2,
+   "brought_rate": 0.5
+  },
+  "zangoose": {
+   "previews": 28,
+   "brought_seen": 26,
+   "brought": 18,
+   "lead_seen": 28,
+   "lead": 7,
+   "brought_rate": 0.6786
+  },
+  "zoroarkhisui": {
+   "previews": 6,
+   "brought_seen": 5,
+   "brought": 3,
+   "lead_seen": 6,
+   "lead": 0,
+   "brought_rate": 0.5714
+  }
+ }
+}

@@ -1,0 +1,366 @@
+{
+ "00016-nav-home.jpg": [
+  {
+   "text": "50",
+   "confidence": 0.993,
+   "bounds": [
+    1100,
+    0,
+    1284,
+    84
+   ]
+  },
+  {
+   "text": "107,021 VP",
+   "confidence": 0.993,
+   "bounds": [
+    1764,
+    18,
+    1946,
+    64
+   ]
+  },
+  {
+   "text": ":",
+   "confidence": 0.815,
+   "bounds": [
+    2124,
+    21,
+    2161,
+    56
+   ]
+  },
+  {
+   "text": "AET3",
+   "confidence": 0.547,
+   "bounds": [
+    681,
+    216,
+    953,
+    378
+   ]
+  },
+  {
+   "text": "BATTLE",
+   "confidence": 0.997,
+   "bounds": [
+    1269,
+    239,
+    1485,
+    337
+   ]
+  },
+  {
+   "text": "BOX",
+   "confidence": 0.997,
+   "bounds": [
+    1695,
+    276,
+    1796,
+    344
+   ]
+  },
+  {
+   "text": "TRAIN",
+   "confidence": 1.0,
+   "bounds": [
+    1695,
+    478,
+    1818,
+    544
+   ]
+  },
+  {
+   "text": "RECRUIT",
+   "confidence": 0.996,
+   "bounds": [
+    1283,
+    667,
+    1455,
+    737
+   ]
+  },
+  {
+   "text": "SHOP",
+   "confidence": 0.998,
+   "bounds": [
+    1692,
+    685,
+    1810,
+    751
+   ]
+  },
+  {
+   "text": "Close",
+   "confidence": 1.0,
+   "bounds": [
+    891,
+    973,
+    984,
+    1027
+   ]
+  },
+  {
+   "text": "Back",
+   "confidence": 1.0,
+   "bounds": [
+    1366,
+    974,
+    1443,
+    1023
+   ]
+  }
+ ],
+ "00017-nav-unknown.jpg": [
+  {
+   "text": "News",
+   "confidence": 1.0,
+   "bounds": [
+    1063,
+    41,
+    1277,
+    122
+   ]
+  },
+  {
+   "text": "All",
+   "confidence": 1.0,
+   "bounds": [
+    349,
+    63,
+    390,
+    95
+   ]
+  },
+  {
+   "text": "News",
+   "confidence": 1.0,
+   "bounds": [
+    412,
+    203,
+    489,
+    234
+   ]
+  },
+  {
+   "text": "Online",
+   "confidence": 1.0,
+   "bounds": [
+    1375,
+    200,
+    1465,
+    235
+   ]
+  },
+  {
+   "text": "Competition",
+   "confidence": 1.0,
+   "bounds": [
+    1454,
+    204,
+    1610,
+    235
+   ]
+  },
+  {
+   "text": "About the",
+   "confidence": 0.997,
+   "bounds": [
+    171,
+    258,
+    357,
+    305
+   ]
+  },
+  {
+   "text": "Beginner",
+   "confidence": 1.0,
+   "bounds": [
+    354,
+    260,
+    529,
+    310
+   ]
+  },
+  {
+   "text": "Pack",
+   "confidence": 1.0,
+   "bounds": [
+    530,
+    261,
+    626,
+    303
+   ]
+  },
+  {
+   "text": "Take",
+   "confidence": 1.0,
+   "bounds": [
+    1215,
+    263,
+    1309,
+    302
+   ]
+  },
+  {
+   "text": "On",
+   "confidence": 0.999,
+   "bounds": [
+    1306,
+    262,
+    1372,
+    301
+   ]
+  },
+  {
+   "text": "the",
+   "confidence": 0.982,
+   "bounds": [
+    1360,
+    265,
+    1434,
+    301
+   ]
+  },
+  {
+   "text": "2027",
+   "confidence": 1.0,
+   "bounds": [
+    1434,
+    262,
+    1535,
+    301
+   ]
+  },
+  {
+   "text": "Global",
+   "confidence": 1.0,
+   "bounds": [
+    1541,
+    261,
+    1664,
+    303
+   ]
+  },
+  {
+   "text": "Challenge",
+   "confidence": 0.947,
+   "bounds": [
+    1661,
+    257,
+    1857,
+    311
+   ]
+  },
+  {
+   "text": "III!",
+   "confidence": 0.892,
+   "bounds": [
+    1852,
+    264,
+    1906,
+    304
+   ]
+  },
+  {
+   "text": "PKeM-N",
+   "confidence": 0.63,
+   "bounds": [
+    454,
+    413,
+    854,
+    583
+   ]
+  },
+  {
+   "text": "O",
+   "confidence": 0.55,
+   "bounds": [
+    196,
+    419,
+    332,
+    557
+   ]
+  },
+  {
+   "text": "Official Online",
+   "confidence": 0.999,
+   "bounds": [
+    1477,
+    462,
+    1708,
+    496
+   ]
+  },
+  {
+   "text": "Competition",
+   "confidence": 1.0,
+   "bounds": [
+    1706,
+    462,
+    1911,
+    498
+   ]
+  },
+  {
+   "text": "Globale",
+   "confidence": 0.899,
+   "bounds": [
+    1492,
+    521,
+    1945,
+    658
+   ]
+  },
+  {
+   "text": "CHAMPIONS",
+   "confidence": 0.88,
+   "bounds": [
+    280,
+    561,
+    1021,
+    729
+   ]
+  },
+  {
+   "text": " Challenge",
+   "confidence": 0.822,
+   "bounds": [
+    1401,
+    607,
+    1989,
+    780
+   ]
+  },
+  {
+   "text": "Beginner Pack",
+   "confidence": 0.999,
+   "bounds": [
+    453,
+    803,
+    846,
+    888
+   ]
+  },
+  {
+   "text": "Close",
+   "confidence": 1.0,
+   "bounds": [
+    893,
+    976,
+    982,
+    1024
+   ]
+  },
+  {
+   "text": "Back",
+   "confidence": 1.0,
+   "bounds": [
+    1367,
+    977,
+    1441,
+    1021
+   ]
+  }
+ ]
+}

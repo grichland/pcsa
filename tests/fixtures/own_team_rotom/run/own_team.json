@@ -1,0 +1,187 @@
+{
+ "team": {
+  "name": "Team 5",
+  "members": [
+   {
+    "roster_index": 0,
+    "name": "Salamence",
+    "species": "Salamence",
+    "ability": "Intimidate",
+    "item": "Salamencite",
+    "moves": [
+     "Double-Edge",
+     "Earthquake",
+     "Roost",
+     "Dragon Dance"
+    ],
+    "stats": {
+     "hp": 171,
+     "atk": 205,
+     "def": 101,
+     "spa": 117,
+     "spd": 100,
+     "spe": 152
+    },
+    "points": {
+     "hp": 1,
+     "atk": 32,
+     "def": 1,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "nature": "Adamant"
+   },
+   {
+    "roster_index": 1,
+    "name": "Golisopod",
+    "species": "Golisopod",
+    "ability": "Emergency Exit",
+    "item": "Golisopite",
+    "moves": [
+     "First Impression",
+     "Drill Run",
+     "Sucker Punch",
+     "U-turn"
+    ],
+    "stats": {
+     "hp": 181,
+     "atk": 194,
+     "def": 160,
+     "spa": 80,
+     "spd": 113,
+     "spe": 54
+    },
+    "points": {
+     "hp": 31,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 3,
+     "spe": 0
+    },
+    "nature": "Brave"
+   },
+   {
+    "roster_index": 2,
+    "name": "Heatran",
+    "species": "Heatran",
+    "ability": "Flash Fire",
+    "item": "Air Balloon",
+    "moves": [
+     "Magma Storm",
+     "Flash Cannon",
+     "Earth Power",
+     "Dark Pulse"
+    ],
+    "stats": {
+     "hp": 168,
+     "atk": 99,
+     "def": 126,
+     "spa": 200,
+     "spd": 126,
+     "spe": 129
+    },
+    "points": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "nature": "Modest"
+   },
+   {
+    "roster_index": 3,
+    "name": "Rotom",
+    "species": "Rotom",
+    "ability": "Levitate",
+    "item": "Rocky Helmet",
+    "moves": [
+     "Volt Switch",
+     "Will-O-Wisp",
+     "Hydro Pump",
+     "Pain Split"
+    ],
+    "stats": {
+     "hp": 157,
+     "atk": 76,
+     "def": 174,
+     "spa": 125,
+     "spd": 127,
+     "spe": 108
+    },
+    "points": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 0,
+     "spe": 2
+    },
+    "nature": "Bold"
+   },
+   {
+    "roster_index": 4,
+    "name": "Mamoswine",
+    "species": "Mamoswine",
+    "ability": "Thick Fat",
+    "item": "Focus Sash",
+    "moves": [
+     "Ice Shard",
+     "Earthquake",
+     "Icicle Spear",
+     "Endeavor"
+    ],
+    "stats": {
+     "hp": 187,
+     "atk": 200,
+     "def": 100,
+     "spa": 81,
+     "spd": 80,
+     "spe": 132
+    },
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "nature": "Adamant"
+   },
+   {
+    "roster_index": 5,
+    "name": "Cinderace",
+    "species": "Cinderace",
+    "ability": "Libero",
+    "item": "Choice Scarf",
+    "moves": [
+     "Pyro Ball",
+     "High Jump Kick",
+     "Gunk Shot",
+     "U-turn"
+    ],
+    "stats": {
+     "hp": 157,
+     "atk": 184,
+     "def": 95,
+     "spa": 76,
+     "spd": 95,
+     "spe": 171
+    },
+    "points": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "nature": "Adamant"
+   }
+  ]
+ }
+}

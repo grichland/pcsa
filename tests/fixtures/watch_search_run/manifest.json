@@ -1,0 +1,1 @@
+{"schema":"pcsa-run-manifest/1","producer":"tests/run/make_search_fixture.py","decision_schema":"pcsa-decision/4","player":"cg","player_params":{"player":"lookahead@depth=2,rules=1"}}

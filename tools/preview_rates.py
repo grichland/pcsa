@@ -1,0 +1,111 @@
+"""Count each opposing species' bring rate at team preview from recorded live battles, and write
+assets/sets/opponent_preview_rates.json (tools/lookahead_files.py reads it for lookahead_brings.json).
+
+    uv run python tools/preview_rates.py [--runs output/runs] [--weight 2] [--dry-run]
+
+rate = (times + 0.5 * weight) / (seen + weight).
+Battles are read from <run>/cg/<battle>.jsonl: the preview and the order their Pokémon entered.
+A battle's lead and the Pokémon that entered count as brought. With three seen, the other three count as left
+behind; with fewer, they are not counted. Leads are counted too (lead, lead_seen). The benchmark's battles are left
+out, as in tools/seen_builds.py.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from seen_builds import ROOT, benchmark_battles, read_jsonl, table, to_id
+
+BROUGHT = 3
+PREVIEW = 6
+
+
+def from_cg(path: Path) -> tuple[list[str], list[str]] | None:
+    """(their six by preview slot, the ones that entered in order) from a battle's CG messages."""
+    messages = read_jsonl(path)
+    start = next((m for m in messages if m.get("type") == "battle_start"), None)
+    if start is None:
+        return None
+    entered: list[str] = []
+    for m in messages:
+        for e in m.get("events") or [] if m.get("type") == "events" else []:
+            if isinstance(e, dict) and e.get("k") == "enter" and e.get("side") == "opp":
+                mon = to_id(e.get("mon"))
+                if mon and mon not in entered:
+                    entered.append(mon)
+    return [to_id(s) for s in start.get("opp_preview") or []], entered
+
+
+def slot_of(mon: str, preview: list[str], base: dict[str, str]) -> int | None:
+    """The preview slot of an entered form: itself, else the one preview species with its base."""
+    if mon in preview:
+        return preview.index(mon)
+    same = [i for i, p in enumerate(preview) if base.get(p, p) == base.get(mon, mon)]
+    return same[0] if len(same) == 1 else None
+
+
+def battles(runs: Path) -> dict[str, tuple[list[str], list[str]]]:
+    out: dict[str, tuple[list[str], list[str]]] = {}
+    for f in sorted(runs.glob("*/cg/*.jsonl")):
+        if f.stem not in out and (got := from_cg(f)):
+            out[f.stem] = got
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    ap.add_argument("--runs", type=Path, default=ROOT / "output" / "runs")
+    ap.add_argument("--out", type=Path, default=ROOT / "assets" / "sets" / "opponent_preview_rates.json")
+    ap.add_argument("--weight", type=float, default=2.0)
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args(argv)
+    base = {sid: to_id(s.get("baseSpecies") or sid) for sid, s in table("species").items()}
+    skip = benchmark_battles()
+    found = battles(args.runs)
+    c: dict[str, dict] = defaultdict(lambda: {"previews": 0, "brought_seen": 0, "brought": 0, "lead_seen": 0, "lead": 0})
+    used: list[str] = []
+    report: dict = {"found": len(found), "left_out_benchmark": 0, "bad_preview": 0, "unplaced": 0}
+    for bid, (preview, entered) in sorted(found.items()):
+        if bid in skip:
+            report["left_out_benchmark"] += 1
+            continue
+        if len(preview) != PREVIEW:
+            report["bad_preview"] += 1
+            continue
+        slots = [slot_of(m, preview, base) for m in entered]
+        if any(s is None for s in slots):
+            report["unplaced"] += 1
+        seen = {s for s in slots if s is not None}
+        if len(seen) > BROUGHT:
+            report["bad_preview"] += 1
+            continue
+        used.append(bid)
+        lead = slots[0] if slots else None
+        for j, name in enumerate(preview):
+            e = c[name]
+            e["previews"] += 1
+            if j in seen or len(seen) == BROUGHT:
+                e["brought_seen"] += 1
+                e["brought"] += int(j in seen)
+            if lead is not None:
+                e["lead_seen"] += 1
+                e["lead"] += int(lead == j)
+    w = args.weight
+    species = {s: {**e, "brought_rate": round((e["brought"] + 0.5 * w) / (e["brought_seen"] + w), 4)}
+               for s, e in sorted(c.items())}  # fmt: skip
+    doc = {"what": "opposing species' bring rates at team preview, from recorded live battles",
+           "rule": "brought_rate = (brought + 0.5 * weight) / (brought_seen + weight); species = CG ids",
+           "weight": w, "battles": len(used), "first": used[0] if used else None, "last": used[-1] if used else None,
+           "default": {"brought_rate": 0.5}, "species": species}  # fmt: skip
+    print(json.dumps({**report, **{k: doc[k] for k in ("battles", "first", "last")}, "species": len(species)}))
+    if not args.dry_run:
+        args.out.write_bytes((json.dumps(doc, indent=1) + "\n").encode("utf-8"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

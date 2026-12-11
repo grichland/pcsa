@@ -1,0 +1,8 @@
+{
+ "note": "Bring rates set by hand; they replace the counted rates in lookahead_brings.json (tools/lookahead_files.py). Owner, 7 Dec 2026, after run 20261207-000305-run battle 3: a team showing Blastoise is taken to bring Indeedee and Blastoise (Psychic Terrain, then Shell Smash). CG's brings file holds one rate per species, so this is the nearest form: each is taken as brought whenever it is shown. 0.99, not 1: a rate of 1 leaves no weight for what the battle then shows.",
+ "rates": {
+  "blastoise": 0.99,
+  "indeedee": 0.99,
+  "indeedeef": 0.99
+ }
+}

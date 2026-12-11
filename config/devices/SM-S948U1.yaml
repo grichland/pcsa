@@ -1,0 +1,31 @@
+model: SM-S948U1
+frame_size:
+- 2340
+- 1080
+viewport:
+  x: 0
+  y: 0
+  w: 2340
+  h: 1080
+calibrated_at: '2026-11-02T00:34:26+00:00'
+note: full frame
+# Measured on run 20261204-222454-run's frames after the game restyled its buttons as pills: each region sits inside
+# its control with at least 8 px to spare (tests/unit/test_device_profiles.py). Pixel ranges are the frame's.
+regions:
+  fight: {x: 0.8919, y: 0.5889, w: 0.0385, h: 0.0759}             # circle centre (2132, 677), was 37 px left of it
+  pokemon: {x: 0.8543, y: 0.7880, w: 0.0385, h: 0.0759}           # circle centre (2044, 892): a corner was outside
+  view_log: {x: 0.0684, y: 0.3213, w: 0.1026, h: 0.0241}          # pill y 337-382; the region reached y 394
+  mega: {x: 0.6201, y: 0.8028, w: 0.0256, h: 0.0648}              # icon x 1440-1522, y 853-951; the region began 35 px above it
+  move_back: {x: 0.8333, y: 0.9491, w: 0.0855, h: 0.0259}         # pill x 1865-2183, y 1016-1062; the region reached 1070
+  move_info: {x: 0.8547, y: 0.4009, w: 0.0684, h: 0.0167}         # pill y 424-460; the region reached 465
+  log_back: {x: 0.7308, y: 0.9435, w: 0.0855, h: 0.0259}          # pill y 1010-1056; the region started at 1002
+  log_prev: {x: 0.4222, y: 0.0657, w: 0.0060, h: 0.0259}          # arrow glyph y 62-108 (16 px lower); x on its core
+  log_next: {x: 0.5718, y: 0.0657, w: 0.0060, h: 0.0259}
+  party_back: {x: 0.8034, y: 0.9296, w: 0.0769, h: 0.0259}        # pill y 995-1041; the region reached 1045
+  team_done: {x: 0.2393, y: 0.8583, w: 0.0598, h: 0.0352}         # bar y 918-974; the region came within 6 px of its foot
+  team_details_back: {x: 0.1026, y: 0.0222, w: 0.0043, h: 0.0093} # 5 px right, off the button's rounded corner
+forbidden:
+  - {x: 0.1291, y: 0.0713, r: 0.0256}                             # screen.yaml's circle, kept
+  - {x: 0.1100, y: 0.0551, r: 0.0363, battle_only: true}          # the battle exit pill now at x 183-332, y 36-83
+# The battle log's scrollbar thumb stops at y 150 at the page top (the strip starts at 134), as on the moto g play
+log_track_top: 16

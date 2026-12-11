@@ -1,0 +1,78 @@
+{
+ "schema": "pcsa-sprite-net/1",
+ "weights": {
+  "file": "sprite_net.npz",
+  "sha256": "90277dd6a6803c0123da22ae17be836ee9ed2f809e1ec96f1889a7ea6c894e12"
+ },
+ "references": {
+  "preview": {
+   "file": "preview_refs.npz",
+   "sha256": "f4ca226642ec6badddc1c78373f98f86d99136dcf95f5389da2bc61bbde7dd62"
+  },
+  "log": {
+   "file": "log_refs.npz",
+   "sha256": "a4c216116812da1bf9cc14d3c24c210f861967ee28e76630fb5523bcbc3a0b20"
+  }
+ },
+ "log_thresholds": {
+  "min_score": 0.76,
+  "min_margin": 0.02
+ },
+ "trained": {
+  "at": "2026-11-28T00:12:51",
+  "steps": 8000,
+  "seed": 0,
+  "classes": 394,
+  "test_runs": [
+   "20261127-201836-run",
+   "20261127-203056-run"
+  ],
+  "test": {
+   "log": {
+    "network": {
+     "rows": 247,
+     "matched_correct": 247,
+     "matched_wrong": 0,
+     "unknown": 0,
+     "none": 0,
+     "top1_species_accuracy": 1.0,
+     "form_agreement": 1.0
+    },
+    "retired": {
+     "rows": 247,
+     "matched_correct": 232,
+     "matched_wrong": 0,
+     "unknown": 15,
+     "none": 0,
+     "top1_species_accuracy": 0.9467,
+     "form_agreement": 1.0
+    }
+   },
+   "preview": {
+    "battles": 7,
+    "sent_out_species": 19,
+    "sent_out_found_in_top1": 19,
+    "sent_out_recall": 1.0,
+    "confirmed_cards": 19,
+    "confirmed_cards_right": 19
+   }
+  },
+  "references_rebuilt": true
+ },
+ "references_added": {
+  "at": "2026-12-02",
+  "what": "shipped views + Champions menu sprites (Bulbagarden archive) for every form and their shiny palettes + the new phone's roster crops; network unchanged",
+  "measured_on_roster_crops_left_out": {
+   "preview": {
+    "cells": 456,
+    "species": 456,
+    "form": 456
+   },
+   "log": {
+    "cells": 456,
+    "species": 456,
+    "form": 456
+   }
+  }
+ }
+}
