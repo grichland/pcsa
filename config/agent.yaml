@@ -10,7 +10,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   command: ['{python}', -m, pcsa.cg.serve]  # subprocess: {python} is this environment's interpreter
   entry: null             # inprocess: "package.module:name", a handle(message) callable or a class with .handle
   args: {}                # inprocess: keyword arguments for the entry class
-  player: lookahead@depth=3,worlds=16,blend=0.2,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=0,onemega=1,unseen=1,budget_ms=9000,threads=8,memory_mb=16000,previewdraws=3,previewplayouts=1,previewms=45000
+  player: lookahead@depth=3,worlds=16,blend=0.3,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=0,onemega=1,unseen=1,budget_ms=9000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000
   # CG's built-in search with pcsa's network as its scorer (pcsa.network.scorer). depth=3: three turns searched,
   # the positions scored by the network (one scorer call per turn; the deeper turns pruned by the network's odds of
   # both sides). worlds=16: sixteen guesses of their three and builds. blend=0.2: the reply odds' mean against the
@@ -67,7 +67,7 @@ run:
   seed: null              # null: a new random seed; a number repeats choices and taps
   battles: 100             # battles with a decided outcome before the run finishes
   max_battles_total: 120   # bound on battles started, including opponent forfeits
-  stop_rating: 1950       # the run ends at the lobby once a rating read reaches this (owner, 9 Dec 2026); null: off
+  stop_rating: 2040       # the run ends at the lobby once a rating read reaches this (owner, 9 Dec 2026); null: off
   count_forfeits: false
   max_restarts_per_hour: 20
   restart_backoff_s: [5.0, 15.0, 30.0, 60.0]  # wait before the nth restart within the hour; the last repeats
