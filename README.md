@@ -1,8 +1,8 @@
 # pcsa
 
-pcsa plays Pokémon Champions Ranked Singles from the screen of a real Android phone. It reads every screen from
-screenshots (text by OCR, Pokémon by a small sprite network, screens by a rule table), sends each row of the
-in-game battle log as an event to [Champions Gym](https://github.com/grichland/poke-champions-gym), and taps the
+Pokémon Champions Singles Agent (PCSA) plays Pokémon Champions Ranked Singles from the screen of a real Android
+phone. It reads every screen from screenshots (text by OCR, Pokémon by a small sprite network, screens by a rule
+table), sends each row of the in-game battle log as an event to [Champions Gym](https://github.com/grichland/poke-champions-gym), and taps the
 choice of Champions Gym's `lookahead` search, which scores its positions with a network trained by self-play in
 Champions Gym. Because Champions Gym tracks the battle on the phone exactly as it does in training, the network
 sees the same inputs live as it learned from.
@@ -18,11 +18,11 @@ sees the same inputs live as it learned from.
 
 *The game's result screen after a ranked win: Master Ball tier, rank 1, placement 807, rating 1,950.*
 
-[![MetaRoll's public trainer ladder searched for the trainer pcsa: No. 831, rating 1,950.138, 336 wins, 293 losses, 1 draw](docs/images/ladder-807.gif)](docs/images/ladder-807.mp4)
+[![Silph Scope's Season 9 singles ladder filtered to North America: pcsa at No. 860, rating 1,950.138, 336 wins, 293 losses, 1 draw](docs/images/ladder-807.gif)](docs/images/ladder-807.mp4)
 
-*Proof from outside the game: MetaRoll's public trainer ladder (read from the game every hour) on 11 Dec 2026,
-searched for the trainer `pcsa`: rating 1,950.138 after 630 battles (336 wins, 293 losses, 1 draw), No. 831 at that
-hour's reading. Click for the video.*
+*Proof from outside the game: Silph Scope's public Season 9 singles ladder (top 1,000 trainers), snapshot of
+11 Dec 2026 14:00, filtered to North America: `pcsa` at No. 860 with rating 1,950.138 after 630 battles (336 wins,
+293 losses, 1 draw). Click for the video.*
 
 ## How it works
 
