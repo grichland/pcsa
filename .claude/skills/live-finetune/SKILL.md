@@ -15,9 +15,11 @@ the old picture and is thrown away by the next install.
 - **Start from the pre-trained network**, `assets/models/ladder-trained-00600.pt`, not from the live one, and tune
   only the opponent head on the high-quality games (owner, 9 Dec 2026: "start with a pre-trained model then fine
   tune the opponent head on high quality games"). Each new model is a fresh tune of that base on all rows to date.
-- **Overfit most of the way**: no held-out set; training stops once the network names what they did in 90% of the
-  rows (`--target 0.9`), or when that has not risen for 15 epochs (owner, 7 Dec 2026). Do not add a held-out split
-  without the owner's word; the report says plainly that its top-1 is on the training rows.
+- **Hold out the most recent battles** (owner, 11 Dec 2026, replacing the 7 Dec "overfit most of the way"): the
+  9 Dec network named 82% of its own rows and 37.9% of the battles after them, worse than the untuned base.
+  `--holdout 0.2` keeps the most recent 20% of battles out of training and keeps the epoch of lowest held-out
+  log-loss; `--target` is then unused. Report held-out top-1, top-3, odds and log-loss against the base and the live
+  network on the same held-out rows.
 - Only `opp_query` trains (`--train query`): the value and the matrix stay exactly the base network's. Our own
   policy still moves a little, since it weighs the matrix by their odds; the report gives how often.
 - Live play changes only when the owner says so.
@@ -42,12 +44,14 @@ the old picture and is thrown away by the next install.
    the rows, the rows left out and why, and the live scorer's top-1 on them. Any `error` line: read it before going
    on (a battle the replay cannot follow is reported and skipped, not trained on).
 3. **Fine-tune:**
-   `..\.venv\Scripts\python.exe finetune_live.py --start ..\assets\models\ladder-trained-00600.pt --target 0.9 --patience 15 --max-epochs 300 --lr 3e-3 --smooth 0.05 --train query`
+   `..\.venv\Scripts\python.exe -u finetune_live.py --start ..\assets\models\ladder-trained-00600.pt --holdout 0.2 --patience 15 --max-epochs 300 --lr 5e-3 --smooth 0.05 --train query`
+   (`-u` so the log can be watched as it runs: `Get-Content <log> -Wait`)
    (`--workers 12` is the default and finds the rows already built). It runs on the GPU, held to half its memory.
-   About 15 minutes for 3,400 rows at 200 epochs. It writes `assets/models/ladder-trained-00600-live-<rows>.pt`
+   About 2 minutes on 11 Dec (18 epochs; the held-out loss stops falling within a few). It writes `assets/models/ladder-trained-00600-live-<rows>.pt`
    and `network/runs/live/<that name>.json`.
-4. **Report to the owner** from the JSON: battles and rows used and left out (by reason), top-1 and the mean odds of
-   what they did before and after, how it ended (target, stalled, out of epochs) and at which epoch, `value_moved`
+4. **Report to the owner** from the JSON: battles and rows used and left out (by reason), held-out and training
+   top-1, top-3, the mean odds of what they did and the log-loss before and after, the same held-out numbers for the
+   live network, how it ended (target, stalled, out of epochs) and at which epoch, `value_moved`
    and `matrix_moved` (both must be 0.0 with `--train query`), `policy_top_flips` and `policy_top2_flips`, the
    seconds. Compare with the previous model's JSON. Top-1 is on the training rows.
 5. **Switch live play, only on the owner's word**, between battles with no run going:
@@ -66,7 +70,15 @@ the old picture and is thrown away by the next install.
   reached 89.7% at epoch 207.
 - 9 Dec 2026, third tune (3,363 rows from 503 battles, 483 with rows): 49.7% → 82.0% top-1, odds 0.44 → 0.66,
   value and matrix unmoved, policy top flips 13%. It hit the 200-epoch cap at epoch 192, still rising: the cap is now
-  300. 385 rows were left out as "their active did not act", mostly their switches, so the head learns little about
-  when opponents switch.
+  300. Switches are rows like moves (the label is the Pokémon they switched to; 764 of 4,535 rows on 11 Dec). "Their
+  active did not act" (385 then, 497 on 11 Dec) means it got no choice: it fainted first, flinched, slept, or our
+  Roar, Dragon Tail, Red Card or an Eject item moved it.
 - 9 Dec 2026: the whole row cache was invalid after Champions Gym 0.9.0.dev17 and the sweep; the one-process rebuild
   would have taken about an hour. The parallel rebuild (now `--workers`) took 137 s.
+- 11 Dec 2026, held out: the 9 Dec network (82% top-1 on its rows) named 37.9% of 168 later battles, the base 48.7%.
+  With `--holdout 0.2` and `--lr 5e-3` the held-out loss was lowest at epoch 3 (top-1 50.3%, top-3 83.9%, log-loss
+  1.34; base 49.4%, 82.5%, 1.73), and fell back after; training is fast and seeded (seed 7: a rerun is identical).
+  A 3e-3 run toward 90% and a 1e-3 run toward 95% were stopped for this.
+- 11 Dec 2026, what went live: the owner chose 3 epochs at 5e-3 on all live rows, the last epoch kept
+  (`--max-epochs 3 --target 1.0 --keep-last`; without `--keep-last` the tool keeps the best training top-1, which
+  was epoch 2). The held-out runs showed the held-out loss best at epoch 3, which is what sets the epoch count.

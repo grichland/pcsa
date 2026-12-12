@@ -75,17 +75,19 @@ def named(logp: torch.Tensor, y: torch.Tensor, smooth: float) -> torch.Tensor:
 
 @torch.no_grad()
 def measure(net: model.Net, rows: dict, device: str, size: int) -> dict:
-    """How well the network names what they did: top-1, the mean odds it gave it, the mean log-loss."""
+    """How well the network names what they did: top-1, top-3 (among its three likeliest), the mean odds it gave it,
+    the mean log-loss."""
     net.eval()
-    hit, odds, loss, n = 0.0, 0.0, 0.0, len(rows["label"])
+    hit, hit3, odds, loss, n = 0.0, 0.0, 0.0, 0.0, len(rows["label"])
     for obs, seq, label in batches(rows, np.arange(n), size):
         logp = forward(net, obs, seq, device)["opp_scores"]
         y = torch.as_tensor(label, device=device)
         mine = logp.gather(1, y[:, None])[:, 0]
         hit += float((logp.argmax(-1) == y).sum())
+        hit3 += float((logp.topk(min(3, logp.shape[-1]), -1).indices == y[:, None]).any(-1).sum())
         odds += float(mine.exp().sum())
         loss += float(-mine.clamp_min(-20.0).sum())
-    return {"top1": round(hit / n, 4), "odds": round(odds / n, 4), "loss": round(loss / n, 4)}
+    return {"top1": round(hit / n, 4), "top3": round(hit3 / n, 4), "odds": round(odds / n, 4), "loss": round(loss / n, 4)}
 
 
 # What trains. The value reads none of the opponent's action nets, so "query" and "head" leave it exactly where it
@@ -117,9 +119,24 @@ def moved(net: model.Net, before: model.Net, rows: dict, device: str, size: int)
             "policy_top_flips": round(top / n, 4), "policy_top2_flips": round(top2 / max(wide, 1.0), 4)}  # fmt: skip
 
 
-def tune(net: model.Net, rows: dict, a: argparse.Namespace, log=print) -> list[dict]:
-    """Trains `net` in place; returns one entry per epoch. Ends at `a.target`, or with the best network so far once
-    top-1 has not risen for `a.patience` epochs (or the epochs are used up)."""
+def split(rows: dict, share: float) -> tuple[dict, dict | None]:
+    """(training rows, held-out rows): the most recent `share` of the battles (by battle id, which starts with its
+    date and time) held out whole, so the held-out set is games the network never trained on; share 0: no split."""
+    if share <= 0:
+        return rows, None
+    battle = np.array([json.loads(str(m))["battle"] for m in rows["meta"]])
+    ids = sorted(set(battle))
+    first = ids[len(ids) - max(1, round(len(ids) * share))]
+    held = battle >= first
+    return {k: v[~held] for k, v in rows.items()}, {k: v[held] for k, v in rows.items()}
+
+
+def tune(net: model.Net, rows: dict, a: argparse.Namespace, log=print, heldout: dict | None = None) -> list[dict]:
+    """Trains `net` in place; returns one entry per epoch. Without held-out rows: ends at `a.target`, or with the best
+    network so far once top-1 has not risen for `a.patience` epochs (or the epochs are used up). With them (the
+    owner, 11 Dec 2026, after the 9 Dec network named 82% of its own rows and 37% of the games after them): the best
+    network is the one with the lowest log-loss on the held-out rows, and training ends once that has not fallen for
+    `a.patience` epochs; `a.target` is not used."""
     before = copy.deepcopy(net).eval()
     for p in before.parameters():
         p.requires_grad_(False)
@@ -141,13 +158,21 @@ def tune(net: model.Net, rows: dict, a: argparse.Namespace, log=print) -> list[d
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             optimizer.step()
         got = {"epoch": epoch, **measure(net, rows, a.device, a.batch), **moved(net, before, rows, a.device, a.batch)}
+        if heldout is not None:
+            got["held"] = measure(net, heldout, a.device, a.batch)
         history.append(got)
         log(json.dumps(got))
+        if heldout is not None:
+            if best is None or got["held"]["loss"] < best["held"]["loss"]:
+                best, kept = got, copy.deepcopy(net.state_dict())
+            if epoch - best["epoch"] >= a.patience:
+                break
+            continue
         if best is None or got["top1"] > best["top1"]:
             best, kept = got, copy.deepcopy(net.state_dict())
         if got["top1"] >= a.target or epoch - best["epoch"] >= a.patience:
             break
-    if kept is not None and best is not history[-1]:  # stalled, or out of epochs: the best network, not the last
+    if kept is not None and best is not history[-1] and not getattr(a, "keep_last", False):  # the best, not the last
         net.load_state_dict(kept)
         history.append({**best, "kept": True})
         log("kept: " + json.dumps(best))
@@ -161,7 +186,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--patience", type=int, default=15, help="or once top-1 has not risen for this many epochs")
     ap.add_argument("--max-epochs", type=int, default=300)
     ap.add_argument("--lr", type=float, default=3e-3, help="3e-4 is enough for --train head")
-    ap.add_argument("--smooth", type=float, default=0.05, help="the target's share spread over their possible actions")
+    ap.add_argument(
+        "--smooth", type=float, default=0.05, help="the target's share spread over their possible actions"
+    )
     ap.add_argument("--keep", type=float, default=1.0, help="weight of holding the value and the matrix as they were")
     ap.add_argument("--train", choices=sorted(PARTS), default="query", help="which parameters train (see PARTS)")
     ap.add_argument("--batch", type=int, default=64, help="windows per step")
@@ -170,6 +197,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--limit", type=int, default=None, help="only the first N battle folders (a trial)")
     ap.add_argument("--name", default=None, help="the checkpoint's name (default: <start>-live-<rows>)")
+    ap.add_argument("--holdout", type=float, default=0.0,
+                    help="the most recent share of the battles held out; the best network is then the one that names "
+                         "them best (lowest log-loss), and --target is not used")  # fmt: skip
+    ap.add_argument("--keep-last", action="store_true", help="keep the last epoch's network, not the best one")
     ap.add_argument("--workers", type=int, default=12, help="processes rebuilding stale rows first (1: in this one)")
     a = ap.parse_args(argv)
     if a.device.startswith("cuda"):
@@ -180,15 +211,24 @@ def main(argv: list[str] | None = None) -> int:
     rows, counts = live_rows.build(limit=a.limit)
     if not rows:
         raise SystemExit(f"no clean rows: {counts}")
+    rows, held = split(rows, a.holdout)
+    if held is not None:
+        counts["held out"] = {"rows": len(held["label"]), "battles": len({json.loads(str(m))["battle"] for m in held["meta"]}),
+                              "from": json.loads(str(held["meta"][0]))["battle"]}  # fmt: skip
     print(json.dumps(counts))
     net, ck = ckpt.load(start, a.device)
     first = measure(net, rows, a.device, a.batch)
+    if held is not None:
+        first["held"] = measure(net, held, a.device, a.batch)
     print("before:", json.dumps(first))
     began = time.time()
-    history = tune(net, rows, a)
+    history = tune(net, rows, a, heldout=held)
     last = {k: v for k, v in history[-1].items() if k not in ("epoch", "kept")}
     run = max(h["epoch"] for h in history)
-    ended = "target" if last["top1"] >= a.target else "stalled" if run < a.max_epochs else "out of epochs"
+    if held is not None:
+        ended = "held-out loss stopped falling" if run < a.max_epochs else "out of epochs"
+    else:
+        ended = "target" if last["top1"] >= a.target else "stalled" if run < a.max_epochs else "out of epochs"
     name = a.name or f"{start.stem}-live-{len(rows['label']):05d}"
     extra = {**(ck.get("extra") or {}), "live_tuned": {"from": start.name, "rows": len(rows["label"]), "train": a.train,
              "epochs": history[-1]["epoch"], "ended": ended, "before": first, "after": last}}  # fmt: skip

@@ -48,7 +48,18 @@ did 0.44 to 0.66, stopped by `--max-epochs 200` (that day's time limit: the 90% 
 still rising), the best epoch, 192, kept (879 s). Value and matrix unchanged; our policy's first action changed in
 13.1% of the rows, its first two in 19.7%. Live play uses it from 9 Dec (the owner). A new Champions Gym version or
 a builds sweep changes every battle's cache key, so all the rows are rebuilt: about a second a decision in one
-process.
+process, or `live_rows.py --workers 12` (676 battles in 202 s on 11 Dec).
+
+Held out, 11 Dec, on Champions Gym 0.9.0.dev20: the 9 Dec network named 82% of its own rows but 37.9% of the 168
+battles played after them (top-3 73.3%, log-loss 2.53), worse than the untuned base (48.7%): it had memorised its rows.
+`finetune_live.py --holdout 0.2` now keeps the most recent 20% of battles out of training (130 battles, 898 rows) and
+keeps the epoch of lowest log-loss on them. Fourth run (`...-live-held-lr5e-3.pt`, from `ladder-trained-00600.pt`,
+`--lr 5e-3`, 3,637 training rows): held-out loss was lowest at epoch 3, when held-out top-1 was 50.3% (base 49.4%),
+top-3 83.9% (82.5%) and log-loss 1.34 (1.73); by epoch 18 the training rows reached 57% and the held-out rows fell to
+47.7%. The gain on new games is small: most of what the rows teach beyond a few epochs is the battles themselves.
+Live play then uses a fifth run (`...-live-all-3ep.pt`, the owner, 11 Dec): from `ladder-trained-00600.pt`, 3 epochs
+at `--lr 5e-3` on all 4,535 rows with the last epoch kept (`--keep-last`): top-1 49.5% to 50.6%, top-3 84.7% to
+85.1%, log-loss 1.69 to 1.31; value and matrix unchanged, our first action changed in 10.9% of the rows.
 
 ## Search teams by play
 

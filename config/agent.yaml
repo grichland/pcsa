@@ -32,7 +32,11 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # their bring rates at preview
     scorer: pcsa.network.scorer:Scorer
-    scorer_args: {checkpoint: assets/models/ladder-trained-00600-live-03363.pt, device: cpu, threads: 6, history: 15}
+    # checkpoint (the owner, 11 Dec 2026): the base network's opponent head tuned for 3 epochs (lr 5e-3) on all
+    # 4,535 live rows, the last epoch kept: top-1 50.6%, top-3 85.1% on them (the base 49.5%, 84.7%). Tuned on the
+    # 3,637 older rows with 130 later battles held out, epoch 3 named 50.3% of the held-out rows (top-3 83.9%) and the
+    # base 49.4% (82.5%); the 9 Dec network (-live-03363) 37.9% (73.3%), having memorised its rows.
+    scorer_args: {checkpoint: assets/models/ladder-trained-00600-live-all-3ep.pt, device: cpu, threads: 6, history: 15}
   python_path: []         # directories first on sys.path (inprocess) or in the child's PYTHONPATH; relative: repo root
   env: {}                 # subprocess: extra environment variables
   run_log_dir: cg         # CG's log folder inside the run folder; null: none
