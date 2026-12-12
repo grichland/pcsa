@@ -26,7 +26,7 @@ dependencies = [
     "rapidocr>=3.10,<4",
     "onnxruntime>=1.31",
     # Champions Gym: the Battle, the legal choices and the players. Released as a Windows x64 wheel only.
-    "champions-gym==0.9.0.dev17; sys_platform == 'win32'",
+    "champions-gym==0.9.0.dev20; sys_platform == 'win32'",
     "av>=14",
 ]
 
@@ -60,7 +60,7 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [tool.uv.sources]
-champions-gym = { url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev17/champions_gym-0.9.0.dev17-cp312-cp312-win_amd64.whl" }
+champions-gym = { url = "https://github.com/grichland/poke-champions-gym/releases/download/v0.9.0.dev20/champions_gym-0.9.0.dev20-cp312-cp312-win_amd64.whl" }
 torch = [
     { index = "pytorch-cu130", marker = "sys_platform == 'win32'" },
     { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
