@@ -43,27 +43,49 @@ bottom, and change the steps when a lesson says to.
 | `tools/builds_export.py [--check]` | generates the derived builds file `assets/sets/lookahead_builds.json` (training and the replay tools), training's `network/trainer/data/seen_teams.json` and `teams.json`, and CG's `exports/cg-pool/YYYY-MM-DD.json` plus `.md`; runs the team layer first and writes `teams_md.json` and `seen_teams_o.json` (below) |
 | `tools/builds_teams.py build / show` (with `tools/builds_teams_battles.py`) | the team layer: `assets/sets/teams_md.json`, one entry per distinct opposing team (see Teams); `show` lists the repeats with their appearances, W/L/F and first and last dates |
 | `tools/builds_teams_o.py` | training's section-O export: `network/trainer/data/seen_teams_o.json` (teams with battles, brings and build alternatives per member; no weights) |
-| `network/make_build_table.py --data ..\..\cg-publish\data` | training's guessed-build table, after teams.json changes |
+| `network/make_build_table.py --data <CG>\data` | training's guessed-build table, after teams.json changes |
+| `tools/builds_autoreview.py` | the automatic review: every brought Pokémon by Champions Gym's own deduction over the battle (its last searched decision replayed with the sweep's distributions as the build table: revealed parts, speed, Choice lock, item tells, Item Clause and damage), the rest from the shared distributions; writes a reviewed file for `merge` and the flagged records for agents; `--compare` measures it against an agents' review |
 | workflow script `builds-sweep-review` | the review agents (below) |
 
 ## Steps
+
+`<CG>` below is the Champions Gym checkout next to pcsa: `..\cg-publish` in the docs, `..\poke-champions-gym` on
+the owner's laptop. Use the one that exists.
 
 Never touch the phone or a live pcsa run while sweeping. Play gets the new builds only through the CG pool export
 (step 9), once Champions Gym ships it. Use `uv run --inexact --extra torch` (uv lives in the session
 scratchpad as `uvenv`) or `.venv\Scripts\python.exe`.
 
-1. **Extract**: `python tools/builds_cards.py extract --since <first day not yet swept>`. Read the printed summary,
-   including the gaps and the battles left out. A battle still in play is skipped.
+1. **Extract**: `python tools/builds_cards.py extract --since <first run folder not yet swept>`. `--since` compares
+   run folder names (`20261209-0853` works); `--out` is a FOLDER (default `output/builds_sweep`), never a file name.
+   It writes one `cards-<run date>.json` per run date and replaces that day's file, so when `--since` starts partway
+   through a day, extract that whole day into a scratch folder and copy that day's file in, or the day's earlier,
+   already swept battles lose their cards (the team layer reads their items ruled out). After extracting, check that
+   every battle in the store still has a card. Read the printed summary, including the gaps and the battles left
+   out. A battle still in play is skipped.
 2. **Seed**: `python tools/builds_store.py seed`. New records only; reviewed records are kept.
-3. **Review** with about 8 agents (the Workflow tool; the owner approved agent fan-out for this sweep):
-   - 6 reviewers, about 24 battles each. Each writes `output/builds_sweep/reviewed/batch-N.json` for every card of
+3. **Automatic review** (11 Dec 2026, the owner: "use deduction like CG does"; damage is one fact among the others):
+   `python tools/builds_autoreview.py --distributions output/builds_sweep/reviewed/<label>/distributions.json --out output/builds_sweep/reviewed/<label>/auto.json`
+   It needs the sweep's distributions (the review workflow's first stage, or the last sweep's file when no species
+   changed). About 10 s for 173 battles: 1,031 of 1,038 records settled, 7 flagged (`auto-flagged.json`: Illusion, a
+   replay that fails, or no deduced build holding the confirmed parts). Then run the review agents (below) on the
+   flagged records' battles only, and merge `auto.json` first and the agents' files after (theirs win on the same
+   keys). Until the comparison in the Lessons says the automatic review matches the agents', keep a spot check:
+   one reviewer on a sample of about 20 deduced battles, and `--compare` against its file.
+4. **Review agents** with about 9 agents (the Workflow tool; the owner approved agent fan-out for this sweep):
+   - 1 distributions agent first: it refreshes the shared no-evidence builds per species into
+     `reviewed/<label>/distributions.json` (from `output/builds_sweep/consistency/distributions.json`, the store,
+     the cards and championsbattledata singles); every reviewer then uses that one file. Pass the last sweep's
+     file as `args.prev_distributions` (`output/builds_sweep/reviewed/<last label>/distributions.json`); without it
+     the agent starts from the 5 Dec file.
+   - 6 to 7 reviewers, about 24 battles each. Each writes `output/builds_sweep/reviewed/batch-N.json` for every card of
      its battles, under the build rules below. Each also reports where CG's live belief (the world builds) was
      clearly wrong in a way that mattered, which is the live-quality audit.
    - 1 researcher for the gap species, writing `output/builds_sweep/reviewed/catalog.json`.
    - 1 checker, after all of them, which mechanically audits and fixes every reviewed file and reports recurring
      mistakes.
    - The script is `review-workflow.js` next to this file: run it with the Workflow tool (`scriptPath`) and new
-     `args`: `{root: "<absolute path of this pcsa checkout>", label: "YYYY-MM-DD-N", today: "YYYY-MM-DD", cards: ["cards-YYYY-MM-DD.json", ...], batches: [[battle
+     `args`: `{root: "<absolute path of this pcsa checkout>", cg: "<absolute path of <CG>>", label: "YYYY-MM-DD-N", today: "YYYY-MM-DD", cards: ["cards-YYYY-MM-DD.json", ...], batches: [[battle
      ids]...], gaps: [species]}`. `gaps` holds only species with no M-D battle; with an empty list no researcher
      runs, and a species met in a battle gets its builds from that battle's reviewer. The battle ids to review are the
      store's unreviewed records (`reviewed_by` null) after `seed`. It writes to
@@ -71,25 +93,27 @@ scratchpad as `uvenv`) or `.venv\Scripts\python.exe`.
      and merging them again would undo later fixes. Its `catalog.json` is for species never seen in M-D. A species
      that now has M-D battles gets its builds in the store records, not in `catalog_unseen.json`.
      Improve the script when a lesson calls for it.
-4. **Merge**: `python tools/builds_store.py merge output/builds_sweep/reviewed/batch-*.json`. Fix every refused
+5. **Merge**: `python tools/builds_store.py merge output/builds_sweep/reviewed/batch-*.json`. Fix every refused
    record and merge again. Copy the researcher's builds into `assets/sets/catalog_unseen.json` after checking
    them. `python tools/builds_store.py gaps` must list nothing, or only what is explained. Then run
    `python tools/builds_store.py conflicts --out <file>` and go through the new records it lists: fix them with one
    more reviewed file in the sweep's folder (`batch-N-fixes.json`) and merge it. A flag stays only where the battle's
    damage or turn order pins another item, and the report says so.
-5. **Export**: `python tools/builds_export.py`, then
-   `cd network; ..\.venv\Scripts\python.exe make_build_table.py --data ..\..\cg-publish\data`.
-6. **Check**: `uv run --inexact --extra torch poe check` (and the network tests: `cd network; pytest -q`).
+6. **Export**: `python tools/builds_export.py`, then
+   `cd network; ..\.venv\Scripts\python.exe make_build_table.py --data <CG>\data` (from `network`, so one more
+   `..\`: `..\..\poke-champions-gym\data` on the owner's laptop).
+7. **Check**: `uv run --inexact --extra torch poe check` (and the network tests: `cd network; pytest -q`).
    Don't run them during a live game; they compete with the search for the CPU.
-7. **Gate**: run CG's checker on the export before anything is handed over:
-   `$env:PYTHONPATH='..\cg-publish\python'; python ..\cg-publish\tools\pools\check_export.py exports/cg-pool/*.json`
+8. **Gate**: run CG's checker on the export before anything is handed over:
+   `.venv\Scripts\python.exe <CG>\tools\pools\check_export.py exports/cg-pool/<this sweep's days>.json` (the
+   installed Champions Gym; setting `PYTHONPATH` to the checkout's newer sources breaks it)
    (from CG 0.9.0.dev11). It exits 1 if any team is rejected (legality, completeness, Item Clause, duplicates) and
    lists coherence warnings. Fix the rejections and the warnings in the store, re-export, and run it again.
-8. **Commit and push** to main (git identity from the last commit), with the numbers in the message.
-9. **Hand-off to CG**: message the Champions Gym session that `exports/cg-pool/<days>.json` are committed.
+9. **Commit and push** to main (git identity from the last commit), with the numbers in the message.
+10. **Hand-off to CG**: message the Champions Gym session that `exports/cg-pool/<days>.json` are committed.
    CG validates them (legality, completeness, coherence warnings, duplicates; tools/pools/check_export.py from
    dev11) and replies with what it accepted and rejected. Fix the rejections in the store, not in the export.
-10. **Report to the owner**: battles, records reviewed, alternatives, gaps filled and from where, the live-quality
+11. **Report to the owner**: battles, records reviewed, alternatives, gaps filled and from where, the live-quality
    findings (where the player believed a wrong build), and the lessons below.
 
 ## Teams
@@ -245,3 +269,30 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     Alolan Ninetales, Bold Gholdengo, Assault Vest Primarina), no Choice Scarf Garchomp, and kept items the battle
     had ruled out. The list is in `output/builds_sweep/summary-2026-12-09-1.json`.
   - **Script:** the card files and today's date now come from `args`; no researcher runs without gap species.
+- 11 Dec 2026 sweep (173 battles from 9 Dec 08:53 to 11 Dec, 1,038 records; seven reviewers):
+  - **Calling the skill by name failed** ("Unknown skill") after the repo was recreated: the session's skill list
+    was older. Follow this file directly when that happens.
+  - **`--out` is a folder.** Given `cards-2026-12-11.json`, extract made a folder of that name with the day files
+    inside; nothing was lost. The day files replace each other, so the whole of 9 Dec was re-extracted into a
+    scratch folder and copied in (step 1 now says so).
+  - **The checkout is `poke-champions-gym` here, not `cg-publish`.** The script takes `args.cg`; the steps say
+    `<CG>`.
+  - **The 9 Dec lessons are in the script:** the distributions refresh runs before the reviewers, and the reviewers
+    get the stone, Item Clause, damage, turn-order and evidence rules.
+  - **Automatic review built and used for this sweep** (`tools/builds_autoreview.py`, step 3; the owner stopped the
+    agent review partway and chose it): 1,032 of 1,038 records settled in about 10 s, 467 by Champions Gym's
+    deduction and 565 from the distributions (no evidence), and 6 flagged. Four of the 6 came from the stopped
+    reviewers' files; two (Heatran with Power Gem, Greninja with Weather Ball) got the top shared build with the
+    revealed moves put in (`batch-fixes.json`). All 1,038 merged; CG's gate accepted all 216 exported teams with 0
+    warnings. No comparison with agents was made: the two partial reviewer files cover about 300 of the records and
+    can serve for one with `--compare`.
+  - **The replay's last request may hold no worlds** (a forced switch with one choice): the tool steps back up to six
+    requests to one CG searched. 46 battles needed it.
+  - **The deduction drops Mega stones** much as the agents did on 9 Dec (19 conflicts): the tool now keeps the
+    species' likeliest stone build at 0.05 when no deduced build holds a stone, the revealed moves put in. One stays
+    (a Greninja whose shown ability no stone build has).
+  - **Trick hid an item.** An Indeedee used Trick, gave our Archaludon its Choice Scarf and received our Leftovers;
+    the card took the Leftovers as its own. `tools/builds_events.py` now leaves out an item a Pokémon received, and
+    what it later shows of it. Older days' cards were not re-extracted.
+  - **CG's checker needs the installed release**: with `PYTHONPATH` on the CG checkout's `python` folder, its newer
+    sources do not match the installed binary. Run `check_export.py` with the pcsa venv's Python and no `PYTHONPATH`.

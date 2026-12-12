@@ -166,6 +166,7 @@ class Reveals:
         self.mega: dict[str, str] = {}
         self.brought: set[str] = set()
         self.transformed: set[str] = set()
+        self.received: dict[str, set[str]] = collections.defaultdict(set)  # items it got by Trick, Switcheroo, Thief
         self.disguises: list[dict] = []  # Illusion: {real, shown, turn} by preview species id
         self.ruled_out: dict[str, dict[str, dict]] = {}  # preview species id -> item id -> evidence
 
@@ -193,7 +194,9 @@ class Reveals:
             self.mega[sp] = to_id(e["form"])
         elif k == "mega_stone" and e.get("stone"):
             self.item.setdefault(sp, (to_id(e["stone"]), "mega stone"))
-        elif k == "item" and e.get("item") and e.get("what") not in ("received", "found"):
+        elif k == "item" and e.get("item") and e.get("what") in ("received", "found"):
+            self.received[sp].add(to_id(e["item"]))  # not its own: what it later shows of this item is not either
+        elif k == "item" and e.get("item") and to_id(e["item"]) not in self.received[sp]:
             self.item.setdefault(sp, (to_id(e["item"]), item_how(to_id(e["item"]), e.get("what"))))
 
     def revealed(self, sp: str) -> dict:

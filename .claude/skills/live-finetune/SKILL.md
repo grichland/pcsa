@@ -1,0 +1,72 @@
+---
+name: live-finetune
+description: Fine-tune the network's opponent-prediction part on what real opponents did in pcsa's ladder battles, starting from the pre-trained network, and (on the owner's word) switch live play to it. Use after a builds sweep has been ingested by Champions Gym and installed, when the owner asks for a fine-tuned or live-tuned model, or for "the same fine-tuning we did".
+---
+
+# Live fine-tune
+
+Teaches the network to predict what ladder opponents actually do, from our recorded battles. Run it **after** a
+builds sweep **and** after the Champions Gym release that ingested the sweep's pools is installed: the training rows
+are built from the reviewed builds and replayed through the installed Champions Gym, so doing it earlier trains on
+the old picture and is thrown away by the next install.
+
+## What the owner wants
+
+- **Start from the pre-trained network**, `assets/models/ladder-trained-00600.pt`, not from the live one, and tune
+  only the opponent head on the high-quality games (owner, 9 Dec 2026: "start with a pre-trained model then fine
+  tune the opponent head on high quality games"). Each new model is a fresh tune of that base on all rows to date.
+- **Overfit most of the way**: no held-out set; training stops once the network names what they did in 90% of the
+  rows (`--target 0.9`), or when that has not risen for 15 epochs (owner, 7 Dec 2026). Do not add a held-out split
+  without the owner's word; the report says plainly that its top-1 is on the training rows.
+- Only `opp_query` trains (`--train query`): the value and the matrix stay exactly the base network's. Our own
+  policy still moves a little, since it weighs the matrix by their odds; the report gives how often.
+- Live play changes only when the owner says so.
+
+## Rules
+
+- **No GPU and no heavy CPU during live play.** Check first that no run is going:
+  `Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'agent\.ps1|pcsa\.exe"? run|cg\.serve' }`
+  must list nothing. If a run is going, wait for the owner to stop it (between battles), or ask.
+- Never touch the phone. Never edit Champions Gym.
+- Use `.venv\Scripts\python.exe` from `network\`, or `uv run --inexact --extra torch` (uv in the session scratchpad
+  as `uvenv`).
+
+## Steps
+
+1. **Check the inputs.** The Champions Gym version installed (`pyproject.toml` pin) is the one that took the latest
+   sweep's pools; `assets/sets/builds_md.json` holds the sweep's merged records. Say which sweep and which release.
+2. **Rebuild the rows** (every key changes after a sweep, a Champions Gym release, a new builds file or a new live
+   scorer, so all battles are rebuilt):
+   `cd network; ..\.venv\Scripts\python.exe live_rows.py --workers 12`
+   12 processes rebuilt 503 battles in 137 s on 9 Dec 2026; one process takes about an hour. It prints the battles,
+   the rows, the rows left out and why, and the live scorer's top-1 on them. Any `error` line: read it before going
+   on (a battle the replay cannot follow is reported and skipped, not trained on).
+3. **Fine-tune:**
+   `..\.venv\Scripts\python.exe finetune_live.py --start ..\assets\models\ladder-trained-00600.pt --target 0.9 --patience 15 --max-epochs 300 --lr 3e-3 --smooth 0.05 --train query`
+   (`--workers 12` is the default and finds the rows already built). It runs on the GPU, held to half its memory.
+   About 15 minutes for 3,400 rows at 200 epochs. It writes `assets/models/ladder-trained-00600-live-<rows>.pt`
+   and `network/runs/live/<that name>.json`.
+4. **Report to the owner** from the JSON: battles and rows used and left out (by reason), top-1 and the mean odds of
+   what they did before and after, how it ended (target, stalled, out of epochs) and at which epoch, `value_moved`
+   and `matrix_moved` (both must be 0.0 with `--train query`), `policy_top_flips` and `policy_top2_flips`, the
+   seconds. Compare with the previous model's JSON. Top-1 is on the training rows.
+5. **Switch live play, only on the owner's word**, between battles with no run going:
+   - `config/agent.yaml`: `cg.player_args.scorer_args.checkpoint` to the new file, with a dated comment.
+   - `tests/cg/test_startup.py`: the checkpoint name it pins.
+   - `python tools/config_reference.py` (regenerates `docs/configuration.md`).
+   - `network/README.md`: a paragraph for this tune (rows, battles, before and after, epochs, ended).
+   - `uv run --inexact --extra torch poe check` and `cd network; pytest -q`, with no live run.
+   - Commit the model, the config, the test, the docs and the README to main with the last commit's git identity,
+     the numbers in the message; push. Then start the run only if the owner asked for it.
+   Switching changes the live scorer, which is part of every row's key: the next tune rebuilds all rows again.
+
+## Lessons
+
+- 7 Dec 2026, first tune (2,286 rows): at `--lr 3e-4` the query head barely moved (53.8% after 40 epochs); 3e-3
+  reached 89.7% at epoch 207.
+- 9 Dec 2026, third tune (3,363 rows from 503 battles, 483 with rows): 49.7% → 82.0% top-1, odds 0.44 → 0.66,
+  value and matrix unmoved, policy top flips 13%. It hit the 200-epoch cap at epoch 192, still rising: the cap is now
+  300. 385 rows were left out as "their active did not act", mostly their switches, so the head learns little about
+  when opponents switch.
+- 9 Dec 2026: the whole row cache was invalid after Champions Gym 0.9.0.dev17 and the sweep; the one-process rebuild
+  would have taken about an hour. The parallel rebuild (now `--workers`) took 137 s.

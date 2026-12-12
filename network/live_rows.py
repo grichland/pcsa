@@ -1,6 +1,6 @@
 """Rows for tuning the network's opponent-action head on pcsa's live battles.
 
-    python live_rows.py [--runs ..\\output\\runs] [--out data\\live\\rows.npz] [--limit N]
+    python live_rows.py [--runs ..\\output\\runs] [--out data\\live\\rows.npz] [--limit N] [--workers N]
 
 For every clean turn decision of every recorded Reg M-D battle, one row:
 - the network's input at that decision: the window of up to 15 earlier requests and the request itself, as Champions
@@ -21,6 +21,9 @@ locks (Outrage), or finishing a move begun the turn before (Phantom Force). A tu
 The rows are rebuilt from the run folders every time (finetune_live.py calls build()); nothing here is trained on.
 Each decision is replayed through a fresh Champions Gym session with lookahead at depth 1, which costs about a
 second, so a battle's rows are kept in data/live/cache/<battle id>.npz, keyed by the files they were made from.
+A new Champions Gym build, builds file, live scorer or builds sweep changes every key: `--workers N` (or
+finetune_live.py's) then rebuilds the cache in N processes (12 rebuilt 503 battles in 137 s on 9 Dec 2026; one
+process takes about an hour).
 """
 
 from __future__ import annotations
@@ -30,6 +33,7 @@ import hashlib
 import json
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -400,13 +404,27 @@ def _made_with() -> str:
     return h.hexdigest()
 
 
+_BY_BATTLE: dict[int, dict[str, dict]] = {}  # the store's records by battle, for the store bytes last read
+
+
+def _records_of(store_bytes: bytes, battle_id: str) -> dict:
+    """The store's records of one battle; the store is parsed once per store_bytes, not once per battle."""
+    by = _BY_BATTLE.get(id(store_bytes))
+    if by is None:
+        by = {}
+        for k, v in json.loads(store_bytes)["records"].items():
+            by.setdefault(k.split("/")[0], {})[k] = v
+        _BY_BATTLE.clear()
+        _BY_BATTLE[id(store_bytes)] = by
+    return by.get(battle_id, {})
+
+
 def _key(battle: Path, store_bytes: bytes, battle_id: str, made_with: str) -> str:
     h = hashlib.sha256(made_with.encode())
     h.update((battle / "cg-messages.jsonl").read_bytes())
     for path in sorted((battle / "decisions").glob("*.json")):
         h.update(path.read_bytes())
-    records = json.loads(store_bytes)["records"]
-    h.update(json.dumps({k: v for k, v in records.items() if k.startswith(battle_id + "/")}, sort_keys=True).encode())
+    h.update(json.dumps(_records_of(store_bytes, battle_id), sort_keys=True).encode())
     return h.hexdigest()[:20]
 
 
@@ -426,6 +444,68 @@ def _pack(rows: list[dict]) -> dict[str, np.ndarray]:
     return packed
 
 
+def _folders(runs: Path) -> list[Path]:
+    folders = sorted(runs.glob("*-run/battle-*"), key=lambda p: (p.parent.name, int(p.name.split("-")[1])))
+    return [p for p in folders if (p / "cg-messages.jsonl").is_file() and (p / "battle_id.json").is_file()]
+
+
+_WORKER: dict[str, Any] = {}
+
+
+def _start_worker() -> None:
+    import torch
+
+    torch.set_num_threads(1)  # many processes side by side: one thread each
+    store_bytes = STORE.read_bytes()
+    _WORKER.update(store_bytes=store_bytes, store=json.loads(store_bytes), made_with=_made_with(),
+                   keeper=load_scorer(), tmp=Path(tempfile.mkdtemp()))  # fmt: skip
+
+
+def _fill(folder: str) -> tuple[str, int | str]:
+    """One battle's rows into the cache unless its entry is current: (folder, rows written, or why not)."""
+    w, battle = _WORKER, Path(folder)
+    battle_id = json.loads((battle / "battle_id.json").read_text(encoding="utf-8")).get("battle_id")
+    if not _records_of(w["store_bytes"], battle_id):
+        return folder, "not in the store"
+    path, key = CACHE / f"{battle_id}.npz", _key(battle, w["store_bytes"], battle_id, w["made_with"])
+    if path.is_file():
+        try:
+            if str(np.load(path, allow_pickle=False)["key"]) == key:
+                return folder, "cached"
+        except (OSError, ValueError, KeyError):
+            pass
+    try:
+        rows, left = battle_rows(battle, w["store"], w["keeper"], w["tmp"])
+    except Exception as error:  # noqa: BLE001  one bad battle must not stop the others; build() reports it again
+        return folder, f"error {type(error).__name__}: {error}"
+    packed = _pack(rows)
+    np.savez_compressed(path, key=key, left=json.dumps(left), **packed)
+    return folder, len(packed["label"])
+
+
+def prefill(workers: int, runs: Path = RUNS, limit: int | None = None, log: Any = print) -> dict:
+    """Bring the cache up to date in `workers` processes, so build() then only reads it. Counts by outcome."""
+    from multiprocessing import Pool
+
+    CACHE.mkdir(parents=True, exist_ok=True)
+    folders = [str(p) for p in _folders(runs)[:limit]]
+    counts = {"built": 0, "rows": 0, "cached": 0, "not in the store": 0, "errors": 0}
+    began = time.time()
+    with Pool(workers, initializer=_start_worker) as pool:
+        for i, (folder, result) in enumerate(pool.imap_unordered(_fill, folders, chunksize=1), 1):
+            if isinstance(result, int):
+                counts["built"] += 1
+                counts["rows"] += result
+            elif result.startswith("error"):
+                counts["errors"] += 1
+                log(f"{folder}: {result}")
+            else:
+                counts[result] += 1
+            if i % 50 == 0 or i == len(folders):
+                log(f"{i}/{len(folders)} battles: {json.dumps(counts)}, {time.time() - began:.0f} s")
+    return counts
+
+
 def build(runs: Path = RUNS, limit: int | None = None, log: Any = print) -> tuple[dict[str, np.ndarray], dict]:
     """(every clean row of every recorded battle as arrays, the counts): cached battles are read, the others
     replayed. Rows keep the order of the battles."""
@@ -433,12 +513,11 @@ def build(runs: Path = RUNS, limit: int | None = None, log: Any = print) -> tupl
     store, made_with = json.loads(store_bytes), _made_with()
     CACHE.mkdir(parents=True, exist_ok=True)
     keeper, parts, counts = None, [], {"battles": 0, "battles with rows": 0, "rows": 0, "left out": {}}
-    folders = sorted(runs.glob("*-run/battle-*"), key=lambda p: (p.parent.name, int(p.name.split("-")[1])))
-    folders = [p for p in folders if (p / "cg-messages.jsonl").is_file() and (p / "battle_id.json").is_file()]
+    folders = _folders(runs)
     with tempfile.TemporaryDirectory() as tmp:
         for battle in folders[:limit]:
             battle_id = json.loads((battle / "battle_id.json").read_text(encoding="utf-8")).get("battle_id")
-            if not any(k.startswith(f"{battle_id}/") for k in store["records"]):
+            if not _records_of(store_bytes, battle_id):
                 continue
             path = CACHE / f"{battle_id}.npz"
             key = _key(battle, store_bytes, battle_id, made_with)
@@ -468,7 +547,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--runs", type=Path, default=RUNS)
     ap.add_argument("--out", type=Path, default=HERE / "data" / "live" / "rows.npz")
     ap.add_argument("--limit", type=int, default=None, help="only the first N battle folders")
+    ap.add_argument("--workers", type=int, default=1, help="processes rebuilding stale cache entries first (1: none)")
     a = ap.parse_args(argv)
+    if a.workers > 1:
+        prefill(a.workers, a.runs, a.limit)
     rows, counts = build(a.runs, a.limit)
     if rows:
         a.out.parent.mkdir(parents=True, exist_ok=True)

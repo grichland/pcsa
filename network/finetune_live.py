@@ -170,10 +170,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--limit", type=int, default=None, help="only the first N battle folders (a trial)")
     ap.add_argument("--name", default=None, help="the checkpoint's name (default: <start>-live-<rows>)")
+    ap.add_argument("--workers", type=int, default=12, help="processes rebuilding stale rows first (1: in this one)")
     a = ap.parse_args(argv)
     if a.device.startswith("cuda"):
         torch.cuda.set_per_process_memory_fraction(a.gpu_share)
     start = a.start or Path(live_rows.rv.live_player()[1]["scorer_args"]["checkpoint"])
+    if a.workers > 1:
+        live_rows.prefill(a.workers, limit=a.limit)
     rows, counts = live_rows.build(limit=a.limit)
     if not rows:
         raise SystemExit(f"no clean rows: {counts}")

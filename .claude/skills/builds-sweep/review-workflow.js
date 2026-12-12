@@ -2,6 +2,7 @@ export const meta = {
   name: 'builds-sweep-review',
   description: 'Review every opposing Pokemon of the Reg M-D battles into full, coherent, plausible builds; fill species gaps; audit coherence',
   phases: [
+    { title: 'Distributions', detail: 'one agent refreshes the shared no-evidence distributions every reviewer uses' },
     { title: 'Review', detail: 'six reviewers, ~24 battles each, plus a gap researcher' },
     { title: 'Check', detail: 'one checker audits and fixes coherence across all reviewed files' },
   ],
@@ -9,9 +10,10 @@ export const meta = {
 
 const ROOT = args.root  // absolute path of the pcsa checkout
 if (!ROOT) throw new Error('pass args.root: the absolute path of the pcsa checkout')
-const CG = ROOT + '\\..\\cg-publish'  // the Champions Gym checkout next to pcsa
+const CG = args.cg || (ROOT + '\\..\\cg-publish')  // the Champions Gym checkout next to pcsa (args.cg when it lives elsewhere)
 const PY = ROOT + '\\.venv\\Scripts\\python.exe'
 const OUT = ROOT + '\\output\\builds_sweep\\reviewed\\' + (args.label || 'unlabelled')  // one folder per sweep: an older sweep's batch files must never be merged again
+const DIST = OUT + '\\distributions.json'  // this sweep's shared no-evidence distributions (9 Dec lesson: one file for every reviewer)
 
 const RULES = `
 BUILD RULES (the owner's; follow exactly):
@@ -36,6 +38,12 @@ BUILD RULES (the owner's; follow exactly):
   * Do not copy another battle's team context into a reason.
   * SPEED COVERAGE (5 Dec, Mega Emboar): when every build a species has (pool, ladder, store) shares one speed class (e.g. all Adamant 0 Spe), check championsbattledata singles and the battle's own turn order for the faster/slower variants players run, and add them with a share; a world set where every build is slow made the live player certain it outsped a Mega Emboar that then OHKO'd it.
   * Sources are web:<url>, never plain web. championsbattledata.com Pokemon pages show doubles; singles data is https://championsbattledata.com/api/battle/Singles/<species id>.
+  * (9 Dec) SHARED NO-EVIDENCE BUILDS: a record with no evidence (an unbrought preview member, or brought and showing nothing) takes its species' distribution from ${DIST} unchanged, minus what the battle's Item Clause rules out. Never write your own "shared" distribution.
+  * (9 Dec) MEGA STONES: keep a low-share (0.05-0.10) stone build unless the battle's damage or turn order pins another item; never give a teammate's Mega Evolution as the reason to drop a stone. Not evolving can be the right play (Golisopod stayed Bug/Water in front of a Fire type).
+  * (9 Dec) ITEM CLAUSE AMONG GUESSES: drop a guessed build for the Item Clause only when a teammate CONFIRMED that item, or every build of a teammate with battle evidence holds it; otherwise keep the distribution and list another build first.
+  * (9 Dec) DAMAGE PINS BUILDS and overrides the style rules: compute with CG's formula (HP = base + points + 75; others = (base + points + 20) x nature). Uneven spreads that match championsbattledata singles and walls with a setup move on 0 attacking points are real when the reason cites the damage. Mechanics: log HP percentages are floored; snow gives Ice types 1.5x Defence; use our Mega's stats and abilities (Tough Claws); Stamina, Multiscale, burn and Last Respects' power change the numbers.
+  * (9 Dec) TURN ORDER THE CARD SKIPS: when our Pokemon chose a non-priority move and fainted before moving, the opponent was faster: that is a speed fact.
+  * (9 Dec) EVIDENCE TO LOOK FOR: screens or weather lasting 8 turns (Light Clay, Damp Rock), sand ending after 5 (no Smooth Rock), a third of HP back on re-entry (Regenerator), 100% to 1% under a knock-out hit (Focus Sash), the same move every time it came in (a Choice item).
   * (7 Dec) The battle log and the card MISS the battle's final turn and any turn where our Pokemon fainted before our next move menu (the log panel was not opened). What the opponent showed there (a Mega Evolution, a move, an item, an ability, weather from an ability) was still read on screen: look in the run's events file, ${ROOT}\output\runs\<run>\events.jsonl, at the "midturn_message" lines between this battle's battle_start and battle_end (the battle_start line carries the battle_id; the card names the run and battle folder). Treat a move, item, Mega or ability named there as CONFIRMED and say so in the reason (source "confirmed"). Example: run 20261207-011651-run battle 7, Charizard: "Charizardite ... is reacting", "The sunlight turned harsh!" (Drought = Charizardite Y), "used Solar Beam!".
 `
 
@@ -73,6 +81,23 @@ const REVIEW_SCHEMA = {
 
 const batches = args.batches
 log(`${batches.length} batches, ${batches.reduce((n, b) => n + b.length, 0)} battles`)
+
+phase('Distributions')
+const DIST_SCHEMA = {
+  type: 'object',
+  properties: { file: { type: 'string' }, species: { type: 'integer' }, added: { type: 'array', items: { type: 'string' } }, fixed: { type: 'array', items: { type: 'string' } }, lessons: { type: 'array', items: { type: 'string' } } },
+  required: ['file', 'species', 'added', 'fixed', 'lessons'],
+}
+const dist = await agent(
+`You refresh pcsa's shared no-evidence build distributions before the review of the builds sweep. Do NOT touch the phone, adb, scrcpy or any pcsa run; write only ${DIST} and files in your own scratch folder ${ROOT}\\output\\builds_sweep\\scratch\\distributions. Never edit Champions Gym.
+Start from the previous file ${args.prev_distributions || (ROOT + '\\output\\builds_sweep\\consistency\\distributions.json')} (read its "note" for the format and the data order; keep that format). Write the new file to ${DIST} with "generated": "${args.today || ''}".
+- Cover every species that appears in the store ${ROOT}\\assets\\sets\\builds_md.json (records keyed "<battle_id>/<species_id>") or in the cards ${JSON.stringify(args.cards || [])} in ${ROOT}\\output\\builds_sweep (cards keyed the same, under "cards"). Read the files with short python filters (${PY}); they are large.
+- Refresh "observed" from the store's reviewed records and the cards (items, Megas, abilities, moves, items ruled out), and rebuild "builds" from observed first, then Champions Gym's world builds on the cards, CG's pool, then championsbattledata.com singles (https://championsbattledata.com/api/battle/Singles/<species id>, WebFetch).
+- Fix what the 9 Dec sweep found wrong: species missing from the file (Toucannon, Hydreigon, Clefable, Chesnaught, Garbodor and others met since 5 Dec); defensive natures on 32 attacking points (Volcarona, Venusaur, Slowking-Galar, Scizor); no fast class for Blaziken, Rillaboom or Kangaskhan; and add the bulky and Choice Scarf classes the 9 Dec live-quality audit found missing (Impish Garchomp, Bold or Calm Archaludon, Calm Umbreon, Bold or Specs Alolan Ninetales, Bold Gholdengo, Assault Vest Primarina, Choice Scarf Garchomp) at the share the data supports.
+${RULES.split('LESSONS from earlier sweeps')[0]}
+${RECORD}
+Validate every build with cg.check_teams as described. Return the structured summary: file, species (count), added (species new to the file), fixed (species whose builds changed for a reason above), lessons.`,
+  { label: 'distributions', phase: 'Distributions', schema: DIST_SCHEMA })
 
 phase('Review')
 const reviewers = batches.map((ids, i) => () => agent(
@@ -125,4 +150,4 @@ ${RECORD}
 Return the structured summary.`,
   { label: 'check:coherence', phase: 'Check', schema: CHECK_SCHEMA })
 
-return { reviews: results, check }
+return { distributions: dist, reviews: results, check }
