@@ -45,7 +45,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
     # CPU threads for torch. history: earlier requests CG sends with each world (at most 15).
 
   # Time limits
-  timeout_s: 18.0         # per call: budget_ms plus the scorer call under way, which CG never cuts; never past the
+  timeout_s: 22.0         # per call: budget_ms plus the scorer call under way, which CG never cuts; never past the
                           # decision's deadline less the tap reserve
   preview_timeout_s: 50.0 # the team preview call: previewms plus a margin, still capped by the selection timer. If
                           # it runs out, the first three in box order are brought

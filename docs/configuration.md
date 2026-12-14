@@ -52,7 +52,7 @@ CG's lookahead search, with pcsa's network scoring its positions.
 
 | Key | Value | Meaning |
 |---|---|---|
-| `cg.timeout_s` | `18.0` | per call: budget_ms plus the scorer call under way, which CG never cuts; never past the decision's deadline less the tap reserve |
+| `cg.timeout_s` | `22.0` | per call: budget_ms plus the scorer call under way, which CG never cuts; never past the decision's deadline less the tap reserve |
 | `cg.preview_timeout_s` | `50.0` | the team preview call: previewms plus a margin, still capped by the selection timer. If it runs out, the first three in box order are brought |
 | `cg.margin_s` | `0.5` | the answer must be back this long before the runner stops waiting |
 | `cg.start_timeout_s` | `60.0` | CG is started and its status checked before the first battle |
