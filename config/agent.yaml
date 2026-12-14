@@ -22,7 +22,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
 
   # Player
   # CG's lookahead search, with pcsa's network scoring its positions.
-  player: lookahead@depth=2,worlds=32,blend=0.3,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=1,onemega=1,unseen=1,budget_ms=15000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000
+  player: lookahead@depth=3,worlds=32,blend=0.3,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=1,keepours=3,keeptheirs=3,onemega=1,unseen=1,budget_ms=20000,threads=10,memory_mb=28000,previewdraws=2,previewplayouts=1,previewms=45000
   # Search: depth = turns searched (one scorer call per turn; deeper turns are pruned by the network's odds for
   # both sides). worlds = guesses of the opponent's three and their builds. blend = weight of the worst reply
   # against the replies' mean. rewardmix = share of a line's value taken from CG's damage reward. rootkeep = root
