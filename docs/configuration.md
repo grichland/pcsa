@@ -46,7 +46,7 @@ CG's lookahead search, with pcsa's network scoring its positions.
 | `cg.player_args` |  | lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root |
 | `cg.player_args.brings` | `assets/sets/lookahead_brings.json` | the opponent's bring rates at team preview |
 | `cg.player_args.scorer` | `pcsa.network.scorer:Scorer` |  |
-| `cg.player_args.scorer_args` | `{checkpoint: assets/models/ladder-trained-00600-live-all-3ep.pt, device: cuda, threads: 6, history: 15}` | checkpoint: the base network with its opponent head tuned on all live turns. device: cuda or cpu. threads: CPU threads for torch. history: earlier requests CG sends with each world (at most 15). |
+| `cg.player_args.scorer_args` | `{checkpoint: assets/models/ladder-trained-00600-live-teams-00040.pt, device: cuda, threads: 6, history: 15}` | checkpoint: the base network after 40 league iterations on the live teams. device: cuda or cpu. threads: CPU threads for torch. history: earlier requests CG sends with each world (at most 15). |
 
 ### Time limits
 

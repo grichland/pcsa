@@ -57,9 +57,14 @@ keeps the epoch of lowest log-loss on them. Fourth run (`...-live-held-lr5e-3.pt
 `--lr 5e-3`, 3,637 training rows): held-out loss was lowest at epoch 3, when held-out top-1 was 50.3% (base 49.4%),
 top-3 83.9% (82.5%) and log-loss 1.34 (1.73); by epoch 18 the training rows reached 57% and the held-out rows fell to
 47.7%. The gain on new games is small: most of what the rows teach beyond a few epochs is the battles themselves.
-Live play then uses a fifth run (`...-live-all-3ep.pt`, the owner, 11 Dec): from `ladder-trained-00600.pt`, 3 epochs
+Live play used a fifth run (`...-live-all-3ep.pt`, the owner, 11 Dec): from `ladder-trained-00600.pt`, 3 epochs
 at `--lr 5e-3` on all 4,535 rows with the last epoch kept (`--keep-last`): top-1 49.5% to 50.6%, top-3 84.7% to
 85.1%, log-loss 1.69 to 1.31; value and matrix unchanged, our first action changed in 10.9% of the rows.
+
+Since 14 Dec live play uses `ladder-trained-00600-live-teams-00040.pt`: iteration 40 of a league run from
+`ladder-trained-00600.pt` on the ladder teams pcsa met live (lr 1e-4, 10% of games branched and finished by the
+network). Against 18 scripted players (5,400 games each way) guessed builds rose from 65.9% to 69.1%, true builds
+71.4% to 71.7%. Its opponent head is not tuned on live turns.
 
 ## Search teams by play
 
