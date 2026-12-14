@@ -296,3 +296,23 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     what it later shows of it. Older days' cards were not re-extracted.
   - **CG's checker needs the installed release**: with `PYTHONPATH` on the CG checkout's `python` folder, its newer
     sources do not match the installed binary. Run `check_export.py` with the pcsa venv's Python and no `PYTHONPATH`.
+- 14 Dec 2026 sweep (368 battles from 11 Dec 22:44 to 14 Dec 09:14, 2,208 records; no review agents):
+  - **Automatic review alone:** 2,180 settled in 30 s (1,004 by deduction, 1,176 by rules), 28 flagged and written by
+    hand in `batch-fixes.json`: 8 species with no shared distribution (all preview only: Decidueye-Hisui, Vivillon,
+    Quaquaval, Chimecho, Malamar, Eelektross, Sinistcha, Slowbro-Galar), 12 with no deduced build holding the
+    confirmed parts, 6 replays with no worlds in the last six requests (two battles), 2 Illusion. The 8 species should
+    get shared builds in the next distributions file, which only grew by Hawlucha and Sirfetch'd this time
+    (championsbattledata singles, both preview only).
+  - **Trick hides the item it gives, too.** A Grimmsnarl's card had no item, yet the log reads "Archaludon obtained a
+    Choice Band" after its Trick. The extractor should confirm the item a Pokémon gave away by Trick or Switcheroo.
+  - **Deduction keeps builds the turn order contradicts:** `conflicts` listed 20 new speed records. Where other builds
+    fit, the contradicted ones were dropped and the shares rescaled (`batch-speed-fixes.json`, 8 records; four
+    Dragonites and a Scizor lost their only stone build, so they now show `no_stone_despite_data`, pinned by turn
+    order). Twelve stay listed because every build conflicts (three Ceruledge, three Clefable, Milotic, Empoleon,
+    Espeon, Scolipede, Corviknight, Gholdengo): look at whether their bounds come from the base form of a Mega or
+    from a misread turn before the next sweep.
+  - **CG has no Black Sludge**: `cg.check_teams` refused it ("unknown item").
+  - **Don't rewrite a file through PowerShell's `Get-Content`/`Set-Content`**: it turned "Sirfetch’d" into mojibake.
+    Edit with Python and UTF-8, and compare species names with `ascii()`.
+  - **The project check fails on an owner's uncommitted `config/agent.yaml`** (the player-line pin and the
+    configuration page). Check those two tests with the file stashed, and commit only the sweep's files.
