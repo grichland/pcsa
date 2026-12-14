@@ -29,7 +29,7 @@ TEAM_ROW_PITCH = 126
 TEAM_ROWS = 6
 MARKER_CONFIDENCE = 0.8  # a team row's badge read alone (team_marker)
 FOCUS_FRACTION = 0.25
-ROW_RAISED = 25  # the moto g play's move rows sit this much higher (run 20261203-033051-tower): both are looked at
+ROW_RAISED = 25  # the moto g play's move rows sit this much higher: both are looked at
 PARTY_FOCUS_FRACTION = 0.30
 RED_BADGE_FRACTION = 0.2
 MIN_PP_ROWS = 2
@@ -138,9 +138,8 @@ def action_hud(t: Texts) -> dict:
 
 
 def team_marker(t: Texts, image: np.ndarray | None, line: Callable | None, top: int) -> int | None:
-    """A team row's order badge (1-3). The detector boxes no badge on the moto g play (italic outlined digits, run
-    20261204-162114-run frame 00026), so the badge's crop is read on its own, digits at 0.89+ there and unpicked
-    rows a letter or a weak guess."""
+    """A team row's order badge (1-3). The detector boxes no badge on the moto g play (italic outlined digits), so
+    the badge's crop is read on its own: digits read at 0.89+, unpicked rows as a letter or a weak guess."""
     region = (285, top + 25, 345, top + 110)
     digits = t.find(r"[1-3]", region)
     if digits:
@@ -203,8 +202,8 @@ def footer_close(t: Texts) -> TextBox | None:
 
 
 def news_page(t: Texts) -> dict | None:
-    """The game's News page, which opens by itself over home after the daily reset (run 20261207-190452-run: 86
-    frames, no rule matched). Left by its Close; Back is beside it, so the single-safe-control rule never fits."""
+    """The game's News page, which opens by itself over home after the daily reset. Left by its Close; Back is
+    beside it, so the single-safe-control rule never fits."""
     close = footer_close(t)
     if close is None or not t.has(r"news", NEWS_HEADING):
         return None
@@ -263,7 +262,7 @@ def team_page(t: Texts) -> str | None:
     if t.has(r"view details|edit team|select this team|cancel|yes|no|ok", (600, 170, 1800, 1000)):
         return None
     header = t.has(r"moves\s*&\s*more", (780, 200, 1210, 280)) and t.has(r"stats", (1200, 200, 1560, 280))
-    # "Team" alone counts: live OCR dropped the 4 of "Team 4" on every frame of run 20261205-234829-run
+    # "Team" alone counts: OCR can drop the 4 of "Team 4" on every frame
     if header and t.has(r"team(?:\s+\d+)?", (600, 70, 1200, 180)):
         return "stats" if len(t.find(r"sp\.?\s*(?:atk|def)", (330, 280, 2000, 960))) >= TEAM_ROWS else "details"
     if len(t.find(r"team\s+\d+", (330, 120, 2100, 210))) >= 2:
@@ -271,8 +270,8 @@ def team_page(t: Texts) -> str | None:
     return None
 
 
-# Android's own sheets and screens over the game (moto g play, 2 Dec 2026: "Select USB mode" in landscape, "System
-# update / Please restart now" in portrait). Never tapped: a tap there changes the phone's settings.
+# Android's own sheets and screens over the game ("Select USB mode" in landscape, "System update / Please restart
+# now" in portrait). Never tapped: a tap there changes the phone's settings.
 SYSTEM_TEXT = (
     r".*(?:select usb mode|usb charging|use usb for|file transfer|photo & video transfer|system update"
     r"|security update|please restart now|restart now|install now|android system).*"

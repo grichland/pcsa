@@ -71,8 +71,7 @@ def rewrite_rank_after(
     recorder: Recorder, b: BattleRecord, team: Team | None, seed: int, count_forfeits: bool
 ) -> None:
     """A finished battle's battle_log.txt and battle.json again, for a rank read after them: `finalize` writes them on
-    the result screen, before the rewards and options screens show the rank (runs 20261204-151740-run and
-    20261204-153645-run logged own_rank_after: unknown in every battle). Never raises."""
+    the result screen, before the rewards and options screens show the rank. Never raises."""
     try:
         write_log(recorder, b, team, seed)
         counts = count_forfeits or b.outcome not in ("opponent_forfeit",)

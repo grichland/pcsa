@@ -1,12 +1,7 @@
-"""What a battle's folder (output/runs/<run>/battle-N/) and the evidence cards say about one battle, for the team
-layer (tools/builds_teams.py): our team, the outcome and where it came from, our rating before, who they brought
-and led, the turns, and the items the battle ruled out per opposing species. Not run on its own.
+"""What a battle's folder and the evidence cards say about one battle, for the team layer (tools/builds_teams.py).
 
-The outcome comes from battle_log.txt, else the run's events.jsonl battle_end, else the battle_end pcsa sent CG
-(whose result "forfeit" is the OPPONENT's forfeit: pcsa.live.battle_events.END_RESULTS), else our rating: the
-rating after the battle (own_rank_after, else the next battle of the run's own_rank_before) above the rating
-before is a win, below it a loss. pcsa never records a forfeit of ours.
-"""
+Not run on its own. The outcome comes from battle_log.txt, else events.jsonl, else the battle_end sent to CG (whose
+"forfeit" is the opponent's), else the rating change. pcsa never records a forfeit of ours."""
 
 from __future__ import annotations
 

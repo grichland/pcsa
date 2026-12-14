@@ -42,7 +42,7 @@ def test_training_plays_the_ladder_teams_alone_by_default(monkeypatch, tmp_path)
     assert league.teams_file(cfg) == str(league.LADDER_TEAMS) and league.team_weights(cfg) is None
     ladder = json.loads(league.LADDER_TEAMS.read_text(encoding="utf-8"))
     assert len(ladder) >= 144 and all(t["source"] == "pcsa-ladder" for t in ladder)
-    env = cg.BatchEnv(league.teams_file(cfg), 64, seed=1, threads=2)  # the gym takes the dated ladder teams as they are
+    env = cg.BatchEnv(league.teams_file(cfg), 64, seed=1, threads=2)  # the gym takes dated teams as they are
     assert set(np.asarray(env.team_file_index)[np.asarray(env.team_ids())].ravel()) <= set(range(len(ladder)))
     monkeypatch.setattr(league, "LADDER_TEAMS", tmp_path / "missing.json")
     with pytest.raises(FileNotFoundError):  # never the pool in its place
@@ -79,7 +79,7 @@ def test_a_small_run_and_its_resume(tmp_path, net):
         assert SNAPSHOTS_ONLY(h["shares"]) and sum(g for _, g in h["results"].values()) == 40
     assert any(not torch.equal(before[k], v) for k, v in learner.state_dict().items())
     state = json.loads((tmp_path / "run" / "league.json").read_text())
-    assert state["iteration"] == 2 and len(state["snapshots"]) == 2 and "snap-00002" in state["snapshots"]  # keep 2: one left
+    assert state["iteration"] == 2 and len(state["snapshots"]) == 2 and "snap-00002" in state["snapshots"]  # keep 2
     again = copy.deepcopy(net)
     more = league.run(again, league.LeagueConfig(**{**cfg.__dict__, "iterations": 3}), tmp_path / "run", tmp_path / "data", "cpu",
                       log=lambda *_: None, resume=True)  # fmt: skip

@@ -146,8 +146,8 @@ def has_overlay(frame: np.ndarray) -> bool:
 
 
 NOTICE_TOP = 400  # an Android heads-up notification drops from the top of the screen
-NOTICE_FILL = 0.35  # share of a pixel row that is light grey: log text never reaches 0.19 (2762 frames)
-NOTICE_ROWS = 40  # the "Update complete" pill was 136 rows of it (run 20261203-092229-tower)
+NOTICE_FILL = 0.35  # share of a pixel row that is light grey: log text never reaches 0.19
+NOTICE_ROWS = 40  # rows of it that make a notice; the "Update complete" pill has 136
 
 
 def has_notice(frame: np.ndarray) -> bool:
@@ -185,8 +185,8 @@ normalize = rr.normalize
 
 
 def read_turn(frame: np.ndarray, reader: TextReader) -> int | None:
-    """The heading's turn; the taller box when the first reads "Turn" alone (the moto g play's heading sits lower:
-    run 20261203-031741-tower lost a "1" at the bottom edge)."""
+    """The heading's turn; the taller box when the first reads "Turn" alone (the moto g play's heading sits lower
+    and can lose a "1" at the bottom edge)."""
     for box in (HEADER, HEADER_TALL):
         header = crop(frame, box)
         for image in (header, cv2.copyMakeBorder(header, 12, 12, 40, 40, cv2.BORDER_REPLICATE)):
@@ -202,7 +202,7 @@ DIGIT_LOOKALIKES = str.maketrans("IlL|!OoZzSs", "11111002255")
 
 def _turn_from_white(header: np.ndarray, reader: TextReader) -> int | None:
     """The heading's white text alone, black on white: a thin "1" the plain reads drop comes back, sometimes as
-    "I" (run 20261203-042707-tower: "Turn" read alone, "Turn I" from the white pixels)."""
+    "I"."""
     for threshold in (200, 170):
         mask = (np.min(header, axis=2) > threshold).astype(np.uint8) * 255
         mask = cv2.copyMakeBorder(mask, 20, 20, 60, 60, cv2.BORDER_CONSTANT, value=0)

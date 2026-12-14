@@ -1,36 +1,8 @@
 """The canonical store of Reg M-D opposing builds, assets/sets/builds_md.json (schema pcsa-builds-md/1).
-
-    uv run python tools/builds_store.py seed [--cards output/builds_sweep] [--dry-run]
-    uv run python tools/builds_store.py merge REVIEWED.json [...] [--dry-run]
-    uv run python tools/builds_store.py gaps [--json]
-    uv run python tools/builds_store.py refresh [--cards output/builds_sweep] [--dry-run]
-    uv run python tools/builds_store.py conflicts [--cards output/builds_sweep] [--out FILE]
-
-One record per opposing Pokémon of every battle's preview, keyed "<battle_id>/<species_id>":
-{"battle_id", "date", "slot" (preview order), "species", "brought", "confirmed": {"moves", "item", "item_how",
-"ability", "mega", "speed": {"min_speed", "max_speed"}, "ruled_out": [item names], "illusion": the card's or null},
-"builds": [{"share", "item", "ability", "nature", "points", "moves", "level", "source": {"moves", "item", "ability",
-"nature", "points"}, "reason"}], "reviewed_by", "updated"}. The shares of one record sum to 1; a source is one of confirmed, world, pool, ladder,
-web, authored.
-
-seed: each card (tools/builds_cards.py) not yet in the store becomes a record with a data-only first guess: the
-confirmed parts over the heaviest world build that agrees with them, else the best-agreeing pool, ladder or store
-build, else the heaviest world build or nearest build at all; of those Champions Gym accepts, the first whose speed
-fits the confirmed bounds, else the first (its reason says so); reviewed_by null. A record no guess can be made
-for has no builds (a gap).
-
-merge: reviewed records (a file of {"records": {key: record}}, keys already in the store) replace the store's
-builds once every build is complete (four distinct moves, item, ability, nature, points within 32 each and 66 in
-all, level 50), legal under CG's singles ruleset (cg.team_problems on a team of six copies), holds the confirmed
-parts (and the stone of a confirmed Mega), holds no item the battle ruled out, and the shares are positive and sum to
-1; a record failing any check is refused with its reasons and the others are merged. A build whose speed falls outside the confirmed bounds is reported, not refused (an unseen
-Choice Scarf or ability can explain it). The store is written sorted and stable.
-
-gaps: the records without a complete build, by species.
-
-refresh and conflicts (tools/builds_refresh.py): rebuild every record's confirmed parts from the current cards, and
-list the records whose builds contradict them.
-"""
+    uv run python tools/builds_store.py seed|merge REVIEWED.json ...|gaps|refresh|conflicts [--dry-run]
+One record per preview Pokémon, "<battle_id>/<species_id>". seed: a data-only first guess per new card; merge:
+reviewed records that pass every check; gaps: records with no complete build; refresh, conflicts:
+tools/builds_refresh.py."""
 
 from __future__ import annotations
 

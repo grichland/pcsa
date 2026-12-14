@@ -1,17 +1,9 @@
 """Writes tests/fixtures/watch_search_run: battle 1 of tests/fixtures/watch_run answered again by CG's lookahead.
-
-The recorded CG messages of that battle (tests/cg/data/neural-148-battle-1.jsonl) go through pcsa.cg.serve with the
-player "lookahead@depth=2,rules=1"; each order reply, with its `notes.search` and `view` as CG and serve wrote them,
-becomes a decision record (notes.cg). The battle's events are the recorded ones, so the game went on as it did for
-the network, not as lookahead chose: CG corrects its picks from them (`corrections`). From watch_run: the battle's
-log, its team preview request, our team sheet, and events.jsonl up to the end of battle 1 with the choices replaced
-by lookahead's and the start events naming this player and folder (no paths of the machine that recorded it).
-Decision 0 has 10 worlds (only their lead out), decision 3 a rule-closed action and the worlds of decision 2 whose
-three is gone, and decision 4 worlds of decision 3 redrawn (a reveal changed their `-r`). Each world member carries
-the evidence checks' `reasons` and `dropped` of this Champions Gym (none apply in this battle). `write` is shared
-with make_scorer_fixture.py.
-Run from the repo root: .venv/Scripts/python.exe -m tests.run.make_search_fixture (needs champions_gym)
-"""
+The battle's recorded CG messages (tests/cg/data/neural-148-battle-1.jsonl) go through pcsa.cg.serve; each order
+reply, with its `notes.search` and `view`, becomes a decision record. The events stay the recorded ones, so the game
+goes on as it did, not as lookahead chose; the start events name this player and folder, not the recording machine's
+paths. `write` is shared with make_scorer_fixture.py.
+Run from the repo root: .venv/Scripts/python.exe -m tests.run.make_search_fixture (needs champions_gym)"""
 
 from __future__ import annotations
 

@@ -1,9 +1,8 @@
 """One recorded battle -> the full ordered LIVE protocol message stream, in the order things happened live.
 
 Each log visit's rows go out as one `events` message just before the decision that visit led to. A `replace`
-decision is placed after the faint or pivot row it answers, as the LIVE protocol orders it, though live it came before
-those rows were read; with no such row it goes at the end of its turn. Each row is sent exactly once. Messages
-from CG (picks, orders) are in the stream too, marked {"from": "cg"}; the controller's are {"from": "controller"}.
+decision goes after the faint or pivot row it answers (as LIVE orders it), else at the end of its turn. Each row is
+sent once. CG's messages are marked {"from": "cg"}, the controller's {"from": "controller"}.
 """
 
 from __future__ import annotations

@@ -52,7 +52,7 @@ def _facts(events: list[dict], lex, preview: list[str]) -> list[dict]:
 
 
 def test_a_formless_mega_takes_its_stones_form_and_that_forms_speed(lex) -> None:
-    """16 opposing Megas (5 Dec) had no form in their mega event; Lucario's turn 5 then contradicted base Speed."""
+    """An opposing Mega with no form in its mega event; Lucario's turn 5 then contradicted base Speed."""
     events = _tool("builds_events")
     stone = [{"k": "mega_stone", "side": "opp", "mon": "lucario", "stone": "lucarionitez"},
              {"k": "mega", "side": "opp", "mon": "lucario"}]  # fmt: skip
@@ -101,7 +101,7 @@ def test_turn_orders_that_say_nothing_of_speed_are_kept_unusable(lex) -> None:
 
 
 def _illusion_battle() -> list[dict]:
-    """Battle 20261205T103623-4ef29109's first turns: Zoroark-Hisui as Archaludon."""
+    """A battle's first turns with Zoroark-Hisui as Archaludon."""
     return [{"k": "turn", "n": 1}, {"k": "enter", "side": "opp", "mon": "archaludon"},
             {"k": "enter", "side": "own", "mon": "garchomp"},
             {"k": "move", "side": "opp", "mon": "archaludon", "move": "bittermalice"},

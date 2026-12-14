@@ -1,19 +1,9 @@
 """Lookahead's search with a scorer (`notes.cg.search` with a `scorer` block), as `pcsa watch` shows it.
 
-With a scorer (Champions Gym contracts/SCORER.md section 9) lookahead searches `depth` turns and the matrix shows
-the first: a world's `matrix` holds the pair values v(i, j) on the scorer's scale (bottom a lost game, top a won
-one), `scores` and `actions[].score` the blended scores on that scale, and each world adds `odds` (their reply
-odds, lined up with `theirs`) and `value` (its root's value). On top of watch_search's matrix:
-- `scale` "scorer" and `scorer`: the scorer block (value, scale, blend, the counts and times, its own notes), with
-  the value as `v` on -1..1 (which the page reads as a win chance (v + 1) / 2) and as
-  `win`, the win chance itself;
-- `p_cols`: a column's odds, the sum over the worlds of world weight times that world's odds of the reply (its
-  Mega variant folded in), over the total weight of the worlds with odds; `p_left_out` the odds of replies that
-  did not fit the columns; both None when no world has odds above 0. `col_share` stays the share of world weight
-  that holds the reply. Within a world, a cell weights a move and its Mega variant by that world's odds;
-- each world of `worlds.list` adds `win` (its root's value as a win chance) and `replies`, its likeliest replies.
-A failed search answered by max damage carries `answered_by` "fallback" and a `reason` (SCORER.md section 9);
-`search_failed` says so.
+Cells and scores are on the scorer's scale (bottom a lost game, top a won one; SCORER.md section 9). On top of
+watch_search's matrix this adds the `scorer` block with its value as `v` on -1..1 and as a win chance `win`;
+`p_cols`, the world-weighted reply odds per column (`p_left_out` for replies off the page); and per world its `win`
+and likeliest `replies`. `search_failed` reports a search answered by max damage (`answered_by` "fallback").
 """
 
 from __future__ import annotations
@@ -166,10 +156,8 @@ def scorer_matrix(search, view=None, names: dict[str, str] | None = None, action
 
 
 def search_failed(cg) -> str | None:
-    """Why lookahead's search failed for this turn or replace reply (max damage then answered), else None: its note
-    says `answered_by` "fallback". A reply answered without asking the player (repeated, replayed, last resort) ran
-    no search, and a reply without a search note is not read as failed, as pcsa.cg.adapter.search_failure skips the
-    same replies."""
+    """Why lookahead's search failed for this turn or replace reply (`answered_by` "fallback"), else None. Replies
+    answered without asking the player, or without a search note, are not failures."""
     cg = _dict(cg)
     found = cg.get("search")
     if cg.get("kind") not in ORDER_KINDS or any(cg.get(k) for k in NOT_ASKED) or not isinstance(found, dict):

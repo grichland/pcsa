@@ -181,8 +181,7 @@ def test_rank_after_reaches_the_files_written_on_the_result_screen(
     config: Config, tmp_path: Path, monkeypatch
 ) -> None:
     """finalize writes the files on the result screen; the rank shown after it on rewards/options, the same as before
-    the battle, is written into them too, and an options frame that misses the digit keeps it (run
-    20261204-151740-run)."""
+    the battle, is written into them too, and an options frame that misses the digit keeps it."""
     before = {"tier": "Master Ball", "rank": 4}
     lobby = Step(Screen.LOBBY, {"team_label": "Team 1", "own_rank": before}, accept=("begin_matchmaking",))
     steps = [lobby, *lobby_to_team_select()[1:]]

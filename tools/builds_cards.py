@@ -1,31 +1,9 @@
-"""Evidence cards of the builds sweep: one per opposing Pokémon of every battle's preview, from what the battle
-showed, into output/builds_sweep/cards-YYYY-MM-DD.json (one file per run date, the run folder's date).
+"""Evidence cards of the builds sweep, one per opposing Pokémon of every preview, in output/builds_sweep/.
 
-    uv run python tools/builds_cards.py extract [--since 20261204] [--runs RUN ...] [--replay] [--unfinished]
+    uv run python tools/builds_cards.py extract [--since YYYYMMDD] [--runs RUN ...] [--replay] [--unfinished]
 
-A battle is output/runs/<run>/battle-N/ with cg-messages.jsonl (the messages pcsa sent Champions Gym and its
-replies). A card ("<battle_id>/<species_id>") holds:
-- revealed: the moves it used (not called ones), its item and how it showed (shown, consumed, removed, mega
-  stone), its ability (not a Mega's own) and Mega form, as tools/seen_builds.py reads them; the events are first
-  prepared (tools/builds_events.py): a Mega the log gave no form takes its stone's, and a Zoroark's turns in
-  Illusion are its own (`illusion` says what it showed, or which Zoroark a disguise was; a disguise is brought
-  only when it came out itself);
-- items_ruled_out: the items that would have shown and did not, with the evidence (tools/builds_items.py);
-- team: the battle's Mega Evolution (mega_used_by) and every confirmed item of the team (confirmed_items, with how
-  it showed), for the Item Clause and the one-Mega rule;
-- speed: every turn both sides moved, with our effective speed (our build from battle_start), who moved first and
-  the caveats (priority, Trick Room, order items and abilities, their stage, paralysis, Tailwind), and the speed
-  stat and Speed points per nature class the usable facts allow (tools/builds_speed.py);
-- damage: the HP% each of our attacks took, with our attacking stat, stage and their screens;
-- world_builds: the builds lookahead's worlds carried for it at the last decision that searched, by share of
-  their weight: the replies' notes as recorded, else the battle replayed through network/make_seen_teams.py
-  (--replay always replays); cached per battle under output/builds_cards_cache/;
-- pool_matches: the top five of each of CG's shipped pool, tools/seen_builds.py's Reg M-D sightings (ladder) and
-  the store's reviewed builds (assets/sets/builds_md.json) by agreement with the revealed parts, then count; each
-  source keeps its own five, so the store's builds (taken from the pool) do not push the pool's own out.
-A battle with no battle_end whose messages changed in the last hour is still being played: left out unless
---unfinished. Output is sorted and stable.
-"""
+A card holds the revealed parts, the items ruled out, the team's Mega and confirmed items, speed and damage facts, the
+worlds' builds and the top pool, ladder and store matches. Battles in play are skipped unless --unfinished."""
 
 from __future__ import annotations
 

@@ -1,11 +1,8 @@
 """What `pcsa watch` shows about the current battle: read from the newest `battle-N/decisions/` record.
 
-The teams and field come from CG's Battle in the record (`notes.cg.view`), the belief about their builds from the
-builds of CG's lookahead's worlds (`notes.cg.search`, with the worlds of the previous search that are gone and those
-whose id changed); a same-turn retry CG answered with its earlier answer shows the matrix of the earlier decision
-of that turn. Before the first decision the teams come from `team_preview.json` (key `cg`), with no belief. A
-record without a view takes them from the newest one that has it. A record of a decision schema before pcsa-decision/4
-without a view is legacy: its teams, field and matrix stay empty and `legacy` says why.
+Teams and field come from CG's Battle view (`notes.cg.view`, else the newest record with one, else
+`team_preview.json`), the belief from lookahead's worlds (`notes.cg.search`). A same-turn retry CG answered again
+shows the earlier decision's matrix. Records older than pcsa-decision/4 without a view are shown as legacy.
 """
 
 from __future__ import annotations
@@ -86,8 +83,8 @@ def _previous_search(run_dir: Path, battle: int | None, shown: Path) -> dict | N
 
 
 def _earlier(run_dir: Path, battle: int | None, data: dict) -> Record | None:
-    """The newest earlier decision of the same turn and kind with a search: the answer CG played again on a same-turn
-    retry (run 20261204-162114 battle-4 decision 10, `repeated` with cg_ms 0, after decision 9)."""
+    """The newest earlier decision of the same turn and kind with a search: the answer CG repeats on a same-turn
+    retry."""
     records = _records(run_dir, battle)
     next(records, None)
     for _, record in zip(range(LOOK_BACK), records, strict=False):

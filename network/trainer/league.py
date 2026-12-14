@@ -1,15 +1,9 @@
 """League training.
 
-Each iteration the learner holds one seat of every game. By default the other seat is always one of its earlier
-snapshots (the more it loses to one, the more games against it); `self_share` and `builtin` can add the learner as
-it is now and the gym's scripted players. The games are written
-as shards (collect.py) and trained on with PPO: the reward is the game's outcome alone, advantages are GAE from the
-value head, and the value, the played cell and the played row share one target, the lambda-return.
-
-A heuristic-build row (the seat's decisions up to t, filled with the guess as it stood at t) takes the advantage
-and return of the same decision's true-build row. The action was drawn from the true-fill policy, so its policy
-term is weighted by pi(a | heuristic fill) / pi(a | true fill), capped.
-"""
+Each iteration the learner holds one seat of every game, by default against its earlier snapshots (more games
+against those it loses to). PPO on the outcome: GAE from the value head, one lambda-return target for the value,
+the played cell and row. A heuristic-build row takes its true-build twin's advantage and return, its policy term
+weighted by pi(a | heuristic) / pi(a | true), capped."""
 
 from __future__ import annotations
 
@@ -54,7 +48,7 @@ class LeagueConfig:
     epochs: int = 3
     minibatch: int = 6144  # decisions per step, in whole sequences
     lr: float = 5e-5
-    lr_end: float = 0.0  # >0: the rate falls in a straight line to this, over lr_decay_iterations after lr_decay_start
+    lr_end: float = 0.0  # >0: the rate falls linearly to this over lr_decay_iterations after lr_decay_start
     lr_decay_start: int = 0  # the last iteration at the full rate
     lr_decay_iterations: int = 50
     max_grad_norm: float = 1.0
@@ -63,7 +57,7 @@ class LeagueConfig:
     gamma: float = 1.0
     lam: float = 0.95
     normalise_advantage: bool = True
-    heuristic_per_seat: float = 1.0  # heuristic-build rows per learner seat per game: about 9% of the trained rows (3.3 = a quarter)
+    heuristic_per_seat: float = 1.0  # heuristic rows per learner seat per game: about 9% of trained rows
     weight_max: float = 2.0  # cap on a heuristic row's policy weight
     branch_per_game: float = 0.25  # copied turns per game
     finishers: tuple = (("tower", 0.8), (LEARNER, 0.2))  # who plays the copies to the end
@@ -315,10 +309,9 @@ def _fresh(path: Path) -> Path:
 
 def run(net: Net, cfg: LeagueConfig, out_dir: Path | str, data_dir: Path | str, device, log=print, resume: bool = False,
         base: int = 0, origin: str = "") -> list[dict]:  # fmt: skip
-    """Iterations of collect and update from `net`. Writes metrics.jsonl, last.pt and league.json every iteration,
-    a snapshot every `snapshot_every` and an evaluated checkpoint every `eval_every`; the games stay in `data_dir`.
-    `base`: iterations of training already behind `net` (checkpoints record base + iteration); `origin`: where
-    `net` came from. Both are kept in config.json."""
+    """Iterations of collect and update from `net`; writes metrics.jsonl, last.pt, league.json, snapshots and
+    evaluated checkpoints. `base`: iterations already behind `net` (checkpoints record base + iteration); `origin`:
+    where `net` came from. Both are kept in config.json."""
     out_dir, data_dir = Path(out_dir), Path(data_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(cfg.seed)

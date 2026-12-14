@@ -1,5 +1,5 @@
 """The mid-turn reader keeps whole game messages only: every one ends in "!", "." or "?"; half-drawn text, ability
-pop-ups and Android's own text over the game do not (run 20261203-132002-tower logged "& video transfer")."""
+pop-ups and Android's own text over the game do not (a run logged "& video transfer")."""
 
 from __future__ import annotations
 

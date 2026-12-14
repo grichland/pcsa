@@ -91,7 +91,7 @@ class Session:
 
     def record_rank_after(self, b: BattleRecord, snapshot: dict) -> None:
         """The rank after the battle, also when it equals the rank before it, a field read once kept over a later
-        frame that missed it; a finished battle's files are written again (run 20261204-151740-run)."""
+        frame that missed it; a finished battle's files are written again."""
         merged = {k: v if v is not None else (b.rank_after or {}).get(k) for k, v in snapshot.items()}
         if merged == b.rank_after:
             return
@@ -162,8 +162,7 @@ class Session:
             self.phone.navigator.reach(Screen.LOBBY, Deadline.after(self.clock, 240))
 
     def carry_previous_rank(self) -> None:
-        """No rank read yet in a fresh run: the previous run's last read (live/rank_carry.py; run
-        20261204-172904-run began on team selection and logged own_rank_before: unknown)."""
+        """No rank read yet in a fresh run: the previous run's last read (live/rank_carry.py)."""
         if self.latest_rank is not None or self.state.played or self.state.restarts:
             return
         found = previous_run_rank(self.rec.dir, self.agent.run.rank_carry_s)
@@ -217,9 +216,7 @@ class Session:
 
     def action_repeated(self) -> bool:
         """The poll before this action screen also showed the action screen and no battle message was read since our
-        last taps: the taps may not have gone through. With messages between the two, a whole turn was played while
-        the pipeline waited after its taps (run 20261207-211628-run battle 1 turn 11: polls 00135 and 00136 with
-        turn 10's three messages between them were taken for a retry, and the look ran before the log)."""
+        last taps: the taps may not have gone through. With messages between the two, a whole turn was played."""
         if self.previous is None or self.previous.screen != Screen.ACTION:
             return False
         reader, since = getattr(self.turns, "midturn", None), getattr(self.turns, "submitted_at", None)

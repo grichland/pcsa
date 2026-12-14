@@ -1,12 +1,8 @@
 """The heuristic build: a guess of the opponent's three brought Pokemon and their sets, from what the battle has
 shown plus a table of common sets per species, written into CG's `opp_sets`.
 
-CG offers no helper for this in Python: the pool table behind lookahead's worlds lives in Rust and is not exposed, so
-the table here is counted from the same pool (make_build_table.py).
-
-A guess is kept by preview slot, not by token row, so it can be written for any decision of the game: the rows
-of an earlier decision are ordered as that decision saw them.
-"""
+CG does not expose lookahead's pool table to Python, so the table here is counted from the same pool
+(make_build_table.py). A guess is kept by preview slot, so it can be written for any decision of the game."""
 
 from __future__ import annotations
 
@@ -100,10 +96,8 @@ class BuildTable:
 
     def pick(self, species: int, moves: tuple = (), item: int = 0, ability: int = 0, mega: bool = False, gone: bool = False,
              taken: frozenset = frozenset()) -> tuple:  # fmt: skip
-        """(moves, item, ability, nature, points) for a Pokemon: the most common set of the species that agrees with
-        what it has shown. When none agrees with everything, the shown ability is dropped first, then the item, then
-        the set holding most of the shown moves is taken; what was shown is then written over the set. `taken`:
-        items their other Pokemon hold (Item Clause), avoided when a set allows it."""
+        """(moves, item, ability, nature, points): the species' most common set agreeing with what was shown, relaxing
+        ability, then item, then moves; shown values overwrite it. `taken` items (Item Clause) are avoided."""
         key = (species, moves, item, ability, mega, gone, taken)
         hit = self._memo.get(key)
         if hit is not None:

@@ -1,15 +1,9 @@
-"""One battle's LIVE message stream as sent to one CG: what went out, so nothing is sent twice, and what a CG that
-has seen nothing (a new process, a new Player) needs to get the whole stream again from battle_start.
+"""One battle's LIVE message stream to one CG: what was sent, so nothing goes twice, and a full resend for a new CG.
 
-Order: battle_start (with `picks` when the three brought are known), preview_request, then per
-decision an `events` message with only the events new since the last one (carrying, before them, the fallbacks of
-earlier decisions, as one list when there are several), then the decision_request; at the end, an `events` message
-with what is left (the `end` event last), then battle_end. A replacement decided before its turn's log page goes
-out with a `screen_messages` message just before its decision_request (it rides in Request.live). Decisions made
-before this CG saw the battle are sent again in place from Request.history (with their screen_messages), marked
-`replay` with the order the game took as `played`.
-When the team brought differs from what CG holds (its preview answer, or the last preview fallback), a preview
-fallback rides on the next `events` message: the first one, and again whenever the three brought are known better.
+Order: battle_start, preview_request, then per decision an `events` message (new events, earlier fallbacks first)
+and the decision_request; at the end the remaining events and battle_end. Decisions CG has not seen are resent in
+place from Request.history, marked `replay`. A preview fallback rides on the next `events` message whenever the
+team brought differs from what CG holds.
 """
 
 from __future__ import annotations

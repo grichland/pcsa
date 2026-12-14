@@ -1,19 +1,16 @@
 """The move list back over our move in the same turn: a confirming tap that did not register, or a refusal.
 
 Two taps choose a move that is not the focused row (the first focuses it, the second uses it). When the second does
-not register, the list stays up with our row focused and the game says nothing (run 20261203-033051-tower: Ice Beam
-focused, no message, then taken for a refusal and Surf used instead). A refusal comes with a message ("Charizard
-can't use its sealed Flamethrower!", run 20261203-025307-tower) and keeps the back-out and the refused retry.
-Only the current turn's decision is completed: any battle message since our taps, or a list after the turn's end,
-means the list is not ours (a later turn's list with the same row focused).
-"""
+not register, the list stays up with our row focused and the game says nothing; a refusal comes with a message
+("Charizard can't use its sealed Flamethrower!"). Any battle message since our taps, or a list after the turn's end,
+means the list is not ours (a later turn's list with the same row focused)."""
 
 from __future__ import annotations
 
 from pcsa.common import log
 from pcsa.common.types import Observation, Screen
 
-RETAP_SETTLE_S = 2.5  # a retap shows a frame later: run 20261203-093959-tower tapped twice 1 s apart
+RETAP_SETTLE_S = 2.5  # a retap shows a frame later: at 1 s the row was tapped twice
 
 
 def finish_move(s, obs: Observation) -> bool:

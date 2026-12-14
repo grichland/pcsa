@@ -1,4 +1,4 @@
-"""The log opened once more when the View Log tap kept nothing (run 20261203-132455-tower: Battle Info showed,
+"""The log opened once more when the View Log tap kept nothing (Battle Info showed,
 then the action screen, and the turn went unread). No OCR: a stub collection."""
 
 from __future__ import annotations

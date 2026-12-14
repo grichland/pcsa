@@ -1,13 +1,9 @@
 """Battle messages read from the scrcpy stream between action screens ("mid-turn"), for the decisions taken before
 the turn's log page can be read: a replacement after a faint or a pivot move (U-turn, Volt Switch).
-
-A thread watches the stream's new frames, crops the battle-message box, and when the box's TEXT (its white letters)
-has changed and then holds still for one more frame, reads it with the recognition-only OCR engine (milliseconds, not
-the full-frame read). The box is translucent: a send-out animation behind it keeps the whole crop moving, and a reader
-waiting for the crop to settle missed "Go! Greninja!" and "niss sent out Archaludon!" (runs 20261204-150507-run,
--151740-run, -153645-run). The messages are kept in order with the time they were read. Only what the game wrote is
-kept; nothing is inferred.
-"""
+A thread crops the battle-message box from each new frame and, when its white letters have changed and then hold
+still for one more frame, reads it with the recognition-only OCR engine. The letters, not the whole crop, are
+compared: the box is translucent and a send-out animation behind it keeps the crop moving. Messages are kept in order
+with the time read; only what the game wrote is kept, nothing is inferred."""
 
 from __future__ import annotations
 
@@ -34,7 +30,7 @@ TEXT_NOISE_PX = 12  # ... or at least this many (the stream's compression around
 SCAN_S = 0.1
 MIN_CONFIDENCE = 0.93  # live reads at 0.85-0.89 had dropped letters ("damaged b therecoil")
 MIN_LETTERS = 6
-MESSAGE_END = ("!", ".", "?")  # every game message ends so; of 2652 read, the 30 distinct others were all junk
+MESSAGE_END = ("!", ".", "?")  # every game message ends so; any other ending is a misread
 WHITE = 200  # the message's letters are white; a channel minimum above this is text
 GLYPH_MAX_H, GLYPH_MAX_W, GLYPH_MIN_AREA = 48, 70, 4  # a letter's blob (reference px); the court's lines are larger
 PAD_X, PAD_Y = 12, 10
@@ -44,8 +40,7 @@ CATCH_UP_S, CATCH_UP_POLL_S = 0.5, 0.02  # how long a decision waits for the rea
 
 def _glyphs(box: np.ndarray) -> tuple[np.ndarray, np.ndarray, list[int]]:
     """The white blobs of letter size on the message's line: component labels, their stats, and the letters' labels.
-    Blobs more than a letter's height off the line's middle are background (white dots at the box's top edge in run
-    20261204-153645-run frames 00100 and 00252)."""
+    Blobs more than a letter's height off the line's middle are background (white dots at the box's top edge)."""
     white = (box.min(axis=2) > WHITE).astype(np.uint8)
     count, labels, stats, _ = cv2.connectedComponentsWithStats(white, connectivity=8)
     glyphs = [
@@ -98,11 +93,8 @@ def text_crop(box: np.ndarray) -> np.ndarray | None:
 
 
 def log_open(reference: np.ndarray) -> bool:
-    """The battle log panel covers the message box. `is_log_panel` alone (a violet header) also took the dark violet
-    arena of runs 20261204-151740/-153645/-162114/-171101/-172904-run for the log, about 1 battle-message frame in 3
-    ("Pelipper fainted!", run 20261204-171101-run frame 00080), and those messages were never read. The open log's
-    header is lit and its rows are ruled: neither held on any of 615 such battle frames, both on all 618 log
-    frames."""
+    """The battle log panel covers the message box. `is_log_panel` alone (a violet header) also takes a dark violet
+    arena for the log; the open log's header is lit and its rows are ruled, which battle frames never show."""
     if not lp.is_log_panel(reference) or not log_header_lit(reference):
         return False
     return len(lp.separator_lines(reference)) >= PANEL_SEPARATORS
@@ -112,8 +104,7 @@ FORFEIT = re.compile(r"ended due to a forfeit", re.IGNORECASE)
 
 
 def forfeit_since(reader: MidTurnReader | None, at: float) -> bool:
-    """The forfeit message read after `at` (run 20261203-142038-tower: read while the log was open; the peek's
-    Fight tap then landed on the ended battle)."""
+    """The forfeit message read after `at` (it can be read while the log is open, before a peek's Fight tap)."""
     return reader is not None and any(FORFEIT.search(m.text) for m in reader.since(at))
 
 
@@ -125,24 +116,22 @@ TRAINER_AFTER = re.compile(r"(went back to).*$", re.IGNORECASE)  # "went back to
 
 def message_key(text: str) -> str:
     """A message with the trainer's name taken out: the opponent's name (any script) is read differently from frame
-    to frame, so one message came in up to six times (run 20261204-191607-run battle 6: five "withdrew Sableye!",
-    each a CG anomaly)."""
+    to frame, which would let one message in several times."""
     key = TRAINER_BEFORE.sub(r"\1", text.strip())
     return re.sub(r"\s+", "", TRAINER_AFTER.sub(r"\1", key).lower())  # "Dragonitefainted!" is "Dragonite fainted!"
 
 
 def own_faint_since(reader: MidTurnReader | None, at: float) -> bool:
     """One of ours fainted or left by a pivot move, read after `at`: party rows then are the replacement screen even
-    with Back up and the fainted one not in the first row (run 20261204-180742-run frame 00546, a faint; run
-    20261204-191607-run battle 2, after U-turn: both read as the party menu and Back tapped)."""
+    with Back up and the fainted one not in the first row."""
     return reader is not None and any(
         OWN_FAINT.fullmatch(m.text) or OWN_PIVOT_OUT.fullmatch(m.text) for m in reader.since(at)
     )
 
 
 def outcome_since(reader: MidTurnReader | None, at: float) -> str | None:
-    """Win or loss from the last outcome message read after `at`: run 20261203-093959-tower read "The battle has ended
-    due to a forfeit." and "You defeated Y!" while our last taps went in, and the next screen was the rewards."""
+    """Win or loss from the last outcome message read after `at` ("The battle has ended due to a forfeit.", "You
+    defeated Y!"): it can show while our last taps go in, with the rewards screen next."""
     for message in reversed(reader.since(at) if reader is not None else []):
         if hint := battle_message_outcome(message.text):
             return hint
@@ -186,7 +175,7 @@ class MidTurnReader:
     def caught_up(self, at: float) -> list[Message]:
         """`since(at)` once the reader has looked at every frame decoded so far, waiting at most CATCH_UP_S: a forced
         replacement is decided the moment its screen is seen, and the message just before it may sit unread in the
-        stream (run 20261204-171101-run battle 1 turn 3)."""
+        stream."""
         now = self.clock.now()
         for _ in range(round(CATCH_UP_S / CATCH_UP_POLL_S)):
             if self.thread is None or not self.thread.is_alive():
@@ -219,10 +208,9 @@ class MidTurnReader:
                 self.done_at = self.seen_at  # the frame that failed is not looked at again
 
     def _look(self, box: np.ndarray, at: float, image: np.ndarray) -> None:
-        """Read the box when its letters hold still for a frame and differ from the last read's, in pixels or in
-        number of blobs: the final "!" (45-68 px) or "." (11-13 px) of a typed line is under the pixel threshold, and
-        a line read without it was otherwise never read again (run 20261204-153645-run stills). Text half typed is
-        read again as it grows; the whole message then replaces the part of it kept."""
+        """Read the box when its letters hold still for a frame and differ from the last read's in pixels or in blob
+        count (a line's final "!" or "." is under the pixel threshold). Text half typed is read again as it grows;
+        the whole message then replaces the part of it kept."""
         mask, count = text_letters(box)
         moving = self.previous is None or text_moved(mask, self.previous)
         self.previous = mask
@@ -241,7 +229,7 @@ class MidTurnReader:
         if confidence < MIN_CONFIDENCE or sum(c.isalpha() for c in text) < MIN_LETTERS:
             return
         if not text.rstrip().endswith(MESSAGE_END):
-            return  # half-drawn, an ability pop-up, or Android over the game ("& video transfer", run 96)
+            return  # half-drawn, an ability pop-up, or Android over the game ("& video transfer")
         with self.lock:
             last = self.messages[-1].text if self.messages else None
             if last is not None and message_key(last) == message_key(text):

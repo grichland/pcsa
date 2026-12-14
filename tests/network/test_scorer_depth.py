@@ -194,9 +194,8 @@ def test_a_call_that_does_not_follow_is_refused(net, games):  # noqa: F811
 
 
 def test_a_team_preview_batch_gets_each_positions_first_decision_value(net, games):  # noqa: F811
-    """SCORER.md 0.5 (CG 0.9.0.dev7): a preview batch holds many roots per world and no history; each position is
-    valued as a game's first decision, odds are zeros (pcsa's scorer refused it: "every world needs exactly one
-    root", so CG fell back to the matchup preview)."""
+    """SCORER.md 0.5: a preview batch holds many roots per world and no history; each position is valued as a game's
+    first decision and its odds are zeros."""
     g = games[0]
     obs = [g[0], g[1], g[2], g[3]]
     b = batch(0, 0, list(WORLDS[:2]), [obs[0], obs[2]], [(0, obs[1]), (1, obs[3])])

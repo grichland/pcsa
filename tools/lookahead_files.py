@@ -1,20 +1,8 @@
-"""Write assets/sets/lookahead_brings.json, the `brings` file the played lookahead player reads (the rate at which
-each species is brought when shown at preview), from pcsa's preview counts, and assets/sets/lookahead_builds.json,
-a builds table derived from the store for training and the replay tools (play gets its builds through the CG pool
-export, not this file).
-
+"""Write assets/sets/lookahead_brings.json (each species' rate of being brought when shown at preview) and
+assets/sets/lookahead_builds.json (the store's builds table, for training and the replay tools).
     python tools/lookahead_files.py [--check]
-
-Brings are opponent_preview_rates.json's brought rates (smoothed towards 0.5, CG's own rate for a species the
-file lacks), by CG species id; a species in assets/sets/bring_overrides.json takes the rate given there (the
-owner's rules, e.g. Blastoise and Indeedee are taken as brought whenever shown). Champions Gym refuses a brings
-file with an unknown species, and the player name with it: such a species is left out, with its reason printed.
-
-Builds come from the canonical store of Reg M-D builds (assets/sets/builds_md.json) as tools/builds_export.py
-writes them: CG's shipped pool, every store build at five pool sets per sighting split by its share, dated, and the
-catalog of unseen species (builds_export.py's docstring has the counts).
-Output is sorted and stable; --check compares the files with what would be written and writes nothing.
-"""
+Brings: opponent_preview_rates.json smoothed towards 0.5; bring_overrides.json sets a rate by hand; species CG lacks
+are left out and printed. Builds as tools/builds_export.py writes them. --check writes nothing."""
 
 from __future__ import annotations
 
@@ -65,7 +53,7 @@ def produce(sets_dir: Path = SETS) -> tuple[str, list[str]]:
     """(the brings file's text, what was left out) from opponent_preview_rates.json in `sets_dir`."""
     rates = json.loads((sets_dir / "opponent_preview_rates.json").read_text(encoding="utf-8"))
     brings, dropped = brings_table(rates)
-    rules = sets_dir / "bring_overrides.json"  # the owner's rules: a rate set by hand replaces the counted one
+    rules = sets_dir / "bring_overrides.json"  # a rate set by hand replaces the counted one
     if rules.exists():
         for sid, rate in json.loads(rules.read_text(encoding="utf-8"))["rates"].items():
             if sid in unknown_species([sid]) or not 0.0 <= float(rate) <= 1.0:

@@ -1,24 +1,9 @@
 """Teams of the opponents pcsa met on the ladder, with plausible complete builds, for training to play with.
 
-For every battle under ..\\output\\runs (by default the runs whose folder names start with --since), the battle's
-recorded messages to Champions Gym (battle-N/cg-messages.jsonl) are replayed through the gym's lookahead player
-with pcsa's bring rates (depth 1: only its worlds are wanted). At the last decision that searched, each world holds
-a complete build for every member of that world's three of theirs (CG 0.9.0.dev6 and later: four moves, item,
-ability, nature, points; exact pool builds, builds matched by function to what the battle revealed, or generated).
-Per species of their preview, the build carried by the most world weight is kept; a species no world held takes
-the gym's most common pool build for it. A battle whose six cannot all be filled is left out.
-
-Writes trainer/data/seen_teams.json (only these teams) and trainer/data/teams.json (the gym's shipped pool, then
-these teams), the teams file training plays from (trainer.league.LeagueConfig.teams). Each ladder team is a dated
-object {"date", "source": "pcsa-ladder", "id": battle id, "team": [six sets]} (CG 0.9.0.dev9). Run
-make_build_table.py afterwards: the heuristic build table is counted from that same file.
-
-tools/builds_export.py writes the same two files from the canonical store of reviewed builds
-(assets/sets/builds_md.json) and is the files' usual writer; this script's replay (`replay`) feeds
-tools/builds_cards.py the worlds of a battle whose recorded replies carry none.
-
-Run: python make_seen_teams.py [--since 20261204] [--runs ..\\output\\runs]
-"""
+Each battle's CG messages are replayed through lookahead (depth 1, for its worlds); per species of their preview the
+heaviest world build is kept, else the pool's most common. Writes trainer/data/seen_teams.json and teams.json
+(tools/builds_export.py is their usual writer); run make_build_table.py afterwards.
+Run: python make_seen_teams.py [--since 20261204] [--runs ..\\output\\runs]"""
 
 from __future__ import annotations
 
@@ -51,7 +36,7 @@ def pool_common() -> dict[str, dict]:
     """The gym's most common pool set per species id."""
     counts: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     for team in json.loads(Path(cg.TEAMS).read_text(encoding="utf-8")):
-        for m in team["team"] if isinstance(team, dict) else team:  # CG 0.9.0.dev11: dated team objects too
+        for m in team["team"] if isinstance(team, dict) else team:  # a plain list or a dated team object
             counts[ident(m["species"])][json.dumps(m, sort_keys=True)] += 1
     return {sp: json.loads(c.most_common(1)[0][0]) for sp, c in counts.items()}
 
@@ -155,7 +140,7 @@ def main() -> None:
             print(f"{Path(run).name}/{battle.name}: {', '.join(f'{sp}:{how}' for sp, how in source.items())}")
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "seen_teams.json").write_text(json.dumps(teams, indent=1), encoding="utf-8")
-    ours = {t["id"] for t in teams}  # from dev11 CG's pool holds the ladder teams pcsa handed over: once is enough
+    ours = {t["id"] for t in teams}  # CG's pool already holds the ladder teams pcsa handed over: once is enough
     pool = [
         t
         for t in json.loads(Path(cg.TEAMS).read_text(encoding="utf-8"))

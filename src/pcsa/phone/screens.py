@@ -26,7 +26,7 @@ RATING_PATTERN = r".*(?:google play|rate this app|rate the app|rate us|rate poke
 RESULT_LEFT, RESULT_RIGHT = (380, 520, 920, 780), (1420, 520, 1960, 780)
 SPARSE_BOXES = 6
 FEW_BOXES = 4
-TIER = r"(?:poke|great|ultra|master) ?ball tier.*"  # VS cards at any tier (run 20261204-201308-run frame 00545)
+TIER = r"(?:poke|great|ultra|master) ?ball tier.*"  # VS cards at any tier
 RESULT_YELLOW = 0.2
 RESULT_OTHER_HALF = 0.05
 BLACK_MEAN = 18
@@ -101,7 +101,7 @@ def _rating(c: Ctx) -> dict | None:
     return {"provisional": True, **(f.safe_control(c.t, (300, 200, 2040, 1000)) or {"dismiss": None, "unsafe": ()})}
 
 
-PAGER = (1000, 880, 1340, 990)  # the "N/M" counter of a tutorial's pages (new phone, 2 Dec 2026)
+PAGER = (1000, 880, 1340, 990)  # the "N/M" counter of a tutorial's pages
 PAGER_NEXT_DX = 140  # the next-page arrow sits this far right of the counter's centre
 
 
@@ -139,8 +139,7 @@ def _rank_up(c: Ctx) -> dict | None:
 
 
 def _result_banner(c: Ctx) -> dict | None:
-    # "Communicating..." is never the result: its split trainer screen in an orange arena read as a gold banner
-    # and ended a battle at turn 4 (run 20261206-175238-run battle 15: three turns timed out after it)
+    # "Communicating..." is never the result: its split trainer screen in an orange arena can read as a gold banner
     if c.t.count() > SPARSE_BOXES or Flag.COMMUNICATING in c.flags:
         return None
     left, right = yellow_fraction(c.image, RESULT_LEFT), yellow_fraction(c.image, RESULT_RIGHT)
@@ -351,7 +350,7 @@ def classify(
 
 def _refine(screen: Screen, found: dict) -> Screen:
     """Party rows without Back and a fainted member are a forced replacement; so is a fainted first row (our
-    active), which the forced screen shows for a moment with Back still up (run 20261202-213827-tower)."""
+    active), which the forced screen shows for a moment with Back still up."""
     party = found.get("party", ()) if screen == Screen.PARTY else ()
     if any(p.fainted for p in party) and (found.get("no_back") or any(p.row == 0 and p.fainted for p in party)):
         return Screen.FORCED

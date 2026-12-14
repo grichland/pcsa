@@ -27,7 +27,7 @@ def moves(focused: int | None) -> Observation:
 
 
 def test_our_focused_row_with_no_message_is_tapped_again() -> None:
-    """Run 20261203-033051-tower: Ice Beam (row 2) focused, the game silent; it was taken for a refusal."""
+    """Ice Beam (row 2) focused, the game silent; it was taken for a refusal."""
     s, taps = session("move2", [])
     assert finish_move(s, moves(2)) and taps == [("move_rows", 2, "move_rows2_confirm")]
 
@@ -42,7 +42,7 @@ def test_a_refusal_message_or_another_row_keeps_the_back_out() -> None:
 
 
 def test_a_list_of_a_later_turn_is_not_ours() -> None:
-    """Run 20261204-222454-run battle 3: a move list five turns after our last decision had its row focused; the
+    """A move list five turns after our last decision had its row focused; the
     turns in between had played (their messages were read), and the old row was confirmed."""
     s, taps = session("move3", ["Salamence used Dragon Dance!", "Corviknight used Bulk Up!"])
     assert not finish_move(s, moves(3)) and taps == []
@@ -55,7 +55,7 @@ def test_a_list_of_a_later_turn_is_not_ours() -> None:
 
 
 def test_a_second_frame_of_the_list_waits_for_the_retap_to_show() -> None:
-    """Run 20261203-093959-tower: two frames 1 s apart both showed Flash Cannon focused; it was tapped twice."""
+    """Two frames 1 s apart both showed Flash Cannon focused; it was tapped twice."""
     s, taps = session("move1", [])
     assert finish_move(s, moves(1)) and len(taps) == 1
     assert finish_move(s, moves(1)) and len(taps) == 1  # handled (no back-out), not tapped again

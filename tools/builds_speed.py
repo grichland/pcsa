@@ -1,21 +1,9 @@
 """Turn-order and damage evidence of one battle for the builds sweep's cards (tools/builds_cards.py).
 
-Not run on its own. CardTracker is pcsa.network.evidence.Tracker (items seen, forms, stages, paralysis,
-Tailwind, Trick Room) that also keeps, for every turn both sides moved, a turn-order fact with the reasons it
-may not reflect speed (caveats), and for each of our attacks the HP% it took from theirs. speed_bounds turns
-the usable facts of one opposing Pokémon into the speed stat range its build can have.
-
-A turn's order says nothing of speed (the fact is kept, unusable, with the caveat) under Trick Room, a called move,
-unequal priority (Grassy Glide is +1 in Grassy Terrain), an ability or item that changes order, our speed unknown,
-an ability theirs may have that gives their move priority though it never showed (Prankster on a status move, Gale
-Wings on a Flying move, Triage on a healing move), one that may have doubled their Speed though it never showed
-(Unburden, once their item was consumed or removed, until it leaves the field: only when they moved first, as a
-doubled Speed only makes them faster), a Speed boost of theirs the events
-missed (Shell Smash used with no Speed boost row after it, until it leaves the field) and Illusion (a Zoroark's
-turns as another species). A boost_reset changes only the stages it resets (White Herb keeps a Shell Smash's +2). A
-Mega's facts from its Mega Evolution's turn on use the Mega form's base Speed (the events are prepared by
-tools/builds_events.py, which fills a formless Mega's form).
-"""
+Not run on its own. CardTracker is pcsa.network.evidence.Tracker plus a turn-order fact per turn both sides moved
+(with caveats that make it unusable: Trick Room, priority, order items and abilities, hidden Prankster or Unburden, a
+missed Speed boost, Illusion ...) and the HP% each of our attacks took. speed_bounds turns the usable facts of one
+opposing Pokémon into its speed range; a Mega's facts use the Mega form's base Speed."""
 
 from __future__ import annotations
 

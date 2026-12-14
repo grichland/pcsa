@@ -1,5 +1,5 @@
-"""The rank before a run's first battle carried from the previous run's last read (run 20261204-172904-run began on
-team selection right after 20261204-171101-run tapped Continue Battling; battle 1 logged own_rank_before: unknown)."""
+"""The rank before a run's first battle carried from the previous run's last read (a run that began on team
+selection right after the previous one tapped Continue Battling logged own_rank_before: unknown)."""
 
 from __future__ import annotations
 

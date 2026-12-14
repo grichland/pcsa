@@ -1,8 +1,7 @@
 """The network's two action heads on tokens the scorer's passes made (windows.py): the opponent's odds and our own.
 
-Net.forward computes both from every decision's tokens after the transformer; the scorer has those tokens for the
-positions it reads only, so the same steps are taken here on them (model.py is a copy kept equal to pcsa-modeling's
-and is not changed). tests/network/test_scorer_depth.py holds them equal to Net.forward.
+The same steps as Net.forward, applied only to the positions the scorer reads (model.py is a checked copy and is
+not changed). tests/network/test_scorer_depth.py holds them equal to Net.forward.
 """
 
 from __future__ import annotations
@@ -44,9 +43,8 @@ def opp_odds(net: model.Net, out: Tensor, moves: Tensor, prior: Tensor) -> Tenso
 
 def both_odds(net: model.Net, out: Tensor, moves: Tensor, rows: Tensor, mask: Tensor,
               prior: Tensor) -> tuple[Tensor, Tensor]:  # fmt: skip
-    """(their odds as `opp_odds`, our policy `pi` [B, 14] as Net.forward gives it: the matrix's rows weighted by
-    their capped odds, over the temperature, capped; 0 off the mask, and everywhere where nothing is legal: a kind 3
-    leaf)."""
+    """(their odds as `opp_odds`, our policy `pi` [B, 14] as Net.forward gives it); `pi` is 0 off the mask and
+    everywhere when nothing is legal (a kind 3 leaf)."""
     u_own, u_opp = _vectors(net, out, moves, rows.float())
     assert u_own is not None
     state = out[:, model.FIELD]

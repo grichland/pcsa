@@ -1,5 +1,5 @@
-"""An action visit whose View Log tap opened no panel (run 20261204-172904-run, battle 2, visit 6: the action screen
-went within 2 s, the turn played out, and pcsa decided blind). Dropped when the screen left; decided, logged, when
+"""An action visit whose View Log tap opened no panel (the action screen went within 2 s,
+the turn played out, and pcsa decided blind). Dropped when the screen left; decided, logged, when
 the action screen is still up or the turn was dropped once already. No OCR: a stub log reader."""
 
 from __future__ import annotations

@@ -1,10 +1,8 @@
 """What CG's lookahead's worlds give each opposing Pokémon (watch_search.search_belief), as `pcsa watch` shows it.
 
-Per member: the share of the worlds' weight that brings it, and its top items, abilities and moves, each a share
-of those worlds' weight, not a chance (a move's share is the share of worlds that give it the move). A fact the
-battle has revealed replaces its belief: a revealed item or ability leaves that list empty and a revealed move is
-never listed again. An entry keeps `repaired` (the share of those worlds whose build lookahead repaired to fit the
-turn order, and the repairs) and `dropped` (the evidence facts set aside) when it has them.
+Per member: the share of world weight that brings it and its top items, abilities and moves, each a share of
+world weight, not a chance. Revealed facts replace the belief. An entry keeps `repaired` (speed repairs) and
+`dropped` (evidence set aside) when it has them.
 """
 
 from __future__ import annotations

@@ -51,7 +51,7 @@ HAZARD_START = [
     ),
     (r"^A tailwind started blowing on (the opposing side|your side|the opposing team|your team)!$", "move: Tailwind"),
     (rf"^(?:{SCREENS}) made (the opposing side|the opposing team|your side|your team) stronger.*$", None),
-    # Champions' own Safeguard wording (Showdown: "{TEAM} cloaked itself in a mystical veil!"), moto g play 2 Dec 2026
+    # Champions' own Safeguard wording (Showdown: "{TEAM} cloaked itself in a mystical veil!")
     (r"^(The opposing side|Your side|The opposing team|Your team) became cloaked in a mystical veil!$", "Safeguard"),
 ]
 HAZARD_END = [
@@ -140,9 +140,9 @@ TEMPLATE_EVENTS = {
     ("default", "activateWeaken"): ("item", {}),
     ("default", "eatItemWeaken"): ("item", {}),
     ("slp", "endFromItem"): ("cure", {"status": "slp"}),
-    ("confusion", "endFromItem"): ("volatile_end", {"effect": "confusion"}),  # Lum Berry (Reg M-D, 2 Dec 2026)
+    ("confusion", "endFromItem"): ("volatile_end", {"effect": "confusion"}),  # Lum Berry (Reg M-D)
     ("torment", "start"): ("volatile", {"effect": "move: Torment"}),
-    ("magnetrise", "start"): ("volatile", {"effect": "move: Magnet Rise"}),  # Vanilluxe, 2 Dec 2026
+    ("magnetrise", "start"): ("volatile", {"effect": "move: Magnet Rise"}),
     ("meteorbeam", "prepare"): ("prepare", {}),
     ("bounce", "prepare"): ("prepare", {}),
     ("substitute", "start"): ("volatile", {"effect": "Substitute"}),

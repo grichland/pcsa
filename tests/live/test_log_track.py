@@ -21,7 +21,7 @@ def panel_with_thumb(top: int, bottom: int) -> np.ndarray:
 
 
 def test_the_page_top_is_where_the_profile_says_the_track_starts() -> None:
-    """The moto g play's thumb stops at y 150 (run 20261202-202826-tower); the strip starts at 134."""
+    """The moto g play's thumb stops at y 150; the strip starts at 134."""
     frame = panel_with_thumb(150, 578)
     assert lp.scrollbar(frame)[2] is False  # the reference phone's track: 16 px below its top
     position, _, at_top, at_bottom, present = lp.scrollbar(frame, 16)
@@ -44,7 +44,7 @@ def test_a_settling_view_under_a_timer_box_waits_for_the_box_to_go(monkeypatch) 
 
 
 def test_an_android_notification_over_the_log_is_waited_out_longer(monkeypatch) -> None:
-    """Run 20261203-092229-tower: "Update complete" covered turn 4's first row, which read as "Update: cmplete y"."""
+    """An "Update complete" covered turn 4's first row, which read as "Update: cmplete y"."""
     frame = np.zeros((REFERENCE[1], REFERENCE[0], 3), np.uint8)
     frame[300:340, 900:960] = 240  # a line of log text: light, but nowhere near a solid pill
     assert not lp.has_notice(frame)

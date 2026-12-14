@@ -3,8 +3,7 @@ schemas, CG's names and shipped pool, a build's identity and checks, and stable 
 
 Not run on its own. A build here is {"species", "item", "ability", "nature", "points": {hp..spe}, "moves": [4],
 "level": 50} with CG's display names (as its shipped pool spells them); a teams-file set holds the same with
-"evs" for "points".
-"""
+"evs" for "points"."""
 
 from __future__ import annotations
 
@@ -64,7 +63,7 @@ def battle_date(battle_id: str) -> str:
 
 def members(team: Any) -> list[dict]:
     """A team's six sets: a plain list, or a dated object's `team`. A member written with build alternatives (CG's
-    pool from 0.9.0.dev15 holds pcsa's ladder teams that way) is its highest-share build."""
+    pool holds pcsa's ladder teams that way) is its highest-share build."""
     out = []
     for m in team["team"] if isinstance(team, dict) else team:
         if "builds" in m:
@@ -142,7 +141,7 @@ ONE_MOVE = {"ditto": "transform"}  # species that learn a single move: their com
 
 
 def moves_needed(b: dict) -> int:
-    """Four, except for a species that learns one move (Ditto: Transform), which the owner allows (4 Dec 2026)."""
+    """Four, except for a species that learns one move (Ditto: Transform)."""
     return 1 if to_id(b.get("species")) in ONE_MOVE else MOVES
 
 

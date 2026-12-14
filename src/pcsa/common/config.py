@@ -1,5 +1,4 @@
 """Typed configuration: one schema, one loader, unknown and missing keys rejected.
-
     config = load_config(config_dir() / "agent.yaml", overrides=["timing.max_turn_s=30"])
 
 Every value is set in config/agent.yaml; the classes here carry types and checks only. Environment overrides use
@@ -161,12 +160,9 @@ class DecideConfig(Strict):
 
 
 class CGConfig(Strict):
-    """How Champions Gym is reached and which player it runs (pcsa.cg).
-
-    `subprocess` runs `command` (JSON lines on stdin and stdout; `{python}` is the interpreter running pcsa);
-    `inprocess` loads `entry` ("module:name", a handle(message) callable or a class with .handle) with `args`.
-    `player` and `player_args` are the Session's player for both transports; a relative file in `player_args`
-    (builds, brings, scorer_args.checkpoint) is taken from the repo root."""
+    """How Champions Gym is reached (pcsa.cg): `subprocess` runs `command` (JSON lines; `{python}`: pcsa's Python);
+    `inprocess` loads `entry` ("module:name": a handle(message) callable or a class with .handle) with `args`.
+    `player` and `player_args` apply to both; a relative file in `player_args` is taken from the repo root."""
 
     transport: Literal["inprocess", "subprocess"]
     command: list[str] | None

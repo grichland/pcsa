@@ -26,7 +26,7 @@ def test_the_shipped_command_resolves_to_this_python_and_lookaheads_files() -> N
     line = startup.command_line(done)
     assert line[0] == sys.executable and line[1:5] == ["-m", "pcsa.cg.serve", "--player", done.player]
     args = _player_args(done)
-    assert "builds" not in args  # Champions Gym's own pool is the table from 0.9.0.dev15 (the owner, 7 Dec 2026)
+    assert "builds" not in args  # Champions Gym's own pool is the builds table
     for key in ("brings",):
         want = (repo_root() / configs.shipped().agent.cg.player_args[key]).resolve()  # type: ignore[index]
         assert Path(args[key]) == want and want.is_file()

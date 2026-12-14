@@ -1,28 +1,24 @@
 """Collected decisions on disk, and their batches.
 
-A shard is one .npz. Decisions are stored as whole sequences: a seat's decisions of one game, in order, because
-the network's memory needs them. Arrays, with R rows, S sequences, C branched rows:
-
-  per row [R, ...]
-    rows, row_ids, field, last, last_ids, mask, opp_prior, kind, seat, decision   the observation (MODEL.md 3)
-    own_action, opp_action, opp_forced, opp_move, opp_shown                       the labels (MODEL.md 7)
-    opp_true_slot, opp_true_moves, opp_true_item, opp_true_ability, opp_true_nature, opp_true_points
-    labelled   the row carries labels and a result (False: history only, e.g. the earlier rows of a heuristic sequence)
-    actor      who chose own_action: index into meta["players"]
-    logp, value_pred   the model's own log-probability and value when it was the actor (PPO), else 0
-    fallbacks  CG's opp_sets fallbacks on the row (heuristic fill only)
-  per sequence [S]
-    seq_len, seq_game (the same number for both seats of a game), seq_seat, seq_outcome (+1 win, -1 loss, 0 tie
-    or cut short, for the seat), seq_truncated, seq_turns, seq_fill (0 true builds, 1 heuristic build as it stood
-    at the last row), seq_team [S, 2] (pool index of the seat's team, the other's), seq_actor [S, 2] (the seat's
-    player, the other's)
-  per branched row [C]
-    cf_row            its row number in the shard
-    cf_result [14, 14]  result for the seat of (our action a, their action b as this row's opp_prior numbers it)
-    cf_ok [14, 14]      the pair was legal and its copy was played to the end
-    cf_finisher       who played the copies to the end: index into meta["finishers"]
-  meta   JSON: players, finishers, the collector's settings, CG's contract
+A shard is one .npz of whole sequences (a seat's decisions of one game, in order, as the network's memory needs).
 """
+
+# Shard arrays, with R rows, S sequences, C branched rows:
+#   per row [R, ...]
+#     rows, row_ids, field, last, last_ids, mask, opp_prior, kind, seat, decision   the observation (MODEL.md 3)
+#     own_action, opp_action, opp_forced, opp_move, opp_shown                       the labels (MODEL.md 7)
+#     opp_true_slot, opp_true_moves, opp_true_item, opp_true_ability, opp_true_nature, opp_true_points
+#     labelled   the row carries labels and a result (False: history only)
+#     actor      who chose own_action: index into meta["players"]
+#     logp, value_pred   the model's own log-probability and value when it was the actor (PPO), else 0
+#     fallbacks  CG's opp_sets fallbacks on the row (heuristic fill only)
+#   per sequence [S]
+#     seq_len, seq_game (shared by both seats), seq_seat, seq_outcome (+1 win, -1 loss, 0 tie or cut short),
+#     seq_truncated, seq_turns, seq_fill (0 true builds, 1 heuristic), seq_team [S, 2], seq_actor [S, 2]
+#   per branched row [C]
+#     cf_row, cf_result [14, 14] (the seat's result for our action a and their action b as opp_prior numbers it),
+#     cf_ok [14, 14] (the pair was legal and played out), cf_finisher (index into meta["finishers"])
+#   meta   JSON: players, finishers, the collector's settings, CG's contract
 
 from __future__ import annotations
 
@@ -61,7 +57,8 @@ def save(path: Path | str, sequences: list[dict], meta: dict) -> dict:
     data["cf_finisher"] = np.asarray([c[3] for c in cf], np.int8)
     data["meta"] = np.asarray(json.dumps(meta))
     tmp = Path(str(path) + ".part.npz")
-    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as zf:  # an .npz, compressed lightly: writing is not the slow part
+    # an .npz, compressed lightly: writing is not the slow part
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as zf:
         for k, v in data.items():
             with zf.open(k + ".npy", "w", force_zip64=True) as fh:
                 np.lib.format.write_array(fh, np.asanyarray(v), allow_pickle=False)
@@ -76,11 +73,9 @@ def meta(path: Path | str) -> dict:
 
 
 def load(paths: list[Path | str], gamma: float = 1.0, keep_truncated: bool = False) -> dict:
-    """Shards as one training set: every row key as a tensor [R, ...], `sequences` (row numbers of each, in order),
-    `target` (the seat's outcome, times gamma per later decision of the seat), `valid` (the row is trained on),
-    `cf_index` [R] (-1, or the row's place in cf_result / cf_ok / cf_finisher), the seq_* arrays, `sequence_of`
-    (each kept sequence's place in them) and `players`.
-    Games cut short carry no result and are left out unless `keep_truncated`."""
+    """Shards as one training set: row tensors [R, ...], `sequences`, `target` (outcome times gamma per later
+    decision), `valid`, `cf_index` [R], the seq_* arrays, `sequence_of` and `players`. Games cut short carry no
+    result and are left out unless `keep_truncated`."""
     small = ("seq_len", *SEQ_KEYS, "cf_row", "cf_result", "cf_ok", "cf_finisher", "meta")
     parts = []
     for p in paths:

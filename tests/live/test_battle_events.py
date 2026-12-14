@@ -292,7 +292,7 @@ def test_the_screen_messages_ride_in_request_live_and_go_to_the_record_beside_th
 
 
 def test_a_nickname_the_ocr_cannot_read_is_named_by_the_screen() -> None:
-    """moto g play, 2 Dec 2026: an opposing Hippowdon nicknamed "シャイナー", read as "-" or "—" by the OCR."""
+    """moto g play: an opposing Hippowdon nicknamed "シャイナー", read as "-" or "—" by the OCR."""
     from pcsa.live.battle_events import named_by_screen
 
     sprite = {"status": "matched", "name": "Hippowdon", "base_name": "Hippowdon", "score": 0.985}
@@ -311,7 +311,7 @@ def test_a_nickname_the_ocr_cannot_read_is_named_by_the_screen() -> None:
 
 
 def test_a_lead_the_screen_gave_is_not_sent_again_by_the_same_turns_row() -> None:
-    """Run 20261203-031741-tower: the first log read failed, the screen gave our lead; the next read of turn 1 held
+    """The first log read failed, the screen gave our lead; the next read of turn 1 held
     "Go! Charizard!", which went out a second time ("own charizard enters while on the field")."""
     b, events = battle(), BattleEvents("b-1", TEAM, PREVIEW)
     events.to_turn(1, b)

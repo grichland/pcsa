@@ -27,7 +27,7 @@ class FakeLogBook:
     tap_s: float = 0.1
     stuck_taps: int = 0  # the next arrow taps that leave the page as it is
     double_taps: int = 0  # the next arrow taps that move two pages
-    missed_opens: int = 0  # the next View Log taps that leave the log closed (run 20261203-132455-tower)
+    missed_opens: int = 0  # the next View Log taps that leave the log closed
     missed_closes: int = 0  # the next Back taps that leave the log open
     open: bool = False
     turn: int = 0

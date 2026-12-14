@@ -45,7 +45,7 @@ def test_value_target_sign(collected, lay):
     both = [g for g in by_game.values() if len(g) == 2]
     assert len(both) > 50
     assert all(g[0][1] == -g[1][1] for g in both)  # one seat's win is the other's loss
-    assert all((d["target"].numpy()[rows] == out).all() for g in both for rows, out in g.values())  # gamma 1: the outcome
+    assert all((d["target"].numpy()[rows] == out).all() for g in both for rows, out in g.values())  # gamma 1
     # independent of the winner field: at its last decision the winner has more Pokemon standing than the loser
     own, theirs = (int(cg.FEATURES[f].columns()[0]) for f in ("G1-4.1", "G1-4.2"))
     agree = total = 0

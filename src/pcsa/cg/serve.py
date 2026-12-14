@@ -2,15 +2,8 @@
 
     python -m pcsa.cg.serve --player lookahead [--seed N] [--log-dir D] [--player-args JSON]
 
-Same flags, except that --player is required (CG's defaults to tower), and the same protocol: one JSON message per
-line on stdin, exactly one line per input line on stdout (the reply, or `null`), flushed per line; nothing else on
-stdout; diagnostics on stderr; exit code 2 when it cannot start.
-
-The player is built here (a built-in name or "module:attr" as CG's Session builds it; lookahead with a scorer is
-such a Player object) and a Player object is wrapped in a Proxy that keeps the Battle it was asked about and
-forwards every hook. To each picks or order reply this adds `notes.view`: that Battle (pcsa/cg/view.py), for
-built-in players too. It is plain JSON and display only: a failure while adding it leaves CG's reply as it was, is
-written to stderr and counted (`status.serve.failures`); the reply's own keys are never changed.
+Same flags (--player required) and protocol: one JSON line out per line in; diagnostics on stderr; exit 2 when it
+cannot start. Each picks or order reply gains `notes.view` (view.py); a failure there leaves the reply unchanged.
 """
 
 from __future__ import annotations

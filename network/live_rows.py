@@ -2,29 +2,8 @@
 
     python live_rows.py [--runs ..\\output\\runs] [--out data\\live\\rows.npz] [--limit N] [--workers N]
 
-For every clean turn decision of every recorded Reg M-D battle, one row:
-- the network's input at that decision: the window of up to 15 earlier requests and the request itself, as Champions
-  Gym hands them to the scorer, taken from the world that holds the three they really brought with their reviewed
-  builds (assets/sets/builds_md.json), each build's moves sorted by id: the store lists the moves they used in that
-  battle first, and an unshown move's number is its place in the build, so the store's order would tell the answer;
-- the action their active Pokemon then took, numbered as that observation numbers it (0-3 its move slots, 4-7 the
-  same with Mega Evolution, 8-10 a switch to their row).
-
-Clean (the owner, 7 Dec 2026): a battle is used up to its first decision that was not the player's own on a full
-log (a fallback, an overruled order, a decision without the log, a gap turn, a turn the game played otherwise than
-ordered, a turn played without a request, a turn missing from the log); that decision and everything after it are
-thrown away. A decision also needs the next turn's request to be clean, so a battle's last turn is never a row.
-A turn where their active did not act (it fainted first, flinched, slept) gives no row, and neither does a turn where
-it had no free choice: under Encore (ours landing before its move, or from an earlier turn), repeating a move that
-locks (Outrage), or finishing a move begun the turn before (Phantom Force). A turn it must recharge has no action.
-
-The rows are rebuilt from the run folders every time (finetune_live.py calls build()); nothing here is trained on.
-Each decision is replayed through a fresh Champions Gym session with lookahead at depth 1, which costs about a
-second, so a battle's rows are kept in data/live/cache/<battle id>.npz, keyed by the files they were made from.
-A new Champions Gym build, builds file, live scorer or builds sweep changes every key: `--workers N` (or
-finetune_live.py's) then rebuilds the cache in N processes (12 rebuilt 503 battles in 137 s on 9 Dec 2026; one
-process takes about an hour).
-"""
+One row per clean turn decision: the scorer's input window in the world holding their real three and builds, and the
+action their active then took. Rows are cached per battle in data/live/cache; `--workers N` rebuilds stale ones."""
 
 from __future__ import annotations
 
@@ -93,6 +72,9 @@ def load_scorer() -> Keeper:
 
 
 # What is clean ----------------------------------------------------------------------------------------------------
+# A battle is used up to its first decision that was not the player's own on a full log (a fallback, an overruled
+# order, a gap or unasked turn, a turn missing from the log). A turn where their active did not act, or had no free
+# choice (Encore, a locking move, the second turn of a charge move), gives no row.
 def decisions(battle: Path) -> dict[int, dict]:
     """The controller's record of every request, by request id."""
     out = {}
@@ -115,10 +97,8 @@ def turns(ex: list[dict], upto: int) -> list[list[dict]]:
 
 
 def bound(log: list[list[dict]], side: str) -> dict[str, dict]:
-    """What the turns so far hold each of `side`'s Pokemon to in the turn just begun: {"encore": the turns it still
-    lasts (three, with the turn it lands in when the Pokemon has yet to move then), "lock": the locking move it must
-    repeat, "charge": the move it began}. A lock ends with the move stopped, its user confused, or the third use;
-    leaving the field ends everything."""
+    """What holds each of `side`'s Pokemon this turn: {"encore": turns left, "lock": the locking move to repeat,
+    "charge": the move it began}. A lock ends when stopped, on confusion or the third use; leaving the field ends all."""
     out: dict[str, dict] = {}
     for i, events in enumerate(log):
         for s in out.values() if i else []:  # the turn before is over
@@ -304,10 +284,8 @@ def brought(store: dict, battle_id: str) -> tuple[set[str], bool]:
 
 
 def neutral(top: Path, notes: dict) -> None:
-    """Rewrites the truth builds file `top` with the moves of every Pokemon the store gave it sorted by id. The
-    store lists the moves a Pokemon used in the battle first, in the order it used them, and Champions Gym numbers a
-    move not yet shown by its place in the build: left as it is, the move they show next would nearly always be
-    the first unshown one. Sorted, the place says nothing about the battle, as in the guessed worlds of live play."""
+    """Rewrites the truth builds file `top` with every build's moves sorted by id. The store lists used moves first,
+    and CG numbers an unshown move by its place in the build, so the store's order would give the answer away."""
     table = json.loads(top.read_text(encoding="utf-8"))
     for species in {note["species"] for note in notes.values() if "species" in note}:
         for build in table[species]:

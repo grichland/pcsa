@@ -33,7 +33,7 @@ def _tool(name: str):
 def _pool_team() -> list[dict]:
     """The first team of CG's shipped pool whose six sets are complete, as builds."""
     common = _tool("builds_common")
-    teams = (common.members(t) for t in common.pool_teams())  # plain lists or dated objects (CG 0.9.0.dev11)
+    teams = (common.members(t) for t in common.pool_teams())  # plain lists or dated objects
     team = next(t for t in teams if all(len(s["moves"]) == 4 for s in t))
     return [common.from_teams_set(s) for s in team]
 
@@ -103,7 +103,7 @@ def test_a_sighting_weighs_five_pool_sets_however_its_shares_split() -> None:
 
 
 def test_an_opgg_pool_team_weighs_three_plain_pool_teams_below_a_sighting() -> None:
-    """The owner's order (7 Dec 2026): live sightings first, op.gg second, CG's original pool last."""
+    """Source order: live sightings first, op.gg second, CG's original pool last."""
     common, export = _tool("builds_common"), _tool("builds_export")
     build = _pool_team()[0]
     team = [common.to_teams_set(build)] * 6
@@ -125,8 +125,8 @@ def test_a_member_never_brought_is_no_sighting() -> None:
 
 
 def test_a_ladder_team_already_in_cgs_pool_is_counted_once(monkeypatch) -> None:
-    """CG's pool holds the ladder teams pcsa handed over: dated objects with the battle id from 0.9.0.dev11, one
-    object per team (its id the six species) from 0.9.0.dev15. The store already counts every one of them."""
+    """CG's pool holds the ladder teams pcsa handed over (dated objects with the battle id, or one object per team
+    with the six species as its id); the store already counts every one of them."""
     export = _tool("builds_export")
     team = _pool_team()
     ours = {"date": "2026-12-05", "source": "pcsa-ladder", "id": BID, "team": team}
@@ -137,8 +137,8 @@ def test_a_ladder_team_already_in_cgs_pool_is_counted_once(monkeypatch) -> None:
 
 
 def test_a_team_takes_the_alternatives_that_keep_its_items_apart() -> None:
-    """CG's check of the first export (5 Dec): 37 teams held one item twice. The team now takes, among each
-    member's builds, the choice with the most share whose items all differ, and is left out when none does."""
+    """Item clause: the team takes, among each member's builds, the choice with the most share whose items all
+    differ, and is left out when none does."""
     export = _tool("builds_export")
 
     def rec(*items_shares: tuple[str, float]) -> dict:

@@ -1,6 +1,6 @@
-"""Party rows read right after one of ours fainted are the forced replacement, Back or not (run
-20261204-180742-run frame 00546: Greninja fainted, the replacement screen showed Back, read as the party menu, Back
-tapped); a faint our last replacement already answered, or theirs, does not count."""
+"""Party rows read right after one of ours fainted are the forced replacement, Back or not (a
+replacement screen that showed Back was once read as the party menu and Back was tapped); a faint our last
+replacement already answered, or theirs, does not count."""
 
 from __future__ import annotations
 

@@ -1,15 +1,8 @@
-"""Writes tests/fixtures/watch_evidence/replies.json: real `notes.search` of lookahead with pcsa's network as its
-scorer that show the evidence checks (Champions Gym LIVE.md "Search notes" 0.10).
-
-The recorded live battle of the other fixtures has no speed repair and no dropped fact, so these come from a
-simulation: lookahead ("lookahead@worlds=5,blend=0.8,rules=1,onemega=1,rowsfirst=1": play_games delivers the rows
-first) with the brings and the scorer of make_scorer_fixture.py (their builds CG's own pool; the committed file
-was written with pcsa's former builds file), against tower, seed 4411, in up to 200 games until it has:
-- `repair`: two consecutive searches of one battle in which a world keeps its `c<three>-d<draw>` and its `-s`
-  suffix changes (a new repair), the later one with a repaired member;
-- `dropped`: a search with a member whose `dropped` is not empty.
-Each search is kept whole. Run from the repo root (about a minute and a half):
-.venv/Scripts/python.exe -m tests.run.make_evidence_fixture
+"""Writes tests/fixtures/watch_evidence/replies.json: whole `notes.search` of lookahead with pcsa's network as scorer
+that show the evidence checks (LIVE.md "Search notes" 0.10). The recorded battle has none, so this simulates games
+against tower (seed 4411, at most 200) with make_scorer_fixture.py's brings and scorer until it has a `repair`
+(a world keeping its `c<three>-d<draw>` while its `-s` suffix changes) and a `dropped` (a member with dropped facts).
+Run from the repo root (about a minute and a half): .venv/Scripts/python.exe -m tests.run.make_evidence_fixture
 """
 
 from __future__ import annotations

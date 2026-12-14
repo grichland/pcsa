@@ -182,7 +182,7 @@ class Executor:
 
     # Plans ------------------------------------------------------------------------------------------
     def mega_icon(self, label: tuple[float, float, float, float]) -> Tap:
-        """The Mega Evolve icon above its label (moto g play, 3 Dec 2026: label at reference y 971-1011)."""
+        """The Mega Evolve icon above its label (moto g play: label at reference y 971-1011)."""
         left, top, right, bottom = label
         cx, h = (left + right) / 2, bottom - top
         icon = Rect(x1=round(cx - h / 2), y1=round(top - 3 * h), x2=round(cx + h / 2), y2=round(top - h))
@@ -222,8 +222,7 @@ class Executor:
         self, plan: list[Tap], screen: Screen, device: Device, clock: Clock, inter_tap_s: float, texts=None
     ) -> ExecResult:
         """Check every tap against the policy first, then send them blind with the configured spacing. One `taps`
-        event per plan puts every tap pcsa sends on record, with the screen the caller believed it was on (run
-        20261207-211628-run battle 1: two turns were decided by inputs no record could attribute)."""
+        event per plan puts every tap pcsa sends on record, with the screen the caller believed it was on."""
         for tap in plan:
             self.policy.check(screen, _base_name(tap.name), tap.rx, tap.ry, texts)
         result = ExecResult()

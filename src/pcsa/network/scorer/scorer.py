@@ -1,24 +1,9 @@
-"""The network trained in network/ as the scorer of Champions Gym's lookahead player (Champions Gym's
-contracts/SCORER.md). The played player string, scorer and checkpoint are cg.player and cg.player_args in
-config/agent.yaml.
+"""The network trained in network/ as the scorer of Champions Gym's lookahead player (contracts/SCORER.md); it is
+configured by cg.player and cg.player_args in config/agent.yaml.
 
-One call gets every position of one decision: per world its history entries (our earlier requests, observed with
-the world's builds), its root (our Battle at the request, the opponent's rows filled with the world's builds), the
-between positions (our replace requests inside a searched line) and its leaves, the positions the search steps to. A
-root's and a leaf's value is the network's value head; the odds of their 14 actions are the opponent head's at the
-roots (not capped), zeros elsewhere. History entries and between positions are not read: their values are 0.
-
-The network reads the last 16 decisions of our seat, so each position is passed as it was trained, a fresh causal
-pass over its window: a root's window is its world's last 15 earlier requests and the root; a leaf's is the last 16
-of its world's earlier requests, the root, the between positions of its line in order (`prev` followed back from the
-leaf), and the leaf. Leaves and between positions are stepped over kept keys and values of the decisions before them
-(windows.py). The earlier requests are the history entries Champions Gym puts in the batch (`history`, by default the
-window less one).
-
-The answer (SCORER.md 0.4 and later) is a dict with `values`, `odds`, `ours` and `notes`; the opponent's odds and our
-own (`ours`, the network's policy, 0 off the mask) are given at every root and leaf, as a search deeper than one turn
-reads them at the positions it searches further. Calls 2 and up hold the leaves one turn further, each naming its
-parent in an earlier call; their windows are rebuilt from the calls kept for the decision (deeper.py).
+One call holds every position of one decision: per world its history entries, root, between positions and leaves.
+Roots and leaves get the value and both action heads, each read as the newest decision of its causal window
+(windows.py); history entries and between positions get 0. Deeper calls rebuild windows from earlier ones (deeper.py).
 """
 
 from __future__ import annotations
@@ -50,10 +35,8 @@ SOFT_MARGIN = 0.1  # the top and bottom tenth of the scale take every value beyo
 
 
 def soft_clip(values: np.ndarray, lo: float, hi: float, margin: float = SOFT_MARGIN) -> np.ndarray:
-    """Values on [lo, hi] in their order: those inside the scale's outer `margin` unchanged, those in or beyond it
-    squeezed into it (rationally, so 1.2 and 3.0 still differ in float32). An unbounded value head clipped hard to the
-    scale gave every action the same 1.0 and lookahead took the first (run 20261204-172904-run battle 2 turn 5: Wave
-    Crash, resisted, over a super effective Ice Punch on Mega Altaria)."""
+    """Values squeezed into [lo, hi] keeping their order: the outer `margin` takes everything beyond it, so values
+    past the scale still differ (a hard clip made every action tie at the top and lookahead took the first)."""
     span = (hi - lo) / 2 * margin  # a tenth of each half: 0.9 to 1.0 on -1..1
     top, bottom = hi - span, lo + span
     above = np.maximum(values - top, 0.0) / span
@@ -63,10 +46,8 @@ def soft_clip(values: np.ndarray, lo: float, hi: float, margin: float = SOFT_MAR
 
 
 def call_notes(last: dict[str, Any]) -> dict[str, Any]:
-    """A call's notes from `Scorer.last`, plain ints and floats: its leaves, those reached through a played
-    replacement (`after`) and those where we have no choice (`no_choice`), its between positions, the shortest and
-    longest history of its worlds, the ms embedding the positions and in the network after that, and the call of the
-    decision (`call`)."""
+    """A call's notes from `Scorer.last` as plain numbers: leaf and between counts, history lengths, timings and the
+    call of the decision."""
     lengths = list(last.get("history", {}).values()) or [0]
     net_ms = last.get("history_ms", 0.0) + last.get("transformer_ms", 0.0)
     return {"leaves": int(last.get("leaves", 0)), "after": int(last.get("leaves_after", 0)),
@@ -77,12 +58,9 @@ def call_notes(last: dict[str, Any]) -> dict[str, Any]:
 
 
 class Scorer:
-    """`score(batch) -> {values [N], odds [N, 14], ours [N, 14], notes}`, as SCORER.md sections 4 and 8 ask; one lock
-    around every call. `history`: earlier requests asked of Champions Gym per world, 1 to the network's window less
-    one (15, the default). On cpu the constructor sets torch's thread count for the whole process
-    (`torch.set_num_threads`), shared by every other torch user there. `counts` and `last` hold what the calls did,
-    for logs and tests; `notes`, `call_notes(last)`, is what Champions Gym puts in the reply
-    (`notes.search.scorer.notes`)."""
+    """`score(batch) -> {values [N], odds [N, 14], ours [N, 14], notes}` (SCORER.md sections 4 and 8), one call at a
+    time. `history`: earlier requests per world, 1 to window - 1 (default). On cpu the constructor sets torch's
+    thread count for the whole process."""
 
     chunk = CHUNK
 
@@ -116,9 +94,8 @@ class Scorer:
     # Calls -------------------------------------------------------------------------------------------------------
     @torch.no_grad()
     def score(self, batch: Any) -> dict[str, Any]:
-        """Every position's value on `scale` (a value that is not finite stays so; 0 at history entries and between
-        positions), the odds of their 14 actions and of our 14 (`ours`) at the roots and leaves (zeros elsewhere), and
-        the call's notes (`call_notes`)."""
+        """Every position's value on `scale` (0 at history entries and between positions), their and our action odds
+        at roots and leaves (zeros elsewhere), and the call's notes."""
         if bool(_get(batch, "preview")):
             return self._preview(batch)
         with self.lock:
@@ -131,8 +108,8 @@ class Scorer:
         return {"values": values, "odds": odds.astype(np.float32), "ours": ours.astype(np.float32), "notes": notes}
 
     def _preview(self, batch: Any) -> dict[str, Any]:
-        """SCORER.md 0.5 team preview (CG 0.9.0.dev7): every position a pairing's first turn request, many roots per
-        world and no history; one value each, as a game's first decision, in chunks. Odds are not read (zeros)."""
+        """Team preview (SCORER.md 0.5): each position a pairing's first turn request, valued as a game's first
+        decision, in chunks. Odds are not read (zeros)."""
         source = _get(batch, "obs")
         source = batch if source is None else source
         obs = {k: np.asarray(_get(source, k)) for k in INPUTS}
@@ -199,9 +176,8 @@ class Scorer:
         return torch.as_tensor(rows, dtype=torch.long, device=self.device)
 
     def _count(self, b: Batch, history: dict[str, int], at: list[float]) -> None:
-        """`at`: the clock before embedding, after it, after the histories, after the transformer and heads. Leaves
-        are also counted by how they were reached: `leaves_after` through replacements played on, `leaves_no_choice`
-        at a turn where we have no choice (a window training never made: such turns are no request of ours)."""
+        """Record counts and timings; `at` holds the clock before embedding and after each stage. `leaves_no_choice`
+        counts leaves at turns with no request of ours, a window training never made."""
         ms = [1000 * (t1 - t0) for t0, t1 in zip(at, at[1:], strict=False)]
         roots, entries = int(b.root.sum()), int(b.entry.sum())
         leaves = b.leaves()

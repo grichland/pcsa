@@ -1,16 +1,9 @@
-"""The scorer's causal passes: every root and leaf is read as the newest decision of its own window, a fresh causal
-pass over the last `window` decisions of our seat ending at it, as the network was trained (Net._transformer).
+"""The scorer's causal passes: every root and leaf is read as the newest decision of its own `window`, as trained.
 
-A world's sequence is its last `window - 1` earlier requests, then its root; a root's window is that sequence. A leaf
-whose line holds between positions b1..bn (our replace requests inside the line, oldest first) reads the last
-`window` decisions of: its world's sequence, b1..bn, the leaf. Its window therefore starts `start` = max(0, length
-of the sequence + n + 1 - window) decisions into the sequence, and the pair (world, start) is the leaf's context:
-  - every context is passed once, all in one pass (each right-aligned, the padding in front masked out), and every
-    block's keys and values kept; a world's context at start 0 is its root's own window;
-  - each between position is stepped once per context a leaf reads it in, over the context and the between
-    positions before it (as Block.step steps a decision), its keys and values kept;
-  - each leaf is stepped over its context and its between positions.
-Rotary positions are relative, so each leaf's answer equals the fresh pass over its window.
+A leaf with between positions b1..bn reads the last `window` decisions of its world's sequence, b1..bn and itself;
+(world, start) is its context. Every context is passed once (right-aligned, keys and values kept), each between
+position is stepped once per context, and each leaf is stepped over its context and between positions. Rotary
+positions are relative, so this equals a fresh pass over each window.
 """
 
 from __future__ import annotations
@@ -85,10 +78,9 @@ class Windows:
 
     def run(self, seqs: list[Tensor], leaves: Tensor, world: list[int], chains: list[list[int]], x: Tensor,
             chunk: int) -> tuple[Tensor, Tensor]:  # fmt: skip
-        """seqs: each world's sequence [L_w, S, d] (L_w <= window); leaves: the leaves' tokens [B, S, d], of these
-        worlds, with these chains of between rows into x [N, S, d] (every position's tokens). -> (the roots' tokens
-        after the final norm [W, S, d], the leaves' tokens after it [B, S, d]). From SCORER.md 0.4 a "world" here is
-        any sequence whose last decision is a leaf's ancestor: the parent of a deeper call's leaves (deeper.py)."""
+        """seqs [L_w, S, d] per world (any sequence ending at a leaf's ancestor); leaves [B, S, d] with their worlds
+        and chains of between rows into x [N, S, d]. -> (roots' tokens [W, S, d], leaves' tokens [B, S, d]), both
+        after the final norm."""
         p = plan([len(s) for s in seqs], world, chains, self.window)
         root_out, store = self._contexts(seqs, p.contexts)
         self._betweens(p, x, store, chunk)

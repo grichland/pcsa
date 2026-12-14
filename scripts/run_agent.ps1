@@ -53,7 +53,8 @@ if ($leftovers.Count -gt 0) {
 
 # Runner: sync the environment with uv when it is installed, then launch the project's own executable directly.
 # (Launching through `uv run` is what fails with "Access is denied" when something still holds pcsa.exe.)
-# --extra torch always: lookahead's scorer (pcsa.network.scorer) needs it, and other projects that use this venv need torch kept.
+# --extra torch always: lookahead's scorer (pcsa.network.scorer) needs it, and other projects that use this venv
+# need torch kept.
 $Uv = Get-Command uv -ErrorAction SilentlyContinue
 if ($Uv) {
     & $Uv.Source sync --inexact --extra torch --quiet
@@ -91,8 +92,7 @@ if ($resumeDir) { $arguments += @("--resume", $resumeDir) }
 
 # Phone mirror windows this script opened in an earlier launch are closed first: only scrcpy.exe processes started
 # with this script's own window title argument (never another scrcpy, and not the agent's own video stream, which
-# runs no scrcpy.exe). On 8 Dec 2026 two such windows were alive, both able to send clicks and keys to the phone,
-# while choices the agent never tapped were played (run 20261207-211628-run battle 1).
+# runs no scrcpy.exe). A leftover window can send clicks and keys to the phone during a run.
 $MirrorTitle = "pcsa phone"
 $mirrorPattern = '--window-title\s+"' + [regex]::Escape($MirrorTitle) + '"'
 $mirrors = @(Get-CimInstance Win32_Process -Filter "Name = 'scrcpy.exe'" | Where-Object { $_.CommandLine -match $mirrorPattern })

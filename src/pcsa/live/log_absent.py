@@ -1,11 +1,9 @@
 """An action visit whose View Log tap opened nothing and read no row.
 
-Run 20261204-172904-run, battle 2, visit 6: the action screen went within 2 s of the tap (the turn played out with
-Ice Punch, a move pcsa never tapped), both View Log taps found no panel, and pcsa still decided and tapped into the
-running turn without the turn's rows. Now the screen is looked at once more: when it is no longer the action screen
-the visit is dropped (no decision, no tap) and the next action screen reads the log, paging back to missed turns.
-Still the action screen (or the second time in one turn), the decision goes without the rows, logged as such.
-"""
+The action screen can go within seconds of the tap (the turn plays out), and taps would land on the running turn.
+So the screen is looked at once more: when it is no longer the action screen the visit is dropped (no decision, no
+tap) and the next action screen reads the log, paging back to missed turns. Still the action screen (or the second
+time in one turn), the decision goes without the rows, logged as such."""
 
 from __future__ import annotations
 

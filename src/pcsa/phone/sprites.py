@@ -1,8 +1,8 @@
 """Sprites -> Pokemon names, by the sprite network's vectors (sprite_net.py), in reference-frame coordinates.
 
-A sprite is segmented, cropped to its silhouette, normalized (`feature`), embedded, and scored by cosine against one
-reference vector per known view. Used for the six team-selection cards ("preview") and the battle-log rows ("log").
-The matching flow takes any `Scorer`, so the sprite trainer can run its baseline matcher through the same steps.
+A sprite is segmented, cropped, normalized (`feature`), embedded and scored by cosine against one reference
+vector per known view, for the team-selection cards ("preview") and battle-log rows ("log"). Matching takes any
+`Scorer`, so the sprite trainer runs its baseline matcher through the same steps.
 """
 
 from __future__ import annotations
@@ -25,21 +25,18 @@ STREAK_HUE, STREAK_SAT = 8, 120
 DIM_LEVEL, CARD_LEVEL = 70, 135
 MIN_PIXELS = 30
 MIN_SPECK = 12
-# A log sprite scoring under the calibrated minimum is still taken when no other species comes near: on the moto g
-# play (720 px, a dimmed top row) the right species scored 0.697 at the lowest and another species 0.551 at the most
-# (2 Dec 2026, 81 rows); no roster or shiny-palette query is taken wrongly by it (docs/reg-md.md).
+# A log sprite under the calibrated minimum is still taken when no other species comes near: on the moto g play
+# (720 px, a dimmed top row) right matches scored down to 0.697, wrong ones up to 0.551 (docs/reg-md.md).
 CLEAR_MIN_SCORE, CLEAR_MARGIN = 0.65, 0.15
 # Mega Latias and Mega Latios are one sprite but for the eye: yellow / red (shiny: grey-teal / orange). Lab of a
 # window at EYE_AT of the silhouette's box, measured on the menu sprites drawn at log size; read only on a sprite at
-# least EYE_MIN_WIDTH reference px wide, and only when one species is clearly nearer (324 synthetic renders at log
-# size, 70-110 native px, offsets of 0-2 px, both palettes: 324 right, 0 wrong; docs/reg-md.md).
+# least EYE_MIN_WIDTH reference px wide, and only when one species is clearly nearer (docs/reg-md.md).
 TWIN_EYES = {
     "Latias-Mega": ((136.0, 134.4, 124.6), (141.2, 112.8, 145.0)),
     "Latios-Mega": ((121.8, 144.8, 118.2), (133.4, 120.1, 153.0)),
 }
-# EYE_MARGIN: the eye is read through the translucent log panel, so the backdrop tints it: over 45 saved Mega Latias /
-# Latios rows it chose wrongly 10 times, at ratios from 0.29 to 0.88 (run 20261203-093959-tower: Mega Latias as Latios
-# at 0.80 and 0.84), and never below 0.2. Above it the sprite stays both twins; the row's text names the species.
+# EYE_MARGIN: the log panel's backdrop tints the eye; wrong calls on recorded rows had ratios of 0.29 and above,
+# never below 0.2. Above it the sprite stays both twins and the row's text names the species.
 EYE_AT, EYE_MIN_WIDTH, EYE_MARGIN, EYE_RADIUS = (0.203, 0.309), 100, 0.2, 0.012
 TWIN_BLOCK = 512
 TWIN_COSINE = 0.999  # two species' references this close are one picture (Mega Latias / Mega Latios: 0.9998)
@@ -220,8 +217,7 @@ def preview_matches(features: list[Feature | None], lib: Scorer, k: int = 3) -> 
 
 def match_team_preview(reference: np.ndarray, k: int = 3, lib: Scorer | None = None) -> list[SlotMatch]:
     """Each card read with and without the light-streak filter, keeping the read whose best match is stronger: the
-    filter strips pixels of the card's own hue, which is a red sprite's body (a Krookodile read as Houndoom at 0.51
-    with it, Krookodile at 0.81 without; moto g play, 2 Dec 2026)."""
+    filter strips pixels of the card's own hue, which is a red sprite's body (Krookodile read as Houndoom with it)."""
     lib = lib or scorer("preview")
     filtered = preview_matches(preview_features(reference), lib, k)
     plain = preview_matches(

@@ -74,7 +74,7 @@ def test_a_back_tap_that_works_sends_the_same_taps_as_before(config: Config, tmp
 def test_a_back_tap_ignored_once_is_tapped_again_before_the_decision(
     config: Config, tmp_path: Path, rigs, events
 ) -> None:
-    """Run 20261204-222454-run battle 1 turn 1: the log stayed open, Nasty Plot went to the panel and CG was told
+    """The log stayed open, Nasty Plot went to the panel and CG was told
     the game refused it."""
     rig, player = logged(config, tmp_path, rigs, 1, [START, TURN1])
     b = rig.battle
@@ -136,7 +136,7 @@ def test_taps_sent_to_a_log_left_open_are_not_a_refusal(config: Config, tmp_path
 
 
 def test_a_peek_that_meets_the_log_backs_out_and_looks_again(config: Config, tmp_path: Path, rigs, events) -> None:
-    """Run 20261204-222454-run battle 1 turn 8: the peek met the open log; the Mega CG chose was dropped."""
+    """The peek met the open log; the Mega CG chose was dropped."""
     steps = [
         Step(Screen.ACTION, accept=("fight",)),
         Step(Screen.LOG, accept=("log_back",)),
@@ -220,7 +220,7 @@ def test_the_log_found_open_after_our_taps_marks_them_undelivered() -> None:
 
 
 def test_a_log_opened_after_our_turn_leaves_our_taps_alone() -> None:
-    """The owner opening the log by hand (run 20261204-222454-run battle 3): a turn played since our taps, or their
+    """The log opened by hand: a turn played since our taps, or their
     turn is over, so a refusal of them still counts."""
     assert "delivered" not in stray_log(["Salamence used Dragon Dance!"], until=130.0).last_action
     assert "delivered" not in stray_log([], until=90.0).last_action

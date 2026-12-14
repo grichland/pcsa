@@ -329,8 +329,8 @@ def test_the_page_shows_the_failed_search_of_the_newest_decision(run: Path) -> N
 
 @pytest.mark.parametrize("answered", ["single", "none"])
 def test_a_reply_answered_without_a_search_says_so_and_is_not_a_fallback(answered: str) -> None:
-    """A forced replace with one Pokémon left: CG answers `single` with no search (run 20261204-151740, battle-1
-    decision 5); the page says so in place of the matrix."""
+    """A forced replace with one Pokémon left: CG answers `single` with no search; the page says so in place of the
+    matrix."""
     record = record_of(1)
     record["notes"]["cg"]["search"] = {"answered_by": answered, "reason": None}
     view = notes_view(record["notes"], None, record)

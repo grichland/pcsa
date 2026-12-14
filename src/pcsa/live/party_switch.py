@@ -2,11 +2,8 @@
 
 The row is read from the party screen itself: the game's order differs between the party and replacement screens.
 A party screen still up after Switch In is tried once more. Right after the Pokemon tap a "forced" reading is the
-party screen still sliding in (rows up, Back not yet drawn; run 20261204-162114-run battle 4 frame 00651): the game
-asks for no replacement between our action screen and our own tap, so the screen is read again. When only battle
-messages follow the Pokemon tap, the menu never opened: the turn was already resolving (run 20261207-211628-run
-battle 1 turn 12), which is reported as such and not as a party screen that stayed up.
-"""
+party screen still sliding in (Back not yet drawn), so the screen is read again. When only battle messages follow
+the tap, the menu never opened: the turn was already resolving, which is reported as such."""
 
 from __future__ import annotations
 
@@ -39,10 +36,9 @@ OPENING = (Screen.FORCED, Screen.WAIT, Screen.TRANSITION)  # the party menu not 
 
 
 def _opened(pipeline, b: BattleRecord, slot: int):
-    """The screen after the Pokemon tap, read again while the party menu is still on its way: party rows without
-    Back, or the battle field behind it (run 20261204-201308-run battle 6: a "battle HUD clocks" wait read first was
-    taken as the switch done; the menu came up 11 s later as a stray). Second: the readings ended on the battle
-    field with the turn's battle messages running (the menu will not come)."""
+    """The screen after the Pokemon tap, read again while the party menu is still on its way (party rows without
+    Back, or the battle field behind it). Second: the readings ended on the battle field with the turn's battle
+    messages running (the menu will not come)."""
     obs, _ = pipeline.phone.observe("switch")
     resolving = move_list.resolving(pipeline, obs)
     for _ in range(OPENING_POLLS):

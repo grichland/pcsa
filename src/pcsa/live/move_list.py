@@ -1,17 +1,9 @@
 """The look at the move list (the peek): Fight, read the list, Back.
 
-A look that meets another surface (the log panel a Back tap left open) backs out of it with checked Back taps,
-confirms the action screen on a fresh observation, and looks once more when the turn has the time; never a third
-time. `pipeline.on_action` says whether the action screen was seen last; when it was not, the decision's taps wait
-for one more look and back-out (to_action), and taps that still went to a surface left open are told apart.
-
-The action screen is not taken for granted after the look's own Back tap, nor after a log visit whose panel went
-away by itself (run 20261207-211628-run battle 1, visits 11 and 14: one View Log tap, the log, the action screen,
-then a party-layout "Battle Info" surface; three decision taps went out unseen). The decision's taps wait for the
-action screen (settle_action): Back out of a surface that has one, else wait and read again with no tap, since
-nothing is known to close that surface. They go blind only in the turn's last seconds, and not at all once the
-turn is already resolving.
-"""
+A look that meets another surface (a log panel left open) backs out with checked Back taps and looks once more
+when the turn has the time; never a third time. The action screen is not taken for granted after a Back tap or a
+log visit (`pipeline.on_action`): the decision's taps wait for it (to_action, settle_action), backing out of a
+surface that has Back, else reading again. They go blind only in the turn's last seconds, never once it resolves."""
 
 from __future__ import annotations
 
@@ -73,9 +65,7 @@ def after_log(on_action: bool, visit) -> bool:
 
 def play_from(pipeline) -> float:
     """The time from which a battle message read is this turn's play: the capture of its action screen, or the end
-    of its log visit when later. The mid-turn reader also reads rows off our own open log panel (261 of 3213 visits
-    of 5-7 Dec; run 20261207-102628-run 16:08:56: "Go! Golisopod!", a row of an earlier turn, read just before the
-    visit's close); such a row is not the turn playing."""
+    of its log visit when later (the mid-turn reader also reads rows off our own open log panel)."""
     return max(pipeline.turn_at, pipeline.log_at)
 
 
@@ -104,10 +94,9 @@ def to_action(pipeline, b: BattleRecord, deadline: Deadline | None) -> Observati
 
 
 def settle_action(pipeline, b: BattleRecord, deadline: Deadline | None) -> bool:
-    """The action screen confirmed before the decision's taps (to_action). While another surface shows, wait and
-    read again: Back leaves the log, the move list and the party menu; nothing is tapped on any other surface.
-    True when the taps may go: the action screen shows, or (unseen, as a last resort) the taps' deadline is within
-    timing.blind_last_s. False when the turn is already resolving: no taps at all."""
+    """The action screen confirmed before the decision's taps; Back leaves the log, move list and party menu, any
+    other surface is only read again. True when the taps may go: the action screen shows, or (as a last resort) the
+    taps' deadline is within timing.blind_last_s. False when the turn is already resolving."""
     obs = to_action(pipeline, b, deadline)
     while not pipeline.on_action:
         shown = str(obs.screen) if obs is not None else None
@@ -132,14 +121,13 @@ def _look(pipeline) -> Observation | None:
     for _ in range(cfg.degrade.peek_attempts):
         obs, _ = phone.observe("peek")
         if obs.screen in SETTLED:
-            break  # the forfeit message shows once (run 20261202-211741-tower: the next poll was a message)
+            break  # the forfeit message shows once
         clock.sleep(0.4)
     return move_peek.settled_moves(phone, clock, obs)
 
 
 def _back_from_moves(pipeline, obs: Observation) -> Observation:
-    """Back from the move list. The tap is not taken for done: the decision's taps confirm the action screen first
-    (to_action; in run 20261207-211628-run battle 1 turn 12 a move was committed right after this tap, unseen)."""
+    """Back from the move list. The tap is not taken for done: the decision's taps confirm the action screen first."""
     phone = pipeline.phone
     if phone.navigator.close_move_info(obs).screen != Screen.MOVES:
         return obs

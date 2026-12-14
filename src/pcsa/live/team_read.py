@@ -37,8 +37,7 @@ MEMBER_FIELDS = ("ability", "item", "stats", "points", "nature")
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")
 
 
-# A Rotom form's own move names it when the card sprite did not (Team 5, run 20261206-223311-run: Rotom-Wash went
-# to CG as plain Rotom, Electric/Ghost)
+# A Rotom form's signature move names it when the card sprite did not (else it would go to CG as plain Rotom)
 ROTOM_MOVES = {"hydropump": "Rotom-Wash", "overheat": "Rotom-Heat", "blizzard": "Rotom-Frost",
                "airslash": "Rotom-Fan", "leafstorm": "Rotom-Mow"}  # fmt: skip
 
@@ -54,9 +53,8 @@ def resolve_species(member: RosterMember) -> str:
 
 
 def form_from_card(species: str, stats: dict | None, moves: tuple[str | None, ...]) -> str:
-    """A base species the card's stats cannot belong to, as the one form they fit (Team 5's Goodra, run
-    20261206-235018-run: 120 Def with no points is Goodra-Hisui's); where the stats do not decide (Rotom's forms
-    share theirs), the form of its signature move."""
+    """A base species the card's stats cannot belong to, as the one form they fit (120 Def with no points is
+    Goodra-Hisui's); where the stats do not decide (Rotom's forms share theirs), the form of its signature move."""
     forms = list(dict.fromkeys(FORMES_OF.get(species, ())))
     if forms and stats and all(v is not None for v in stats.values()):
 
@@ -221,7 +219,7 @@ def previous_team(runs: Path, roster: tuple, items: tuple) -> tuple[Team, Path] 
     for path in sorted(runs.glob("*/own_team.json"), key=lambda p: p.stat().st_mtime, reverse=True):
         record = json.loads(path.read_text(encoding="utf-8")).get("team") or {}
         members = tuple(OwnMember(**m) for m in record.get("members", []))
-        # a sheet stored before forms were read from moves (Team 5's Rotom-Wash, stored as Rotom)
+        # a sheet stored before forms were read from moves (a Rotom form stored as plain Rotom)
         members = tuple(replace(m, species=form_from_card(m.species, m.stats, tuple(m.moves))) for m in members)
         if any(None in m.moves for m in members):
             continue  # an incomplete read is never the one taken
@@ -236,7 +234,7 @@ def previous_team(runs: Path, roster: tuple, items: tuple) -> tuple[Team, Path] 
 
 def fill_from_previous(team: Team, runs: Path) -> Team:
     """An incomplete read's unread moves taken from an earlier complete read of the same team (same six, same
-    items), where every move read now is in that sheet (moto g play, 2 Dec 2026: Drampa's Draco Meteor unread)."""
+    items), where every move read now is in that sheet."""
     found = previous_team(runs, team.names, tuple(m.item or "" for m in team.members))
     if found is None:
         return team
@@ -253,8 +251,7 @@ def fill_from_previous(team: Team, runs: Path) -> Team:
 
 def roster_unread(s, obs: Observation, seconds_left: int | None, wait_until_s: float) -> bool:
     """True: none of our six names reads and no sheet is held, so the lineup would be chosen blind; wait for
-    another frame while more than `wait_until_s` selection seconds are left (run 20261202-210150-tower: Android
-    dimmed the game while its update dialog came up, and the lineup went out with no team for CG)."""
+    another frame while more than `wait_until_s` selection seconds are left (an Android dialog can dim the game)."""
     if s.team is not None or any(obs.fields.get("roster") or ()):
         return False
     previous = s.previous.screen if s.previous is not None else None
@@ -267,10 +264,8 @@ def roster_unread(s, obs: Observation, seconds_left: int | None, wait_until_s: f
 
 
 def tap_lineup(s, obs: Observation, plan: list) -> None:
-    """A lineup plan ending in Done, then a wait before the next screen check. The frame taken at once after Done
-    still showed team selection (3/3) in every battle of runs 20261204-151740-run to 20261204-164939-run, and the
-    second Done "repairing" it was followed within 0.7 s (its tap plus a frame read) by the prep screen already
-    drawn: the first Done had gone through and the second landed on Standing By."""
+    """A lineup plan ending in Done, then a wait before the next screen check: a frame taken at once after Done still
+    shows team selection, and a second Done "repairing" it would land on Standing By."""
     s.execute(plan, Screen.TEAM_SELECT, obs)
     s.clock.sleep(s.agent.timing.team_done_wait_s)
 

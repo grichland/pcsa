@@ -1,29 +1,8 @@
-"""Every file made from the canonical store of Reg M-D builds (assets/sets/builds_md.json) and the catalog of unseen
-species (assets/sets/catalog_unseen.json).
-
+"""Write every file made from the canonical store of Reg M-D builds and the catalog of unseen species.
     uv run python tools/builds_export.py [--check]
-
-Writes:
-- assets/sets/lookahead_builds.json, Champions Gym's `builds=` file for lookahead's worlds: CG's shipped pool, each
-  set at POOL_SCALE (10) per time the pool holds it; every store build at its share of PER_SIGHTING (50 = 5 pool
-  sets) per sighting (only Pokemon that were brought: a preview member never sent in showed nothing of its build,
-  so its record completes the team sets below but is no sighting), dated with the battle's day (CG's "dates": one per sighting, the count spread over them);
-  every catalog set at POOL_SCALE (the weight of one pool set). A record's shares are turned into whole counts
-  that sum to exactly 50 (largest remainders), so a sighting always weighs 5 pool sets: a 0.6/0.4 split is 30
-  and 20. Store builds with the same set and the same count per sighting are one entry with their dates.
-- network/trainer/data/seen_teams.json: one dated team per battle whose six records all have a build,
-  {"date", "source": "pcsa-ladder", "id": battle_id, "team": [the highest-share build of each, preview order]};
-  and network/trainer/data/teams.json: CG's shipped pool, then those teams (training's teams file; run
-  network/make_build_table.py after it changes).
-- exports/cg-pool/YYYY-MM-DD.json: those teams per battle day, in CG's dated team format; and
-  exports/cg-pool/YYYY-MM-DD.md: per team, what each member's battle confirmed and where the rest came from.
-- the team layer first (tools/builds_teams.py): assets/sets/teams_md.json, one entry per distinct opposing team;
-  then network/trainer/data/seen_teams_o.json (section O's teams with build alternatives, battles and brings),
-  tools/builds_teams_o.py. No team weights: CG alone decides weights, recency and sampling from these facts.
-
-Builds that are incomplete or that Champions Gym refuses are left out and printed. Output is sorted and stable;
---check compares the files with what would be written, writes nothing, and exits 1 when any differs.
-"""
+Writes lookahead_builds.json (pool sets at POOL_SCALE, each sighting at SEEN_WEIGHT pool sets split by share),
+training's teams files, exports/cg-pool/ and the team layer. No team weights: CG decides weights and sampling. Builds
+CG refuses are left out and printed; --check compares and writes nothing."""
 
 from __future__ import annotations
 
@@ -122,11 +101,11 @@ def checked(builds: list[dict], lex: Lex, what: list[str]) -> tuple[list[dict | 
     return norm, dropped
 
 
-OPGG_WEIGHT = 3  # the owner's order (7 Dec 2026): live sightings first, op.gg teams second, CG's original pool last
+OPGG_WEIGHT = 3  # live sightings first, op.gg teams second, CG's original pool last
 
 
 def pool_weight(team: Any) -> int:
-    """How many plain pool teams a pool team counts as: an op.gg team (CG's pool from 0.9.0.dev15, source "opgg")
+    """How many plain pool teams a pool team counts as: an op.gg team (source "opgg")
     takes OPGG_WEIGHT, whatever weight CG's own table gives it; every other pool team 1. A sighting stays at 5."""
     return OPGG_WEIGHT if isinstance(team, dict) and team.get("source") == "opgg" else 1
 
@@ -233,10 +212,10 @@ def _row(s: dict, rec: dict) -> str:
 
 
 def cg_pool(store: dict) -> list:
-    """CG's shipped pool without the ladder teams pcsa handed it (exports/cg-pool, in CG's pool from 0.9.0.dev11):
+    """CG's shipped pool without the ladder teams pcsa handed it (exports/cg-pool):
     the store already holds those battles, at their sighting weight; counting them again would double them."""
     ours = {rec["battle_id"] for rec in store["records"].values()}
-    mine = lambda t: t.get("source") == SOURCE or t.get("id") in ours  # noqa: E731  # by team from 0.9.0.dev15
+    mine = lambda t: t.get("source") == SOURCE or t.get("id") in ours  # noqa: E731
     return [t for t in pool_teams() if not (isinstance(t, dict) and mine(t))]
 
 

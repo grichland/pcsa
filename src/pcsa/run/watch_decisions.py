@@ -1,14 +1,9 @@
 """The decision records of one battle as `pcsa watch` lists them: `battle-N/decisions/NNNN-<kind>.json`.
 
-A record has the choice, order sent, legal orders, degrade rung and the player's notes. A player through CG keeps
-CG's reply notes under `notes.cg`; they are mapped to the names the page reads (rule, v, ms, fallback, why, matrix).
-A reply of CG's lookahead carries its search (`search`): its matrix comes from watch_search, with no value; with a
-scorer, from watch_scorer, with the scorer's value as v and their reply odds. A lookahead search that failed (max
-damage answered) is a fallback with its reason; one answered without a search (`answered_by` "single": one legal
-choice, or "none") says so as `unsearched`. A same-turn retry CG answered with its earlier answer (`repeated`,
-no search) is `again`; watch_battle fills in the earlier decision's matrix. Other keys under `notes.cg` are not
-shown. Flat notes of other players are shown as written. Missing or half-written records are skipped.
-Read-only.
+CG's reply notes (`notes.cg`) are mapped to the names the page reads (rule, v, ms, fallback, why, matrix); the
+matrix comes from watch_search, or watch_scorer with a scorer. A failed search is a fallback, an unsearched reply is
+`unsearched` and a repeated same-turn answer is `again`. Other players' flat notes are shown as written; missing or
+half-written records are skipped.
 """
 
 from __future__ import annotations
@@ -69,8 +64,7 @@ def _controller_fallback(record: dict) -> str | None:
 
 
 def _unsearched(cg: dict) -> str | None:
-    """How CG answered without a search, "single" (one legal choice: a forced replace with one Pokémon left, run
-    20261204-151740 battle-1 decision 5) or "none", else None."""
+    """How CG answered without a search: "single" (one legal choice) or "none", else None."""
     answered = _dict(cg.get("search")).get("answered_by")
     return answered if answered in UNSEARCHED else None
 

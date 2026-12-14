@@ -130,10 +130,9 @@ class Navigator:
             self.clock.sleep(self.config.edge_settle_s)
 
     def back_out(self, obs: Observation, deadline: Deadline | None = None, look: bool = False) -> Observation | None:
-        """The back edge from a stray in-battle surface (moves, log, party, popup), tapped again while a fresh look
-        still shows the surface (at most BACK_TAPS, never past `deadline`). The log is looked at on a capture (a
-        pixel test); another surface only with `look`, else the caller's next poll is the look. With `look`, returns
-        the screen after the last tap (None while the log still shows); without, None."""
+        """Back from a stray in-battle surface (moves, log, party, popup), again while a fresh look still shows it (at
+        most BACK_TAPS, never past `deadline`). The log is checked by pixels, other surfaces only with `look`, which
+        returns the screen after the last tap (None while the log still shows); without `look`, None."""
         obs = self.close_move_info(obs)
         surface, edge = obs.screen, GRAPH.get(obs.screen)
         if edge is None:

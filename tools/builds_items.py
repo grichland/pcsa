@@ -1,26 +1,9 @@
 """Items one battle rules out for each opposing Pokémon, for the builds sweep's cards (tools/builds_cards.py).
 
-Not run on its own. An item that would have shown and did not is ruled out, with the evidence:
-- Sitrus or Oran Berry: its HP fell below 50% and no item or heal followed (none while our Pokémon has Unnerve);
-- Leftovers: it ended a turn on the field below 100% without healing (not a replacement sent in after the last move);
-- Focus Sash: one hit of ours took it from 100% to 0%;
-- White Herb: a stat of its fell and no item followed;
-- a Choice item: it used two different moves in one stay on the field;
-- Assault Vest: it used a status move;
-- Life Orb: an attack of its hit us and it lost no HP after (not when it may have Sheer Force or Magic Guard);
-- Rocky Helmet: a contact move of ours hit it and ours lost no HP after (not when ours has Magic Guard, Long Reach,
-  Protective Pads or Punching Glove).
-Conservative: once an item of its showed (held, consumed, removed, a Mega stone) or a move that may move or
-suppress its item touched it (our Knock Off, Trick, Bug Bite ..., its own Trick, Fling, Recycle ...; not its own
-Knock Off, which moves only ours), nothing more is ruled out for it; a species that may have Klutz is left alone.
-No berry or Leftovers ruling under Heal Block. A hit is an HP loss straight after a move, before the rows of
-anything else (end-of-turn damage, confusion); a Disguise bust is no hit. A `cause` row of residual damage comes
-before its HP row, except Life Orb's, Leech Seed's and a binding move's, which follow it. Poison, burn, Leech Seed
-and the like come after Leftovers at a turn's end; sandstorm before. A Pokémon that may have Regenerator comes back
-at an HP not known. A Choice lock ends with Transform; a move Sleep Talk and the like called is not the user's
-choice. Events are the prepared ones (tools/builds_events.py): Illusion's stints already belong to the Zoroark,
-called moves carry `called_by`.
-"""
+Not run on its own. An item that would have shown and did not is ruled out, with the evidence: Sitrus or Oran Berry,
+Leftovers, Focus Sash, White Herb, a Choice item, Assault Vest, Life Orb, Rocky Helmet. Conservative: nothing more is
+ruled out once an item of its showed or a move could have moved or suppressed it, nor for a possible Klutz. Events are
+the prepared ones (tools/builds_events.py)."""
 
 from __future__ import annotations
 
@@ -243,10 +226,9 @@ class ItemClues:
         return last is not None and last.get("side") == "own" and to_id(last.get("move")) not in OHKO
 
     def _turn_end(self, turn: list[dict]) -> None:
-        """At a turn's end (a turn row follows), Leftovers would have healed the Pokémon left on the field, when it
-        was below 100% before Leftovers: at the turn's start or after any HP loss but the end-of-turn damage that
-        comes after Leftovers (poison, burn ...). Not a replacement sent in after the turn's last move, nor under
-        Heal Block."""
+        """At a turn's end, Leftovers would have healed the Pokémon left on the field if it was below 100% before
+        Leftovers ran (end-of-turn poison, burn ... come after it). Not for a replacement sent in after the turn's
+        last move, nor under Heal Block."""
         mon = self.active.get("opp", "")
         moves = [i for i, e in enumerate(turn) if e.get("k") == "move"]
         enters = [i for i, e in enumerate(turn) if e.get("k") == "enter" and e.get("side") == "opp"]

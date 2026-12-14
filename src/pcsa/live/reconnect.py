@@ -25,8 +25,8 @@ POST_BATTLE = frozenset(
 CONTROL = r"ok|close|continue|cancel|not now"
 CONTROL_REGION = (300, 150, 2040, 1000)
 BLIND_MIN_CONFIDENCE = 0.5  # a doubtful "Forfeit" still counts
-# Seconds an unknown screen mid-battle is waited out before it counts as a disconnect and the screen is tapped (run
-# 20261203-045833-tower: item and ability banners read as unknown and the centre was tapped)
+# Seconds an unknown screen mid-battle is waited out before it counts as a disconnect and the screen is tapped
+# (item and ability banners read as unknown for a moment)
 
 
 def applies(s, obs: Observation) -> bool:

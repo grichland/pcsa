@@ -1,14 +1,8 @@
 """Count each opposing species' bring rate at team preview from recorded live battles, and write
-assets/sets/opponent_preview_rates.json (tools/lookahead_files.py reads it for lookahead_brings.json).
-
+assets/sets/opponent_preview_rates.json (read by tools/lookahead_files.py).
     uv run python tools/preview_rates.py [--runs output/runs] [--weight 2] [--dry-run]
-
-rate = (times + 0.5 * weight) / (seen + weight).
-Battles are read from <run>/cg/<battle>.jsonl: the preview and the order their Pokémon entered.
-A battle's lead and the Pokémon that entered count as brought. With three seen, the other three count as left
-behind; with fewer, they are not counted. Leads are counted too (lead, lead_seen). The benchmark's battles are left
-out, as in tools/seen_builds.py.
-"""
+rate = (times + 0.5 * weight) / (seen + weight). The lead and those that entered count as brought; with three seen,
+the rest count as left behind. The benchmark's battles are left out."""
 
 from __future__ import annotations
 

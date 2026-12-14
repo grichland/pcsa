@@ -108,7 +108,7 @@ CLIPPED_ENDS = ((re.compile(r" fel$"), " fell"), (re.compile(r" ros$"), " rose")
 
 def bodies(message: str) -> list[tuple[str, bool]]:
     """(body, last letter was a misread "!") candidates with the sentence end taken off; a stat change's verb with its
-    last letter lost is also tried whole ("Sp. Def fel!", run 20261204-180742-run battle 4: the row went unread)."""
+    last letter lost is also tried whole ("Sp. Def fel!")."""
     stripped = TAIL.sub("", message)
     out = [(stripped, False)]
     if stripped == message and stripped[-1:] in BANG_MISREAD and len(stripped) > 1:

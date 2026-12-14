@@ -1,4 +1,4 @@
-"""The outcome from the battle's last messages when no result screen showed (run 20261203-093959-tower: the
+"""The outcome from the battle's last messages when no result screen showed (the
 opponent forfeited while our last taps went in; "You defeated Y!" was read mid-turn, then came the rewards)."""
 
 from __future__ import annotations

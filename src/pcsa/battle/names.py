@@ -168,7 +168,7 @@ TITLED = re.compile(r"^(.+?) the ([A-Z][\w’'-]*(?: [A-Za-z][\w’'-]*){0,3})$"
 
 
 def untitled(name: str) -> str:
-    """A Pokémon's name without the title the game writes after it ("Go! Empoleon the Sleepy!", moto g play
-    3 Dec 2026): no Pokémon name holds " the "."""
+    """A Pokémon's name without the title the game writes after it ("Go! Empoleon the Sleepy!"); no Pokémon
+    name holds " the "."""
     m = TITLED.match(name.strip())
     return m[1] if m else name.strip()

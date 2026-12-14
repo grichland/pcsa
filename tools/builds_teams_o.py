@@ -1,19 +1,9 @@
-"""Training's teams with build alternatives (docs/cg-requests-lookahead.md, section O, as agreed with CG on 5 Dec
-2026), from the team layer (tools/builds_teams.py, assets/sets/teams_md.json) and the store. Not run on its own:
-tools/builds_export.py writes the files.
+"""Training's teams with build alternatives (docs/cg-requests-lookahead.md, section O), from the team layer and the
+store.
 
-- network/trainer/data/seen_teams_o.json: one object per distinct opposing team,
-  {"date": its last battle's day, "source": "pcsa-ladder", "id": fingerprint,
-  "battles": [{"battle", "date", "outcome", "our_team", "rating"}] (rating: ours before it),
-  "brings": [{"battle", "brought": [member indexes], "lead": member index or null}] (battles with a known bring),
-  "team": [six members in teams_md.json's order: {"species", "builds": [{teams.json set, "share"}], "confirmed"}]}.
-  No weights: pcsa sends the facts, CG alone decides weights, recency and sampling. A member's builds are builds_teams.merge_member's (the battles that brought it pooled,
-  only builds holding every confirmed part and no ruled-out item), each checked by Champions Gym (cg.check_teams on
-  six copies); shares sum to 1. `confirmed` (display names) is what every alternative holds: the parts of the
-  records the builds came from. An alternative whose item no choice of the other members' builds leaves free (the
-  Item Clause: six different items) is dropped, so every alternative is part of some legal joint choice. A team
-  with no such choice at all is left out.
-"""
+Not run on its own: tools/builds_export.py writes network/trainer/data/seen_teams_o.json, one object per team with its
+battles, brings and members' alternatives (checked by CG, shares summing to 1). Alternatives no legal Item Clause
+choice can use are dropped. No weights: CG decides weights, recency and sampling."""
 
 from __future__ import annotations
 

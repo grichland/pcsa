@@ -1,21 +1,9 @@
 """One battle's events made fit for the builds sweep's cards (tools/builds_cards.py), and what they reveal.
 
-Not run on its own.
-- fill_megas: a `mega` event the log reader wrote without its form gets one: the form whose stone the
-  `mega_stone` event before it showed, else a later event's Mega form of the same Pokémon, else the species' only
-  Mega. Charizard X/Y and the -Z forms need the stone.
-- mark_called: a move Sleep Talk, Metronome and the like called gets `called_by` (the live reader leaves it out).
-  Sleep Talk's still show one of the user's moves; the others' do not.
-- unmask: Illusion. Zoroark (or Zoroark-Hisui) enters as another preview member until "illusion wore off"
-  (a `volatile_end` event of effect illusion). Every opposing event of a stint (an `enter` up to the next) the
-  Zoroark was in is the Zoroark's: its `mon` becomes the Zoroark's and `disguised_as` keeps the species it showed.
-  A stint is the Zoroark's when Illusion wore off in it, or when the shown species used a move it cannot learn and
-  the preview's one Illusion user can (a stint never revealed). The disguise then counts as brought only when it
-  entered on its own.
-- Reveals: what the prepared events showed of each of their Pokémon (moves, item, ability, Mega form, brought),
-  keyed by preview species id, with the Illusion notes, the items ruled out (tools/builds_items.py) and the team
-  context a card carries.
-"""
+Not run on its own. fill_megas gives a formless `mega` event its form (the stone shown, a later event, or the species'
+only Mega); mark_called sets `called_by` on moves a calling move called; unmask gives every event of an Illusion stint
+to the Zoroark, keeping the species shown in `disguised_as`. Reveals collects per preview species the moves, item,
+ability, Mega form, brought, Illusion notes, items ruled out and team context."""
 
 from __future__ import annotations
 
@@ -81,11 +69,9 @@ def _later_form(events: list[dict], key: tuple, lex: Lex) -> str | None:
 
 
 def unmask(events: list[dict], preview: list[str], lex: Lex) -> tuple[list[dict], list[dict]]:
-    """(the events with each Illusion stint given to the Zoroark, the disguises: {real, shown, turn, how}).
-
-    A stint (an opposing `enter` up to the next) is a Zoroark's when Illusion wore off in it, or when the shown
-    species used a move it cannot learn and the preview's one Illusion user that can (an earlier stint never
-    revealed, or a Zoroark that left unrevealed)."""
+    """(the events with each Illusion stint given to the Zoroark, the disguises: {real, shown, turn, how}). A stint
+    (an opposing `enter` up to the next) is a Zoroark's when Illusion wore off in it, or when the shown species used a
+    move it cannot learn and the preview's one Illusion user can."""
     out = [dict(e) for e in events]
     turns, turn = [], 0
     for e in out:

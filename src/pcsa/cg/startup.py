@@ -1,8 +1,7 @@
-"""Making CG for a run: the player's arguments resolved, its log_dir in the run folder, and the start-up status
-check.
+"""Making CG for a run: the player's arguments resolved, its log_dir in the run folder, and the start-up check.
 
-Lookahead with a scorer must report its player_status with no scorer errors, no fallback answers and the
-configured scorer checkpoint as the scorer's model_id; anything else stops the run before a battle.
+Lookahead with a scorer must report no scorer errors, no fallback answers and the configured checkpoint as its
+model_id; anything else stops the run before a battle.
 """
 
 from __future__ import annotations

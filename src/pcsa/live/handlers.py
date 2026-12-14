@@ -28,7 +28,7 @@ RECONNECT_SCREENS = (Screen.COMM_ERROR, Screen.UNKNOWN, Screen.DIALOG)
 
 def on_lobby(s, obs: Observation) -> None:
     if s.battle is not None and not s.battle.finished:
-        finalize(s, None)  # the battle ended while we were away
+        finalize(s, None)  # the battle ended while pcsa was away
     drop_pending(s)
     if s.team is None:
         if s.previous is not None and s.previous.screen in (Screen.OPTIONS, Screen.MATCHMAKING):
@@ -69,7 +69,7 @@ def drop_pending(s) -> None:
 
 def new_battle(s, roster: tuple[str | None, ...]) -> BattleRecord:
     if s.battle is not None and not s.battle.finished:
-        finalize(s, None)  # the previous battle ended while we were away
+        finalize(s, None)  # the previous battle ended while pcsa was away
     drop_pending(s)
     if s.team is not None and roster and len(roster) == len(s.team.names):
         reconciled = reconcile_roster(s.team.names, roster)

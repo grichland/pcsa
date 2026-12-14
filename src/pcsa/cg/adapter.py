@@ -1,17 +1,9 @@
-"""The CG Player: speaks the LIVE protocol to CG through a transport (pcsa/cg/transport.py) and maps CG's answers
-back.
+"""The CG Player: speaks the LIVE protocol to CG through a transport (transport.py) and maps CG's answers back.
 
-Nothing in src/ imports this module except decide/load.py, lazily. Per battle a Stream keeps what this CG has been
-sent; a CG that restarted (new process, new handle, new Player) gets the whole stream again from battle_start.
-Anything CG answers that cannot be placed raises CGError, the runner falls back, and the next `events` message
-carries that fallback (Request.history). CG's replies: picks and an order with `notes` (kept in the notes as
-"cg"); `{"error"}` for a message it cannot read (the call falls back); a stale seq's error with the order CG gave
-before (used, the error noted). Errors about other messages are noted as "cg_errors".
-`start` makes CG before any battle and checks its status answer (pcsa/cg/startup.py, and that CG reads the LIVE
-contract version pcsa sends). Per battle CG's status is written to the battle's cg-summary.json, with the battle's own
-anomalies (pcsa/cg/anomalies.py: CG's count runs on across battles). With lookahead and a scorer, a decision its
-search did not answer is logged as `cg_search_failed` (`search_failure`) and counted there (under `model`) and in the
-run's summary (`search_failed`).
+Only decide/load.py imports this module, lazily. A Stream per battle records what CG has been sent; a restarted CG
+gets the whole stream again. An answer that cannot be placed raises CGError and the runner falls back. `start`
+checks CG's status before any battle; each battle's status and anomalies go to its cg-summary.json, and with a
+scorer, decisions whose search failed are counted there and in the run summary.
 """
 
 from __future__ import annotations
@@ -95,8 +87,7 @@ class CGPlayer:
         self._write(self.run_dir / "cg-start.json" if self.run_dir else None, self.start_status)
 
     def run_summary(self) -> dict:
-        """For the run's summary.json: the start-up check, each battle's counts and the anomalies of all battles; with
-        a scorer, the searches that failed in all battles too."""
+        """For the run's summary.json: the start-up check, per-battle counts, total anomalies and failed searches."""
         total = sum(b.get("anomalies", 0) for b in self.battles.values())
         out = {"start": self.start_status, "battles": self.battles, "anomalies": total}
         if self.scored:
@@ -152,8 +143,7 @@ class CGPlayer:
         return self._answer(reply, request, {**notes, **asked})
 
     def battle_end(self, battle_tag: str, outcome: str, events: tuple = (), history: tuple = ()) -> None:
-        """The events after the last decision (the `end` event among them), then battle_end; a CG that restarted
-        since gets the whole stream first."""
+        """Send the remaining events and battle_end (a restarted CG gets the whole stream first)."""
         stream = self.streams.get(battle_tag)
         if stream is None or not stream.started:
             self.streams.pop(battle_tag, None)
@@ -177,8 +167,7 @@ class CGPlayer:
 
     # Asking ----------------------------------------------------------------------------------------
     def _ask(self, tag: str, build, wanted, timeout: float) -> tuple[dict, dict]:
-        """Send what this CG has not seen and wait for the wanted reply; a broken CG is restarted once and
-        gets the whole stream again."""
+        """Send what this CG has not seen and wait for the wanted reply; a broken CG is restarted once."""
         began = WALL.now()
         for attempt in range(1, ATTEMPTS + 1):
             left = timeout - (WALL.now() - began)
@@ -207,8 +196,7 @@ class CGPlayer:
 
     # Watching CG ------------------------------------------------------------------------------------
     def _watch(self, tag: str, reply: dict) -> None:
-        """A warning when CG's anomaly count rises over its last reply's (a battle's first reply: over what earlier
-        battles left); barred moves logged; a failed scorer search counted."""
+        """Warn when CG's anomaly count rises, log barred moves and count failed scorer searches."""
         notes = reply.get("notes")
         cg: dict = notes if isinstance(notes, dict) else {}
         stream, count = self._stream(tag), cg.get("anomalies")
@@ -236,8 +224,7 @@ class CGPlayer:
         return reply["status"] if isinstance(reply.get("status"), dict) else {"error": str(reply)}
 
     def _battle_summary(self, tag: str, status: dict, stream: Stream) -> None:
-        """The battle's cg-summary.json: with a scorer, the searches that failed and what the notes said (`model`),
-        the battle's own anomalies (`listed` from CG's status, None without one) and CG's status after battle_end."""
+        """Write the battle's cg-summary.json: failed searches (`model`), its own anomalies and CG's final status."""
         searches = self.searches.pop(tag, None) or {"failed": 0, "reasons": {}}
         counts = {"search_failed": searches["failed"], "search_reasons": searches["reasons"]} if self.scored else {}
         own = self.held.of_battle(status)
@@ -328,8 +315,7 @@ class CGPlayer:
 
 
 def contract_problems(reply: Any) -> list[str]:
-    """CG's status names the LIVE contract it speaks (`contract`); it must read the version pcsa sends. A status
-    without one (a stand-in) is not checked."""
+    """CG must speak at least the LIVE contract version pcsa sends; a status without `contract` is not checked."""
     status = reply.get("status") if isinstance(reply, dict) else None
     found = status.get("contract") if isinstance(status, dict) else None
     if found is None:
@@ -341,12 +327,8 @@ def contract_problems(reply: Any) -> list[str]:
 
 
 def search_failure(notes: dict) -> str | None:
-    """What a reply's notes say when lookahead with a scorer did not search a turn or replace request with more than
-    one legal action (the scorer failed and max damage answered); None when it searched or had nothing to search
-    (`answered_by` "single" or "none", SCORER.md section 9). CG's notes.search then is missing, or says
-    `answered_by: fallback` with a `reason`, or has no `scorer` block. Only a Champions Gym build older than SCORER.md
-    section 9 gives a searched request no notes.search at all, and pcsa's start-up refuses such a build (it reports no
-    player_status for lookahead with a scorer, `startup.scorer_problems`)."""
+    """Why lookahead's scorer search failed on a request with several legal actions (max damage answered), else None.
+    Failure: notes.search missing, `answered_by: fallback`, or no `scorer` block (SCORER.md section 9)."""
     legal = notes.get("legal")
     if notes.get("kind") not in ("turn", "replace") or not isinstance(legal, list) or len(legal) <= 1:
         return None

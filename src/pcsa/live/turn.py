@@ -153,7 +153,7 @@ class TurnPipeline:
         self.on_action = move_list.after_log(self.on_action, log_info)
         self._save_log(b)
         if self.log_absent.drop(b, visit, log_info):
-            return  # run 20261204-172904-run: the screen left with no row read; the next action screen reads them
+            return  # the screen left with no row read; the next action screen reads them
         last = b.last_action or {}
         same_turn = move_peek.same_turn(b, last, log_info)
         verify_last_action(b)

@@ -1,5 +1,5 @@
-"""The News page of run 20261207-190452-run: it opened by itself over home after the daily reset, no rule matched it
-for 86 frames and eleven sessions gave up on it. Screenshots are local-only; cached OCR boxes are not."""
+"""The News page of run 20261207-190452-run: it opened by itself over home after the daily reset and no rule matched
+it. Screenshots are local-only; cached OCR boxes are not."""
 
 from __future__ import annotations
 

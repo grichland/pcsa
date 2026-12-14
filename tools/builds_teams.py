@@ -1,38 +1,9 @@
-"""The opposing-team layer of the builds sweep: one entry per distinct opposing team pcsa met in Reg M-D, from the
-canonical store (assets/sets/builds_md.json), the battles' folders (output/runs/<run>/battle-N/) and the evidence
-cards (output/builds_sweep/cards-*.json, their items_ruled_out).
+"""The opposing-team layer of the builds sweep: one entry per distinct opposing team met in Reg M-D.
 
-    uv run python tools/builds_teams.py build    # writes assets/sets/teams_md.json
-    uv run python tools/builds_teams.py show     # prints the teams, the repeats and their stats
+    uv run python tools/builds_teams.py build|show    # write assets/sets/teams_md.json | print the teams
 
-teams_md.json ("pcsa-teams-md/1") holds per team:
-- id: the fingerprint, the six preview species ids sorted and joined by "-", plus "~2", "~3"... for a second or
-  third team with the same six that contradicts the first: a species with two different confirmed items,
-  abilities or Mega forms, more than four confirmed moves, or an item confirmed in one battle and ruled out in
-  another (the card's items_ruled_out: a Sitrus Berry eaten in one battle, none at 12% in the other). Two
-  different sets, so two teams. The same six without a contradiction are the same team met again (perhaps the
-  same player; the preview order is not compared): one entry. Battles are taken oldest first, each joining the
-  first team of its six it does not contradict.
-- members: the six in the preview order of the team's first battle: species, the store record of that member in
-  every battle of the team ("<battle id>/<species id>", so the evidence stays linked to the store) and the parts
-  confirmed in any of those battles (they accumulate).
-- battles: per battle, its id, date, run, our team (battle_log's own_team), the outcome and its source
-  (tools/builds_teams_battles.py), our rating before it, which members they brought (indexes into members, in
-  order of appearance, at most three; fewer when fewer were seen), the lead, turns, the items ruled out per
-  species id, and the preview (members in that battle's preview order: it differs between battles of a team). A battle whose folder or cards are gone keeps what teams_md.json said of it, else what the store
-  says (brought, no lead).
-- stats (appearances, wins, losses, forfeits: the opponent's, first, last) and notes (members whose merged builds
-  could not keep every battle's confirmed parts). An opponent's forfeit counts as an appearance but neither a win
-  nor a loss; an unknown outcome is neither.
-
-No weights: pcsa sends Champions Gym the reviewed teams with the facts; CG alone decides weights, recency and
-sampling, for training and inference (owner, 5 Dec 2026).
-
-merge_member: one member's builds across the team's battles: the builds of the battles that brought it (of all its
-battles when none did; an unbrought member's builds are guesses), each battle's at its shares, averaged over those
-battles, then only the builds that hold every battle's confirmed parts and no item a battle ruled out; if none
-does, the latest of those battles' builds, with a note. The O export (tools/builds_teams_o.py) trains on those.
-"""
+A team is its six preview species, plus "~2"... when the same six contradict an earlier team (another confirmed item,
+ability or Mega, or an item ruled out there). Entries hold members, battles and stats; no weights."""
 
 from __future__ import annotations
 
@@ -147,10 +118,9 @@ def shown_of(recs: list[dict]) -> dict:
 
 
 def merge_member(recs: list[dict], ruled: list[set[str]] | None = None) -> tuple[list[dict], list[dict], list[str]]:
-    """(one member's builds with shares summing to 1, the records whose confirmed parts every one of them holds,
-    notes). `recs` are its store records oldest first, `ruled` the item ids each one's battle ruled out. The builds
-    come from the records that brought it (all when none did), less those holding an item another battle ruled
-    out (a record's own card is its reviewer's business); builds that are the same set are one, shares added."""
+    """(one member's builds, shares summing to 1; the records whose confirmed parts all of them hold; notes). `recs`:
+    its store records oldest first; `ruled`: the item ids each one's battle ruled out. Builds come from the records
+    that brought it (all when none did), less those with an item another battle ruled out; equal sets are merged."""
     ruled = ruled or [set() for _ in recs]
     source = [i for i, r in enumerate(recs) if r.get("brought")] or list(range(len(recs)))
     shown = shown_of(recs)

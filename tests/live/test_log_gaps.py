@@ -37,7 +37,7 @@ def recover(rig: Rig, monkeypatch, views: list, gap_while: int) -> int:
 
 
 def test_two_views_at_one_scroll_position_are_not_scanned(rig: Rig, monkeypatch) -> None:
-    """Run 20261204-222454-run battle 3 visit 7: four recovery drags between two reads of one page position."""
+    """Four recovery drags between two reads of one page position."""
     views = [SimpleNamespace(scroll=0.0455), SimpleNamespace(scroll=0.0455)]
     assert recover(rig, monkeypatch, views, gap_while=99) == 0 and len(views) == 2
 

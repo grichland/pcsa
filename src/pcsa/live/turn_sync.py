@@ -23,9 +23,7 @@ ALREADY_BATTLING = re.compile(r"alread\w{0,2}battl")  # read as "Golisopod is al
 
 def book_entry_read(b: BattleRecord, messages: list[str], answers: tuple[str, ...]) -> bool:
     """The turn's last "Go! X!" names another member than the booked active, and X is not one of our replacement
-    answers: X came in by a switch pcsa did not book (run 20261207-211628-run battle 1 turn 11: the game switched
-    Dragonite out for Golisopod, pcsa had ordered a move, and the pivot replacement that followed was offered
-    without Dragonite). Books X as the active; True when it did."""
+    answers: X came in by a switch pcsa did not book. Books X as the active; True when it did."""
     names = [found[1] for text in messages if (found := OWN_ENTRY.fullmatch(text.strip()))]
     slot = b.slot_of(names[-1]) if names and b.names else None
     if slot is None or slot == b.visible_order[0] or any(same_name(names[-1], answer) for answer in answers):
@@ -43,7 +41,7 @@ def already_battling(messages: list[str]) -> str | None:
 
 def undo_unregistered_swap(b: BattleRecord, repeated: bool) -> None:
     """A replacement screen that came back: the last tap did not register, so the member it sent in never left the
-    bench and is not the one leaving (run 20261205-014827, battle 49). Undoes the order swap that tap booked."""
+    bench and is not the one leaving. Undoes the order swap that tap booked."""
     row = b.forced_choice.pop("swapped", None) if repeated and b.forced_choice else None
     if row is not None:
         b.visible_order[0], b.visible_order[row] = b.visible_order[row], b.visible_order[0]

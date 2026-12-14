@@ -3,8 +3,7 @@
 Only pixel checks run between captures; the caller reads the text (`on_settled` hands it each view as soon as a
 second capture confirms it, so the reading can run while the climb goes on). Running out of budget leaves the start
 uncaptured, which the merge reports. A page reached with the heading arrows is collected the same way; one that
-shows its top first is descended instead.
-"""
+shows its top first is descended instead."""
 
 from __future__ import annotations
 
@@ -94,7 +93,7 @@ class LogCollector:
             out.close_taps.append({"x": tap.rx, "y": tap.ry, "closed": not out.panel_open})
 
     def _panel_shown(self, wait_s: float = 0.0) -> bool:
-        """The log panel on a fresh capture; a capture that fails counts as closed (as before the check)."""
+        """The log panel on a fresh capture; a capture that fails counts as closed."""
         self.clock.sleep(wait_s)
         try:
             frame = self.device.capture()
@@ -254,8 +253,7 @@ class LogCollector:
         config: LogCollectConfig,
     ) -> bool:
         """True while a timer box (or an Android notification, waited out longer) covers rows of a view about to be
-        taken: capture again (a few times) instead,
-        so a page read once (a back-paged turn, a short log) is not read through the box. The box goes in ~1 s."""
+        taken: capture again (a few times), so a page read once is not read through the box (it goes in ~1 s)."""
         frames = [normalized] if previous is None else [normalized, previous]
         notice = any(lp.has_notice(f) for f in frames)
         shown = notice or any(lp.has_overlay(f) for f in frames)

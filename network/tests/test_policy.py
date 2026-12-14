@@ -77,7 +77,8 @@ def test_guess_is_well_formed(lay):
             for s in guess:
                 assert len(s.moves) == 4 and len(s.points) == 6 and sum(s.points) <= 66
         filled = env.observe_tensors(opp_sets=table.opp_sets(guesses, vs))
-        assert (filled.rows[:, 3:, :] != -1).any() and not (filled.row_ids[:, 3:, lay.id_species] == 0).any()  # three full rows
+        # three full rows
+        assert (filled.rows[:, 3:, :] != -1).any() and not (filled.row_ids[:, 3:, lay.id_species] == 0).any()
         fallbacks += int(np.asarray(env.last_opp_sets_fallbacks).sum())
         decisions += len(vs)
         env.act(env.builtin_actions("tower"))

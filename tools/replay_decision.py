@@ -1,18 +1,9 @@
-"""One recorded decision asked again: a live battle's sent messages replayed through a fresh Champions Gym Server up
-to one of our requests, and that request answered by a chosen player, or by a set of variants of the live player.
-
+"""One recorded decision asked again: a live battle's messages replayed through a fresh Champions Gym Server up to
+one of our requests, answered by a chosen player or by variants of the live player (tools/replay_variants.py).
     uv run --inexact --extra torch python tools/replay_decision.py BATTLE (--seq N | --turn T | --request I)
         [--player NAME [--player-args JSON]] [--variants all|LABEL,...] [--out DIR] [--budget-ms 60000] [--seed 0]
-
-BATTLE is a battle folder (output/runs/<run>/battle-N, holding cg-messages.jsonl) or a battle id. The request is
-its decision_request `seq`, the first turn request whose live reply was at battle turn T, or the I-th decision
-request sent (0 first). Every request before it is sent as a replay with the order the game took (`played`: CG's
-live answer; a request a fallback answered is replayed without one and the fallback's events message says what
-was played), the three brought go in battle_start.picks (the live preview answer), so the player is asked only
-about the chosen request; its earlier requests reach it as observed requests (the scorer's history), as in a
-restart (contracts/LIVE.md section 2). With --player, one run of that player; otherwise the variants of
-tools/replay_variants.py. Each run writes one JSON (`summarize`), and summary.json lists them side by side.
-"""
+BATTLE is a battle folder or id. Earlier requests are replayed with the order the game took, as in a restart
+(contracts/LIVE.md section 2). Each run writes one JSON; summary.json lists them side by side."""
 
 from __future__ import annotations
 
@@ -42,7 +33,7 @@ FIELDS = ("world", "root", "history", "between", "ours", "parent", "level")
 TOP_THEIRS = 8
 
 
-# The recorded battle ----------------------------------------------------------------------------------------------
+# The recorded battle ------------------------------------------------------------------------------------------------
 def find_battle(spec: str, runs: Path = RUNS) -> Path:
     """The battle folder: `spec` itself, or the folder whose battle_id.json names the battle id `spec`."""
     path = Path(spec)
@@ -130,7 +121,7 @@ def prepared(ex: list[dict], target: int) -> list[dict]:
     return [*out, last]
 
 
-# The player ----------------------------------------------------------------------------------------------------------
+# The player ---------------------------------------------------------------------------------------------------------
 class Recorder:
     """A scorer that hands every batch to the scorer and keeps its position fields and values (as
     tests/network/test_scorer_play.py's Recorder, without the arrays)."""
@@ -189,7 +180,7 @@ def decide(messages: list[dict], player: Any, rec: Recorder | None = None, seed:
             "player_status": (status or {}).get("status", {}).get("player_status")}  # fmt: skip
 
 
-# What a run found ----------------------------------------------------------------------------------------------------
+# What a run found ---------------------------------------------------------------------------------------------------
 def order_text(order: Any) -> str:
     if not isinstance(order, dict):
         return str(order)
@@ -281,7 +272,7 @@ def compare(found: dict, live: dict | None) -> dict:
             "live_budget": search.get("budget"), "live_ms": search.get("ms")}  # fmt: skip
 
 
-# Running -------------------------------------------------------------------------------------------------------------
+# Running ------------------------------------------------------------------------------------------------------------
 def run_one(messages: list[dict], label: str, name: str, args: dict | None, seed: int = 0) -> dict:
     """One variant's record; a player CG refuses to build is a record with the refusal as its error."""
     try:

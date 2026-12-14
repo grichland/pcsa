@@ -1,9 +1,7 @@
 """The lookahead scorer (pcsa.network.scorer): on real simulator games its values and odds equal the network
 stepped through the same decisions, past the 16-decision window too; the returned arrays; batches as dicts and as
-objects; info and scale.
-
-Uses the committed checkpoint assets/models/phase-b-w16-iter-00100.pt; torch, Champions Gym and the checkpoint are
-required (a missing one fails, nothing is skipped).
+objects; info and scale. Uses the committed checkpoint assets/models/phase-b-w16-iter-00100.pt; torch, Champions
+Gym and the checkpoint are required (a missing one fails, nothing is skipped).
 """
 
 from __future__ import annotations
@@ -29,8 +27,8 @@ from pcsa.network.scorer.scorer import soft_clip  # noqa: E402
 
 CHECKPOINT = repo_root() / "assets" / "models" / "phase-b-w16-iter-00100.pt"
 TOL = 1e-4
-# CG 0.9.0.dev11's shipped pool, pinned: each release's pool changes the games a seed draws (dev13 repaired 42 sets
-# and the first game fell from 20+ requests to 10), and these tests need long games, not the newest pool
+# CG 0.9.0.dev11's shipped pool, pinned: each release's pool changes the games a seed draws, and these tests need
+# long games, not the newest pool
 POOL = repo_root() / "tests" / "fixtures" / "cg_pool" / "teams-0.9.0.dev11.json"
 WORLDS = ("c012-d0-r0", "c345-d0-r0", "c135-d1-r2")
 
@@ -135,7 +133,7 @@ def clip(value: float) -> float:
 
 
 def test_soft_clip_keeps_the_order_on_the_scale() -> None:
-    """Values beyond the scale stay apart and in order (run 20261204-172904-run battle 2 turn 5: every action 1.0)."""
+    """Values beyond the scale stay apart and in order, not all at 1.0."""
     raw = np.array([-3.0, -1.2, -0.95, -0.5, 0.0, 0.5, 0.89, 0.95, 1.0, 1.2, 3.0], dtype=np.float64)
     out = soft_clip(raw, -1.0, 1.0).astype(np.float32)
     assert np.all(np.diff(out) > 0) and out.min() > -1.0 and out.max() < 1.0
@@ -263,10 +261,9 @@ def test_between_positions_are_not_read(net, games):
 
 def lines_batch(worlds: list[str], roots: list[dict], history: list[list[dict]],
                 lines: Sequence[tuple[int, dict, bool, int]]) -> tuple[dict, list[list[dict] | None]]:  # fmt: skip
-    """A batch with between positions: per world its history entries and root, then `lines` in order, each (world,
-    observation, a between position or a leaf, prev: an index into `lines` or -1). -> (the batch, per position the
-    window a leaf reads, the last 16 of its world's history, its root, its between positions in order and itself;
-    None for the other positions)."""
+    """A batch with per world its history entries and root, then `lines` (world, obs, between or leaf, prev or -1).
+    -> (the batch, per position the window a leaf reads: the last 16 of its world's history, its root, its between
+    positions in order and itself; None for the other positions)."""
     b = batch(1, 9, worlds, roots, [(w, obs) for w, obs, _, _ in lines], history)
     first = len(b["obs"]["mask"]) - len(lines)
     p = b["positions"]
@@ -293,10 +290,9 @@ def line_items(w: int, pool: list[dict], at: int) -> list[tuple[int, dict, bool,
 
 
 def test_a_leafs_window_holds_its_between_positions(net, games):
-    """A leaf after between positions (0, 1 or 2 of them, one shared by three leaves) reads the last 16 of: its world's
-    history, the root, its between positions in order, the leaf; with a short history (3), one where the second
-    between pushes the window past 16 (13) and a full one (15, every between pushes an older entry out). Equal to a
-    fresh pass over that window, for batches as dicts and as objects; between positions get 0 and no odds."""
+    """A leaf after 0, 1 or 2 between positions reads the last 16 of its world's history, the root, its between
+    positions and itself, for histories of 3, 13 and 15; equal to a fresh pass over that window, as dicts and as
+    objects; between positions get 0 and no odds."""
     g, pool = games[0], [obs for game in games[3:] for obs in game]
     history = [g[0:3], g[2:15], g[4:19]]
     roots = [g[3], g[15], g[19]]

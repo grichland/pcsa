@@ -103,7 +103,7 @@ def test_a_log_back_that_works_costs_one_capture_and_no_observation(config: Conf
 
 
 def test_a_log_back_the_game_ignores_is_tapped_again(config: Config, fake_clock: FakeClock) -> None:
-    """Run 20261204-222454-run: the log stayed up through a failed peek and two Back taps."""
+    """The log stayed up through a failed peek and two Back taps."""
     steps = [Step(Screen.LOG, accept=("log_back",)), Step(Screen.LOG, accept=("log_back",)), Step(Screen.ACTION)]
     navigator, device = make(config, fake_clock, steps)
     navigator.back_out(navigator.observe("t")[0])

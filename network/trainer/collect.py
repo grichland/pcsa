@@ -1,12 +1,8 @@
 """The collector: games in a BatchEnv, written as whole sequences (data.py), with game copies.
 
-Every decision is observed with the opponent's true builds (oracle fill). The acting players are a parameter:
-built-in names, "model" for the network, or the name of any other network given. With a learner, one seat of
-every game is the learner's and the other is drawn from the players. At chosen turns the game is copied; each legal pair of our action and
-their action is played from the copy to the end by a finisher, and the results become the cells of both seats'
-rows of that turn. For chosen decisions a second sequence can be written with the heuristic build as it stood at
-that decision (what the live memory holds after a recompute), its labels on the last row only.
-"""
+Decisions are observed with the opponent's true builds. With a learner, it holds one seat of every game. At chosen
+turns the game is copied and each legal pair of actions is played to the end by a finisher, giving the turn's cells.
+Chosen decisions can also get a sequence filled with the heuristic build as it stood then (labels on the last row)."""
 
 from __future__ import annotations
 
@@ -154,7 +150,7 @@ class Store:
             return None
         seq = {k: self.a[k][g, s, :t][keep].copy() for k in data.ROW_KEYS}
         new = np.cumsum(keep) - 1
-        seq["cf"] = [(int(new[p]), cell, f) for (p, cell, f) in cf if keep[p]]  # cell: filled when its copies are played
+        seq["cf"] = [(int(new[p]), cell, f) for (p, cell, f) in cf if keep[p]]  # cell: filled once played out
         return seq
 
     def history(self, g: int, s: int, upto: int) -> dict:
@@ -322,7 +318,7 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
     rng = np.random.default_rng(cfg.seed)
     env = cg.BatchEnv(cfg.teams, n, seed=cfg.seed, max_steps=cfg.max_steps, threads=cfg.threads, replace_before_rows=cfg.live_order,
                       team_weights=_team_weights(cfg))  # fmt: skip
-    builtin = [x for x in names if x not in nets] + ["random"]  # the last one steps slots that have recorded their share
+    builtin = [x for x in names if x not in nets] + ["random"]  # the last steps slots done with their share
     to_builtin = np.asarray([builtin.index(x) if x not in nets else -1 for x in names], np.int64)
     learner = names.index(cfg.learner) if cfg.learner else -1
 
@@ -350,7 +346,7 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
     gen = torch.Generator(device=device).manual_seed(cfg.seed) if nets else None
     table = builds.BuildTable() if cfg.heuristic_per_seat > 0 else None
     battles: dict[tuple[int, int], list] = {}  # (g, seat) -> [(Battle, View)] by the seat's decision count
-    heur_open: dict[tuple[int, int, int], dict] = {}  # (g, seat, decision) -> a heuristic sequence waiting for its label
+    heur_open: dict[tuple[int, int, int], dict] = {}  # (g, seat, decision) -> heuristic sequence awaiting its label
     heur_done: dict[int, list[dict]] = {}  # g -> labelled heuristic sequences waiting for the game's result
     brancher = Brancher(cfg, lay, net, device, rng) if cfg.branch_per_game > 0 else None
     turn_seen = np.full((n, 2), -1, np.int64)
@@ -444,7 +440,8 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
                     if root is not None:
                         o = root["other"]
                         own_rows, own_ids = np.asarray(obs.rows[g]), np.asarray(obs.row_ids[g])
-                        root["perm_s"] = own_to_view(np.asarray(o.rows), np.asarray(o.row_ids), own_ids, lay)  # the other's actions, as s numbers them
+                        # the other's actions, as s numbers them
+                        root["perm_s"] = own_to_view(np.asarray(o.rows), np.asarray(o.row_ids), own_ids, lay)
                         root["perm_o"] = own_to_view(own_rows, own_ids, np.asarray(o.row_ids), lay)
                         root["cells"] = ({}, {})  # this seat's row and the other's: filled when the copies are played
                         store.cf.setdefault((g, s), []).append((int(pos[g]), root["cells"][0], root["fin"]))

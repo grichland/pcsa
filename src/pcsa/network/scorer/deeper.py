@@ -1,17 +1,9 @@
 """One decision's earlier calls, for a search deeper than one turn (Champions Gym's SCORER.md section 3).
-
-At depth d lookahead makes up to d calls for one decision: call 1 as at depth 1, then one call per further turn whose
-positions name their `parent` in an earlier call (by decision index: `offset` + the row in its call). Champions Gym
-does not send a deeper leaf's earlier positions again: its window is its world's history, the root, then per level
-its between positions and its leaf, and the leaf's own between positions and itself. So the scorer keeps, for the
-decision under way, every position's tokens (before the transformer) and the decision index of the decision before it
-in its window (`before`: its `prev`, else its parent, else in call 1 its world's root), and each world's root
-sequence (its history and the root, at most `window` decisions). A parent's sequence is then rebuilt by following
-`before` back to a root: the last `window` decisions of it.
-
-Calls of one decision come one after another from one thread (SCORER.md section 8), so one decision is kept: call 1
-starts it afresh; a later call that does not follow on (another battle or turn, a call skipped, an offset that is not
-the count so far) is refused, which fails that call's search (Champions Gym answers with max damage).
+At depth d lookahead makes up to d calls per decision; later calls name a `parent` in an earlier call and are not
+sent its earlier positions again. So every position's tokens and its predecessor (`before`) are kept, plus each
+world's root sequence, and a parent's window is rebuilt by following `before` back to a root.
+Calls arrive in order from one thread (SCORER.md section 8): call 1 starts afresh, and a call that does not follow
+on is refused, which fails its search (Champions Gym then answers with max damage).
 """
 
 from __future__ import annotations

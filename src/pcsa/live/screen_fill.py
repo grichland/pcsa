@@ -1,18 +1,9 @@
-"""Safety nets for `screen_messages` (live/battle_events.py) when the mid-turn reader lost a send-out message: the
-message box is read during the send-out animation, and three times it was not (runs 20261204-150507-run battle-1
-turn 7, -151740-run battle-3 turn 3, -153645-run battle-3 turn 2), so CG got events naming a Pokémon it did not have
-on the field and left them out.
-
-- Ours: a message naming one of ours other than the one on the field means it came in ("Greninja fainted!" after
-  "Azumarill, come back!" with "Go! Greninja!" lost). In singles only the active is named, so its `enter` is added
-  right after our "come back!" when that was read, else before the message naming it.
-- Theirs: after "withdrew X!" with no "sent out Y!" read, CG has no opposing Pokémon on the field; the events naming
-  one are dropped (the log's rows come later anyway).
-- Our withdraw: our `enter` (read or added) while our active was neither withdrawn nor fainted in the messages means
-  its withdraw was lost (run 20261204-171101-run battle-1 turn 3: U-turn and "Greninja went back to!" unread, "Go!
-  Pelipper!" read after our pivot answer; CG left the lone enter out). It is added before the enter, a pivot when
-  one of our replacement answers this turn sent the newcomer in.
-"""
+"""Safety nets for `screen_messages` (live/battle_events.py) when the mid-turn reader lost a send-out message, so CG
+does not get events naming a Pokémon it does not have on the field (it leaves them out).
+- Ours: a message naming one of ours other than the active means it came in; its `enter` goes right after our
+  "come back!" when read, else before that message. Our `enter` while the active was neither withdrawn nor fainted
+  adds the lost withdraw before it (a pivot when one of our replacement answers this turn sent the newcomer in).
+- Theirs: after "withdrew X!" with no "sent out Y!" read, the events naming an opposing Pokémon are dropped."""
 
 from __future__ import annotations
 

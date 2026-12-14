@@ -2,11 +2,8 @@
 scorer, every batch's roots, some leaves and every leaf after a between position checked against a fresh pass of the
 network over the window the batch gives (the last 16 of its history entries, the root, the leaf's between positions
 in order, the leaf); in a live Session, the scorer's notes in the reply and what a reply looks like when the scorer
-fails (pcsa.cg.adapter.search_failure); in games, the notes of a single legal action. Champions Gym 0.9.0.dev4
-and later have the scorer binding (champions_gym.scorer).
-
-Uses the committed checkpoint assets/models/phase-b-w16-iter-00100.pt.
-"""
+fails (pcsa.cg.adapter.search_failure); in games, the notes of a single legal action. Uses the committed checkpoint
+assets/models/phase-b-w16-iter-00100.pt."""
 
 from __future__ import annotations
 
@@ -100,8 +97,8 @@ def test_lookahead_games_with_the_scorer_match_a_fresh_pass(tmp_path) -> None:
     net = network()
     rec = Recorder(Scorer(net=net, threads=2))
     player = cg_scorer.ScorerPlayer(GAMES, scorer=rec)
-    # CG 0.9.0.dev11's 874 plain pool teams, pinned: each release's pool changes the games a seed draws. Seed 5:
-    # on dev13 seed 2's games no longer chained leaves after a between position with a full history
+    # CG 0.9.0.dev11's 874 plain pool teams, pinned: each release's pool changes the games a seed draws. Seed 5
+    # gives leaves after a between position with a full history
     pool = [t for t in json.loads(POOL.read_text(encoding="utf-8")) if isinstance(t, list)]
     teams = tmp_path / "teams.json"
     teams.write_text(json.dumps(pool), encoding="utf-8")
@@ -109,7 +106,7 @@ def test_lookahead_games_with_the_scorer_match_a_fresh_pass(tmp_path) -> None:
     assert player.errors == [] and len(rec.calls) > 10
     longest, checked, chained, full = 0, 0, 0, 0
     for call in rec.calls:
-        if call["preview"]:  # team preview (CG 0.9.0.dev7): first-decision values, odds not read
+        if call["preview"]:  # team preview: first-decision values, odds not read
             continue
         p, obs = call["positions"], call["obs"]
         entry, root, between = p["history"].astype(bool), p["root"].astype(bool), call["between"]
@@ -165,7 +162,7 @@ def test_a_live_reply_carries_the_scorers_notes() -> None:
     rec = Recorder(Scorer(net=network(), threads=2))
     reply, player = first_turn(rec)
     notes = reply["notes"]
-    turn_calls = [c for c in rec.calls if not c["preview"]]  # CG 0.9.0.dev7 also asks the scorer at team preview
+    turn_calls = [c for c in rec.calls if not c["preview"]]  # CG also asks the scorer at team preview
     assert len(notes["legal"]) > 1 and len(turn_calls) == 1 and player.errors == []
     assert notes["search"]["scorer"]["notes"] == turn_calls[0]["notes"]
     assert search_failure(notes) is None
@@ -179,7 +176,7 @@ def test_a_failed_search_is_answered_by_max_damage_and_seen_by_pcsa() -> None:
     assert player.errors == [f"preview: {cause}", cause] and player.error_count == 2  # the preview failed first
     counts = player.counts()
     assert counts["scorer_errors"] == 1 and counts["fallback"] == 1
-    assert counts["preview_fallback"] == 1 and counts["scorer_preview_errors"] == 1  # CG 0.9.0.dev7
+    assert counts["preview_fallback"] == 1 and counts["scorer_preview_errors"] == 1
     status = player.status()
     assert status["scorer_errors"] == 1 and status["fallback"] == 1 and status["last_error"] == cause
     assert notes["anomalies"] == 0  # not counted as an anomaly

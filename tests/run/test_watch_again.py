@@ -1,5 +1,5 @@
-"""`pcsa watch` on a same-turn retry CG answered with its earlier answer (`notes.cg.repeated`, no search, cg_ms 0:
-run 20261204-162114 battle-4 decision 10, after decision 9 of turn 6): the page shows the earlier decision's
+"""`pcsa watch` on a same-turn retry CG answered with its earlier answer (`notes.cg.repeated`, no search, cg_ms 0):
+the page shows the earlier decision's
 matrix and says so, checked on the real scored replies of tests/fixtures/watch_scorer_run."""
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ SCRIPT = paths.repo_root() / "src" / "pcsa" / "run" / "static" / "matrix.js"
 
 
 def repeat_of(decisions: Path, seq: int, turn: int | None = None) -> dict:
-    """A record as pcsa wrote decision 10 of the run above: CG's notes of decision `seq` without search or view,
+    """A repeated answer's record as pcsa writes it: CG's notes of decision `seq` without search or view,
     `repeated` set and cg_ms 0, one sequence after the newest."""
     record = json.loads(next(decisions.glob(f"{seq:04d}-*.json")).read_text(encoding="utf-8"))
     newest = max(int(p.name[:4]) for p in decisions.glob("*.json")) + 1

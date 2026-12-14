@@ -1,6 +1,5 @@
-"""CG's own Session takes our "Go! X!" read after our pivot answer once its lost withdraw is added (run
-20261204-171101-run battle-1 turn 3: the lone `enter` was left out, "own enter without withdraw"). Skipped when
-champions_gym cannot be imported."""
+"""CG's own Session takes our "Go! X!" read after our pivot answer once its lost withdraw is added (a
+lone `enter` is left out as "own enter without withdraw"). Skipped when champions_gym cannot be imported."""
 
 from __future__ import annotations
 

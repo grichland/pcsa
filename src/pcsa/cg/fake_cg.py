@@ -1,19 +1,7 @@
-"""A fake CG for tests. It checks every message it gets against the LIVE protocol (events/live_check, the message
-shapes) and the stream order rules (battle_start first, a battle_start only once per battle and CG start,
-`turn` events counting up by one so no stretch of rows comes twice, seq rising, a `turn` request after its `turn`
-event and only once per turn unless retry or refused, a fallback only for a seq it was asked, a preview fallback of
-three different indices (at any time), replayed requests only before the first live one, battle_end after an
-`end` event with the same result, a screen_messages for the battle's turn and not followed by a turn request), and
-answers with a simple legal choice from what it has seen: picks 0, 1, 2 (or battle_start's picks); the active
-member's first move not refused (the screen_offer's when given); on a replacement the first brought member neither
-active nor fainted, a standing screen_messages' events counted in (`notes.screen_messages`, as CG). A replayed
-request is answered with its `played` (else this instance's earlier answer, else no order) without asking the
-player: `asked` lists what was. Messages of any contract version CG reads are taken. `{"type":"status"}` is
-answered with `FakeCG.player_status` as the status's player_status, this instance's `anomalies` (CG's session
-list) and pcsa's contract version.
-
-In process: entry "pcsa.cg.fake_cg:FakeCG". As a process (JSON lines on stdin and stdout, one line per message,
-`null` for no answer, as CG's own):
+"""A fake CG for tests: checks every message against the LIVE protocol and the stream order rules, and answers
+with a simple legal choice (picks 0, 1, 2; the active's first move not refused; the first free brought member).
+Replays get their `played` order; status queries report `FakeCG.player_status`, `anomalies` and the contract.
+In process: "pcsa.cg.fake_cg:FakeCG". As a process (JSON lines, as CG's own):
     python -m pcsa.cg.fake_cg [--log PATH] [--slow SEQ=SECONDS] [--exit-at SEQ --once MARKER]
 """
 

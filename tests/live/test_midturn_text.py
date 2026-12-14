@@ -1,6 +1,5 @@
 """The mid-turn reader reads a message when its letters hold still, whatever moves behind the translucent box: a
-send-out animation kept the whole crop changing and "Go! Greninja!" / "niss sent out Archaludon!" were never read
-(runs 20261204-150507-run, -151740-run, -153645-run)."""
+send-out animation kept the whole crop changing and "Go! Greninja!" / "niss sent out Archaludon!" were never read."""
 
 from __future__ import annotations
 
@@ -46,7 +45,7 @@ def test_a_message_over_a_moving_background_is_read_once(reader) -> None:
     shown["text"] = "Go! Greninja!"
     for i in range(12):
         box = frame(shown["text"], i)
-        if i:  # the whole crop never settles (the old reader's 8.0 counted every frame a new message)
+        if i:  # the whole crop never settles
             assert float(np.mean(cv2.absdiff(box, frame(shown["text"], i - 1)))) >= 8.0
         r._look(box, float(i), IMAGE)
     assert [m.text for m in r.messages] == ["Go! Greninja!"]
@@ -100,7 +99,7 @@ def small_frame(stop: bool, shift: int) -> np.ndarray:
 
 
 def test_a_final_stop_after_a_pause_is_read(reader) -> None:
-    """Run 20261204-153645-run stills: a line read without its last "!" (45-68 px) or "." (11-13 px), then whole, was
+    """Stills: a line read without its last "!" (45-68 px) or "." (11-13 px), then whole, was
     never read again, its pixels under the threshold; the letters' blob count tells them apart."""
     r, shown, _ = reader
     at = 0.0
@@ -114,7 +113,7 @@ def test_a_final_stop_after_a_pause_is_read(reader) -> None:
 
 
 def test_white_things_moving_behind_the_text_do_not_hold_it_back(reader) -> None:
-    """Run 20261204-153645-run frames 00093, 00100, 00252: a white Pokemon behind the box joins letters, and white
+    """A white Pokemon behind the box joins letters, and white
     dots of letter size come and go off the line. Only blobs on the line count."""
     r, shown, calls = reader
     shown["text"] = "Go! Greninja!"

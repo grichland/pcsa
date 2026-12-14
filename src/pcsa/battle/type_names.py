@@ -8,8 +8,8 @@ MIN_PART = 2  # letters of a clipped type name worth matching ("ce" for Ice)
 
 
 def type_name(read: str) -> str | None:
-    """A type as read, or the one type it is a clipped part of ("ce": Ice, run 20261204-223310-run battle 4 turn 8,
-    the mid-turn reader's "transformed into the ce type!"); None when no single type fits."""
+    """A type as read, or the one type it is a clipped part of ("ce": Ice, from "transformed into the ce type!");
+    None when no single type fits."""
     text = read.strip().lower()
     if text in TYPE_NAMES:
         return text

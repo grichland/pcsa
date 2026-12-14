@@ -1,23 +1,9 @@
 """Train the network: a league of its own snapshots, evaluated against the gym's scripted players.
 
-    python train.py                     start from the most trained network in ..\\assets\\models, as run "league";
-                                        if that run exists already, go on after its last finished iteration
-    python train.py --name b            another run
-    python train.py --start <file.pt>   another starting network
-    python train.py --iterations 500    how far to go (also when going on)
+    python train.py [--name b] [--start <file.pt>] [--iterations 500] [--teams ladder|seen|pool]
 
-Every iteration: 9,000 games of the learner against its kept snapshots (more games against the ones it loses to),
-then a PPO update. Every 10 iterations: a new snapshot, a kept checkpoint and 300 greedy games against every scripted
-player, with true and with heuristic builds. Each setting of trainer.league.LeagueConfig is a flag (--games,
---collectors, --lr, ...); when a run goes on, a flag named here replaces the run's saved setting.
-
-Games are played with the teams pcsa met on the Reg M-D ladder alone (--teams ladder, trainer/data/seen_teams.json);
---teams seen adds the gym's pool (with --seen-share), --teams pool is the pool alone. To move a run made before this
-default onto the ladder teams: python train.py --teams ladder (its seen_share goes to 0 with it).
-
-Writes runs/<name>/ (config.json, metrics.jsonl, last.pt, league.json, snapshot-*.pt, iter-*.pt) and the games of
-every iteration under data/<name>/iter-*/. To pass a network on, copy an iter-*.pt into ..\\assets\\models.
-"""
+Each trainer.league.LeagueConfig setting is a flag; an existing run goes on after its last iteration, flags given
+replacing its saved settings. Writes runs/<name>/ and the games under data/<name>/."""
 
 from __future__ import annotations
 

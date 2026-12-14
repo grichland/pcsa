@@ -26,7 +26,7 @@ def session(team=None, previous: Screen | None = None) -> SimpleNamespace:
 
 
 def test_a_dimmed_frame_waits_while_the_timer_allows() -> None:
-    """Run 20261202-210150-tower: Android dimmed the game as its update dialog came up; all six names unread."""
+    """Android dimmed the game as its update dialog came up; all six names unread."""
     blind = (None,) * 6
     assert roster_unread(session(), obs(blind, "01:30"), 90, WAIT_UNTIL_S)
     assert not roster_unread(session(), obs(blind, "01:00"), WAIT_UNTIL_S, WAIT_UNTIL_S)  # time to choose anyway
@@ -57,8 +57,8 @@ def tapping_session() -> SimpleNamespace:
 
 
 def test_the_next_check_waits_after_done() -> None:
-    """Runs 20261204-151740-run to 20261204-164939-run: the frame taken at once after Done still showed 3/3, and
-    the "repair" Done after it was followed within 0.7 s by the prep screen: the first Done had gone through."""
+    """The frame taken at once after Done still showed 3/3, and the "repair" Done after it was followed within 0.7 s
+    by the prep screen: the first Done had gone through."""
     s = tapping_session()
     plan = [Tap(name, 0, 0) for name in ("team_rows2", "team_rows0", "team_rows3", "team_done")]
     tap_lineup(s, obs(("Pelipper",), "01:29"), plan)

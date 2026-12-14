@@ -1,16 +1,8 @@
 """The network as a greedy policy over a batch of games, for evaluate.py and team_search.py.
 
-The network reads observations filled with a build of the opponent. `builds="heuristic"`: the build is guessed
-from the player's view (builds.py) and each decision is observed again through
-`champions_gym.tensors(battle, opp_sets=...)`. The memory holds what earlier decisions computed while reading the
-opponent's rows, so the policy keeps each earlier decision's Battle and the guess the memory was computed with;
-when the guess changes, the earlier decisions are observed again with the new guess and passed through the
-network again before the current one. `builds="given"`: the arrays are used as they come (a caller that already
-filled them, e.g. with the truth).
-
-It returns log(pi) over the 14 actions: the argmax is the greedy action. One lock per policy object around every
-call.
-"""
+`builds="heuristic"`: the opponent's build is guessed from the player's view (builds.py); when the guess changes,
+the earlier decisions are observed and run through the network again, as the memory depends on them.
+`builds="given"`: the arrays are used as they come. Returns log(pi) over the 14 actions; one lock per policy object."""
 
 from __future__ import annotations
 

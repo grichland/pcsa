@@ -97,7 +97,7 @@ def test_missing_adb_is_a_config_error(tmp_path: Path, fake_clock: FakeClock) ->
 
 
 def test_game_in_front_reads_the_focused_window_once_without_retries(device) -> None:
-    """Run 20261204-150507-run: a portrait frame of the game itself was taken for another app in front."""
+    """A portrait frame of the game itself was taken for another app in front."""
     dev, runner, clock = device
     runner.focus = "  mCurrentFocus=Window{2b1 u0 jp.pokemon.pokemonchampions/com.unity3d.player.UnityPlayerActivity}"
     assert dev.game_in_front()

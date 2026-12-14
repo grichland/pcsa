@@ -57,7 +57,7 @@ def events(folder: Path, name: str) -> list[dict]:
 
 
 def test_a_new_battle_starts_from_what_earlier_battles_left_and_names_its_own(tmp_path: Path) -> None:
-    """As run 20261204-222454: CG's session anomalies of battle 1 are in the count of every later battle's first
+    """CG's session anomalies of battle 1 are in the count of every later battle's first
     reply; battle 2's own is the Builder's (Zoroark's Illusion); battle 3 starts at the session count, not at battle
     2's last count, and an anomaly raised by its preview is new."""
     log.configure(tmp_path, console=False)

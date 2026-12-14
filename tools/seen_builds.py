@@ -2,15 +2,8 @@
 
     uv run python tools/seen_builds.py [--runs output/runs] [--dry-run] [--report output/seen-builds-update.json]
 
-Each battle not yet in the file's `battles` is read from its CG messages (<run>/cg/<battle>.jsonl), oldest first.
-Per opposing Pokémon the revealed moves, item (one an event named, also after it is gone; a Mega's stone) and
-ability (not the Mega's own) are matched as the old pcsa.battle.seen_builds did:
-1. a seen build that covers it is seen again; 2. else a top build that covers it is added as "catalog";
-3. else an added build it is consistent with learns the new parts; 4. else a new "added" build: the revealed
-parts, the rest from the closest top build of the species.
-Every battle pcsa-benchmark uses (../archive/pcsa-benchmark/*/clean_battles.txt and battles.json) is left out, as
-in the team pool.
-"""
+A covering seen build is seen again, else a covering top build is added, else a consistent added build learns the new
+parts, else a new build is made. Battles pcsa-benchmark uses are left out."""
 
 from __future__ import annotations
 

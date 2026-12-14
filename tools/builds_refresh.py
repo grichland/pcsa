@@ -1,29 +1,9 @@
-"""The store's confirmed parts brought up to date with the evidence cards, and the records whose builds now contradict
-them (run through tools/builds_store.py).
+"""The store's confirmed parts brought up to date with the evidence cards, and the records whose builds contradict
+them (tools/builds_store.py refresh | conflicts).
 
-    python tools/builds_store.py refresh [--cards output/builds_sweep] [--dry-run]
-    python tools/builds_store.py conflicts [--cards output/builds_sweep] [--out FILE]
-
-refresh: every record's "confirmed" is rebuilt from its card as tools/builds_cards.py writes it now: the moves, the
-item and how it showed, the ability, the Mega form, the speed bounds of the usable facts only, "ruled_out" (the items
-the battle ruled out, by name) and "illusion" (the card's Illusion attribution, or null); the record's "brought" is
-the card's (an Illusion can change it). The builds are kept.
-
-conflicts: every record whose builds contradict its confirmed parts or the evidence, with the kinds:
-- missing_confirmed: a build lacks a confirmed move, item or ability, or the stone of a confirmed Mega;
-- ruled_out_item: a build holds an item the battle ruled out;
-- speed: a build's speed is outside the confirmed bounds (an unseen Choice Scarf counts x1.5, as merge notes it);
-- void_mega_reason: a non-stone build of a species with a stone whose reason leans on a teammate's Mega ("non-Mega:
-  X Mega Evolved", "the team's Mega", "one Mega per team", "holds the Mega", "a second stone"); void under the
-  owner's Mega rule: any number of stones per team, one Mega Evolution per battle;
-- item_clause: the battle's records admit no choice of one build each whose items all differ (the smallest sets of
-  records that leave too few items are listed);
-- no_stone_despite_data: no build of a species with a Mega stone holds one, nothing confirmed rules the stone out (an
-  item shown, a Mega, the stones ruled out), and the species' observed stone rate in the store (Megas confirmed per
-  brought record) or CG's pool stone share is at least STONE_RATE.
-It also lists the species with no-evidence records (never brought, or nothing revealed and no world builds), which
-get one shared distribution.
-"""
+refresh rebuilds each record's confirmed parts and brought from its card, keeping the builds. conflicts lists builds
+that lack a confirmed part, hold a ruled-out item, miss the speed bounds, lean on a teammate's Mega (void: one Mega
+Evolution per battle, any number of stones), break the Item Clause, or lack a stone the data suggests."""
 
 from __future__ import annotations
 
@@ -39,7 +19,7 @@ from pcsa.network.builds import Dex
 
 STONE_RATE = 0.2  # observed or pool stone share from which a record without a stone build is listed
 CONFLICTS_SCHEMA = "pcsa-builds-conflicts/1"
-# a reason that leans on a teammate's Mega to give a non-stone item (reviewed against every reason of 5 Dec)
+# a reason that leans on a teammate's Mega to give a non-stone item
 VOID_MEGA = re.compile(
     r"""non-?mega\s*:\s*[\w' -]+?\bmega[- ]?evolv
     | \bteam(?:'s|s)?\s+(?:one\s+|only\s+|likeliest\s+)?mega\b

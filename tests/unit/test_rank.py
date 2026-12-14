@@ -1,6 +1,6 @@
 """The rank card on the rewards and options screens: the italic digit the detector can miss is read beside its label.
 
-Boxes are the OCR of run 20261204-151740-run frame 00282-poll-options (viewport-cropped, reference size), where the
+Boxes are the OCR of a recorded frame, 00282-poll-options (viewport-cropped, reference size), where the
 detector found RANK but no box for the 4 beside it.
 """
 

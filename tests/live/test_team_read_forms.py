@@ -14,7 +14,7 @@ def _member(name: str, moves: tuple[str, ...], form: str | None = None) -> Roste
 
 
 def test_a_rotom_without_a_sprite_form_takes_its_signature_moves_form() -> None:
-    """Team 5, run 20261206-223311-run: Rotom-Wash was sent to CG as plain Rotom (Electric/Ghost)."""
+    """Rotom-Wash was sent to CG as plain Rotom (Electric/Ghost)."""
     wash = ("Volt Switch", "Will-O-Wisp", "Hydro Pump", "Pain Split")
     assert resolve_species(_member("Rotom", wash)) == "Rotom-Wash"
     assert resolve_species(_member("Rotom", ("Volt Switch", "Overheat", "Will-O-Wisp", "Pain Split"))) == "Rotom-Heat"
@@ -29,7 +29,7 @@ def test_a_rotom_without_a_sprite_form_takes_its_signature_moves_form() -> None:
 
 
 def test_a_stored_sheet_with_plain_rotom_is_adopted_as_its_form() -> None:
-    """Run 20261206-225624-run began at team selection and adopted the sheet stored before the fix: Rotom again."""
+    """A run that begins at team selection adopts a stored sheet holding plain Rotom as its form."""
     from pcsa.common import paths
     from pcsa.live.team_read import previous_team
 
@@ -42,7 +42,7 @@ def test_a_stored_sheet_with_plain_rotom_is_adopted_as_its_form() -> None:
 
 
 def test_a_base_species_the_stats_cannot_be_is_the_form_they_fit() -> None:
-    """Team 5, run 20261206-235018-run: Goodra-Hisui (120 Def with no points) went to CG as Goodra, a pure Dragon."""
+    """Goodra-Hisui (120 Def with no points) went to CG as Goodra, a pure Dragon."""
     from pcsa.live.team_read import form_from_card
 
     hisui = {"hp": 187, "atk": 108, "def": 120, "spa": 178, "spd": 170, "spe": 82}

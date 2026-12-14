@@ -1,5 +1,5 @@
-"""The decision's taps go to an action screen that was seen, not to one taken for granted (run 20261207-211628-run
-battle 1). Turn 11: the log panel went away by itself, a party-layout "Battle Info" surface came up (read as a
+"""The decision's taps go to an action screen that was seen, not to one taken for granted. Turn 11 of a recorded
+battle: the log panel went away by itself, a party-layout "Battle Info" surface came up (read as a
 replacement screen), and Fight and two row taps went out unseen. Turn 12: the look's Back tap was not checked, and a
 Pokemon tap sent into a turn that was already resolving was reported as a party screen that stayed up."""
 
@@ -127,7 +127,7 @@ def test_a_battle_message_read_since_the_log_visit_holds_the_taps(config: Config
 def test_a_log_row_read_off_our_open_panel_is_not_the_turn_playing(
     config: Config, tmp_path: Path, rigs, events
 ) -> None:
-    """Run 20261207-102628-run 16:08:56.566: "Go! Golisopod!", a row of an earlier turn, read off the log panel 0.14 s
+    """A "Go! Golisopod!" row of an earlier turn, read off the log panel 0.14 s
     before the visit's close. With one reading after the look's Back that is not yet the action screen, the turn got
     no taps and was booked as already resolving."""
     steps = [

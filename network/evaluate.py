@@ -3,8 +3,7 @@
     python evaluate.py                                  the most trained network in ..\\assets\\models, every scripted player
     python evaluate.py --checkpoint runs\\league\\last.pt --opponents tower,lookahead --games 300
 
-Each line gives the win rate and its margin sqrt(p(1-p)/n). Results are appended to output/evaluate.jsonl.
-"""
+Each line gives the win rate and its margin sqrt(p(1-p)/n). Results are appended to output/evaluate.jsonl."""
 
 from __future__ import annotations
 

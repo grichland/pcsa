@@ -48,7 +48,7 @@ def _forced(earlier, events, active, move):
 
 
 def test_a_turn_under_encore_is_no_choice():
-    """The log shows the move Encore forced, not what they picked: 44 such rows went into the first tuning."""
+    """The log shows the move Encore forced, not what they picked."""
     encore = {"k": "volatile", "side": "opp", "mon": "golisopod", "effect": "encore"}
     ours, theirs = _move("own", "primarina", "encore"), _move("opp", "golisopod", "suckerpunch")
     first = "our Encore came before their move"
@@ -56,7 +56,7 @@ def test_a_turn_under_encore_is_no_choice():
     assert _forced([[theirs]], [ours, {"k": "fail"}, theirs], "golisopod", "suckerpunch") is None  # our Encore failed
     assert _forced([[theirs]], [theirs, ours, encore], "golisopod", "suckerpunch") is None  # it had chosen already
     landed_first, landed_after = [[theirs], [ours, encore, theirs]], [[theirs, ours, encore]]
-    for earlier, held in ((landed_first, 2), (landed_after, 3)):  # three turns in all, the one it landed in among them
+    for earlier, held in ((landed_first, 2), (landed_after, 3)):  # three turns, the landing turn included
         for later in range(4):
             got = _forced([*earlier, *[[theirs]] * later], [theirs], "golisopod", "suckerpunch")
             assert got == ("their active was under Encore" if later < held else None)
@@ -74,7 +74,7 @@ def test_a_locked_or_begun_move_is_no_choice():
     assert _forced([], [outrage], "salamence", "outrage") is None
     assert _forced([[outrage]], [outrage], "salamence", "outrage") == locked
     assert _forced([[outrage], [outrage]], [outrage], "salamence", "outrage") == locked
-    assert _forced([[outrage], [outrage], [outrage]], [outrage], "salamence", "outrage") is None  # three turns at most
+    assert _forced([[outrage], [outrage], [outrage]], [outrage], "salamence", "outrage") is None  # three at most
     assert _forced([[outrage], [outrage, confused]], [outrage], "salamence", "outrage") is None  # it ended after two
     kept_out = {"k": "protect", "side": "own", "mon": "heatran"}
     assert _forced([[outrage, kept_out]], [outrage], "salamence", "outrage") is None
@@ -122,7 +122,7 @@ def _request(seq, kind="turn"):
 
 
 def test_a_battle_is_used_up_to_its_first_unclean_decision(tmp_path):
-    """The owner, 7 Dec 2026: only clean decisions train; after a missed turn the rest of the battle is thrown away."""
+    """Only clean decisions train; after a missed turn the rest of the battle is thrown away."""
     ok = {"degrade": "player", "log_quality": "full", "gaps": []}
     ex = [_request(0), _request(1, "replace"), _request(2), _request(3), _request(4)]
     clean = live_rows.clean_turns(_battle(tmp_path / "a", [ok] * 5), ex)

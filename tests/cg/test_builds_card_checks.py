@@ -1,4 +1,4 @@
-"""The builds sweep's evidence cards, second round (verifiers' findings of 5 Dec): White Herb keeps a Shell Smash's
+"""The builds sweep's evidence cards, further checks: White Herb keeps a Shell Smash's
 Speed, a hidden Unburden voids the turn orders after the item is gone, the item rulings read the log's real row order
 and windows (Disguise, Heal Block, Regenerator, Transform, Sleep Talk, the opponent's own Knock Off), and an
 Illusion stint never revealed is found by a move the shown species cannot learn. Skipped when champions_gym (the
@@ -28,7 +28,7 @@ def _ours_hit(before: int, after: int) -> dict:
 
 
 def test_white_herb_keeps_a_shell_smashs_speed(lex) -> None:
-    """20261205T090446: Polteageist's White Herb restored its lowered defences only; it stayed at +2 Speed."""
+    """Polteageist's White Herb restored its lowered defences only; it stayed at +2 Speed."""
     battle = _enter("polteageist") + [
         _move("own", "garchomp", "earthquake"), _move("opp", "polteageist", "shellsmash"),
         {"k": "boost", "side": "opp", "mon": "polteageist", "stats": ["def", "spd"], "by": -1},
@@ -46,7 +46,7 @@ def test_white_herb_keeps_a_shell_smashs_speed(lex) -> None:
 
 
 def test_a_hidden_unburden_voids_the_orders_after_its_item_went(lex) -> None:
-    """20261205T131046: Slurpuff ate its Oran Berry, then outsped our Garchomp: Unburden may have doubled it."""
+    """Slurpuff ate its Oran Berry, then outsped our Garchomp: Unburden may have doubled it."""
     battle = _enter("slurpuff") + [
         _move("own", "garchomp", "poisonjab"), _hp("slurpuff", 100, 37),
         {"k": "item", "side": "opp", "mon": "slurpuff", "item": "oranberry", "what": "activated"},
@@ -60,7 +60,7 @@ def test_a_hidden_unburden_voids_the_orders_after_its_item_went(lex) -> None:
 
 
 def test_item_rulings_need_a_real_hit(lex) -> None:
-    """A Disguise bust is no hit (20261204T202207); end-of-turn damage after a miss is none either."""
+    """A Disguise bust is no hit; end-of-turn damage after a miss is none either."""
     bust = _clues(_enter("mimikyu") + [
         _move("opp", "mimikyu", "swordsdance"), _move("own", "garchomp", "dragonclaw"),
         {"k": "ability", "side": "opp", "mon": "mimikyu", "ability": "disguise"},
@@ -97,7 +97,7 @@ def test_item_rulings_respect_heal_block_regenerator_and_their_own_knock_off(lex
         {"k": "withdraw", "side": "opp", "mon": "gholdengo"}, {"k": "enter", "side": "opp", "mon": "slowbro"},
         _move("own", "garchomp", "swordsdance"), {"k": "turn", "n": 3}])  # fmt: skip
     assert "leftovers" not in regen.get("slowbro", {})
-    knock = _clues(_enter("tyranitar") + [  # 20261205T012154: its Knock Off moved our berry, not its item
+    knock = _clues(_enter("tyranitar") + [  # its Knock Off moved our berry, not its item
         _move("own", "garchomp", "earthquake"), _hp("tyranitar", 100, 71), _move("opp", "tyranitar", "knockoff"),
         {"k": "item", "side": "own", "mon": "garchomp", "item": "sitrusberry", "what": "removed"},
         {"k": "turn", "n": 2}, _move("own", "garchomp", "earthquake"), _hp("tyranitar", 71, 43),
@@ -109,8 +109,8 @@ def test_item_rulings_respect_heal_block_regenerator_and_their_own_knock_off(lex
 
 
 def test_transform_and_sleep_talk_are_not_a_second_choice(lex) -> None:
-    """Transform ends a Choice lock; a move Sleep Talk called (run 20261205-014827 battle 62, Dondozo) is not
-    chosen, though it is one of Dondozo's moves."""
+    """Transform ends a Choice lock; a move Sleep Talk called is not chosen, though it is one of
+    Dondozo's moves."""
     ditto = _clues(_enter("ditto") + [
         _move("opp", "ditto", "transform"), {"k": "transform", "side": "opp", "mon": "ditto", "into": "garchomp"},
         _move("own", "garchomp", "swordsdance"), {"k": "turn", "n": 2}, _move("opp", "ditto", "earthquake")])  # fmt: skip

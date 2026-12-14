@@ -125,7 +125,7 @@ def test_lookahead_with_a_scorer_takes_depth_1_to_4_and_refuses_the_rest_and_a_h
     for name in ("lookahead", "lookahead@worlds=5", "lookahead@depth=1,worlds=5", "lookahead@ depth = 1",
                  "lookahead@depth=01", "lookahead@depth=+1", "lookahead@depth=3,worlds=5", "lookahead@depth=4",
                  "lookahead@depth= 3 "):  # fmt: skip
-        assert startup.resolved(cg_config(player=name, player_args=scorer)).player == name  # CG 0.9.0.dev5: 1 to 4
+        assert startup.resolved(cg_config(player=name, player_args=scorer)).player == name  # CG accepts 1 to 4
     with pytest.raises(ConfigError, match=r"cg.player: lookahead with a scorer searches 1 to 4 turns, depth=5 is refused"):
         startup.resolved(cg_config(player="lookahead@worlds=5,depth=5", player_args=scorer))
     for depth in ("abc", "0", "-1", "2.0", "1.0", "", "++1", "١", "010", "5"):  # not a whole 1 to 4 to CG
@@ -172,15 +172,15 @@ def test_the_agent_config_starts_lookahead_with_its_brings_rules_and_scorer() ->
     """config/agent.yaml: lookahead with the network as its scorer, its files and checkpoint found from the repo root,
     and the start-up rules for a scorer passed (a stated depth from 1 to 4, a history from 1 to 15)."""
     given = load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg
-    assert given.player == "lookahead@depth=3,worlds=16,blend=0.3,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=0,onemega=1,unseen=1,budget_ms=15000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000" and startup.with_scorer(given)
+    assert given.player == "lookahead@depth=2,worlds=32,blend=0.3,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=1,onemega=1,unseen=1,budget_ms=15000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000" and startup.with_scorer(given)
     cfg = startup.resolved(given)  # raises ConfigError on a missing file, a deeper search or a bad history
     args = json.loads(startup.command_line(cfg)[-1])
-    # no builds: Champions Gym's own pool is the table from 0.9.0.dev15 (the owner, 7 Dec 2026)
+    # no builds: Champions Gym's own pool is the builds table
     assert set(args) == {"brings", "scorer", "scorer_args"} and args["scorer"] == "pcsa.network.scorer:Scorer"
     files = [args["brings"], args["scorer_args"]["checkpoint"]]
     assert all(Path(p).is_absolute() and "\\" not in p and Path(p).is_file() for p in files)
     assert Path(files[1]).name == "ladder-trained-00600-live-all-3ep.pt"
-    assert args["scorer_args"]["history"] == startup.MAX_HISTORY and args["scorer_args"]["device"] == "cpu"
+    assert args["scorer_args"]["history"] == startup.MAX_HISTORY and args["scorer_args"]["device"] == "cuda"
 
 
 def test_status_problems() -> None:

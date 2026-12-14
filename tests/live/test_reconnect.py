@@ -22,7 +22,7 @@ def session(clock: FakeClock, since: float) -> SimpleNamespace:
 
 
 def test_an_unknown_frame_mid_battle_is_waited_out_before_any_tap() -> None:
-    """Run 20261203-045833-tower: an item banner over the battle read as unknown and the centre was tapped at once."""
+    """An item banner over the battle read as unknown and the centre was tapped at once."""
     clock = FakeClock(start=100.0)
     unknown = Observation(Screen.UNKNOWN, (2340, 1080))
     assert not reconnect.applies(session(clock, 100.0), unknown)

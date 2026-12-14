@@ -179,7 +179,7 @@ def test_a_screen_messages_message_is_checked() -> None:
     assert message_problems({**good, "seq": 3}) == ["screen_messages:extra:seq"]
 
 def test_version_1_3_0_rows_meteor_beam_charge_and_a_critical_hit() -> None:
-    """Seen on the moto g play, 2 Dec 2026: Meteor Beam's charge turn, and the log now writing critical hits."""
+    """Moto g play: Meteor Beam's charge turn, and the log writing critical hits."""
     from pcsa.battle.log_rows import RawRow
     from pcsa.events.live import Converter
     from pcsa.events.live_ids import Teams
@@ -192,7 +192,7 @@ def test_version_1_3_0_rows_meteor_beam_charge_and_a_critical_hit() -> None:
 
 
 def test_thunder_cage_traps_its_target() -> None:
-    """Reg M-D, moto g play 2 Dec 2026: "The opposing Regieleki trapped Drampa!" (a template of 7 literal letters)."""
+    """Reg M-D, moto g play: "The opposing Regieleki trapped Drampa!" (a template of 7 literal letters)."""
     from pcsa.battle.log_rows import RawRow
     from pcsa.events.live import Converter
     from pcsa.events.live_ids import Teams
@@ -213,7 +213,7 @@ def test_thunder_cage_traps_its_target() -> None:
     ],
 )
 def test_torment_and_a_berry_curing_confusion(text: str, event: dict) -> None:
-    """Moto g play, 2 Dec 2026 (run 20261202-202826-tower): the game's own rows, recorded as MD-005 and MD-006."""
+    """Moto g play: the game's own rows for these wordings."""
     from pcsa.battle.log_rows import RawRow
     from pcsa.events.live import Converter
     from pcsa.events.live_ids import Teams
@@ -234,7 +234,7 @@ def test_torment_and_a_berry_curing_confusion(text: str, event: dict) -> None:
     ],
 )  # fmt: skip
 def test_a_stat_set_to_its_maximum_is_a_boost_to_six(text: str, event: dict) -> None:
-    """Belly Drum (moto g play, 2 Dec 2026, run 20261202-204844-tower: the row is the only record of the +6) and
+    """Belly Drum (moto g play: the row is the only record of the +6) and
     Anger Point's "maxed its Attack!" (Showdown's wording): a stage set, `to` and not `by` (LIVE 0.10)."""
     from pcsa.battle.log_rows import RawRow
     from pcsa.events.live import Converter
@@ -247,7 +247,7 @@ def test_a_stat_set_to_its_maximum_is_a_boost_to_six(text: str, event: dict) -> 
 
 
 def test_safeguard_in_the_games_own_wording() -> None:
-    """Moto g play, 2 Dec 2026 (run 20261202-221946-tower): "became cloaked", where Showdown writes "cloaked itself"."""
+    """Moto g play: "became cloaked", where Showdown writes "cloaked itself"."""
     from pcsa.battle.log_rows import RawRow
     from pcsa.events.live import Converter
     from pcsa.events.live_ids import Teams
@@ -260,7 +260,7 @@ def test_safeguard_in_the_games_own_wording() -> None:
 
 
 def test_magnet_rise() -> None:
-    """Moto g play, 2 Dec 2026 (run 20261202-224216-tower), as Showdown writes it."""
+    """Moto g play, as Showdown writes it."""
     from pcsa.battle.log_rows import RawRow
     from pcsa.events.live import Converter
     from pcsa.events.live_ids import Teams
@@ -281,7 +281,7 @@ def test_magnet_rise() -> None:
     ],
 )
 def test_a_title_after_the_name_is_not_part_of_it(text: str, event: dict) -> None:
-    """Moto g play, 3 Dec 2026 (run 20261203-020659-tower): "Go! Empoleon the Sleepy!"."""
+    """Moto g play: "Go! Empoleon the Sleepy!"."""
     from pcsa.battle.log_rows import RawRow
     from pcsa.events.live import Converter
     from pcsa.events.live_ids import Teams

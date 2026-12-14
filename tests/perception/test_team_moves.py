@@ -1,4 +1,4 @@
-"""Moves read off the team card become the game's move names, or unknown (run 20261203-120526-tower: the big slot
+"""Moves read off the team card become the game's move names, or unknown (the big slot
 number "2" on Corviknight's card read as a "Z" after U-turn, and CG was sent the move "uturnz")."""
 
 from __future__ import annotations

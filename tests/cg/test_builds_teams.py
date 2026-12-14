@@ -1,11 +1,9 @@
 """The builds sweep's team layer (tools/builds_teams.py) and its O export (tools/builds_teams_o.py): the same six met
-again without contradicting confirmed parts is one team, contradicting confirmed items split it; who they brought
-and led comes from the battle's events; an opponent's forfeit is an appearance, neither a win nor a loss; no team
-carries a weight (CG alone decides weights from the facts); every exported alternative is legal, its shares sum to
-1 and a joint choice with six items exists; the committed files are what the export writes; an item one battle ruled out and another confirmed splits a team; the builds of
-the battles that brought a member outweigh unbrought guesses; CG's "forfeit" is the opponent's; an unknown outcome
-comes from our rating; the O file follows section O's agreed format and its confirmed parts are in every
-alternative. Skipped when champions_gym (the installed wheel) is not importable."""
+again without contradicting confirmed parts is one team, while contradicting or ruled-out items split it; brought and
+lead come from the events; the builds of battles that brought a member outweigh unbrought guesses; an opponent's
+forfeit is an appearance, not a result, and an unknown outcome comes from our rating; no team carries a weight; each
+exported alternative is legal, sums to 1 and holds the confirmed parts; the committed files are what the export
+writes. Skipped when champions_gym (the installed wheel) is not importable."""
 
 from __future__ import annotations
 
@@ -194,7 +192,7 @@ def test_the_o_export_keeps_legal_alternatives_with_a_joint_choice_of_six_items(
     members = out[0]["team"]
     assert [len(m["builds"]) for m in members] == [2, 1, 1, 1, 1, 1]  # the second's clashing item is gone
     _check_o(out, export)
-    assert set(out[0]) == {"date", "source", "id", "battles", "brings", "team"}  # section O as agreed: no weight
+    assert set(out[0]) == {"date", "source", "id", "battles", "brings", "team"}  # section O's format: no weight
     assert out[0]["battles"] == [{"battle": A, "date": "2026-12-04", "outcome": "unknown", "our_team": None,
                                   "rating": None}]  # fmt: skip
     assert out[0]["brings"] == [{"battle": A, "brought": [0, 1, 2], "lead": None}]  # the store's, no lead

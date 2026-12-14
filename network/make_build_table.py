@@ -1,13 +1,9 @@
 """The table of common sets per species for the heuristic build, counted from CG's shipped pool (cg.TEAMS).
 
-Ids are the observation's: moves and abilities as in the data folder's ids.json, species and items one higher (0 is
-pad / unknown, item 1 is "holds nothing"). The wheel carries no names, so the names come from a Champions Gym
-checkout's data folder (--data). The table records the pool it was counted from, and
-trainer.builds refuses a table whose pool or vocabulary is not the installed gym's: run this again then. A team of the
-teams file is a list of six sets or a dated object holding them under "team" (CG 0.9.0.dev9, README "Dated teams").
-
-Run: python make_build_table.py --data <a Champions Gym checkout's data folder>
-"""
+Ids are the observation's (species and items one higher than ids.json; item 1 is "holds nothing"); the names come
+from a Champions Gym checkout's data folder, as the wheel has none. trainer.builds refuses a table whose pool or
+vocabulary is not the installed gym's: run this again then.
+Run: python make_build_table.py --data <a Champions Gym checkout's data folder>"""
 
 from __future__ import annotations
 
@@ -61,7 +57,7 @@ def main() -> None:
     mega_of = {str(ids["species"][k] + 1): ids["species"][v["megaFrom"]] + 1 for k, v in dex.items() if v.get("isMega") and k in ids["species"]}
     out = {
         "source": {"teams": len(teams), "cg_version": cg.__version__, "vocab": dict(cg.VOCAB),
-                   "pool_sha256": hashlib.sha256(Path(args.teams).read_bytes()).hexdigest()},  # builds.Table checks these two
+                   "pool_sha256": hashlib.sha256(Path(args.teams).read_bytes()).hexdigest()},  # builds.Table checks
         "species": species,
         "mega_of": mega_of,
     }

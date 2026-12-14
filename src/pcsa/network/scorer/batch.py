@@ -1,19 +1,9 @@
-"""Reading the scorer's batch: the one place that knows its form.
+"""Reading the scorer's batch (Champions Gym contracts/SCORER.md sections 3 and 8): the one place that knows its form.
 
-Follows Champions Gym's contracts/SCORER.md sections 3 and 8: every field is read as an attribute or a mapping key;
-the observation arrays under `obs` or on the batch itself; the positions' arrays on the batch, or under `positions`
-as arrays or as one record per position. A batch without `history` has no history entries, one without `between` no
-replace requests of ours inside lines, one without `prev` no between positions in any leaf's window, one without
-`after` no leaves played on through replacements, one without `kind` no leaves where we have no choice.
-
-The batch carries `call` and `offset` and the positions `level` and `parent` (SCORER.md 0.4 and later): a decision
-searched deeper than one turn makes one call per searched turn. A batch without `call` is refused. Calls 2 and up
-hold leaves and between positions only, each naming its `parent`, a position of an earlier call of the decision by
-its decision index (`offset` + its row in its call).
-
-A leaf's between positions (`chain`) are found by following `prev` from the leaf: our replace requests in its line
-between the root and the leaf. Each must be a between position of the leaf's world placed before the position
-naming it, as the batch's order has it.
+Fields are read as attributes or mapping keys; optional arrays (`history`, `between`, `prev`, `after`, `kind`) default
+to none. A batch without `call` is refused; calls 2 and up hold leaves and between positions only, each naming its
+`parent` by decision index (`offset` + row). A leaf's between positions (`chain`) follow `prev` back from the leaf
+and must come earlier in the batch, in the leaf's world.
 """
 
 from __future__ import annotations

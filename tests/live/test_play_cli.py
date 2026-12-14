@@ -57,7 +57,7 @@ def test_own_team_lists_the_unread_fields() -> None:
 
 
 def test_a_run_is_done_once_a_rating_read_reaches_stop_rating(tmp_path) -> None:
-    """run.stop_rating (owner, 5 Dec 2026: 1850): the lobby's done check ends the run before the next battle."""
+    """run.stop_rating: the lobby's done check ends the run before the next battle."""
     state = RunState(tmp_path, 100, 115, False, 1, stop_rating=1850.0)
     state.rank_history += [{"rating": 1849.9}, {"rating": None}]  # a frame that missed the rating keeps the last one
     assert not state.done() and state.latest_rating() == 1849.9

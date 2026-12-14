@@ -1,21 +1,9 @@
 """Search random teams by play: rounds of games, the best tenth by win rate kept each round.
 
-    python team_search.py                       10,000 random teams, three rounds of 100,000 games, the best 10
-    python team_search.py --teams 1000 --games 10000 --name trial
+    python team_search.py [--teams 1000] [--games 10000] [--name trial]
 
-The owner, 7 Dec 2026: run 100k random games, pick the top 10% of teams by win rate, twice more down to the top
-0.1%, then the top 10 by win rate.
-
-A random team: six different species drawn uniformly from the species of Champions Gym's pool (which holds the
-ladder teams pcsa met, op.gg's and CG's own), each with one of its known sets drawn uniformly, six different items,
-legal under regmd-singles. Every game seats a candidate (seat 0, CG's `tower` picks its three) against a team pcsa
-met on the Reg M-D ladder (trainer\\data\\seen_teams_o.json, drawn uniformly, with the three they brought when
-seen). Both seats are played greedily by the network, each seeing the other's true build.
-
-A round's games fall on its teams at random, so the teams are ranked by (wins + 1) / (games + 2): the win rate,
-held toward a half while a team has few games. Writes runs\\team_search\\<name>\\ (candidates.json, round-N.json,
-top.json) and can go on after a finished round.
-"""
+Candidates (seat 0) play the ladder teams pcsa met, both seats greedy by the network with true builds; teams are
+ranked by (wins + 1) / (games + 2). Writes runs\\team_search\\<name>\\ and can go on after a finished round."""
 
 from __future__ import annotations
 

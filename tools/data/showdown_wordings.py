@@ -1,14 +1,8 @@
 """Report Showdown's battle messages for the Reg M-D pool that pcsa cannot read or convert yet: the work list for
 mapping each text by hand (assets/game/log_wordings.json for the wording, battle/showdown_events.py for its event).
-
 usage: python tools/data/showdown_wordings.py
-
-Lists every battle_text.json template of a legal move, ability or item (and the generic "default" messages) that is
-a real battle message (not Showdown's interface strings, Dynamax, Z-Move or Tera text, bracketed hints or two-line
-texts), as the wording pcsa would record ({TEAM} written {SIDE}: the game says "the opposing side", moto g play
-2 Dec 2026), with whether the wording check passes and what the converter makes of it today. Nothing is written:
-each text is decided by hand, so the list of what Champions Gym must handle is explicit.
-"""
+Lists every real battle-message template of a legal move, ability or item as pcsa would record it ({TEAM} as {SIDE}:
+the game says "the opposing side"), with the wording check and the converter's result. Writes nothing."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Run 20261207-211628-run battle 1 turn 11, replayed from its events.jsonl and frame 00147-poll-forced: the game
+"""A recorded battle's turn 11, replayed from its events.jsonl and frame 00147-poll-forced: the game
 switched Dragonite out for Golisopod (pcsa had ordered a move), Golisopod's Emergency Exit asked for a replacement,
 and pcsa, holding Dragonite to be on the field, offered Golisopod alone, overruled CG's Dragonite and tapped
 Golisopod: "Golisopod is already battling!". The turn's battle messages named the member on the field all along."""
@@ -133,7 +133,7 @@ def test_the_replacement_after_a_switch_pcsa_did_not_order_offers_dragonite(rig:
 
 
 def test_a_refused_member_is_not_booked_and_the_next_reading_decides_again(rig: Rig, events) -> None:
-    """The safety net, with the "Go! Golisopod!" lost by the reader: the wrong offer goes out as on 8 Dec, the
+    """The safety net, with the "Go! Golisopod!" lost by the reader: the wrong offer goes out as recorded, the
     overrule is an ERROR with both sides, and the game's refusal undoes the booking."""
     read(rig, "Dragonite, come back!", "Pointed stones dug into Golisopod!")
     b, taps = rig.battle, rig.device.tap

@@ -1,9 +1,7 @@
 """Whole battles against CG's own entry point (champions_gym.live, player tower), in process and as a subprocess:
-every request answered by CG, no error reply, the `end` event and battle_end in CG's own log; restarts of the
-controller and of CG (the new CG gets the requests replayed with what was played and answers the same); our runner
-bringing other picks than CG's (the preview fallback, and CG's switches are to what was brought). In process the
-Session is watched (real_session.Watched): no anomalies and no corrections of the picks.
-
+every request answered, no error reply, `end` and battle_end in CG's own log; restarts of the controller and of CG
+(the new CG gets the requests replayed with what was played and answers the same); our runner bringing other picks
+than CG's. In process the Session is watched (real_session.Watched): no anomalies and no corrections of the picks.
 The phone is scripted from tower's own preview answer, so a change in tower's picks does not break the tests.
 Skipped when champions_gym (the installed wheel) is not importable."""
 

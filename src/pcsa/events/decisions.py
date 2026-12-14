@@ -66,10 +66,8 @@ def kind_of(record: dict) -> str:
 
 
 def refused_by(record: dict, previous: dict | None) -> bool:
-    """True when this record's screen came back after `previous` (a refusal or a tap that did not register).
-
-    Action: the record's `same_turn` (the action screen came back in the same log turn with no new rows).
-    Replace: `attempt` > 1 (the replacement screen came back in the same turn)."""
+    """True when this record's screen came back after `previous` (a refusal or a tap that did not register):
+    for an action the record's `same_turn` (same log turn, no new rows), for a replacement `attempt` > 1."""
     if previous is None or previous.get("kind") != record.get("kind"):
         return False
     if record.get("kind") == "forced":
@@ -89,9 +87,7 @@ def repeat_of(record: dict, previous: dict | None, previous_order: dict | None) 
 
 def fallback_reason(record: dict) -> str | None:
     """Why the controller chose instead of the player, or None when the player answered.
-
-    `player_fallback`: the record's notes carry the fallback reason (rung builtin, screen or blind).
-    """
+    `player_fallback`: the record's notes carry the fallback reason (rung builtin, screen or blind)."""
     notes = record.get("notes") or {}
     if "fallback" in notes:
         return "player_fallback"

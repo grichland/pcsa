@@ -70,13 +70,13 @@ def test_champions_gym_reads_the_files_and_refuses_an_unknown_species(tmp_path: 
 
 
 def test_a_session_draws_their_builds_from_cgs_pool_and_weighs_the_worlds_by_bring_rates() -> None:
-    # theirmega=1: the bring rates alone (CG 0.9.0.dev14 weighs worlds by their Mega Stone holders too, below)
+    # theirmega=1: the bring rates alone (the default also weighs worlds by their Mega Stone holders, below)
     search = _first_turn("lookahead@depth=2,theirmega=1", {"brings": BRINGS.as_posix()})
     pool = json.loads(Path(cg.TEAMS).read_text(encoding="utf-8"))
     known: dict[str, list] = {}
     for team in pool:
-        for member in team["team"] if isinstance(team, dict) else team:  # CG 0.9.0.dev11: dated team objects too
-            for s in member.get("builds") or [member]:  # 0.9.0.dev15: a ladder member's build alternatives
+        for member in team["team"] if isinstance(team, dict) else team:  # dated team objects too
+            for s in member.get("builds") or [member]:  # a ladder member's build alternatives
                 build = (_id(s["item"]), _id(s["ability"]), _id(s["nature"]), [s["evs"][k] for k in STATS],
                          sorted(_id(m) for m in s["moves"]))  # fmt: skip
                 known.setdefault(_id(s["species"]), []).append(build)
@@ -122,7 +122,7 @@ def test_the_shipped_player_starts_in_a_session() -> None:
 
 
 def test_a_hand_set_bring_rate_replaces_the_counted_one(tmp_path) -> None:
-    """The owner's rule of 7 Dec 2026 (assets/sets/bring_overrides.json): Blastoise and Indeedee as brought."""
+    """assets/sets/bring_overrides.json: Blastoise and Indeedee count as brought."""
     tool = _tool()
     rates = {"species": {"blastoise": {"brought_rate": 0.48}, "primarina": {"brought_rate": 0.6}}}
     (tmp_path / "opponent_preview_rates.json").write_text(json.dumps(rates), encoding="utf-8")

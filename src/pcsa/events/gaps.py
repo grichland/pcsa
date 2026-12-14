@@ -1,10 +1,8 @@
 """`gap` events (LIVE protocol): where the log read lost rows. Silence means the log was read completely.
 
-{"k":"gap","what":"turn","n":N}: no row of turn N was read (a failed or skipped visit, a turn with no
-action screen of ours, or the final turn, which is never collectable).
-{"k":"gap","what":"rows","n":N}: part of turn N's page was not read. Recorded causes: the top of the page was
-not captured; a re-visit could not be anchored to the rows already read; the turn was read only before it
-was played, or the visits after it failed.
+"turn": no row of turn N was read (a failed or skipped visit, no action screen of ours, or the final turn).
+"rows": part of turn N's page was not read (top of the page not captured, a re-visit not anchored to the rows
+already read, or the turn read only before it was played).
 """
 
 from __future__ import annotations

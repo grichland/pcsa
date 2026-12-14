@@ -3,8 +3,7 @@
 When selection times out the game picks the lineup itself. Every own member the battle shows is compared with the
 requested trio; a member outside it switches the record to the team brought (`b.requested`), keeps the request in
 `b.requested_at_preview` and logs `team_mismatch`. Members not seen yet are filled from the automatic lineup. When the
-game said it chose (b.team_auto), the automatic lineup is taken at the first check even if what was seen fits both.
-"""
+game said it chose (b.team_auto), the automatic lineup is taken at the first check even if what was seen fits both."""
 
 from __future__ import annotations
 

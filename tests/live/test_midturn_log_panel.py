@@ -1,7 +1,6 @@
 """The mid-turn reader skips a frame only when the battle log really covers the message box: `is_log_panel` alone took
-the dark violet arena for the log on about 1 battle-message frame in 3, and "Pelipper fainted!" (run
-20261204-171101-run battle 1 turn 3, frame 00080) and "The opposing Milotic used Dragon Tail!" (run
-20261204-172904-run frame 00042) were never read. A forced decision waits for the reader to reach the frames already
+the dark violet arena for the log on about 1 battle-message frame in 3, so "Pelipper fainted!" and "The opposing
+Milotic used Dragon Tail!" were never read. A forced decision waits for the reader to reach the frames already
 decoded."""
 
 from __future__ import annotations
@@ -42,7 +41,7 @@ def ruled(image: np.ndarray) -> np.ndarray:
 
 def test_a_dark_violet_arena_is_not_the_log() -> None:
     dark = arena(90)  # the arena behind run 20261204-171101-run's battle messages (header V 80-132)
-    assert midturn.lp.is_log_panel(dark)  # the old check: the message was skipped
+    assert midturn.lp.is_log_panel(dark)  # is_log_panel alone: the message would be skipped
     assert not midturn.log_open(dark)
     assert not midturn.log_open(ruled(arena(90)))  # a ruled-looking stage is still dark
     assert not midturn.log_open(arena(176))  # lit violet without the log's rows: a transition wipe

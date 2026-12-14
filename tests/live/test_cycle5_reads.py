@@ -1,4 +1,4 @@
-"""Cycle-5 live reads (run 20261204-191607-run): one message read with its trainer's name differently is one
+"""Live reads: one message read with its trainer's name differently is one
 message; our pivot out (U-turn) means a replacement is due; a move list caught with fewer than four rows is read
 again once it settles."""
 
@@ -74,7 +74,7 @@ def test_a_move_list_caught_sliding_in_is_read_again() -> None:
 
 
 def test_a_message_read_without_a_space_is_the_same_message() -> None:
-    """Run 20261204-223310-run battle 4 turn 8: "Dragonite fainted!" three times, once as "Dragonitefainted!"."""
+    """A message read three times, once as "Dragonitefainted!"."""
     assert message_key("Dragonitefainted!") == message_key("Dragonite fainted!")
 
 

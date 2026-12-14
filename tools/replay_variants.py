@@ -1,22 +1,9 @@
 """The variants tools/replay_decision.py asks a recorded request under: the live player of config/agent.yaml and
-changes of one thing each. Labels:
-
-- live: cg.player and cg.player_args exactly (on the installed Champions Gym);
-- dev10-like: live with keepswitches=0;
-- dev10-options: live with every 0.9.0.dev11 option that changes the search off (keepswitches, berry, sash, clause);
-- asplayed: the player the run started with (its cg-start.json status) with the 0.9.0.dev11 options that change
-  the search off (keepswitches=0, berry=0, sash=0, clause=0) and the builds and brings files as committed before
-  the battle began (git): the closest this build gets to the live answer of a 0.9.0.dev10 run;
-- depth-1..depth-4, blend-0.0/0.5/0.8/1.0, worlds-5/24/64: live with that option and the sweep's budget_ms;
-- truth: live with a builds file whose entries for the battle's opposing Pokemon are only their reviewed builds
-  (assets/sets/builds_md.json, every alternative, its share as the count), the other species as in
-  assets/sets/lookahead_builds.json;
-- truth-top: the same with only the highest-share build of each (one build: the closest to an oracle a live
-  Session has, since oracle=1 falls back silently where there is no truth);
-- oracle: live with oracle=1 (to show what it does in a live Session);
-- scorer-off: lookahead's built-in reward, same depth and worlds, no scorer and no scorer-only option.
-Every variant but live, dev10-like, dev10-options and asplayed has budget_ms set to the sweep's budget (repeatable: nothing cut).
-"""
+changes of one thing each.
+live: cg.player and cg.player_args; dev10-like: keepswitches=0; dev10-options and asplayed: the 0.9.0.dev11 search
+options off (asplayed: the run's own player and files as committed then); depth-N, blend-X, worlds-N; truth,
+truth-top: the reviewed builds (all, or the top one) for the battle's Pokémon; oracle: oracle=1; scorer-off: no
+scorer. All but the first four run at the sweep's budget_ms."""
 
 from __future__ import annotations
 

@@ -1,13 +1,9 @@
 """Lookahead's evidence checks in its worlds (`notes.search`, Champions Gym LIVE.md "Search notes" 0.10), as
 `pcsa watch` shows them.
 
-- A world member whose nature and Speed points lookahead repaired to fit the turn order seen carries `repaired`
-  (nature and points before and after, and the stat the points came from): a build no table holds, never one seen.
-- A member's `dropped` names the evidence facts set aside because no build that agrees with its reveals passed them.
-- A world id is `c<three>-d<draw>-r<redraws>`, with `-s` and four hex digits when a member was repaired. Worlds are
-  matched between two replies on their `c<three>-d<draw>` part: a changed `-r` is the same world redrawn, a changed
-  `-s` the same world repaired again; only a world whose `c<three>-d<draw>` is gone is gone.
-Each key is added only where the note has the field: a note without them gets no `repaired` or `dropped` key.
+`repaired`: nature and Speed points lookahead changed to fit the turn order (a build no table holds). `dropped`:
+evidence facts set aside. World ids are `c<three>-d<draw>-r<redraws>[-s<hex4>]` and are matched across replies on
+`c<three>-d<draw>`; each key is added only when the note has the field.
 """
 
 from __future__ import annotations

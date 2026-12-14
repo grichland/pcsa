@@ -1,23 +1,9 @@
 """What CG's built-in lookahead searched (`notes.cg.search`), as `pcsa watch` shows it.
 
-Lookahead scores our actions against their replies in several worlds: each world is one guess of their three and
-their builds, with a weight. Its numbers are reward sums (Pokémon standing, HP, plus or minus 100 for the result),
-not win chances and not probabilities: it gives no value of the position and no chance of their replies.
-
-- matrix: the dict the page's matrix reads, with `scale` "lookahead". Our rows are the page's
-  11 (4 moves, the same 4 with Mega, 3 switches), the actions searched (`actions[].action`, named by `order`) and
-  those a rule closed (`closed`, named from the Battle view); a row's score is the action's `score`, the worlds'
-  weighted mean. Their columns are their replies merged over the worlds: a move (its Mega variant folded in, the two
-  averaged plainly) or a switch to a species. A cell is the weighted mean of that reply's cells over the worlds that
-  hold it (weights renormalised over those with a number); `col_share` is the share of world weight that holds the
-  reply, which is not a chance they play it. The page has 4 move columns (revealed moves first, then those held in
-  the most world weight) and 5 switch columns.
-- belief: per opposing species, the worlds' builds in the entry format of watch_belief (brought, item, ability,
-  moves as shares of world weight).
-- worlds: each world's id, weight and three, the builds passed over by reason, and which of the previous reply's
-  world ids are gone and which changed their id (redrawn or repaired), matched as watch_evidence says; a member
-  repaired or with facts dropped carries them (watch_evidence.member_extras).
-A malformed or partial note gives None or an empty part.
+Lookahead scores our actions against their replies in weighted worlds (guesses of their three and builds); without
+a scorer its numbers are reward sums, not win chances. matrix: our 11 rows against their replies merged over the
+worlds (4 move, 5 switch columns), cells world-weighted means; `col_share` is world weight, not a chance they play
+it. belief: the worlds' builds as watch_belief entries. worlds: ids, weights and changes since the previous reply.
 """
 
 from __future__ import annotations
@@ -239,10 +225,8 @@ def _our_rows(searched: list[tuple[int, dict]], closed: dict[int, str], view) ->
 
 
 def search_matrix(search, view=None, names: dict[str, str] | None = None, action=None, odds=None) -> dict | None:
-    """The page's matrix from lookahead's search note (with the record's Battle `view` for revealed moves and the
-    names of closed rows); None when the note has no actions. With `odds` (their replies' odds by reply key, from a
-    scorer) the columns are picked by them, `p_cols` holds them, and within a world a cell weights a move and its
-    Mega variant by the world's odds."""
+    """The page's matrix from lookahead's search note (`view` names revealed moves and closed rows); None without
+    actions. With a scorer's `odds` by reply key, columns are picked and cells weighted by them."""
     if not isinstance(search, dict) or not isinstance(search.get("actions"), list):
         return None
     searched, closed = _actions(search), _closed(search)

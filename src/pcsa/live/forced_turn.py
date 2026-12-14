@@ -1,10 +1,8 @@
 """A forced replacement (after a faint, or a pivot: U-turn, Emergency Exit): who is leaving, the Offer, the Player's
-answer, the taps, and what the game said to them.
-
-The turn's battle messages (live/midturn.py) are read before anything is concluded from the bookkeeping: a "Go! X!"
-that is not one of our replacement answers is a switch pcsa did not book, and X, not the booked active, is the one
-on the field. After the taps, "<name> is already battling!" is the game refusing them: nothing is booked or reported
-as played, that member is taken as the one on the field, and the next reading of the screen decides again.
+answer, the taps, and what the game said to them. The turn's battle messages (live/midturn.py) come first: a "Go! X!"
+that is not one of our replacement answers is a switch pcsa did not book, and X is the one on the field. After the
+taps, "<name> is already battling!" is the game refusing them: nothing is booked or reported as played, that member
+is taken as the one on the field, and the next reading of the screen decides again.
 """
 
 from __future__ import annotations
@@ -53,8 +51,8 @@ def begin(pipeline, b: BattleRecord, obs: Observation, previous_forced: bool, me
     if b.forced_attempts == 1:
         b.forced_choice = {"action": None, "first_seen": pipeline.clock.now(), "turn": b.current_turn()}
     assert b.forced_choice is not None
-    # A screen that came back is the same replacement (the rows may list the fainted member last: 20261207-102628),
-    # unless the messages have since shown another member on the field.
+    # A screen that came back is the same replacement (its rows may list the fainted member last), unless the
+    # messages have since shown another member on the field.
     if entered:
         b.forced_choice["leaving"] = leaving
     leaving = b.forced_choice.setdefault("leaving", leaving)
@@ -131,10 +129,9 @@ def _send_in(
 
 
 def _refused(pipeline, b: BattleRecord, req: Request, order: Order, refusal: str) -> None:
-    """The game answered our taps with "<name> is already battling!" (run 20261207-211628-run battle 1: Golisopod
-    was tapped while on the field, booked as sent in and reported to CG as played). That member is the one on the
-    field and the one leaving; nothing is booked as sent in, CG gets no `played`, and the wait is short so that the
-    screen, still up, is read and decided again within the replacement's deadline."""
+    """The game answered our taps with "<name> is already battling!": that member is the one on the field and the one
+    leaving. Nothing is booked as sent in, CG gets no `played`, and the wait is short so that the screen, still up, is
+    read and decided again within the replacement's deadline."""
     assert b.forced_choice is not None
     slot, turn = b.slot_of(order.name), b.current_turn()
     log.warning("replacement_refused", battle=b.index, turn=turn, member=order.name, message=refusal)
@@ -148,8 +145,7 @@ def _refused(pipeline, b: BattleRecord, req: Request, order: Order, refusal: str
 
 def pivot_conflict(b: BattleRecord, req: Request, decision: Decision, messages: list[str]) -> dict | None:
     """The Player overruled for naming the member pcsa holds to be leaving by a pivot: both sides, logged at ERROR
-    and kept in the decision record. One of the two is wrong about who is on the field, and on 8 Dec 2026 it was
-    pcsa (run 20261207-211628-run battle 1 decision 12: CG's Dragonite was right, Golisopod was on the field)."""
+    and kept in the decision record. One of the two is wrong about who is on the field, and it can be pcsa."""
     if decision.source in decision_record.NOT_FALLBACK or LEAVING_PIVOT not in (decision.reason or ""):
         return None
     said = (decision.notes.get("overruled") or {}).get("cg")  # CG's reply notes (decide/runner.py keeps them)

@@ -1,8 +1,8 @@
 """A frame turned the wrong way (portrait while the game draws landscape): another app, or the game itself.
 
-Android's update screen opened over a battle in portrait (moto g play, 2 Dec 2026), but so did one frame of the game's
-own send-out animation (run 20261204-150507-run, frame 00050: Greninja, 720x1604, mid-battle). The orientation alone
-cannot tell them apart; the phone's focused window can, and it is asked only for such frames.
+Android's update screen can open over a battle in portrait, but so can a frame of the game's own send-out
+animation. The orientation alone cannot tell them apart; the phone's focused window can, and it is asked only for
+such frames.
 """
 
 from __future__ import annotations

@@ -170,7 +170,7 @@ OPENING = (PartyMember(0, "Mamoswine", (99, 195)), PartyMember(1, "Garchomp", (1
 
 
 def test_a_party_screen_still_opening_is_read_again_before_the_row_tap(config: Config, tmp_path: Path, rigs) -> None:
-    """Run 20261204-162114-run battle 4 frame 00651: the party screen sliding in (no Back yet, a fainted member)
+    """The party screen sliding in (no Back yet, a fainted member)
     read as forced; the switch tapped nothing and was booked as taken."""
     steps = [
         Step(Screen.ACTION, accept=("pokemon",)),
@@ -186,7 +186,7 @@ def test_a_party_screen_still_opening_is_read_again_before_the_row_tap(config: C
 
 
 def test_the_battle_field_before_the_party_menu_is_read_again(config: Config, tmp_path: Path, rigs) -> None:
-    """Run 20261204-201308-run battle 6: a "battle HUD clocks" wait read right after the Pokemon tap was taken as the
+    """A "battle HUD clocks" wait read right after the Pokemon tap was taken as the
     switch done (no row tapped); the party menu came up later as a stray."""
     steps = [
         Step(Screen.ACTION, accept=("pokemon",)),
@@ -232,7 +232,7 @@ def test_a_forced_replacement_after_a_faint(config: Config, tmp_path: Path, rigs
 def test_a_replacement_tap_that_did_not_register_is_retried_as_the_same_faint(
     config: Config, tmp_path: Path, rigs
 ) -> None:
-    """Run 20261205-014827, battle 49: the replacement screen came back after Gholdengo was chosen, and the retry took
+    """The replacement screen came back after Gholdengo was chosen, and the retry took
     Gholdengo, still on the bench, for a member leaving by a pivot and dropped the player's choice."""
     party = (PartyMember(0, "Mamoswine", (0, 195), fainted=True), PartyMember(1, "Garchomp", (180, 180)),
              PartyMember(2, "Golisopod", (160, 160)))  # fmt: skip
@@ -253,7 +253,7 @@ def test_a_replacement_tap_that_did_not_register_is_retried_as_the_same_faint(
 def test_a_retried_faint_replacement_with_the_fainted_member_listed_last_is_still_a_faint(
     config: Config, tmp_path: Path, rigs
 ) -> None:
-    """Run 20261207-102628-run, battle 1: the replacement screen listed the fainted Cinderace last, the tap on
+    """The replacement screen listed the fainted Cinderace last, the tap on
     Golisopod (first row) did not register, and the retry took Golisopod for a member leaving by a pivot: the
     player's choice was dropped and Primarina went in."""
     party = (PartyMember(0, "Garchomp", (180, 180)), PartyMember(1, "Golisopod", (160, 160)),
@@ -316,7 +316,7 @@ def test_without_a_team_the_move_list_is_read(config: Config, tmp_path: Path, ri
 
 
 def test_a_forfeit_seen_by_the_peek_ends_the_turn(config: Config, tmp_path: Path, rigs) -> None:
-    """Run 20261202-211741-tower: the peek met the forfeit message, then a battle message; the turn was still
+    """The peek met the forfeit message, then a battle message; the turn was still
     decided and tapped, and the outcome came out unknown."""
     steps = [
         Step(Screen.ACTION, accept=("fight",)),
@@ -334,7 +334,7 @@ def test_a_forfeit_seen_by_the_peek_ends_the_turn(config: Config, tmp_path: Path
 
 
 def test_a_forfeit_read_mid_turn_ends_the_turn_before_any_tap(config: Config, tmp_path: Path, rigs) -> None:
-    """Run 20261203-142038-tower: the forfeit message came while the log was open; the peek's Fight tap followed."""
+    """The forfeit message came while the log was open; the peek's Fight tap followed."""
     from pcsa.live.midturn import Message
 
     steps = [Step(Screen.ACTION), Step(Screen.WAIT)]

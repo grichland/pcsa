@@ -1,5 +1,5 @@
-"""scripts/run_agent.ps1 opens the phone mirror view-only and closes its own earlier mirrors, nothing else (8 Dec
-2026: two control-enabled "pcsa phone" windows were alive while choices pcsa never tapped were played)."""
+"""scripts/run_agent.ps1 opens the phone mirror view-only and closes its own earlier mirrors, nothing else (two
+control-enabled "pcsa phone" windows let choices be played that pcsa never tapped)."""
 
 from __future__ import annotations
 

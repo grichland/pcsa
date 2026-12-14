@@ -1,35 +1,8 @@
-"""Automatic review of the builds store's unreviewed records by deduction, as Champions Gym deduces: the records it
-can settle get reviewed builds without an agent, and the rest are listed for the review agents.
-
-    python tools/builds_autoreview.py --distributions FILE [--out FILE] [--flagged FILE] [--keys FILE] [--all]
-                                      [--worlds 64] [--compare FILE ...]
-
-The candidates are the sweep's shared distributions (the builds-sweep review's `reviewed/<label>/distributions.json`:
-per species, builds with shares, sources and reasons). For each record:
-
-- a Pokémon they brought: the battle's last decision is replayed through a fresh Champions Gym (tools/
-  replay_decision.py; lookahead at depth 1 with WORLDS worlds and the distributions as its `builds` table), so CG's
-  own deduction weighs every candidate against everything the battle showed (the owner, 11 Dec 2026: "use deduction
-  like CG does"; damage is one fact among the others): revealed moves, item, ability and Mega, turn order against
-  speed (with its speed repair), Choice lock, entry announcements, Leftovers, Life Orb, Rocky Helmet, Sitrus Berry,
-  Focus Sash, the Item Clause, and damage (a build that fails a damage fact is weighed down, not dropped). The
-  record's builds are the builds its worlds hold, by world weight (builds under MIN_SHARE are left out). A build
-  CG made because no candidate held the revealed parts (`generated`) is kept, its unconfirmed parts sourced
-  "authored". Each build must still hold the confirmed parts, the stone of a confirmed Mega and no ruled-out item;
-- a Pokémon with no evidence (never brought, or brought and absent from every world): the species' distribution,
-  less any build whose item a teammate confirmed in that battle (the Item Clause; 9 Dec 2026 lesson: only a
-  confirmed teammate item drops a guess), the rules below applied to whatever the card shows;
-- flagged for an agent: Illusion, a battle the replay cannot follow, a species with no distribution, or no build
-  left that holds the confirmed parts.
-
-`--compare FILE ...` (an agents' reviewed batch files for the same records) instead reports how far these builds
-agree with the agents': the share both put on the same item, on the same item and nature, and on the identical
-build; and how often their first builds match.
-
-Writes the reviewed file (`{"schema": "pcsa-builds-review/1", "records": {...}}`, reviewed_by "auto:deduction" or
-"auto:rules") for `tools/builds_store.py merge`, and the flagged keys with their reasons. With `--keys`, only those
-keys (a JSON list); with `--all`, reviewed records too (for comparing with an agents' review).
-"""
+"""Review the builds store's unreviewed records by deduction, as Champions Gym deduces; list the rest for agents.
+    python tools/builds_autoreview.py --distributions FILE [--out FILE] [--flagged FILE] [--keys FILE] [--all] ...
+A brought Pokémon takes the builds its worlds hold when the battle's last decision is replayed through CG with the
+sweep's distributions as `builds`; one with no evidence takes its species' distribution, less items a teammate
+confirmed. Illusion and unreplayable battles are flagged. --compare reports agreement with agents."""
 
 from __future__ import annotations
 
@@ -64,7 +37,7 @@ from pcsa.network.builds import Dex
 SHARE_DIGITS = 3
 MIN_SHARE = 0.02  # a deduced build under this share of the worlds is left out
 WORLDS = 64  # CG's most
-STONE_SHARE = 0.05  # the stone build kept for a Pokémon that did not evolve (9 Dec 2026 lesson: 0.05 to 0.10)
+STONE_SHARE = 0.05  # the stone build kept for a Pokémon that did not evolve
 LOOK_BACK = 6  # requests tried from the last, for one CG searched
 STATS = ("hp", "atk", "def", "spa", "spd", "spe")
 
@@ -121,8 +94,8 @@ def as_build(m: dict, species: str, lex: Lex) -> dict:
 
 
 def stone_build(rec: dict, entry: dict | None, taken: set[str], lex: Lex) -> dict | None:
-    """The species' likeliest shared build with a Mega stone that the battle allows, its revealed moves put in (as CG's
-    move repair does) when it lacks them; None when the species has no stone or the battle rules it out."""
+    """The species' likeliest shared build with a Mega stone that the battle allows, its revealed moves put in (as
+    CG's move repair does) when it lacks them; None when the species has no stone or the battle rules it out."""
     confirmed = rec.get("confirmed") or {}
     stones = {
         to_id(x) for x in STONES.setdefault("table", stone_table(lex)).get(lex.base(to_id(rec["species"]))) or []

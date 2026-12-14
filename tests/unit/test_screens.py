@@ -137,7 +137,7 @@ def test_trainer_cards_on_a_split_screen_are_a_transition() -> None:
 
 
 def move_rows(mega: str | None) -> list[TextBox]:
-    """A move screen as OCR read it (Garchomp, battle 28 of 28 Nov), with the Mega button's label as given."""
+    """A move screen as OCR read it (Garchomp), with the Mega button's label as given."""
     boxes = [
         TextBox("Draco Meteor", 1.0, (1811, 542, 1978, 581)),
         TextBox("/8", 0.992, (2144, 567, 2179, 597)),
@@ -163,7 +163,7 @@ def test_the_mega_button_reads_with_any_separator() -> None:
 
 
 def test_selection_support_pages_are_not_team_selection() -> None:
-    """Version 1.3.0's tutorial over the lobby (new phone, 2 Dec 2026): a picture of team selection inside it."""
+    """Version 1.3.0's tutorial over the lobby: a picture of team selection inside it."""
     boxes = [box("10,000 VP", 1880, 42, w=160), box("Selection Support", 1170, 151, w=261),
              box("Ranked Bat", 1126, 239, w=50), box("Double Batth", 1212, 239, w=57),
              box("Select 4 Pokémon", 1118, 310, w=80), box("to send into battle", 1124, 328, w=96),
@@ -196,7 +196,7 @@ def test_the_move_list_skips_the_effectiveness_label_under_a_name() -> None:
 
 
 def test_another_app_in_front_is_never_read_as_the_game() -> None:
-    """Android's "Security update: Please restart now" opened over a battle (moto g play, 2 Dec 2026), in portrait."""
+    """Android's "Security update: Please restart now" opened over a battle (moto g play), in portrait."""
     from pcsa.common.config import Viewport
     from pcsa.phone.screens import Perception
 
@@ -221,7 +221,7 @@ def test_another_app_in_front_is_never_read_as_the_game() -> None:
 
 
 def test_the_games_own_portrait_frame_is_a_transition_when_the_game_is_focused() -> None:
-    """Run 20261204-150507-run, frame 00050: Greninja's send-out came as one upright 720x1604 frame mid-battle."""
+    """Greninja's send-out came as one upright 720x1604 frame mid-battle."""
     from pcsa.common.config import Viewport
     from pcsa.phone.screens import Perception
 
@@ -240,7 +240,7 @@ def test_the_version_1_3_0_title_names_its_start_control() -> None:
 
 
 def test_android_sheets_over_the_game_are_never_the_game() -> None:
-    """moto g play, 2 Dec 2026: "Select USB mode" slid up over a battle in landscape; a centre tap changed the mode."""
+    """moto g play: "Select USB mode" slid up over a battle in landscape; a centre tap changed the mode."""
     boxes = [box("8:04", 170, 30, w=80), box("Select USB mode", 420, 505, w=500), box("File Transfer", 460, 658, w=260),
              box("Photo & video transfer", 560, 815, w=500), box("USB charging is on", 1200, 1008, w=330)]  # fmt: skip
     obs = classify(boxes, frame(), 0.8)
@@ -248,7 +248,7 @@ def test_android_sheets_over_the_game_are_never_the_game() -> None:
 
 
 def test_a_fainted_active_row_is_a_forced_replacement_even_with_back_up() -> None:
-    """Run 20261202-213827-tower: the forced screen showed Back for a moment, with Drampa at 0/185 on top."""
+    """The forced screen showed Back for a moment, with Drampa at 0/185 on top."""
     from pcsa.common.types import PartyMember
     from pcsa.phone.screens import _refine
 
@@ -260,7 +260,7 @@ def test_a_fainted_active_row_is_a_forced_replacement_even_with_back_up() -> Non
 
 
 def test_vs_cards_at_any_ball_tier_are_a_transition() -> None:
-    """The VS intro's trainer cards at Ultra Ball tier, their faded ranks unread (run 20261204-201308-run 00545)."""
+    """The VS intro's trainer cards at Ultra Ball tier, their faded ranks unread."""
     boxes = [box("Ranked Battles", 1000, 40), box("Single Battle", 1000, 110), box("Ultra Ball Tier", 80, 960),
              box("Ultra Ball Tier", 2150, 960), box("pcsa", 650, 1000)]  # fmt: skip
     obs = classify(boxes, frame(), 0.8)
@@ -268,7 +268,7 @@ def test_vs_cards_at_any_ball_tier_are_a_transition() -> None:
 
 
 def test_team_details_with_the_team_number_unread() -> None:
-    """Run 20261205-234829-run: live OCR read Team 4's header as "Team" on every frame, and the page went unknown."""
+    """Live OCR read Team 4's header as "Team" on every frame, and the page went unknown."""
     boxes = [
         TextBox("Team", 1.0, (870, 108, 950, 152)),
         TextBox("pcsa", 0.999, (1434, 112, 1508, 157)),
@@ -283,8 +283,8 @@ def test_team_details_with_the_team_number_unread() -> None:
 
 
 def test_a_communicating_screen_with_a_gold_half_is_not_a_result() -> None:
-    """Run 20261206-175238-run battle 15: the split trainer screen under "Communicating..." in an orange arena passed
-    as the gold banner, the battle was ended as a loss at turn 4 and three turns timed out."""
+    """The split trainer screen under "Communicating..." in an orange arena once passed as the gold banner and the
+    battle was ended as a loss."""
     image = frame(60)
     image[:, 1150:1190] = 0  # the divider
     image[520:780, 1420:1960] = (0, 200, 255)  # a gold right half

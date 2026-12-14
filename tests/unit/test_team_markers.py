@@ -1,5 +1,5 @@
 """Team selection's order badges on the moto g play: the detector boxes none of the italic outlined digits, so each
-row's badge crop is read alone (run 20261204-162114-run frame 00026: badges 1/2/3 on Pelipper, Swampert, Greninja)."""
+row's badge crop is read alone (recorded frame 00026: badges 1/2/3 on Pelipper, Swampert, Greninja)."""
 
 from __future__ import annotations
 

@@ -1,13 +1,8 @@
 """Hand-mapped LIVE events for Showdown's battle messages of the Reg M-D pool that the game has not shown yet.
 
-Each line is one decision for one battle_text.json template (effect, key), with its text in the comment: `L(...)`
-is the exact LIVE event the row becomes (contracts/LIVE.md section 4); `U(reason)` sends the row as `unread` with
-that reason, because LIVE has no event for it. `who` names the template's group that is the event's Pokémon when it
-is not {POKEMON}; `named=False` sends no Pokémon. Field values with {GROUP} are filled from the row. The wordings are
-SW-NNN in assets/game/log_wordings.json; the table for Champions Gym is docs/showdown-wordings.md. Entries of
-log_patterns.TEMPLATE_EVENTS take precedence. Worked through by hand on 2 Dec 2026 from
-tools/data/showdown_wordings.py's list.
-"""
+One line per battle_text.json template (effect, key), its text in the comment. `L(...)` is the LIVE event the row
+becomes (contracts/LIVE.md section 4), `U(reason)` sends it as `unread`; `who` names the group that is the event's
+Pokémon when not {POKEMON}, `named=False` none. log_patterns.TEMPLATE_EVENTS wins (docs/showdown-wordings.md)."""
 
 # ruff: noqa: E501  (one decision per line: the mapping and its text side by side)
 from __future__ import annotations
@@ -218,7 +213,7 @@ SHOWDOWN_EVENTS: dict[tuple[str, str], tuple[str, dict]] = {
     ("perishbody", "start"): L("once", effect="perishbody"),  # Both Pokémon will faint in three turns!
     ("pickup", "addItem"): L("item", item="{ITEM}", what="received"),  # {POKEMON} found one {ITEM}! (Recycle's sentence)
     ("powerconstruct", "activate"): L("once", effect="powerconstruct"),  # You sense the presence of many!
-    ("powerconstruct", "transform"): L("form", form="zygardecomplete"),  # {POKEMON} transformed into its Complete Forme! (was read as Transform)
+    ("powerconstruct", "transform"): L("form", form="zygardecomplete"),  # {POKEMON} transformed into its Complete Forme!
     ("protosynthesis", "activate"): L("ability", ability="Protosynthesis"),  # The harsh sunlight activated {POKEMON}'s Protosynthesis!
     ("protosynthesis", "activateFromItem"): L("ability", ability="Protosynthesis"),  # {POKEMON} used its Booster Energy to activate Protosynthesis!
     ("protosynthesis", "end"): L("volatile_end", effect="protosynthesis"),  # The effects of {POKEMON}'s Protosynthesis wore off!

@@ -70,7 +70,7 @@ class LogReader:
 
         collected = self.collector.collect(deadline, close=False, on_settled=settled)
         if collected.stop_reason == "panel_not_open" and not collected.kept() and not deadline.expired():
-            # run 20261203-132455-tower: the View Log tap showed Battle Info, then the action screen; tap it again
+            # the View Log tap can show Battle Info, then the action screen: tap it again
             log.warning("log_panel_retry", battle=b.index, visit=visit)
             early.clear()
             collected = self.collector.collect(deadline, close=False, on_settled=settled)

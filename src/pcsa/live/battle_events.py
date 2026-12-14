@@ -1,9 +1,8 @@
 """The battle's LIVE event list, grown as the log is read: battle_start, a `turn` event per turn, one event per new
-row (through events/live.Converter, the pill side from the reader's rows), `gap` events from each visit, an
-`enter` for an opposing switch the read lost (events/inferred), and `refused`/`end`. The list only grows; a
-rebuild from the same BattleLog (after a restart) gives the same rows again. battle_start's `opp_preview` is
-corrected when an opposing Pokémon outside its six names enters (the player's side then resends the battle).
-The battle messages read before a replacement become a `screen_messages` message, never part of the list.
+row (events/live.Converter), `gap` events from each visit, an `enter` for an opposing switch the read lost
+(events/inferred), and `refused`/`end`. The list only grows; a rebuild from the same BattleLog gives the same rows
+again. battle_start's `opp_preview` is corrected when an opposing Pokémon outside its six names enters. Battle
+messages read before a replacement become a `screen_messages` message, never part of the list.
 """
 
 from __future__ import annotations
@@ -172,21 +171,16 @@ class BattleEvents:
             added.append({"k": "enter", "side": "own", "mon": mon})
         if mon and mega and not any(_own(e, "mega") for e in self.events):
             added.append({"k": "mega", "side": "own", "mon": mon})
-        # the log's own row for these, read later this turn, is skipped (run 20261203-031741-tower: "Go! Charizard!"
-        # after the first read failed and the screen gave the lead)
+        # the log's own row for these, read later this turn, is skipped
         self.screen_pending.setdefault(self.turn, []).extend(added)
         self.events += added
         self.from_screen += len(added)
         return added
 
     def screen_messages(self, turn: int, texts: list[str], answers: tuple[str, ...] = ()) -> dict | None:
-        """LIVE's `screen_messages` for the battle messages read during `turn` before its log page (live/midturn.py):
-        every message read so far, each converted as its log row would be. Provisional: CG answers the replacement
-        from a copy of its Battle and the turn's rows come later, so nothing is added to the event list. A message
-        that does not convert, or converts to a kind CG cannot take there, is left out (`screen_left_out`); one the
-        event list already holds for the turn (its row was read, or the action screen gave it) is not sent again, each
-        equal event matched once. None when nothing is left, or `turn` is not the turn of the last `turn` event (CG
-        would ignore it). `answers`: the Pokémon our replacement answers sent in this turn (live/screen_fill.py)."""
+        """LIVE's `screen_messages` for the messages read during `turn` before its log page, each converted as its row
+        would be; provisional, so nothing joins the event list. Messages CG cannot take or already holds are left out.
+        None when nothing is left or `turn` is not the last sent. `answers`: Pokémon our replacements sent in."""
         self.screen_left_out = []
         if turn != self.turn or turn < 1 or not texts:
             return None

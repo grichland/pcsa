@@ -205,7 +205,7 @@ MOVE_TAIL = 1  # a character a reading may carry past a move's name
 @lru_cache(maxsize=2048)
 def canonical_move(value: str) -> str | None:
     """The move's own name for a reading of it; a reading with one stray character after the name (the team
-    card's big slot number: "U-turn" read as "U-turnZ", run 20261203-120526-tower) gives the name; else None."""
+    card's big slot number: "U-turn" read as "U-turnZ") gives the name; else None."""
     moves = cg_table("moves")
     text = value.strip()
     for cut in range(MOVE_TAIL + 1):

@@ -1,9 +1,8 @@
 """Frames from scrcpy's video stream: many frames a second instead of one `screencap` (0.6-2 s on the moto g play).
 
-pcsa runs scrcpy's own server on the phone (the `scrcpy-server` of the pinned scrcpy, `.tools/scrcpy`), with no
-control, no audio and a raw H.264 stream, reads it through an adb forward and decodes it with PyAV on a thread. The
-encoder sends a frame only when the screen changes, so the newest decoded frame is the screen as it is now. Recent
-frames stay in a ring buffer for the readers that look between action screens.
+Runs the pinned `scrcpy-server` (`.tools/scrcpy`) with no control or audio, reads its raw H.264 stream through an
+adb forward and decodes it with PyAV on a thread. The encoder sends a frame only when the screen changes, so the
+newest frame is the screen now; recent frames stay in a ring buffer for the readers between action screens.
 """
 
 from __future__ import annotations

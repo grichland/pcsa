@@ -33,7 +33,7 @@ def checked(text: str):
          "The opposing Charizard’s Charizardite Y is reacting to ’s Omni Ring!"),
         ("The opposing Volcarona’s Sp. Atk, Sp. Def, and Speed rose!",
          "The opposing Volcarona’s Sp. Atk, Sp. Def, and Speed rose!"),
-        # a stat verb with its last letter lost (run 20261204-180742-run battle 4: every reading said "fel!")
+        # a stat verb with its last letter lost (every reading said "fel!")
         ("The opposing Scovillain’s Sp. Def fel!", "The opposing Scovillain’s Sp. Def fell!"),
         ("Gholdengo’s Sp. Def harshly fel!", "Gholdengo’s Sp. Def harshly fell!"),
         ("Swampert’s Attack ros!", "Swampert’s Attack rose!"),

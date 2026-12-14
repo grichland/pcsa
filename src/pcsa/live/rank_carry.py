@@ -1,8 +1,7 @@
 """The rank before a run's first battle when the run never passes a screen that shows it: a run started right after
-another one tapped Continue Battling begins on matchmaking or team selection (run 20261204-172904-run began on team
-selection 36 s after 20261204-171101-run tapped Continue Battling on an options screen showing Ultra Ball rank 4;
-battle 1 logged own_rank_before: unknown). Only a rank the game showed is taken: the previous run's last read, after
-its last battle, with no battle started since and the previous run active a few minutes ago at most."""
+another one tapped Continue Battling begins on matchmaking or team selection. Only a rank the game showed is taken:
+the previous run's last read, after its last battle, with no battle started since and the previous run active a few
+minutes ago at most."""
 
 from __future__ import annotations
 

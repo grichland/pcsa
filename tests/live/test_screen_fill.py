@@ -1,5 +1,4 @@
-"""The `screen_messages` safety nets for a send-out message the mid-turn reader lost (runs 20261204-150507-run
-battle-1 turn 7, -151740-run battle-3 turn 3, -153645-run battle-3 turn 2)."""
+"""The `screen_messages` safety nets for a send-out message the mid-turn reader lost."""
 
 from __future__ import annotations
 
@@ -24,7 +23,7 @@ def turn_two(rows: list[str] | None = None) -> BattleEvents:
 
 
 def test_our_lost_go_is_added_before_the_first_message_naming_the_newcomer() -> None:
-    """150507 battle-1 turn 7: "Azumarill, come back!" read, "Go! Greninja!" lost, then "Greninja fainted!"."""
+    """Turn 7: "Azumarill, come back!" read, "Go! Greninja!" lost, then "Greninja fainted!"."""
     events = turn_two()
     screen = events.screen_messages(2, ["Mamoswine, come back!", "The opposing Glimmora used Power Gem!",
                                         "It's super effective!", "Garchomp fainted!"])  # fmt: skip
@@ -39,12 +38,12 @@ def test_our_lost_go_is_added_before_the_first_message_naming_the_newcomer() -> 
 
 
 def test_our_newcomer_is_entered_even_with_its_come_back_lost_too() -> None:
-    """151740 battle-3 turn 3: neither "come back" nor "Go!" read; only "Greninja fainted!" names the newcomer."""
+    """Turn 3: neither "come back" nor "Go!" read; only "Greninja fainted!" names the newcomer."""
     events = turn_two()
     screen = events.screen_messages(2, ["It's super effective!", "Garchomp fainted!"])
     assert screen is not None and screen["events"] == [
         {"k": "result", "how": "super"},
-        {"k": "withdraw", "side": "own", "mon": "mamoswine"},  # our active's lost withdraw (171101 below)
+        {"k": "withdraw", "side": "own", "mon": "mamoswine"},  # our active's lost withdraw (the pivot case below)
         {"k": "enter", "side": "own", "mon": "garchomp"},
         {"k": "faint", "side": "own", "mon": "garchomp"},
     ]
@@ -60,7 +59,7 @@ def test_no_enter_added_for_our_active_or_one_already_given() -> None:
 
 
 def test_their_events_after_a_withdraw_with_no_send_out_are_dropped() -> None:
-    """153645 battle-3 turn 2: "niss withdrew Whimsicott!" read, "sent out Archaludon!" lost, then "The opposing
+    """Turn 2: "niss withdrew Whimsicott!" read, "sent out Archaludon!" lost, then "The opposing
     Archaludon's Defense rose!": CG has no opposing Pokémon in, so the boost is left out."""
     events = turn_two()
     messages = ["U- withdrew Glimmora!", "Mamoswine used Earthquake!", "The opposing Lucario's Defense rose!",
@@ -86,7 +85,7 @@ def test_fill_keeps_a_pivot_and_mega_forms() -> None:
 
 
 def test_our_go_after_our_pivot_answer_gets_the_lost_withdraw() -> None:
-    """171101 battle-1 turn 3: U-turn and "Greninja went back to!" unread, our pivot answer sent Pelipper in, then
+    """A pivot: U-turn and "Greninja went back to!" unread, our pivot answer sent Pelipper in, then
     only "Go! Pelipper!" read before the next replacement: CG left the lone `enter` out ("own enter without
     withdraw"). Our active's pivot withdraw goes before it."""
     events = turn_two()
@@ -119,7 +118,7 @@ def test_no_withdraw_added_when_read_after_a_faint_or_already_in_the_log() -> No
 
 
 def test_no_withdraw_added_when_the_action_screen_gave_the_enter() -> None:
-    """The action screen gave our enter this turn (screen_shows, run 20261203-031741-tower) and CG has Garchomp in:
+    """The action screen gave our enter this turn (screen_shows) and CG has Garchomp in:
     a withdraw of Mamoswine would be CG's anomaly "own mamoswine is not active"."""
     events = turn_two()
     events.screen_shows("garchomp")
@@ -133,7 +132,7 @@ def test_no_withdraw_added_when_the_action_screen_gave_the_enter() -> None:
 
 
 def test_the_turn_pipeline_gives_our_replacement_answers_of_the_turn() -> None:
-    """The answers come from what forced() recorded for the turn (171101: "forced replacement: sent in Pelipper")."""
+    """The answers come from what forced() recorded for the turn ("forced replacement: sent in Pelipper")."""
     from pcsa.live.turn import TurnPipeline
 
     b, events = battle(), BattleEvents("b-1", TEAM, PREVIEW)

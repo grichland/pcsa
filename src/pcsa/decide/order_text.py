@@ -1,9 +1,8 @@
 """The '/choose' strings of the decision record: 'move <id> [mega]' and 'switch <Name>'.
 
 A move is "/choose move <id>", with " mega" appended for Mega Evolution; recharge is "/choose move 1". A switch is
-"/choose switch <Name>". A move row with no id at all is written as its label ("move2"), as pcsa writes an order
-that has no Battle behind it. The legal list is switches first (Offer order), then usable moves (row order), then
-the same moves with Mega when the button is shown.
+"/choose switch <Name>". A move row with no id is written as its label ("move2"). The legal list is switches first
+(Offer order), then usable moves (row order), then the same moves with Mega when the button is shown.
 """
 
 from __future__ import annotations

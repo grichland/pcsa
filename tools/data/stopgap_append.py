@@ -1,14 +1,8 @@
-"""Bring the STOPGAP dump (assets/game/cg/) up to a Champions Gym checkout's tables: append the rows CG has and the dump
-lacks, and take CG's move values (type, category, power, accuracy, PP, priority) where they differ.
-
+"""Bring the STOPGAP dump (assets/game/cg/) up to a Champions Gym checkout's tables: append the rows CG has and the
+dump lacks, and take CG's move values (type, category, power, accuracy, PP, priority) where they differ.
     .venv/Scripts/python.exe tools/data/stopgap_append.py --source CG_CHECKOUT [--dry-run]
-
-CG's ids only gain rows (data/ids.json is append-only), so an append keeps every existing row as it is. Sources:
-- species: the checkout's data/species.json (stats, types, abilities, forme, Mega stone, weight), names and dex
-  numbers from assets/game/species.json; ability and item display names from generated.rs;
-- moves, items, abilities: generated.rs (moves: name, type, category, power, accuracy, PP, priority, target, flags).
-The header records the checkout's Showdown commit for the appended rows (`appended`); the dump's own pin is unchanged.
-"""
+CG's ids are append-only, so existing rows stay. Species come from the checkout's data/species.json, the rest from
+generated.rs. The header records the checkout's Showdown commit for the appended rows (`appended`)."""
 
 from __future__ import annotations
 

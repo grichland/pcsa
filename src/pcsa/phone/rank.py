@@ -74,8 +74,8 @@ def read_rank(
 def rank_beside_label(
     selected: Sequence[TextBox], image: np.ndarray, line: Callable, min_confidence: float
 ) -> list[int]:
-    """The rewards/options card's italic rank digit, read beside its RANK label when the detector found no box for it
-    (runs 20261204-151740-run and 20261204-153645-run: every options screen read rank=unknown)."""
+    """The rewards/options card's italic rank digit, read beside its RANK label when the detector found no box for
+    it (it often finds none on the options screen)."""
     for label in (b for b in selected if b.norm == "rank"):
         _, top, right, bottom = (round(v) for v in label.bounds)
         height = bottom - top

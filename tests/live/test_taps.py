@@ -115,7 +115,7 @@ def test_blind_taps_refuse_android_sheets(config: Config) -> None:
 def test_mega_is_tapped_where_the_move_list_showed_it(executor: Executor) -> None:
     """The moto g play's battle controls sit further right than the reference phone's: the label read on the move
     list is tapped, the configured spot only when none was read."""
-    box = (1407.0, 971.0, 1626.0, 1011.0)  # the label read on run 20261203-021813-tower's move list
+    box = (1407.0, 971.0, 1626.0, 1011.0)  # the label read on a recorded move list
     taps = executor.plan_move(1, True, None, {"name": "mega", "center": (1516, 991), "box": box})
     mega = [t for t in taps if t.name == "mega"]
     assert len(mega) == 1 and box[0] < mega[0].rx < box[2] and 850 <= mega[0].ry <= 932  # the icon above the label
@@ -128,7 +128,7 @@ def test_mega_is_tapped_where_the_move_list_showed_it(executor: Executor) -> Non
 def test_every_executed_plan_is_one_taps_event(
     executor: Executor, fake_clock: FakeClock, config: Config, monkeypatch
 ):
-    """Run 20261207-211628-run battle 1: a switch and a move were played that no record of pcsa's taps could
+    """A switch and a move were played that no record of pcsa's taps could
     confirm or rule out, because the taps' coordinates were never written."""
     from pcsa.common import log
 

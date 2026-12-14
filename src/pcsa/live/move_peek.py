@@ -3,8 +3,7 @@
 Without the look the Offer's move rows are the team sheet's, with PP, disabled and the Mega button unread. The
 reasons to look come from the events and the visit: counted PP low, the log read lost or doubted rows, the last
 taps did not go through, a Mega chosen last turn is not in the log, a Mega that only the button can offer, a
-battle picked up midway, or no team to read moves from.
-"""
+battle picked up midway, or no team to read moves from."""
 
 from __future__ import annotations
 
@@ -48,9 +47,8 @@ LIST_SETTLE_S = 0.5
 
 
 def settled_moves(phone: Any, clock: Any, obs: Observation | None) -> Observation | None:
-    """The move list read again while it shows fewer than four rows: one caught mid-animation gave two rows, Moonblast
-    in Energy Ball's place, and the Energy Ball CG chose was refused (run 20261204-191607-run battle 1 turn 7, frame
-    00145-peek-moves)."""
+    """The move list read again while it shows fewer than four rows: one caught mid-animation can put a move in
+    another's row."""
     for _ in range(LIST_SETTLES):
         if obs is None or obs.screen != Screen.MOVES or len(obs.fields.get("moves", ())) >= FULL_MOVE_LIST:
             return obs

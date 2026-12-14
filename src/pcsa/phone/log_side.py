@@ -1,9 +1,8 @@
 """Which side a battle-log row belongs to, from the colour of its category pill. Reference frame.
 
-Our pills are blue/purple, the opponent's red/pink; plain sentences have no pill. The pill is far brighter than
-the translucent panel behind it, so bright saturated pixels in the pill column find it and their hue names the side.
-Priority moves add a neutral purple "+1 Priority" badge under the pill (x 602-817); the badge never reaches the
-pill's left end, so a line counts only when that left end is lit too.
+Our pills are blue/purple, the opponent's red/pink; plain sentences have none. Bright saturated pixels in the pill
+column find the pill and their hue names the side. A priority move's purple "+1 Priority" badge sits under the pill
+(x 602-817) but never reaches its left end, so a line counts only when that left end is lit too.
 """
 
 from __future__ import annotations

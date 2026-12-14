@@ -1,7 +1,6 @@
-"""pcsa's network (723,727 parameters, a window of 16 decisions) as Champions Gym's lookahead scorer
-(scorer.py, its passes in windows.py, its action heads in heads.py, the earlier calls of a
-decision searched deeper in deeper.py). model.py, decide.py and contract.py came from pcsa-modeling, now
-network/ in this repository; checkpoint.py loads the checkpoints.
+"""pcsa's network as Champions Gym's lookahead scorer: scorer.py, its passes (windows.py), action heads (heads.py)
+and deeper calls (deeper.py). model.py, decide.py and contract.py are checked copies of the training code;
+checkpoint.py loads checkpoints.
 """
 
 from __future__ import annotations

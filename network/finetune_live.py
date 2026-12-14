@@ -1,24 +1,9 @@
 """Tune the network's opponent-action head on what real opponents did in pcsa's live battles.
 
-    python finetune_live.py                      from the live player's network (config\\agent.yaml)
-    python finetune_live.py --start <file.pt>    another starting network
-    python finetune_live.py --target 0.9 --patience 15 --max-epochs 300 --lr 3e-3 --smooth 0.05
+    python finetune_live.py [--start <file.pt>] [--target 0.9] [--lr 3e-3] [--holdout 0.1]
 
-The rows are built at training time by live_rows.build(): every clean turn decision of every recorded Reg M-D
-battle, with the action their active Pokemon then took. Only the loss on that action trains (cross-entropy on
-`opp_scores`, smoothed by `--smooth` over their possible actions so the odds do not go to 1); there is no held-out
-set, and training stops once the network names what they did in `--target` of the rows (the owner, 7 Dec 2026:
-overfit most of the way), or when that share has not risen for `--patience` epochs: the network kept is then the
-best one. Only `opp_query` trains (`--train query`), the part nothing but their odds reads, so the value and the
-matrix are exactly the starting network's. Our own policy still moves, since it weighs the matrix by their odds:
-every epoch reports how often its first action and its first two change against the starting network. `opp_query`
-alone is small (6,240 numbers) and learns slowly: at `--lr 3e-4`, which fitted the three nets of `--train head` in 39
-epochs, it named 53.8% of 2,286 rows after 40 epochs (51.0% at the start); at the default 3e-3, 89.7% at epoch 207.
-
-Runs on the GPU, held to `--gpu-share` of its memory (default 0.5) and to small batches: about 2,500 rows need no
-more. Writes assets\\models\\<start>-live-<rows>.pt and runs\\live\\<that name>.json (the counts, the settings, the
-numbers before and after, and every epoch).
-"""
+Rows come from live_rows.build(); by default only `opp_query` trains (value and matrix stay the starting network's),
+and the rows are fitted on purpose. Writes assets\\models\\<start>-live-<rows>.pt and runs\\live\\<name>.json."""
 
 from __future__ import annotations
 
@@ -90,11 +75,8 @@ def measure(net: model.Net, rows: dict, device: str, size: int) -> dict:
     return {"top1": round(hit / n, 4), "top3": round(hit3 / n, 4), "odds": round(odds / n, 4), "loss": round(loss / n, 4)}
 
 
-# What trains. The value reads none of the opponent's action nets, so "query" and "head" leave it exactly where it
-# was; the matrix reads opp_move and opp_switch, so only "query" leaves the matrix untouched too. The first tuning
-# was "head": its matrix alone changed our own first action in 12% of the rows. The opponent's odds cannot be given
-# copies of opp_move and opp_switch of their own here: the scorer (heads.py) and the saved format have one of each,
-# read by the odds and the matrix alike. Nor is it needed: "query" alone names 89.7% of the rows.
+# What trains. The value reads none of the opponent's action nets; the matrix reads opp_move and opp_switch, so only
+# "query" leaves both untouched. The scorer (heads.py) has one opp_move and opp_switch, shared by odds and matrix.
 PARTS = {"query": ("opp_query",), "head": ("opp_query", "opp_move", "opp_switch"), "all": ()}
 
 
@@ -132,11 +114,9 @@ def split(rows: dict, share: float) -> tuple[dict, dict | None]:
 
 
 def tune(net: model.Net, rows: dict, a: argparse.Namespace, log=print, heldout: dict | None = None) -> list[dict]:
-    """Trains `net` in place; returns one entry per epoch. Without held-out rows: ends at `a.target`, or with the best
-    network so far once top-1 has not risen for `a.patience` epochs (or the epochs are used up). With them (the
-    owner, 11 Dec 2026, after the 9 Dec network named 82% of its own rows and 37% of the games after them): the best
-    network is the one with the lowest log-loss on the held-out rows, and training ends once that has not fallen for
-    `a.patience` epochs; `a.target` is not used."""
+    """Trains `net` in place; returns one entry per epoch. Without held-out rows: stops at `a.target` or after
+    `a.patience` epochs without a better top-1. With them: keeps the lowest held-out log-loss and stops after
+    `a.patience` epochs without a better one; `a.target` is not used."""
     before = copy.deepcopy(net).eval()
     for p in before.parameters():
         p.requires_grad_(False)
