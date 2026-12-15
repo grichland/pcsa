@@ -64,7 +64,8 @@ at `--lr 5e-3` on all 4,535 rows with the last epoch kept (`--keep-last`): top-1
 Since 14 Dec live play uses `ladder-trained-00600-live-teams-00040.pt`: iteration 40 of a league run from
 `ladder-trained-00600.pt` on the ladder teams pcsa met live (lr 1e-4, 10% of games branched and finished by the
 network). Against 18 scripted players (5,400 games each way) guessed builds rose from 65.9% to 69.1%, true builds
-71.4% to 71.7%. Its opponent head is not tuned on live turns.
+71.4% to 71.7%. Its opponent head is not tuned on live turns. The run was stopped at iteration 53 of 100; iteration 50 scored
+68.5% with guessed builds, below iteration 40.
 
 ## Search teams by play
 
