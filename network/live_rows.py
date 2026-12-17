@@ -131,10 +131,11 @@ def bound(log: list[list[dict]], side: str) -> dict[str, dict]:
     return out
 
 
-def as_ordered(ex: list[dict], at: int) -> bool:
-    """Whether the turn request `at` started is on the log with our Pokemon doing what Champions Gym ordered, or
+def as_ordered(ex: list[dict], at: int, played: dict | None = None) -> bool:
+    """Whether the turn request `at` started is on the log with our Pokemon doing what Champions Gym ordered (or
+    `played`, when pcsa's read of the opponent chose another order), or
     kept from it by something the log shows (it could not move, fainted, was put under Encore, was taken out)."""
-    order = (ex[at]["reply"] or {}).get("order") or {}
+    order = played or (ex[at]["reply"] or {}).get("order") or {}
     events, closed = _turn(ex, at)
     if closed == "turn" and not any(e.get("k") in ("move", "withdraw", "cant") for e in events):
         return False  # the turn's rows never came
@@ -165,6 +166,12 @@ def unasked(ex: list[dict], last: int, at: int) -> bool:
     return False
 
 
+def _read(record: dict) -> dict | None:
+    """The order pcsa's read of the opponent played in place of Champions Gym's (cg.read_top_p), if it did."""
+    cg = (record.get("notes") or {}).get("cg") or {}
+    return (cg.get("read") or {}).get("played")
+
+
 def clean_turns(battle: Path, ex: list[dict]) -> list[int]:
     """Indices into `ex` of the turn requests that are rows: inside the battle's clean prefix, with the next turn
     request inside it too (so the turn they started is on the log, and so is how the next one began)."""
@@ -180,7 +187,7 @@ def clean_turns(battle: Path, ex: list[dict]) -> list[int]:
                 or m.get("seq") in fell or gap or m.get("replay")):  # fmt: skip
             break
         before = [x for x in asked if x < at]
-        if at in asked and (not as_ordered(ex, at) or (before and unasked(ex, before[-1], at))):
+        if at in asked and (not as_ordered(ex, at, _read(d)) or (before and unasked(ex, before[-1], at))):
             break
         ok.add(at)
     return [at for at, after in zip(asked, asked[1:], strict=False) if at in ok and after in ok]

@@ -178,6 +178,10 @@ class CGConfig(Strict):
     start_timeout_s: float = Field(gt=0)
     mid_turn_events: bool  # the battle messages read before a replacement go to CG as screen_messages
     margin_s: float = Field(ge=0)  # our answer is back this long before the runner stops waiting
+    avoid_leads: list[str] = []  # species ids not led with (pcsa.cg.pick)
+    read_top_p: float | None = Field(default=None, gt=0, le=1)  # the worst case over their likeliest replies
+    playouts: dict[str, int] | None = None  # our turns by playouts (pcsa.network.playouts.Options); null: lookahead's
+    lead_odds: str | None = None  # a tools/opp_leads.py file: our three by average value against their likely leads
 
     @field_validator("entry")
     @classmethod
@@ -225,6 +229,8 @@ class CGConfig(Strict):
 
     @model_validator(mode="after")
     def _transport(self) -> CGConfig:
+        if self.playouts is not None and self.transport != "subprocess":
+            raise ValueError("cg.playouts is for the subprocess transport")
         if self.args and self.transport != "inprocess":
             raise ValueError("cg.args is for the inprocess transport")
         if self.env and self.transport != "subprocess":

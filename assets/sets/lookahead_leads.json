@@ -1,0 +1,902 @@
+{
+ "aegislash": {
+  "all": {
+   "focussash": 4,
+   "leftovers": 3,
+   "lifeorb": 1,
+   "weaknesspolicy": 3
+  },
+  "lead": {
+   "focussash": 1,
+   "lifeorb": 1,
+   "weaknesspolicy": 1
+  }
+ },
+ "aggron": {
+  "all": {
+   "aggronite": 2
+  },
+  "lead": {
+   "aggronite": 2
+  }
+ },
+ "araquanid": {
+  "all": {
+   "sitrusberry": 1
+  },
+  "lead": {
+   "sitrusberry": 1
+  }
+ },
+ "archaludon": {
+  "all": {
+   "airballoon": 1,
+   "assaultvest": 1,
+   "chestoberry": 1,
+   "leftovers": 8,
+   "lumberry": 1,
+   "redcard": 20,
+   "rockyhelmet": 1,
+   "shellbell": 1,
+   "sitrusberry": 13
+  },
+  "lead": {
+   "assaultvest": 1,
+   "leftovers": 2,
+   "redcard": 19,
+   "sitrusberry": 9
+  }
+ },
+ "banette": {
+  "all": {
+   "banettite": 9
+  },
+  "lead": {
+   "banettite": 8
+  }
+ },
+ "baxcalibur": {
+  "all": {
+   "baxcalibrite": 4,
+   "focussash": 2,
+   "lifeorb": 2
+  },
+  "lead": {
+   "focussash": 2
+  }
+ },
+ "beedrill": {
+  "all": {
+   "beedrillite": 2
+  },
+  "lead": {
+   "beedrillite": 2
+  }
+ },
+ "blaziken": {
+  "all": {
+   "airballoon": 2,
+   "blazikenite": 18,
+   "lifeorb": 3,
+   "weaknesspolicy": 1
+  },
+  "lead": {
+   "airballoon": 1,
+   "blazikenite": 7
+  }
+ },
+ "ceruledge": {
+  "all": {
+   "focussash": 10,
+   "lifeorb": 1,
+   "weaknesspolicy": 1
+  },
+  "lead": {
+   "focussash": 5
+  }
+ },
+ "charizard": {
+  "all": {
+   "charizarditex": 19,
+   "charizarditey": 40
+  },
+  "lead": {
+   "charizarditex": 4,
+   "charizarditey": 21
+  }
+ },
+ "chesnaught": {
+  "all": {
+   "chesnaughtite": 1
+  },
+  "lead": {
+   "chesnaughtite": 1
+  }
+ },
+ "cinderace": {
+  "all": {
+   "focussash": 1,
+   "lifeorb": 7
+  },
+  "lead": {
+   "focussash": 1,
+   "lifeorb": 6
+  }
+ },
+ "clefable": {
+  "all": {
+   "clefablite": 26,
+   "leftovers": 1,
+   "redcard": 1
+  },
+  "lead": {
+   "clefablite": 8
+  }
+ },
+ "cobalion": {
+  "all": {
+   "chestoberry": 1,
+   "leftovers": 2,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "leftovers": 2
+  }
+ },
+ "conkeldurr": {
+  "all": {
+   "flameorb": 3
+  },
+  "lead": {
+   "flameorb": 1
+  }
+ },
+ "corviknight": {
+  "all": {
+   "leftovers": 5,
+   "occaberry": 1,
+   "rockyhelmet": 41,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "rockyhelmet": 1
+  }
+ },
+ "delphox": {
+  "all": {
+   "delphoxite": 1
+  },
+  "lead": {
+   "delphoxite": 1
+  }
+ },
+ "diggersby": {
+  "all": {
+   "focussash": 1
+  },
+  "lead": {
+   "focussash": 1
+  }
+ },
+ "dondozo": {
+  "all": {
+   "leftovers": 19,
+   "rockyhelmet": 8,
+   "sitrusberry": 2
+  },
+  "lead": {
+   "leftovers": 2,
+   "rockyhelmet": 1
+  }
+ },
+ "dragalge": {
+  "all": {
+   "dragalgite": 6
+  },
+  "lead": {
+   "dragalgite": 4
+  }
+ },
+ "dragonite": {
+  "all": {
+   "dragoninite": 29,
+   "rockyhelmet": 7,
+   "weaknesspolicy": 8
+  },
+  "lead": {
+   "dragoninite": 11,
+   "rockyhelmet": 1,
+   "weaknesspolicy": 6
+  }
+ },
+ "empoleon": {
+  "all": {
+   "leftovers": 6,
+   "weaknesspolicy": 1
+  },
+  "lead": {
+   "leftovers": 3
+  }
+ },
+ "floetteeternal": {
+  "all": {
+   "floettite": 19
+  },
+  "lead": {
+   "floettite": 5
+  }
+ },
+ "froslass": {
+  "all": {
+   "froslassite": 8
+  },
+  "lead": {
+   "froslassite": 7
+  }
+ },
+ "garchomp": {
+  "all": {
+   "chestoberry": 2,
+   "focussash": 14,
+   "garchompite": 1,
+   "garchompitez": 44,
+   "leftovers": 1,
+   "rockyhelmet": 10,
+   "sitrusberry": 25
+  },
+  "lead": {
+   "chestoberry": 1,
+   "focussash": 11,
+   "garchompite": 1,
+   "garchompitez": 9,
+   "rockyhelmet": 4,
+   "sitrusberry": 13
+  }
+ },
+ "gardevoir": {
+  "all": {
+   "gardevoirite": 1,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "gardevoirite": 1
+  }
+ },
+ "gengar": {
+  "all": {
+   "focussash": 4,
+   "gengarite": 44
+  },
+  "lead": {
+   "focussash": 4,
+   "gengarite": 33
+  }
+ },
+ "gholdengo": {
+  "all": {
+   "airballoon": 4,
+   "leftovers": 6,
+   "lifeorb": 1,
+   "shucaberry": 1,
+   "weaknesspolicy": 1
+  },
+  "lead": {
+   "leftovers": 1,
+   "weaknesspolicy": 1
+  }
+ },
+ "glimmora": {
+  "all": {
+   "focussash": 10,
+   "glimmoranite": 1
+  },
+  "lead": {
+   "focussash": 10
+  }
+ },
+ "gliscor": {
+  "all": {
+   "toxicorb": 12
+  },
+  "lead": {
+   "toxicorb": 5
+  }
+ },
+ "golisopod": {
+  "all": {
+   "golisopite": 140
+  },
+  "lead": {
+   "golisopite": 66
+  }
+ },
+ "goodrahisui": {
+  "all": {
+   "leftovers": 2,
+   "lifeorb": 1,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "lifeorb": 1,
+   "sitrusberry": 1
+  }
+ },
+ "grafaiai": {
+  "all": {
+   "focussash": 1
+  },
+  "lead": {
+   "focussash": 1
+  }
+ },
+ "greninja": {
+  "all": {
+   "focussash": 7,
+   "greninjite": 13,
+   "lifeorb": 5
+  },
+  "lead": {
+   "focussash": 5,
+   "greninjite": 1,
+   "lifeorb": 1
+  }
+ },
+ "grimmsnarl": {
+  "all": {
+   "leftovers": 1
+  },
+  "lead": {
+   "leftovers": 1
+  }
+ },
+ "gyarados": {
+  "all": {
+   "chestoberry": 1,
+   "gyaradosite": 16,
+   "leftovers": 1,
+   "rockyhelmet": 10
+  },
+  "lead": {
+   "rockyhelmet": 1
+  }
+ },
+ "heatran": {
+  "all": {
+   "airballoon": 58,
+   "leftovers": 12,
+   "weaknesspolicy": 1
+  },
+  "lead": {
+   "airballoon": 17,
+   "leftovers": 3
+  }
+ },
+ "hippowdon": {
+  "all": {
+   "leftovers": 11,
+   "rockyhelmet": 15,
+   "sitrusberry": 27
+  },
+  "lead": {
+   "leftovers": 5,
+   "rockyhelmet": 1,
+   "sitrusberry": 14
+  }
+ },
+ "incineroar": {
+  "all": {
+   "leftovers": 1,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "sitrusberry": 1
+  }
+ },
+ "indeedee": {
+  "all": {
+   "focussash": 6
+  },
+  "lead": {
+   "focussash": 2
+  }
+ },
+ "kangaskhan": {
+  "all": {
+   "kangaskhanite": 7
+  },
+  "lead": {
+   "kangaskhanite": 4
+  }
+ },
+ "kingambit": {
+  "all": {
+   "blackglasses": 1,
+   "leftovers": 1,
+   "lifeorb": 1,
+   "sitrusberry": 3
+  },
+  "lead": {
+   "sitrusberry": 2
+  }
+ },
+ "kleavor": {
+  "all": {
+   "focussash": 3
+  },
+  "lead": {
+   "focussash": 3
+  }
+ },
+ "kommoo": {
+  "all": {
+   "focussash": 1
+  },
+  "lead": {
+   "focussash": 1
+  }
+ },
+ "latias": {
+  "all": {
+   "latiasite": 9,
+   "rockyhelmet": 3,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "latiasite": 2
+  }
+ },
+ "latios": {
+  "all": {
+   "focussash": 1,
+   "lifeorb": 6
+  },
+  "lead": {
+   "focussash": 1,
+   "lifeorb": 4
+  }
+ },
+ "lopunny": {
+  "all": {
+   "lopunnite": 25,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "lopunnite": 18
+  }
+ },
+ "lucario": {
+  "all": {
+   "lucarionite": 15,
+   "lucarionitez": 39
+  },
+  "lead": {
+   "lucarionite": 6,
+   "lucarionitez": 6
+  }
+ },
+ "mamoswine": {
+  "all": {
+   "focussash": 3,
+   "lifeorb": 1
+  },
+  "lead": {
+   "focussash": 3
+  }
+ },
+ "mawile": {
+  "all": {
+   "mawilite": 44
+  },
+  "lead": {
+   "mawilite": 20
+  }
+ },
+ "meganium": {
+  "all": {
+   "meganiumite": 21
+  },
+  "lead": {
+   "meganiumite": 4
+  }
+ },
+ "meowscarada": {
+  "all": {
+   "focussash": 3,
+   "lifeorb": 5
+  },
+  "lead": {
+   "focussash": 2,
+   "lifeorb": 2
+  }
+ },
+ "metagross": {
+  "all": {
+   "metagrossite": 35
+  },
+  "lead": {
+   "metagrossite": 13
+  }
+ },
+ "milotic": {
+  "all": {
+   "flameorb": 10,
+   "leftovers": 9,
+   "rockyhelmet": 1,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "flameorb": 1,
+   "leftovers": 4
+  }
+ },
+ "mimikyu": {
+  "all": {
+   "lifeorb": 30,
+   "lumberry": 1,
+   "rockyhelmet": 1,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "lifeorb": 5,
+   "lumberry": 1
+  }
+ },
+ "pawmot": {
+  "all": {
+   "focussash": 4,
+   "lifeorb": 1
+  },
+  "lead": {
+   "lifeorb": 1
+  }
+ },
+ "primarina": {
+  "all": {
+   "chestoberry": 2,
+   "focussash": 1,
+   "leftovers": 11,
+   "rockyhelmet": 1,
+   "sitrusberry": 18
+  },
+  "lead": {
+   "chestoberry": 1,
+   "focussash": 1,
+   "leftovers": 5,
+   "sitrusberry": 7
+  }
+ },
+ "raichu": {
+  "all": {
+   "focussash": 1,
+   "raichunitey": 9
+  },
+  "lead": {
+   "focussash": 1,
+   "raichunitey": 6
+  }
+ },
+ "regieleki": {
+  "all": {
+   "lifeorb": 1,
+   "normalgem": 1
+  },
+  "lead": {
+   "lifeorb": 1,
+   "normalgem": 1
+  }
+ },
+ "registeel": {
+  "all": {
+   "leftovers": 4
+  },
+  "lead": {
+   "leftovers": 2
+  }
+ },
+ "rillaboom": {
+  "all": {
+   "lifeorb": 6
+  },
+  "lead": {
+   "lifeorb": 2
+  }
+ },
+ "rotomheat": {
+  "all": {
+   "leftovers": 8,
+   "rockyhelmet": 5,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "leftovers": 1
+  }
+ },
+ "rotommow": {
+  "all": {
+   "sitrusberry": 1
+  },
+  "lead": {
+   "sitrusberry": 1
+  }
+ },
+ "rotomwash": {
+  "all": {
+   "leftovers": 6,
+   "rockyhelmet": 1,
+   "sitrusberry": 7
+  },
+  "lead": {
+   "leftovers": 4,
+   "rockyhelmet": 1,
+   "sitrusberry": 3
+  }
+ },
+ "sableye": {
+  "all": {
+   "focussash": 1
+  },
+  "lead": {
+   "focussash": 1
+  }
+ },
+ "salamence": {
+  "all": {
+   "lifeorb": 1,
+   "salamencite": 124,
+   "shellbell": 1
+  },
+  "lead": {
+   "salamencite": 12,
+   "shellbell": 1
+  }
+ },
+ "samurotthisui": {
+  "all": {
+   "focussash": 1,
+   "sitrusberry": 2
+  },
+  "lead": {
+   "focussash": 1
+  }
+ },
+ "sceptile": {
+  "all": {
+   "focussash": 1,
+   "sceptilite": 1
+  },
+  "lead": {
+   "sceptilite": 1
+  }
+ },
+ "scolipede": {
+  "all": {
+   "leftovers": 2,
+   "scolipite": 1
+  },
+  "lead": {
+   "leftovers": 2
+  }
+ },
+ "scovillain": {
+  "all": {
+   "leftovers": 3,
+   "lifeorb": 1,
+   "scovillainite": 9
+  },
+  "lead": {
+   "leftovers": 2,
+   "scovillainite": 7
+  }
+ },
+ "skarmory": {
+  "all": {
+   "rockyhelmet": 6,
+   "skarmorite": 1
+  },
+  "lead": {
+   "rockyhelmet": 1
+  }
+ },
+ "slurpuff": {
+  "all": {
+   "focussash": 1,
+   "oranberry": 1,
+   "redcard": 1,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "focussash": 1,
+   "oranberry": 1,
+   "redcard": 1
+  }
+ },
+ "sneasler": {
+  "all": {
+   "airballoon": 1,
+   "grassyseed": 1,
+   "normalgem": 2,
+   "psychicseed": 5
+  },
+  "lead": {
+   "normalgem": 2
+  }
+ },
+ "snorlax": {
+  "all": {
+   "chopleberry": 1,
+   "leftovers": 6,
+   "sitrusberry": 1
+  },
+  "lead": {
+   "chopleberry": 1,
+   "leftovers": 1
+  }
+ },
+ "staraptor": {
+  "all": {
+   "staraptite": 14
+  },
+  "lead": {
+   "staraptite": 3
+  }
+ },
+ "starmie": {
+  "all": {
+   "leftovers": 1,
+   "starminite": 3
+  },
+  "lead": {
+   "starminite": 2
+  }
+ },
+ "swampert": {
+  "all": {
+   "sitrusberry": 5,
+   "swampertite": 10
+  },
+  "lead": {
+   "sitrusberry": 5,
+   "swampertite": 2
+  }
+ },
+ "sylveon": {
+  "all": {
+   "leftovers": 2
+  },
+  "lead": {
+   "leftovers": 2
+  }
+ },
+ "tatsugiri": {
+  "all": {
+   "focussash": 1,
+   "tatsugirinite": 2
+  },
+  "lead": {
+   "focussash": 1,
+   "tatsugirinite": 1
+  }
+ },
+ "tatsugiristretchy": {
+  "all": {
+   "tatsugirinite": 3
+  },
+  "lead": {
+   "tatsugirinite": 3
+  }
+ },
+ "taurospaldeablaze": {
+  "all": {
+   "lifeorb": 1,
+   "rockyhelmet": 2
+  },
+  "lead": {
+   "lifeorb": 1
+  }
+ },
+ "tinkaton": {
+  "all": {
+   "airballoon": 2,
+   "focussash": 1,
+   "rockyhelmet": 1
+  },
+  "lead": {
+   "airballoon": 1,
+   "focussash": 1
+  }
+ },
+ "toucannon": {
+  "all": {
+   "redcard": 1
+  },
+  "lead": {
+   "redcard": 1
+  }
+ },
+ "toxapex": {
+  "all": {
+   "leftovers": 4,
+   "rockyhelmet": 2,
+   "sitrusberry": 2
+  },
+  "lead": {
+   "leftovers": 1,
+   "rockyhelmet": 1,
+   "sitrusberry": 2
+  }
+ },
+ "typhlosionhisui": {
+  "all": {
+   "focussash": 1
+  },
+  "lead": {
+   "focussash": 1
+  }
+ },
+ "tyranitar": {
+  "all": {
+   "focussash": 1,
+   "tyranitarite": 6,
+   "weaknesspolicy": 1
+  },
+  "lead": {
+   "focussash": 1,
+   "weaknesspolicy": 1
+  }
+ },
+ "umbreon": {
+  "all": {
+   "leftovers": 31,
+   "rockyhelmet": 1,
+   "sitrusberry": 3
+  },
+  "lead": {
+   "leftovers": 1
+  }
+ },
+ "venusaur": {
+  "all": {
+   "lifeorb": 1,
+   "venusaurite": 11
+  },
+  "lead": {
+   "venusaurite": 6
+  }
+ },
+ "victreebel": {
+  "all": {
+   "victreebelite": 3
+  },
+  "lead": {
+   "victreebelite": 2
+  }
+ },
+ "volcarona": {
+  "all": {
+   "focussash": 1,
+   "sitrusberry": 5
+  },
+  "lead": {
+   "sitrusberry": 2
+  }
+ },
+ "whimsicott": {
+  "all": {
+   "ejectbutton": 1,
+   "focussash": 1,
+   "leftovers": 1
+  },
+  "lead": {
+   "ejectbutton": 1,
+   "focussash": 1
+  }
+ },
+ "zangoose": {
+  "all": {
+   "toxicorb": 24
+  },
+  "lead": {
+   "toxicorb": 13
+  }
+ }
+}

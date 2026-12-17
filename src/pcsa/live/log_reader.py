@@ -47,6 +47,14 @@ class PageViews:
     errors: list[str]
 
 
+def added_digit(turn: int | None, last: int | None) -> int | None:
+    """The heading's turn without a digit the OCR added: "Turn 200" right after turn 19 is turn 20. The invented
+    turns would become gaps, and every later page would read as an old one."""
+    if turn is None or last is None or turn <= last + 9:
+        return turn
+    return turn // 10 if last <= turn // 10 <= last + 3 else turn
+
+
 class LogReader:
     def __init__(self, phone, recorder: Recorder, config: AgentConfig, clock: Clock) -> None:
         self.phone = phone
@@ -78,6 +86,7 @@ class LogReader:
         try:
             views, errors, frames = self._read_views(prefix, collected, early)
             self._recover_gaps(b, visit, prefix, collected, views, errors, frames, deadline)
+            views[:] = [replace(v, turn=added_digit(v.turn, b.last_turn)) for v in views]
             paging = self._page_back(b, prefix, collected, views, errors, deadline)
         finally:
             self.collector.close(collected, deadline)

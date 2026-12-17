@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from pcsa.cg import anomalies, slots, startup
+from pcsa.cg import anomalies, pick, read_reply, slots, startup
 from pcsa.cg.messages_log import MessageLog
 from pcsa.cg.stream import Stream
 from pcsa.cg.transport import WALL, CGError, CGTimeout, Transport, TransportFailed, make_transport
@@ -103,7 +103,7 @@ class CGPlayer:
         start = request.events[0] if request.events else None
         stream = self._stream(request.battle_tag)
         if stream.previewed and stream.picks is not None:
-            return stream.picks, {"cached": True}  # type: ignore[return-value]
+            return stream.repicked or stream.picks, {"cached": True}  # type: ignore[return-value]
         reply, notes = self._ask(
             request.battle_tag, lambda s: s.preview(start, round(timeout * 1000)),
             lambda r: "picks" in r or _error_about(r, "preview_request"), timeout,
@@ -111,9 +111,15 @@ class CGPlayer:
         if "picks" not in reply:
             raise CGError(f"CG error: {reply.get('error')}")
         picks = slots.picks_of(reply)
-        self._stream(request.battle_tag).picks = picks
+        stream = self._stream(request.battle_tag)
+        stream.picks = picks  # CG's own answer; the stream sends it the three brought when they differ
+        brought = pick.repick(picks, reply, self.cfg)
+        if brought != picks:
+            stream.repicked = brought
+            notes = {**notes, "repicked": {"cg": list(picks), "brought": list(brought)}}
+            log.event("repicked", battle=request.battle_tag, cg=list(picks), brought=list(brought))
         self._watch(request.battle_tag, reply)
-        return picks, {**notes, "cg": reply["notes"]} if isinstance(reply.get("notes"), dict) else notes
+        return brought, {**notes, "cg": reply["notes"]} if isinstance(reply.get("notes"), dict) else notes
 
     def choose_move(self, request: Request) -> Answer:
         stream, seq = self._stream(request.battle_tag), request.request_id
@@ -138,6 +144,9 @@ class CGPlayer:
             request.battle_tag, lambda s: s.decision(request, live),
             lambda r: r.get("seq") == seq or _error_about(r, "decision_request"), timeout,
         )  # fmt: skip
+        reply = read_reply.reread(reply, self.cfg.read_top_p)
+        if read := (reply.get("notes") or {}).get("read"):
+            log.event("read", battle=request.battle_tag, seq=seq, **read)
         self._stream(request.battle_tag).answers[seq] = reply
         self._watch(request.battle_tag, reply)
         return self._answer(reply, request, {**notes, **asked})

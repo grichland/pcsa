@@ -118,6 +118,8 @@ def command_line(cfg: CGConfig) -> list[str]:
         out += ["--player", cfg.player]
     if cfg.player_args:
         out += ["--player-args", json.dumps(cfg.player_args)]
+    if cfg.playouts is not None:
+        out += ["--playouts", json.dumps(cfg.playouts)]
     return out
 
 

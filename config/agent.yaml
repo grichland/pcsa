@@ -22,10 +22,10 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
 
   # Player
   # CG's lookahead search, with pcsa's network scoring its positions.
-  player: lookahead@depth=3,worlds=32,blend=0.3,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=1,keepours=3,keeptheirs=3,onemega=1,unseen=1,budget_ms=20000,threads=10,memory_mb=28000,previewdraws=2,previewplayouts=1,previewms=45000
+  player: lookahead@depth=3,worlds=16,blend=0.3,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=0,onemega=1,unseen=1,budget_ms=9000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000
   # Search: depth = turns searched (one scorer call per turn; deeper turns are pruned by the network's odds for
   # both sides). worlds = guesses of the opponent's three and their builds. blend = weight of the worst reply
-  # against the replies' mean. rewardmix = share of a line's value taken from CG's damage reward. rootkeep = root
+  # against the replies' mean. rewardmix = share of a line's value from CG's reward (HP, and above all faints: theirs +, ours -). rootkeep = root
   # actions searched deeper, so a strong move cut on the one-turn look is still searched. budget_ms = time per
   # decision, kept under cg.timeout_s; CG predicts the scorer's time and prunes or drops a level that would not fit.
   # Rules: rules=1 turns on CG's rule masks. maxsame and maxswitches cap repeating a move and chains of switches.
@@ -37,11 +37,19 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   # Opponent builds come from CG's pool: teams pcsa has met (with reviewed build alternatives), public teams and
   # CG's own pool. New sightings reach play through a CG release (the builds sweep, .claude/skills/builds-sweep).
   # Without torch: "lookahead@depth=4,worlds=2,rules=1,onemega=1", with only brings in player_args.
+  # avoid_leads: 16 Dec 2026, leading Salamence won 44% of 126 battles against 56% for the other leads.
+  avoid_leads: [salamence]
+  # lead_odds: our three are the ones with the best average value against the leads they really use, in place of
+  # CG's pick (average + worst case, then playouts). null: CG's pick.
+  lead_odds: assets/sets/opp_leads.json
+  # read_top_p: reading them: an action's worst case counts only their likeliest replies, up to this share of the
+  # odds (lower: harder reads). null: every reply, as CG scores it.
+  # off 17 Dec 2026: read_top_p: 0.5
   player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # the opponent's bring rates at team preview
     scorer: pcsa.network.scorer:Scorer
-    scorer_args: {checkpoint: assets/models/ladder-trained-00600-live-teams-00040.pt, device: cuda, threads: 6, history: 15}
-    # checkpoint: the base network after 40 league iterations on the live teams. device: cuda or cpu. threads:
+    scorer_args: {checkpoint: assets/models/ladder-trained-00600-live-all-3ep.pt, device: cpu, threads: 6, history: 15}
+    # checkpoint (16 Dec 2026, owner): live-all-3ep (the network that reached 2027) with its value tuned on 988 battles' results. device: cuda or cpu. threads:
     # CPU threads for torch. history: earlier requests CG sends with each world (at most 15).
 
   # Time limits

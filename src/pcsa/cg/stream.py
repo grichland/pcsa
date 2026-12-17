@@ -35,6 +35,7 @@ class Stream:
     reported: set[int] = field(default_factory=set)  # seqs whose fallback was sent
     last_event: dict | None = None  # the last event sent, to see a list that changed under us
     picks: tuple[int, ...] | None = None  # CG's answer to the preview
+    repicked: tuple[int, ...] | None = None  # the three brought instead of them (pick.py)
     given: tuple[int, ...] | None = None  # picks CG holds from battle_start or a preview fallback
     brought: tuple[int, ...] | None = None  # the three brought, as last known (kept across a restart)
     answers: dict[int, dict] = field(default_factory=dict)  # seq -> CG's reply

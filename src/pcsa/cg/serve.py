@@ -23,6 +23,7 @@ else:
     CG_MISSING = None
 
 live: Any = _live
+PLAYOUTS = "pcsa.network.playouts:PlayoutPlayer"  # by name, as the scorer: pcsa.cg does not import pcsa.network
 TORCH_HINT = "lookahead's scorer (pcsa.network.scorer) needs torch: uv sync --inexact --extra torch"
 CG_HINT = ("Champions Gym (champions_gym) is not installed: it is a pcsa dependency on Windows x64 with Python 3.12 "
            "(uv sync); there is no wheel for other systems")  # fmt: skip
@@ -164,6 +165,8 @@ def _parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m pcsa.cg.serve", description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--player", required=True, help="a built-in player's name, or module:Class (or module:factory)")
     ap.add_argument("--player-args", default=None, help="JSON object of keyword arguments for module:Class")
+    ap.add_argument("--playouts", default=None,
+                    help="JSON object of pcsa.network.playouts Options: our turns by playouts")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--log-dir", default=None)
     return ap
@@ -176,6 +179,8 @@ def start(a: argparse.Namespace) -> Server | None:
         return None
     try:
         player = live.load_player(a.player, json.loads(a.player_args) if a.player_args else None)
+        if a.playouts:
+            player = live.load_player(PLAYOUTS, {"player": player, "options": json.loads(a.playouts), "seed": a.seed})
         return Server(player, seed=a.seed, log_dir=a.log_dir)
     except ModuleNotFoundError as error:
         _say(TORCH_HINT if error.name == "torch" else f"{error}")

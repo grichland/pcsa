@@ -172,15 +172,15 @@ def test_the_agent_config_starts_lookahead_with_its_brings_rules_and_scorer() ->
     """config/agent.yaml: lookahead with the network as its scorer, its files and checkpoint found from the repo root,
     and the start-up rules for a scorer passed (a stated depth from 1 to 4, a history from 1 to 15)."""
     given = load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg
-    assert given.player == "lookahead@depth=3,worlds=32,blend=0.3,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=1,keepours=3,keeptheirs=3,onemega=1,unseen=1,budget_ms=20000,threads=10,memory_mb=28000,previewdraws=2,previewplayouts=1,previewms=45000" and startup.with_scorer(given)
+    assert given.player == "lookahead@depth=3,worlds=16,blend=0.3,rewardmix=0.05,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=0,onemega=1,unseen=1,budget_ms=9000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000" and startup.with_scorer(given)
     cfg = startup.resolved(given)  # raises ConfigError on a missing file, a deeper search or a bad history
     args = json.loads(startup.command_line(cfg)[-1])
     # no builds: Champions Gym's own pool is the builds table
     assert set(args) == {"brings", "scorer", "scorer_args"} and args["scorer"] == "pcsa.network.scorer:Scorer"
     files = [args["brings"], args["scorer_args"]["checkpoint"]]
     assert all(Path(p).is_absolute() and "\\" not in p and Path(p).is_file() for p in files)
-    assert Path(files[1]).name == "ladder-trained-00600-live-teams-00040.pt"
-    assert args["scorer_args"]["history"] == startup.MAX_HISTORY and args["scorer_args"]["device"] == "cuda"
+    assert Path(files[1]).name == "ladder-trained-00600-live-all-3ep.pt"
+    assert args["scorer_args"]["history"] == startup.MAX_HISTORY and args["scorer_args"]["device"] == "cpu"
 
 
 def test_status_problems() -> None:
