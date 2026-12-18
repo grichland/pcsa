@@ -5984,18 +5984,18 @@
     "ability": "Multiscale",
     "nature": "Adamant",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 32,
-     "def": 0,
+     "def": 2,
      "spa": 0,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
+     "Ice Spinner",
      "Earthquake",
      "Extreme Speed",
-     "Roost",
-     "Dragon Dance"
+     "Thunder Punch"
     ],
     "level": 50,
     "gender": "M"
@@ -6175,10 +6175,10 @@
      "spe": 0
     },
     "moves": [
-     "Curse",
-     "Wave Crash",
+     "Avalanche",
      "Rest",
-     "Sleep Talk"
+     "Curse",
+     "Earthquake"
     ],
     "level": 50,
     "gender": "M"
@@ -6219,10 +6219,10 @@
      "spe": 32
     },
     "moves": [
+     "Iron Defense",
      "Psychic Fangs",
-     "Earthquake",
      "Ice Punch",
-     "Bullet Punch"
+     "Body Press"
     ],
     "level": 50,
     "gender": "M"
@@ -6258,42 +6258,42 @@
   "team": [
    {
     "species": "Scolipede",
-    "item": "Rocky Helmet",
+    "item": "Scolipite",
     "ability": "Speed Boost",
-    "nature": "Bold",
+    "nature": "Adamant",
     "evs": {
-     "hp": 32,
-     "atk": 0,
-     "def": 32,
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
      "spa": 0,
-     "spd": 2,
-     "spe": 0
+     "spd": 0,
+     "spe": 32
     },
     "moves": [
-     "Iron Defense",
-     "Substitute",
-     "Protect",
-     "Baton Pass"
+     "Swords Dance",
+     "Earthquake",
+     "Leech Life",
+     "Poison Jab"
     ],
     "level": 50,
     "gender": "M"
    },
    {
     "species": "Araquanid",
-    "item": "Mystic Water",
+    "item": "Sitrus Berry",
     "ability": "Water Bubble",
-    "nature": "Modest",
+    "nature": "Adamant",
     "evs": {
      "hp": 32,
-     "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 2,
+     "atk": 32,
+     "def": 2,
+     "spa": 0,
+     "spd": 0,
      "spe": 0
     },
     "moves": [
-     "Hydro Pump",
-     "Ice Beam",
+     "Liquidation",
+     "Leech Life",
      "Sticky Web",
      "Mirror Coat"
     ],
@@ -6346,7 +6346,7 @@
    },
    {
     "species": "Volcarona",
-    "item": "Sitrus Berry",
+    "item": "Rocky Helmet",
     "ability": "Flame Body",
     "nature": "Bold",
     "evs": {
@@ -6358,10 +6358,10 @@
      "spe": 0
     },
     "moves": [
-     "Fiery Dance",
-     "Giga Drain",
      "Quiver Dance",
-     "Morning Sun"
+     "Morning Sun",
+     "Fiery Dance",
+     "Will-O-Wisp"
     ],
     "level": 50,
     "gender": "M"
@@ -6399,20 +6399,20 @@
     "species": "Floette-Eternal",
     "item": "Floettite",
     "ability": "Flower Veil",
-    "nature": "Timid",
+    "nature": "Modest",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
+     "def": 2,
      "spa": 32,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
      "Calm Mind",
      "Draining Kiss",
      "Moonblast",
-     "Substitute"
+     "Synthesis"
     ],
     "level": 50,
     "gender": "M"
@@ -6485,22 +6485,22 @@
    },
    {
     "species": "Swampert",
-    "item": "Swampertite",
+    "item": "Sitrus Berry",
     "ability": "Torrent",
-    "nature": "Adamant",
+    "nature": "Sassy",
     "evs": {
      "hp": 32,
-     "atk": 32,
+     "atk": 0,
      "def": 2,
      "spa": 0,
-     "spd": 0,
+     "spd": 32,
      "spe": 0
     },
     "moves": [
      "Earthquake",
-     "Wave Crash",
      "Flip Turn",
-     "Poison Jab"
+     "Stealth Rock",
+     "Yawn"
     ],
     "level": 50,
     "gender": "M"
@@ -6558,22 +6558,22 @@
    },
    {
     "species": "Espeon",
-    "item": "Choice Scarf",
+    "item": "Sitrus Berry",
     "ability": "Magic Bounce",
-    "nature": "Timid",
+    "nature": "Modest",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
+     "def": 2,
      "spa": 32,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
+     "Calm Mind",
      "Psychic",
-     "Shadow Ball",
-     "Alluring Voice",
-     "Power Gem"
+     "Morning Sun",
+     "Baton Pass"
     ],
     "level": 50,
     "gender": "M"
@@ -6836,7 +6836,7 @@
    },
    {
     "species": "Scizor",
-    "item": "Scizorite",
+    "item": "Choice Band",
     "ability": "Technician",
     "nature": "Adamant",
     "evs": {
@@ -6849,9 +6849,9 @@
     },
     "moves": [
      "Bullet Punch",
-     "Swords Dance",
-     "Knock Off",
-     "U-turn"
+     "U-turn",
+     "Close Combat",
+     "Knock Off"
     ],
     "level": 50,
     "gender": "M"
@@ -6902,7 +6902,7 @@
    },
    {
     "species": "Baxcalibur",
-    "item": "Baxcalibrite",
+    "item": "Focus Sash",
     "ability": "Thermal Exchange",
     "nature": "Adamant",
     "evs": {
@@ -6914,10 +6914,10 @@
      "spe": 32
     },
     "moves": [
-     "Glaive Rush",
+     "Icicle Crash",
      "Earthquake",
-     "Ice Shard",
-     "Swords Dance"
+     "Glaive Rush",
+     "Ice Shard"
     ],
     "level": 50,
     "gender": "M"
@@ -7019,7 +7019,7 @@
    },
    {
     "species": "Primarina",
-    "item": "Leftovers",
+    "item": "Chesto Berry",
     "ability": "Torrent",
     "nature": "Modest",
     "evs": {
@@ -7031,10 +7031,10 @@
      "spe": 0
     },
     "moves": [
+     "Calm Mind",
      "Moonblast",
-     "Sparkling Aria",
-     "Aqua Jet",
-     "Encore"
+     "Rest",
+     "Sparkling Aria"
     ],
     "level": 50,
     "gender": "M"
@@ -7053,10 +7053,10 @@
      "spe": 0
     },
     "moves": [
-     "First Impression",
-     "Leech Life",
+     "Close Combat",
      "Iron Head",
-     "Sucker Punch"
+     "U-turn",
+     "First Impression"
     ],
     "level": 50,
     "gender": "M"
@@ -7206,18 +7206,18 @@
     "ability": "Sturdy",
     "nature": "Modest",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
-     "Flash Cannon",
+     "Stealth Rock",
+     "Steel Beam",
      "Thunderbolt",
-     "Draco Meteor",
-     "Stealth Rock"
+     "Draco Meteor"
     ],
     "level": 50,
     "gender": "M"
@@ -7235,18 +7235,18 @@
     "ability": "Sturdy",
     "nature": "Modest",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
-     "Flash Cannon",
+     "Stealth Rock",
+     "Steel Beam",
      "Thunderbolt",
-     "Draco Meteor",
-     "Stealth Rock"
+     "Draco Meteor"
     ],
     "level": 50,
     "gender": "M"
@@ -7275,22 +7275,22 @@
    },
    {
     "species": "Swampert",
-    "item": "Swampertite",
+    "item": "Sitrus Berry",
     "ability": "Torrent",
-    "nature": "Adamant",
+    "nature": "Sassy",
     "evs": {
      "hp": 32,
-     "atk": 32,
+     "atk": 0,
      "def": 2,
      "spa": 0,
-     "spd": 0,
+     "spd": 32,
      "spe": 0
     },
     "moves": [
      "Earthquake",
-     "Wave Crash",
      "Flip Turn",
-     "Poison Jab"
+     "Stealth Rock",
+     "Yawn"
     ],
     "level": 50,
     "gender": "M"
@@ -7392,7 +7392,7 @@
    },
    {
     "species": "Scizor",
-    "item": "Scizorite",
+    "item": "Rocky Helmet",
     "ability": "Technician",
     "nature": "Adamant",
     "evs": {
@@ -7405,9 +7405,9 @@
     },
     "moves": [
      "Bullet Punch",
-     "Swords Dance",
+     "U-turn",
      "Knock Off",
-     "U-turn"
+     "Roost"
     ],
     "level": 50,
     "gender": "M"
@@ -7482,7 +7482,7 @@
     "species": "Salamence",
     "item": "Salamencite",
     "ability": "Intimidate",
-    "nature": "Adamant",
+    "nature": "Naive",
     "evs": {
      "hp": 2,
      "atk": 32,
@@ -7494,7 +7494,7 @@
     "moves": [
      "Double-Edge",
      "Earthquake",
-     "Roost",
+     "Fire Blast",
      "Dragon Dance"
     ],
     "level": 50,
@@ -7555,7 +7555,7 @@
     "species": "Salamence",
     "item": "Salamencite",
     "ability": "Intimidate",
-    "nature": "Adamant",
+    "nature": "Naive",
     "evs": {
      "hp": 2,
      "atk": 32,
@@ -7567,7 +7567,7 @@
     "moves": [
      "Double-Edge",
      "Earthquake",
-     "Roost",
+     "Fire Blast",
      "Dragon Dance"
     ],
     "level": 50,
@@ -7661,8 +7661,8 @@
     },
     "moves": [
      "Weather Ball",
-     "Air Slash",
      "Solar Beam",
+     "Dragon Pulse",
      "Flamethrower"
     ],
     "level": 50,
@@ -7670,22 +7670,22 @@
    },
    {
     "species": "Garchomp",
-    "item": "Garchompite Z",
+    "item": "Sitrus Berry",
     "ability": "Rough Skin",
-    "nature": "Timid",
+    "nature": "Impish",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
     },
     "moves": [
-     "Earth Power",
-     "Draco Meteor",
-     "Flamethrower",
-     "Dragon Pulse"
+     "Spikes",
+     "Stealth Rock",
+     "Earthquake",
+     "Dragon Tail"
     ],
     "level": 50,
     "gender": "M"
@@ -7866,9 +7866,9 @@
     },
     "moves": [
      "Fake Out",
-     "Quick Attack",
+     "Knock Off",
      "Facade",
-     "Close Combat"
+     "Fire Punch"
     ],
     "level": 50,
     "gender": "M"
@@ -7877,7 +7877,7 @@
     "species": "Salamence",
     "item": "Salamencite",
     "ability": "Intimidate",
-    "nature": "Adamant",
+    "nature": "Naive",
     "evs": {
      "hp": 2,
      "atk": 32,
@@ -7889,7 +7889,7 @@
     "moves": [
      "Double-Edge",
      "Earthquake",
-     "Roost",
+     "Fire Blast",
      "Dragon Dance"
     ],
     "level": 50,
@@ -7960,10 +7960,10 @@
      "spe": 0
     },
     "moves": [
-     "First Impression",
-     "Leech Life",
+     "Close Combat",
      "Iron Head",
-     "Sucker Punch"
+     "U-turn",
+     "First Impression"
     ],
     "level": 50,
     "gender": "M"
@@ -8040,18 +8040,18 @@
     "ability": "Flash Fire",
     "nature": "Modest",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
+     "def": 2,
      "spa": 32,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
-     "Flash Cannon",
      "Magma Storm",
      "Earth Power",
-     "Dark Pulse"
+     "Flash Cannon",
+     "Stealth Rock"
     ],
     "level": 50,
     "gender": "M"
@@ -8144,8 +8144,8 @@
     },
     "moves": [
      "Weather Ball",
-     "Air Slash",
      "Solar Beam",
+     "Dragon Pulse",
      "Flamethrower"
     ],
     "level": 50,
@@ -8228,7 +8228,7 @@
     "species": "Salamence",
     "item": "Salamencite",
     "ability": "Intimidate",
-    "nature": "Adamant",
+    "nature": "Naive",
     "evs": {
      "hp": 2,
      "atk": 32,
@@ -8240,7 +8240,7 @@
     "moves": [
      "Double-Edge",
      "Earthquake",
-     "Roost",
+     "Fire Blast",
      "Dragon Dance"
     ],
     "level": 50,
@@ -8270,7 +8270,7 @@
    },
    {
     "species": "Baxcalibur",
-    "item": "Baxcalibrite",
+    "item": "Focus Sash",
     "ability": "Thermal Exchange",
     "nature": "Adamant",
     "evs": {
@@ -8282,10 +8282,10 @@
      "spe": 32
     },
     "moves": [
-     "Glaive Rush",
+     "Icicle Crash",
      "Earthquake",
-     "Ice Shard",
-     "Swords Dance"
+     "Glaive Rush",
+     "Ice Shard"
     ],
     "level": 50,
     "gender": "M"
@@ -8314,9 +8314,9 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Focus Sash",
+    "item": "Choice Scarf",
     "ability": "Protean",
-    "nature": "Adamant",
+    "nature": "Jolly",
     "evs": {
      "hp": 2,
      "atk": 32,
@@ -8329,7 +8329,7 @@
      "Flower Trick",
      "Knock Off",
      "Triple Axel",
-     "Sucker Punch"
+     "U-turn"
     ],
     "level": 50,
     "gender": "M"
@@ -8445,8 +8445,8 @@
     "moves": [
      "Tri Attack",
      "Ice Beam",
-     "Thunderbolt",
-     "Shadow Ball"
+     "Volt Switch",
+     "Dark Pulse"
     ],
     "level": 50,
     "gender": "M"
@@ -8506,7 +8506,7 @@
     "species": "Salamence",
     "item": "Salamencite",
     "ability": "Intimidate",
-    "nature": "Adamant",
+    "nature": "Naive",
     "evs": {
      "hp": 2,
      "atk": 32,
@@ -8518,7 +8518,7 @@
     "moves": [
      "Double-Edge",
      "Earthquake",
-     "Roost",
+     "Fire Blast",
      "Dragon Dance"
     ],
     "level": 50,
@@ -8643,22 +8643,22 @@
    },
    {
     "species": "Swampert",
-    "item": "Swampertite",
+    "item": "Sitrus Berry",
     "ability": "Torrent",
-    "nature": "Adamant",
+    "nature": "Sassy",
     "evs": {
      "hp": 32,
-     "atk": 32,
+     "atk": 0,
      "def": 2,
      "spa": 0,
-     "spd": 0,
+     "spd": 32,
      "spe": 0
     },
     "moves": [
      "Earthquake",
-     "Wave Crash",
      "Flip Turn",
-     "Poison Jab"
+     "Stealth Rock",
+     "Yawn"
     ],
     "level": 50,
     "gender": "M"
@@ -8669,18 +8669,18 @@
     "ability": "Sturdy",
     "nature": "Modest",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
-     "Flash Cannon",
+     "Stealth Rock",
+     "Steel Beam",
      "Thunderbolt",
-     "Draco Meteor",
-     "Stealth Rock"
+     "Draco Meteor"
     ],
     "level": 50,
     "gender": "M"
@@ -8860,10 +8860,10 @@
      "spe": 0
     },
     "moves": [
-     "Curse",
-     "Wave Crash",
+     "Avalanche",
      "Rest",
-     "Sleep Talk"
+     "Curse",
+     "Earthquake"
     ],
     "level": 50,
     "gender": "M"
@@ -8874,18 +8874,18 @@
     "ability": "Sturdy",
     "nature": "Modest",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
-     "Flash Cannon",
+     "Stealth Rock",
+     "Steel Beam",
      "Thunderbolt",
-     "Draco Meteor",
-     "Stealth Rock"
+     "Draco Meteor"
     ],
     "level": 50,
     "gender": "M"
@@ -8925,18 +8925,18 @@
     "ability": "Flash Fire",
     "nature": "Modest",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
+     "def": 2,
      "spa": 32,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
-     "Flash Cannon",
      "Magma Storm",
      "Earth Power",
-     "Dark Pulse"
+     "Flash Cannon",
+     "Stealth Rock"
     ],
     "level": 50,
     "gender": "M"
@@ -9038,22 +9038,22 @@
   "team": [
    {
     "species": "Rillaboom",
-    "item": "Choice Band",
+    "item": "Assault Vest",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
      "hp": 32,
      "atk": 32,
-     "def": 2,
+     "def": 0,
      "spa": 0,
-     "spd": 0,
+     "spd": 2,
      "spe": 0
     },
     "moves": [
      "Grassy Glide",
-     "Wood Hammer",
+     "Drum Beating",
      "U-turn",
-     "High Horsepower"
+     "Knock Off"
     ],
     "level": 50,
     "gender": "M"
@@ -9086,12 +9086,12 @@
     "ability": "Intimidate",
     "nature": "Adamant",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 32,
-     "def": 2,
+     "def": 0,
      "spa": 0,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
      "Dragon Dance",
@@ -9211,10 +9211,10 @@
      "spe": 0
     },
     "moves": [
-     "First Impression",
-     "Leech Life",
+     "Close Combat",
      "Iron Head",
-     "Sucker Punch"
+     "U-turn",
+     "First Impression"
     ],
     "level": 50,
     "gender": "M"
@@ -9289,7 +9289,7 @@
     "species": "Gengar",
     "item": "Gengarite",
     "ability": "Cursed Body",
-    "nature": "Modest",
+    "nature": "Timid",
     "evs": {
      "hp": 2,
      "atk": 0,
@@ -9299,9 +9299,9 @@
      "spe": 32
     },
     "moves": [
-     "Destiny Bond",
-     "Icy Wind",
-     "Shadow Ball",
+     "Hex",
+     "Will-O-Wisp",
+     "Pain Split",
      "Sludge Wave"
     ],
     "level": 50,
@@ -9360,22 +9360,22 @@
    },
    {
     "species": "Indeedee",
-    "item": "Terrain Extender",
+    "item": "Focus Sash",
     "ability": "Psychic Surge",
-    "nature": "Timid",
+    "nature": "Quiet",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
+     "def": 2,
      "spa": 32,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
      "Expanding Force",
-     "Mystical Fire",
+     "Trick Room",
      "Healing Wish",
-     "Encore"
+     "Mystical Fire"
     ],
     "level": 50,
     "gender": "M"
@@ -9467,10 +9467,10 @@
      "spe": 0
     },
     "moves": [
-     "First Impression",
-     "Leech Life",
+     "Close Combat",
      "Iron Head",
-     "Sucker Punch"
+     "U-turn",
+     "First Impression"
     ],
     "level": 50,
     "gender": "M"
@@ -9525,18 +9525,18 @@
     "ability": "Sturdy",
     "nature": "Modest",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
-     "Flash Cannon",
+     "Stealth Rock",
+     "Steel Beam",
      "Thunderbolt",
-     "Draco Meteor",
-     "Stealth Rock"
+     "Draco Meteor"
     ],
     "level": 50,
     "gender": "M"
@@ -9704,7 +9704,7 @@
    },
    {
     "species": "Baxcalibur",
-    "item": "Baxcalibrite",
+    "item": "Focus Sash",
     "ability": "Thermal Exchange",
     "nature": "Adamant",
     "evs": {
@@ -9716,10 +9716,10 @@
      "spe": 32
     },
     "moves": [
-     "Glaive Rush",
+     "Icicle Crash",
      "Earthquake",
-     "Ice Shard",
-     "Swords Dance"
+     "Glaive Rush",
+     "Ice Shard"
     ],
     "level": 50,
     "gender": "M"
@@ -9733,30 +9733,8 @@
   "team": [
    {
     "species": "Rillaboom",
-    "item": "Choice Band",
+    "item": "Assault Vest",
     "ability": "Grassy Surge",
-    "nature": "Adamant",
-    "evs": {
-     "hp": 32,
-     "atk": 32,
-     "def": 2,
-     "spa": 0,
-     "spd": 0,
-     "spe": 0
-    },
-    "moves": [
-     "Grassy Glide",
-     "Wood Hammer",
-     "U-turn",
-     "High Horsepower"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Aegislash",
-    "item": "Spell Tag",
-    "ability": "Stance Change",
     "nature": "Adamant",
     "evs": {
      "hp": 32,
@@ -9767,10 +9745,32 @@
      "spe": 0
     },
     "moves": [
-     "Poltergeist",
+     "Grassy Glide",
+     "Drum Beating",
+     "U-turn",
+     "Knock Off"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Aegislash",
+    "item": "Focus Sash",
+    "ability": "Stance Change",
+    "nature": "Adamant",
+    "evs": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
      "Shadow Sneak",
-     "Swords Dance",
-     "King's Shield"
+     "Close Combat",
+     "Poltergeist",
+     "Swords Dance"
     ],
     "level": 50,
     "gender": "M"
@@ -9995,8 +9995,8 @@
     },
     "moves": [
      "Weather Ball",
-     "Air Slash",
      "Solar Beam",
+     "Dragon Pulse",
      "Flamethrower"
     ],
     "level": 50,
@@ -10011,22 +10011,22 @@
   "team": [
    {
     "species": "Kleavor",
-    "item": "Choice Scarf",
+    "item": "Red Card",
     "ability": "Sharpness",
-    "nature": "Jolly",
+    "nature": "Adamant",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 32,
-     "def": 0,
+     "def": 2,
      "spa": 0,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
-     "Stone Axe",
+     "Brick Break",
      "Night Slash",
-     "X-Scissor",
-     "Close Combat"
+     "Stone Axe",
+     "U-turn"
     ],
     "level": 50,
     "gender": "M"
@@ -10090,8 +10090,8 @@
     },
     "moves": [
      "Weather Ball",
-     "Air Slash",
      "Solar Beam",
+     "Dragon Pulse",
      "Flamethrower"
     ],
     "level": 50,
@@ -10172,22 +10172,22 @@
    },
    {
     "species": "Garchomp",
-    "item": "Garchompite Z",
+    "item": "Choice Scarf",
     "ability": "Rough Skin",
-    "nature": "Timid",
+    "nature": "Jolly",
     "evs": {
      "hp": 2,
-     "atk": 0,
+     "atk": 32,
      "def": 0,
-     "spa": 32,
+     "spa": 0,
      "spd": 0,
      "spe": 32
     },
     "moves": [
-     "Earth Power",
-     "Draco Meteor",
-     "Flamethrower",
-     "Dragon Pulse"
+     "Earthquake",
+     "Outrage",
+     "Stone Edge",
+     "Fire Fang"
     ],
     "level": 50,
     "gender": "M"
@@ -10311,7 +10311,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Choice Band",
+    "item": "Miracle Seed",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -10323,9 +10323,9 @@
      "spe": 0
     },
     "moves": [
-     "Grassy Glide",
-     "Wood Hammer",
+     "Drum Beating",
      "U-turn",
+     "Grassy Glide",
      "High Horsepower"
     ],
     "level": 50,
@@ -10337,18 +10337,18 @@
     "ability": "Multiscale",
     "nature": "Adamant",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 32,
-     "def": 0,
+     "def": 2,
      "spa": 0,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
+     "Ice Spinner",
      "Earthquake",
      "Extreme Speed",
-     "Roost",
-     "Dragon Dance"
+     "Thunder Punch"
     ],
     "level": 50,
     "gender": "M"
@@ -10367,10 +10367,10 @@
      "spe": 0
     },
     "moves": [
-     "First Impression",
-     "Leech Life",
+     "Close Combat",
      "Iron Head",
-     "Sucker Punch"
+     "U-turn",
+     "First Impression"
     ],
     "level": 50,
     "gender": "M"
@@ -10450,7 +10450,7 @@
    },
    {
     "species": "Scizor",
-    "item": "Scizorite",
+    "item": "Rocky Helmet",
     "ability": "Technician",
     "nature": "Adamant",
     "evs": {
@@ -10463,9 +10463,9 @@
     },
     "moves": [
      "Bullet Punch",
-     "Swords Dance",
+     "U-turn",
      "Knock Off",
-     "U-turn"
+     "Roost"
     ],
     "level": 50,
     "gender": "M"
@@ -10540,7 +10540,7 @@
     "species": "Salamence",
     "item": "Salamencite",
     "ability": "Intimidate",
-    "nature": "Adamant",
+    "nature": "Naive",
     "evs": {
      "hp": 2,
      "atk": 32,
@@ -10552,7 +10552,7 @@
     "moves": [
      "Double-Edge",
      "Earthquake",
-     "Roost",
+     "Fire Blast",
      "Dragon Dance"
     ],
     "level": 50,
@@ -10655,7 +10655,7 @@
    },
    {
     "species": "Baxcalibur",
-    "item": "Baxcalibrite",
+    "item": "Focus Sash",
     "ability": "Thermal Exchange",
     "nature": "Adamant",
     "evs": {
@@ -10667,10 +10667,10 @@
      "spe": 32
     },
     "moves": [
-     "Glaive Rush",
+     "Icicle Crash",
      "Earthquake",
-     "Ice Shard",
-     "Swords Dance"
+     "Glaive Rush",
+     "Ice Shard"
     ],
     "level": 50,
     "gender": "M"
@@ -10937,18 +10937,18 @@
     "ability": "Multiscale",
     "nature": "Adamant",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 32,
-     "def": 0,
+     "def": 2,
      "spa": 0,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
+     "Ice Spinner",
      "Earthquake",
      "Extreme Speed",
-     "Roost",
-     "Dragon Dance"
+     "Thunder Punch"
     ],
     "level": 50,
     "gender": "M"
@@ -11018,10 +11018,10 @@
      "spe": 0
     },
     "moves": [
-     "First Impression",
-     "Leech Life",
+     "Close Combat",
      "Iron Head",
-     "Sucker Punch"
+     "U-turn",
+     "First Impression"
     ],
     "level": 50,
     "gender": "M"
@@ -11094,21 +11094,21 @@
    },
    {
     "species": "Aegislash",
-    "item": "Weakness Policy",
+    "item": "Focus Sash",
     "ability": "Stance Change",
     "nature": "Adamant",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 32,
      "def": 0,
      "spa": 0,
-     "spd": 2,
-     "spe": 0
+     "spd": 0,
+     "spe": 32
     },
     "moves": [
-     "Poltergeist",
      "Shadow Sneak",
-     "King's Shield",
+     "Close Combat",
+     "Poltergeist",
      "Swords Dance"
     ],
     "level": 50,
@@ -11274,10 +11274,10 @@
      "spe": 32
     },
     "moves": [
+     "Iron Defense",
      "Psychic Fangs",
-     "Earthquake",
      "Ice Punch",
-     "Bullet Punch"
+     "Body Press"
     ],
     "level": 50,
     "gender": "M"
@@ -11414,8 +11414,8 @@
     },
     "moves": [
      "Weather Ball",
-     "Air Slash",
      "Solar Beam",
+     "Dragon Pulse",
      "Flamethrower"
     ],
     "level": 50,
@@ -11423,22 +11423,22 @@
    },
    {
     "species": "Garchomp",
-    "item": "Garchompite Z",
+    "item": "Sitrus Berry",
     "ability": "Rough Skin",
-    "nature": "Timid",
+    "nature": "Impish",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
     },
     "moves": [
-     "Earth Power",
-     "Draco Meteor",
-     "Flamethrower",
-     "Dragon Pulse"
+     "Spikes",
+     "Stealth Rock",
+     "Earthquake",
+     "Dragon Tail"
     ],
     "level": 50,
     "gender": "M"
@@ -11481,30 +11481,30 @@
     "moves": [
      "Aurora Veil",
      "Freeze-Dry",
-     "Moonblast",
-     "Encore"
+     "Encore",
+     "Blizzard"
     ],
     "level": 50,
     "gender": "M"
    },
    {
     "species": "Rillaboom",
-    "item": "Choice Band",
+    "item": "Assault Vest",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
      "hp": 32,
      "atk": 32,
-     "def": 2,
+     "def": 0,
      "spa": 0,
-     "spd": 0,
+     "spd": 2,
      "spe": 0
     },
     "moves": [
      "Grassy Glide",
-     "Wood Hammer",
+     "Drum Beating",
      "U-turn",
-     "High Horsepower"
+     "Knock Off"
     ],
     "level": 50,
     "gender": "M"
@@ -11544,18 +11544,18 @@
     "ability": "Flash Fire",
     "nature": "Modest",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
+     "def": 2,
      "spa": 32,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
-     "Flash Cannon",
      "Magma Storm",
      "Earth Power",
-     "Dark Pulse"
+     "Flash Cannon",
+     "Stealth Rock"
     ],
     "level": 50,
     "gender": "M"
@@ -11654,18 +11654,18 @@
     "ability": "Multiscale",
     "nature": "Adamant",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 32,
-     "def": 0,
+     "def": 2,
      "spa": 0,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
+     "Ice Spinner",
      "Earthquake",
      "Extreme Speed",
-     "Roost",
-     "Dragon Dance"
+     "Thunder Punch"
     ],
     "level": 50,
     "gender": "M"
@@ -11790,8 +11790,8 @@
    {
     "species": "Greninja",
     "item": "Focus Sash",
-    "ability": "Protean",
-    "nature": "Timid",
+    "ability": "Battle Bond",
+    "nature": "Modest",
     "evs": {
      "hp": 2,
      "atk": 0,
@@ -11802,9 +11802,9 @@
     },
     "moves": [
      "Dark Pulse",
-     "Ice Beam",
-     "Sludge Wave",
-     "Water Shuriken"
+     "Gunk Shot",
+     "Water Shuriken",
+     "Counter"
     ],
     "level": 50,
     "gender": "M"
@@ -11957,22 +11957,22 @@
   "team": [
    {
     "species": "Garchomp",
-    "item": "Garchompite Z",
+    "item": "Sitrus Berry",
     "ability": "Rough Skin",
-    "nature": "Timid",
+    "nature": "Impish",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
     },
     "moves": [
-     "Earth Power",
-     "Draco Meteor",
-     "Flamethrower",
-     "Dragon Pulse"
+     "Spikes",
+     "Stealth Rock",
+     "Earthquake",
+     "Dragon Tail"
     ],
     "level": 50,
     "gender": "M"
@@ -12164,7 +12164,7 @@
     "species": "Gengar",
     "item": "Gengarite",
     "ability": "Cursed Body",
-    "nature": "Modest",
+    "nature": "Timid",
     "evs": {
      "hp": 2,
      "atk": 0,
@@ -12174,9 +12174,9 @@
      "spe": 32
     },
     "moves": [
-     "Destiny Bond",
-     "Icy Wind",
-     "Shadow Ball",
+     "Hex",
+     "Will-O-Wisp",
+     "Pain Split",
      "Sludge Wave"
     ],
     "level": 50,
@@ -12206,22 +12206,22 @@
    },
    {
     "species": "Indeedee",
-    "item": "Terrain Extender",
+    "item": "Focus Sash",
     "ability": "Psychic Surge",
-    "nature": "Timid",
+    "nature": "Quiet",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
+     "def": 2,
      "spa": 32,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
      "Expanding Force",
-     "Mystical Fire",
+     "Trick Room",
      "Healing Wish",
-     "Encore"
+     "Mystical Fire"
     ],
     "level": 50,
     "gender": "M"
@@ -12270,8 +12270,8 @@
     },
     "moves": [
      "Weather Ball",
-     "Air Slash",
      "Solar Beam",
+     "Dragon Pulse",
      "Flamethrower"
     ],
     "level": 50,
@@ -12301,22 +12301,22 @@
    },
    {
     "species": "Garchomp",
-    "item": "Garchompite Z",
+    "item": "Sitrus Berry",
     "ability": "Rough Skin",
-    "nature": "Timid",
+    "nature": "Impish",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
     },
     "moves": [
-     "Earth Power",
-     "Draco Meteor",
-     "Flamethrower",
-     "Dragon Pulse"
+     "Spikes",
+     "Stealth Rock",
+     "Earthquake",
+     "Dragon Tail"
     ],
     "level": 50,
     "gender": "M"
@@ -12327,18 +12327,18 @@
     "ability": "Sturdy",
     "nature": "Modest",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
-     "Flash Cannon",
+     "Stealth Rock",
+     "Steel Beam",
      "Thunderbolt",
-     "Draco Meteor",
-     "Stealth Rock"
+     "Draco Meteor"
     ],
     "level": 50,
     "gender": "M"
@@ -12431,8 +12431,8 @@
     },
     "moves": [
      "Weather Ball",
-     "Air Slash",
      "Solar Beam",
+     "Dragon Pulse",
      "Flamethrower"
     ],
     "level": 50,
@@ -12485,8 +12485,8 @@
    {
     "species": "Greninja",
     "item": "Focus Sash",
-    "ability": "Protean",
-    "nature": "Timid",
+    "ability": "Battle Bond",
+    "nature": "Modest",
     "evs": {
      "hp": 2,
      "atk": 0,
@@ -12497,9 +12497,9 @@
     },
     "moves": [
      "Dark Pulse",
-     "Ice Beam",
-     "Sludge Wave",
-     "Water Shuriken"
+     "Gunk Shot",
+     "Water Shuriken",
+     "Counter"
     ],
     "level": 50,
     "gender": "M"
@@ -12591,10 +12591,10 @@
      "spe": 0
     },
     "moves": [
-     "First Impression",
-     "Leech Life",
+     "Close Combat",
      "Iron Head",
-     "Sucker Punch"
+     "U-turn",
+     "First Impression"
     ],
     "level": 50,
     "gender": "M"
@@ -12627,18 +12627,18 @@
     "ability": "Sturdy",
     "nature": "Modest",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
-     "Flash Cannon",
+     "Stealth Rock",
+     "Steel Beam",
      "Thunderbolt",
-     "Draco Meteor",
-     "Stealth Rock"
+     "Draco Meteor"
     ],
     "level": 50,
     "gender": "M"

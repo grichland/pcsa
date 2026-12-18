@@ -9,7 +9,9 @@ from pcsa.common.config import CGConfig
 
 
 def config(**kw):
-    return CGConfig.model_construct(avoid_leads=kw.get("avoid", []), lead_odds=kw.get("odds"))
+    return CGConfig.model_construct(
+        avoid_leads=kw.get("avoid", []), lead_odds=kw.get("odds"), avoid_together=kw.get("together", [])
+    )
 
 
 @pytest.fixture
@@ -46,3 +48,20 @@ def test_without_odds_only_an_avoided_lead_moves():
 def test_no_search_keeps_the_pick(odds):
     assert pick.repick((0, 1, 2), {}, config(odds=odds, avoid=["salamence"])) == (0, 1, 2)
     assert pick.repick((4, 3, 5), reply([[None, 1]] * 3), config(odds=odds)) == (4, 3, 5)
+
+
+def trios(matrix):
+    r = reply(matrix)
+    for option, back in zip(
+        r["notes"]["search"]["options"], (["a", "b"], ["primarina", "b"], ["a", "b"]), strict=True
+    ):
+        option["mons"] += back
+    return r
+
+
+def test_species_not_brought_together_are_never_chosen(odds):
+    r = trios([[0.1, 0.1], [0.9, 0.9], [0.2, 0.2]])
+    together = [["primarina", "salamence"]]
+    assert pick.repick((4, 3, 5), r, config(odds=odds, together=together)) == (5, 3, 4)
+    assert pick.repick((4, 3, 5), r, config(together=together)) == (5, 3, 4)  # without odds: CG's next best score
+    assert pick.repick((4, 3, 5), r, config(together=[["primarina", "golisopod"]])) == (4, 3, 5)

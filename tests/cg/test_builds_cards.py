@@ -75,6 +75,16 @@ def test_a_formless_mega_takes_its_stones_form_and_that_forms_speed(lex) -> None
     assert (x[1]["form"], later[0]["form"]) == ("charizardmegay", "charizardmegax")
 
 
+def test_the_side_moving_second_keeps_the_speed_state_the_order_was_decided_in(lex) -> None:
+    """Weak Armor raised a Ceruledge's Speed after our hit; its move that turn then counted as made at +2, which
+    put its Speed under half of ours (three records, 13 and 14 Dec 2026)."""
+    armor = {"k": "boost", "side": "opp", "mon": "ceruledge", "stats": ["spe"], "by": 2}
+    hit = [{"k": "turn", "n": 2}, {"k": "move", "side": "own", "mon": "garchomp", "move": "earthquake"}, armor,
+           {"k": "move", "side": "opp", "mon": "ceruledge", "move": "bitterblade"}]  # fmt: skip
+    facts = _facts(_enter("ceruledge") + hit + _turn(3, "ceruledge", "bitterblade"), lex, ["ceruledge"])
+    assert [(f["they_moved_first"], f["their_stage"]) for f in facts] == [(False, 0), (True, 2)]
+
+
 def test_turn_orders_that_say_nothing_of_speed_are_kept_unusable(lex) -> None:
     """Grassy Glide in Grassy Terrain, Prankster on a status move (Grimmsnarl got min_speed 122 from Reflect), a
     Shell Smash whose boost row was missed, and Illusion."""

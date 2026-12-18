@@ -22,6 +22,7 @@ from trainer import builds, data
 from pcsa.network.scorer.contract import ACTIONS, INPUTS, KIND_TURN, MOVE_SLOTS, OPP_ACTIVE, OWN_ROWS, ROWS, SWITCH0
 
 MODEL = "model"
+CLONE = "clone"  # a network whose turn actions are its own guess of the opponent's action, read in the other seat's view
 IDLE, NEED_A, NEED_B, RUN = 0, 1, 2, 3
 LABEL_DTYPES = {"own_action": np.int8, "opp_action": np.int8, "opp_forced": np.uint8, "opp_move": np.int32, "opp_shown": np.uint8}
 TRUE_SHAPES = {"opp_true_slot": ((3,), np.int8), "opp_true_moves": ((3, 4), np.int32), "opp_true_item": ((3,), np.int32),
@@ -51,11 +52,34 @@ class CollectConfig:
     shard_games: int = 1000
     teams: str | None = None  # a teams file; None: CG's shipped pool
     team_weights: tuple | None = None  # one per team of `teams`, for both seats; None: uniform draws
+    agent_weights: tuple | None = None  # one per team of `teams`: the learner's seat draws from these and is seat 0 of
+    # every game; `team_weights` are then the other seat's (both must be given)
+    picker: tuple | str | None = None  # who answers team preview (the gym's `picker`): one for both seats, or
+    # (seat 0's, seat 1's); None: random picks
+    clone: str = ""  # a player's name (a network in `nets`): at a turn its action is drawn from that network's odds of
+    # the opponent's action in the other seat's view (what the live tune of the opponent head fits); its replacements
+    # are the network's own
+    clone_sharpen: float = 1.0  # the clone's odds are raised to this power before the draw (above 1: fewer unlikely moves)
 
 
-def _team_weights(cfg: CollectConfig) -> list[float] | None:
-    """`cfg.team_weights` as the gym's BatchEnv takes them: one sequence, for both seats."""
+def _team_weights(cfg: CollectConfig) -> list[float] | tuple[list[float], list[float]] | None:
+    """`cfg.team_weights` as the gym's BatchEnv takes them: one sequence for both seats, or with `agent_weights` the
+    pair (the learner's seat's, the other seat's)."""
+    if cfg.agent_weights is not None:
+        if cfg.team_weights is None:
+            raise ValueError("agent_weights need team_weights for the other seat")
+        return [float(w) for w in cfg.agent_weights], [float(w) for w in cfg.team_weights]
     return None if cfg.team_weights is None else [float(w) for w in cfg.team_weights]
+
+
+def _env_args(cfg: CollectConfig) -> dict:
+    """The gym's arguments for the teams' draws and picks."""
+    out: dict = {"team_weights": _team_weights(cfg)}
+    if cfg.agent_weights is not None:
+        out["agent_seat"] = 0
+    if cfg.picker:
+        out["picker"] = tuple(cfg.picker) if isinstance(cfg.picker, (tuple, list)) else cfg.picker
+    return out
 
 
 def _weights(pairs: tuple) -> tuple[list[str], np.ndarray]:
@@ -164,6 +188,48 @@ class Store:
         self.cf.pop((g, 1), None)
 
 
+class Cloner:
+    """The clone's turns. Its network is asked, in the other seat's view of the game (the opponent's true builds
+    seen, as the live rows are made), what the opponent will do; the clone's action is drawn from those odds. The
+    network's memory of that view is one slot per game and viewing seat: the turn requests the clone answered and
+    the viewer's own replace requests."""
+
+    def __init__(self, net: model.Net, n: int, device, lay: contract.Layout, seed: int, sharpen: float = 1.0) -> None:
+        self.net, self.device, self.lay, self.sharpen = net, device, lay, float(sharpen)
+        self.mem = model.Cache(net, 2 * n, device)
+        self.rng = np.random.default_rng(seed)
+
+    def reset(self, g: int) -> None:
+        self.mem.reset([2 * g, 2 * g + 1])
+
+    @torch.no_grad()
+    def watch(self, obs, rows: np.ndarray, seat: np.ndarray) -> None:
+        """The viewer's own decisions `rows` (its replace requests) join the memory of its view."""
+        if len(rows):
+            b = {k: torch.from_numpy(np.ascontiguousarray(np.asarray(getattr(obs, k))[rows])).to(self.device) for k in INPUTS}
+            self.net.forward(b, memory=self.mem, slots=torch.as_tensor(2 * rows + seat[rows], device=self.device))
+
+    @torch.no_grad()
+    def actions(self, env, obs, rows: np.ndarray, seat: np.ndarray, fallback: np.ndarray, stats: Counter) -> np.ndarray:
+        """The clone's actions at its turn decisions `rows` (game slots); `fallback` where the odds name no legal one."""
+        views = [env.snapshot(int(g), views=True).tensors(int(1 - seat[g]), oracle=True) for g in rows]
+        b = {k: torch.from_numpy(np.stack([np.asarray(getattr(v, k)) for v in views])).to(self.device) for k in INPUTS}
+        slots = torch.as_tensor(2 * rows + (1 - seat[rows]), device=self.device)
+        odds = self.net.forward(b, memory=self.mem, slots=slots)["p_opp"].float().cpu().numpy()
+        own_rows, own_ids, mask = np.asarray(obs.rows), np.asarray(obs.row_ids), np.asarray(obs.mask).astype(bool)
+        out = fallback.copy()
+        for j, g in enumerate(rows):
+            perm = own_to_view(own_rows[g], own_ids[g], np.asarray(views[j].row_ids), self.lay)
+            legal = np.flatnonzero(mask[g] & (perm >= 0))
+            w = odds[j, perm[legal]].astype(np.float64) ** self.sharpen if len(legal) else np.zeros(0)
+            if w.sum() > 1e-9:
+                out[j] = legal[self.rng.choice(len(legal), p=w / w.sum())]
+                stats["clone_actions"] += 1
+            else:
+                stats["clone_fallbacks"] += 1
+        return out
+
+
 class Brancher:
     """Game copies: every legal pair of actions of a turn, each played to the end in a second BatchEnv."""
 
@@ -202,7 +268,7 @@ class Brancher:
         res = np.zeros((len(roots), ACTIONS, ACTIONS), np.float32)
         ok = np.zeros((len(roots), ACTIONS, ACTIONS), np.bool_)
         benv = cg.BatchEnv(cfg.teams, m, seed=int(self.rng.integers(1, 2**31 - 1)), max_steps=cfg.max_steps, threads=cfg.threads,
-                           replace_before_rows=cfg.live_order, team_weights=_team_weights(cfg))  # fmt: skip
+                           replace_before_rows=cfg.live_order, **_env_args(cfg))  # fmt: skip
         seeds = [int(self.rng.integers(1, 2**31 - 1)) for _ in roots]  # one per turn: every pair has the same luck
         with_model = [i for i, r in enumerate(roots) if self.names[r["fin"]] == MODEL]
         if with_model:
@@ -317,16 +383,22 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
         x.eval()
     rng = np.random.default_rng(cfg.seed)
     env = cg.BatchEnv(cfg.teams, n, seed=cfg.seed, max_steps=cfg.max_steps, threads=cfg.threads, replace_before_rows=cfg.live_order,
-                      team_weights=_team_weights(cfg))  # fmt: skip
+                      **_env_args(cfg))  # fmt: skip
     builtin = [x for x in names if x not in nets] + ["random"]  # the last steps slots done with their share
     to_builtin = np.asarray([builtin.index(x) if x not in nets else -1 for x in names], np.int64)
     learner = names.index(cfg.learner) if cfg.learner else -1
+    if cfg.agent_weights is not None and learner < 0:
+        raise ValueError("agent_weights need a learner: its seat draws from them")
+    clone = names.index(cfg.clone) if cfg.clone else -1
+    if clone >= 0 and cfg.clone not in nets:
+        raise ValueError(f"the clone {cfg.clone!r} is a player but no network of that name was given")
+    cloner = Cloner(nets[cfg.clone], n, device, lay, cfg.seed + 2, cfg.clone_sharpen) if clone >= 0 else None
 
     def draw(k: int) -> np.ndarray:
         """[k, 2]: the two players of k new games."""
         a = rng.choice(len(names), size=(k, 2), p=weights).astype(np.int8)
-        if learner >= 0:
-            a[np.arange(k), rng.integers(0, 2, k)] = learner
+        if learner >= 0:  # seat 0 when the learner's seat has teams of its own (the gym's agent seat)
+            a[np.arange(k), 0 if cfg.agent_weights is not None else rng.integers(0, 2, k)] = learner
         return a
 
     actor = draw(n)
@@ -406,6 +478,11 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
                 b = {k: torch.from_numpy(np.ascontiguousarray(np.asarray(getattr(obs, k))[rows])).to(device) for k in INPUTS}
                 out = nets[names[i]].act(b, generator=gen, memory=mem, slots=torch.as_tensor(2 * rows + seat[rows], device=device))
                 acts[rows], logp[rows], value[rows] = (out[k].cpu().numpy() for k in ("action", "logp", "value"))
+        if cloner is not None:
+            rows = np.flatnonzero(live & (who == clone) & (kind == KIND_TURN))
+            if len(rows):
+                acts[rows] = cloner.actions(env, obs, rows, seat, acts[rows], stats)
+            cloner.watch(obs, np.flatnonzero(live & (actor[ar, 1 - seat] == clone) & (kind != KIND_TURN)), seat)
         pos = store.add(obs, seat, who, logp, value)
 
         if table is not None:  # a heuristic-build sequence: this decision and the seat's earlier ones, one guess
@@ -520,6 +597,8 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
             next_id += 1
             for mem in shared.values():
                 mem.reset([2 * g, 2 * g + 1])
+            if cloner is not None:
+                cloner.reset(g)
         if ready_games >= cfg.shard_games:
             write()
         step += 1

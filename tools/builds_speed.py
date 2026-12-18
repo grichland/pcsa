@@ -61,7 +61,9 @@ class CardTracker(Tracker):
     screens: set[str] = field(default_factory=set)
     own_boost: dict[str, int] = field(default_factory=dict)
     hit: dict | None = None  # our attack the next HP loss of theirs belongs to
-    snap: dict[str, dict] = field(default_factory=dict)  # per side, the speed state at its first move this turn
+    snap: dict[str, dict] = field(default_factory=dict)  # per side, the speed state its first move's order had
+    # stages, paralysis and tailwind as the turn's first move started: what decided the turn's order
+    decided: tuple[dict, set, set] | None = None
     terrain: str = ""
     shown_ability: dict[str, str] = field(default_factory=dict)  # their mon -> the ability it showed last
     boosting: tuple[str, str, int] | None = None  # their (mon, Speed-raising move, turn) awaiting its boost row
@@ -78,6 +80,8 @@ class CardTracker(Tracker):
                 continue
             self._watch(e)
             if e.get("k") == "move" and e.get("side") in ("own", "opp") and e["side"] not in self.snap:
+                if not self.snap:
+                    self.decided = (dict(self.stage), set(self.par), set(self.tailwind))
                 self.snap[e["side"]] = self._snapshot(e)
             self.turn.append(e)
             self._state(e)
@@ -91,11 +95,22 @@ class CardTracker(Tracker):
         fact = order_fact(self, self.turn)
         if fact is not None:
             self.facts.append(fact)
-        self.snap = {}
+        self.snap, self.decided = {}, None
         super()._close_turn()
 
     def _snapshot(self, e: dict) -> dict:
-        """The speed state as this side's first move of the turn starts (before what the move itself changes)."""
+        """The speed state of this side's first move of the turn: stages, paralysis and tailwind as the turn's
+        FIRST move started, which is what decided the order. What that first move changed for the side moving
+        second (Weak Armor's +2 after our hit, a paralysis) came after it (18 Dec 2026: three Ceruledge)."""
+        now = self.stage, self.par, self.tailwind
+        if self.decided is not None:
+            self.stage, self.par, self.tailwind = self.decided
+        try:
+            return self._snapshot_now(e)
+        finally:
+            self.stage, self.par, self.tailwind = now
+
+    def _snapshot_now(self, e: dict) -> dict:
         mon = to_id(e.get("mon"))
         if e.get("side") == "own":
             return {"mon": mon, "speed": self._our_speed(mon), "trick_room": self.trick_room, "terrain": self.terrain}

@@ -179,6 +179,13 @@ class CGConfig(Strict):
     mid_turn_events: bool  # the battle messages read before a replacement go to CG as screen_messages
     margin_s: float = Field(ge=0)  # our answer is back this long before the runner stops waiting
     avoid_leads: list[str] = []  # species ids not led with (pcsa.cg.pick)
+    avoid_together: list[list[str]] = []  # groups of species ids not brought together (pcsa.cg.pick)
+    standoff_turns: int | None = Field(default=None, ge=1)  # turns in a row in before a close switch is taken
+    standoff_lead: float = Field(default=0.2, ge=0)  # how far behind CG's choice that switch may score (cg.standoff)
+    standoff_min_hp: float = Field(default=0.25, ge=0, le=1)
+    standoff_drowsy_lead: float | None = Field(
+        default=None, ge=0
+    )  # a drowsy active leaves when a switch is this close
     read_top_p: float | None = Field(default=None, gt=0, le=1)  # the worst case over their likeliest replies
     playouts: dict[str, int] | None = None  # our turns by playouts (pcsa.network.playouts.Options); null: lookahead's
     lead_odds: str | None = None  # a tools/opp_leads.py file: our three by average value against their likely leads

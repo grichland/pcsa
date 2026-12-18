@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import itertools
 import json
 import sys
 from pathlib import Path
@@ -138,19 +137,44 @@ def lookahead_table(pool: list, store: dict, catalog: dict, lex: Lex) -> tuple[d
 def item_clause_pick(recs: list[dict]) -> list[int] | None:
     """Which build of each record a team takes: the choice with the largest total share whose six items all differ
     (the Item Clause; ties to the earlier builds). A record without builds takes 0; None when no choice is legal."""
-    options = [list(range(len(r.get("builds") or []))) or [0] for r in recs]
-    best, best_score = None, -1.0
-    for choice in itertools.product(*options):
-        items = [
-            to_id((r.get("builds") or [{}])[i].get("item"))
-            for r, i in zip(recs, choice, strict=True)
-            if r.get("builds")
-        ]
-        if len(set(items)) != len(items):
-            continue
-        score = sum(float(r["builds"][i]["share"]) for r, i in zip(recs, choice, strict=True) if r.get("builds"))
-        if score > best_score + 1e-9:
+    # Per record only its best build of each item can be in the answer, and a branch that cannot beat the best
+    # found so far is cut: trying every combination took hours once records held 30 builds (18 Dec 2026).
+    options: list[list[tuple[int, str | None, float]]] = []
+    for r in recs:
+        held: dict[str, tuple[int, str | None, float]] = {}
+        for i, b in enumerate(r.get("builds") or []):
+            item, share = to_id(b.get("item")), float(b["share"])
+            if item not in held or share > held[item][2] + 1e-9:
+                held[item] = (i, item, share)
+        options.append(sorted(held.values()) or [(0, None, 0.0)])
+    reach = [0.0] * (len(options) + 1)  # the largest total share the records from k on can still add
+    for k in range(len(options) - 1, -1, -1):
+        reach[k] = reach[k + 1] + max(share for _, _, share in options[k])
+    best: list[int] | None = None
+    best_score = -1.0
+    choice: list[int] = []
+    used: set[str] = set()
+
+    def walk(k: int, score: float) -> None:
+        nonlocal best, best_score
+        if score + reach[k] <= best_score + 1e-9:
+            return
+        if k == len(options):
             best, best_score = list(choice), score
+            return
+        for i, item, share in options[k]:
+            if item is None:
+                choice.append(i)
+                walk(k + 1, score + share)
+                choice.pop()
+            elif item not in used:
+                used.add(item)
+                choice.append(i)
+                walk(k + 1, score + share)
+                choice.pop()
+                used.discard(item)
+
+    walk(0, 0.0)
     return best
 
 

@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from pcsa.cg import anomalies, pick, read_reply, slots, startup
+from pcsa.cg import anomalies, pick, read_reply, slots, standoff, startup
 from pcsa.cg.messages_log import MessageLog
 from pcsa.cg.stream import Stream
 from pcsa.cg.transport import WALL, CGError, CGTimeout, Transport, TransportFailed, make_transport
@@ -135,8 +135,9 @@ class CGPlayer:
             notes["preview_corrected"] = list(request.events[0].get("opp_preview") or ())
             self._note(request.battle_tag, {"preview_corrected": notes["preview_corrected"]})
             log.warning("cg_preview_corrected", battle=request.battle_tag, preview=notes["preview_corrected"])
-            stream = self.streams[request.battle_tag] = Stream(request.battle_tag, brought=stream.brought,
-                                                               anomalies=stream.anomalies, found=stream.found)
+            stream = self.streams[request.battle_tag] = Stream(
+                request.battle_tag, brought=stream.brought, anomalies=stream.anomalies, found=stream.found
+            )
         if stream.changed(request):
             notes["stream_changed"] = True
             self._note(request.battle_tag, {"stream_changed": seq})
@@ -147,6 +148,17 @@ class CGPlayer:
         reply = read_reply.reread(reply, self.cfg.read_top_p)
         if read := (reply.get("notes") or {}).get("read"):
             log.event("read", battle=request.battle_tag, seq=seq, **read)
+        earlier = [r for _, r in sorted(self._stream(request.battle_tag).answers.items())]
+        reply = standoff.leave(
+            reply,
+            earlier,
+            self.cfg.standoff_turns,
+            self.cfg.standoff_lead,
+            self.cfg.standoff_min_hp,
+            self.cfg.standoff_drowsy_lead,
+        )
+        if left := (reply.get("notes") or {}).get("standoff"):
+            log.event("standoff", battle=request.battle_tag, seq=seq, **left)
         self._stream(request.battle_tag).answers[seq] = reply
         self._watch(request.battle_tag, reply)
         return self._answer(reply, request, {**notes, **asked})

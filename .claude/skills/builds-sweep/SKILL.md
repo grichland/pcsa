@@ -316,3 +316,84 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     Edit with Python and UTF-8, and compare species names with `ascii()`.
   - **The project check fails on an owner's uncommitted `config/agent.yaml`** (the player-line pin and the
     configuration page). Check those two tests with the file stashed, and commit only the sweep's files.
+- 18 Dec 2026 sweep (383 battles from 14 Dec 09:14 to 18 Dec 03:00, 2,298 records; no review agents):
+  - **Automatic review again:** 2,269 settled, 29 flagged and written by hand (`batch-fixes.json`; two species
+    authored from nothing: Cofagrigus, Wigglytuff). `distributions.json` was copied from the 14 Dec sweep.
+  - **A fix's source tag must be one of confirmed, world, pool, ladder, `web:<url>` or authored.** merge refused three
+    records tagged `shared`.
+  - **Don't run a fix script twice.** It rewrites its own `batch-*.json` with only the records still open, so the file
+    no longer shows what was merged; the store is the record.
+  - **`no_stone_despite_data`: don't copy the species' top stone build into the record.** For a physical record that
+    was a special set. Keep the record's own build and add it again holding the stone at a small share (0.05).
+  - **CG's checker also warns on plausibility,** after the hard rules pass: a Timid Garchompite Z with Earthquake,
+    Fire Fang and Swords Dance; an Assault Vest set with Stealth Rock. Match nature and spread to the moves' side.
+    One such Garchomp was fixed in the store after the export, so it reaches CG with the next sweep.
+  - **Six speed records conflict in every build** (two Basculegion, Scovillain, Kingambit, Goodra-Hisui, Primarina):
+    look at whether a Choice Scarf or a misread turn explains them before the next sweep.
+  - **Why it matters:** a rematch with a team already in CG's table was won 51% of 51 times, one not yet in it 32% of
+    34 (to 18 Dec). The table ran a week stale before this sweep; sweep daily while a run is live.
+- 18 Dec 2026, second sweep (74 battles of 18 Dec, 03:38 to 14:29, 444 records; a distributions agent, three
+  reviewers and two checker passes; label `2026-12-18-2`):
+  - **Rebuild the distributions, don't copy them.** The file copied since 11 Dec agreed with 75% of the evidence
+    cards (whole move sets seen 25 times were absent); the rebuilt one (222 species, 1,646 builds, up to 32 a
+    species) agrees with 99.6%, and the automatic review then flagged nothing (444 of 444 settled). The checker
+    still found 15 incoherent shared builds (a Speed-lowering nature on 32 Speed points, Adamant on mixed sets, Bold
+    on a physical set): fixed by hand in `distributions.json` and in the batch that had copied them. The generator
+    needs those guards.
+  - **The automatic review is right on items and wrong on spreads.** Against the first reviewer on 62 brought
+    records: same first item 87%, same first spread 53%, same first build 32%. So the day's other 51 battles went
+    to two more reviewers, each starting from `auto.json` (the script's `start_from`); their first build differed
+    from the automatic one on 42 of 73 and 46 of 70 brought records. Nearly all of it is the damage we TAKE, which
+    the deduction does not use (Choice Band Dragonite given Weakness Policy, Choice Specs Archaludon given Red Card,
+    a 0-SpA Gholdengo given Modest 32 SpA), then a Mega Evolution on the final turn and bulk. Agents for the day's
+    battles are worth it while a run is live; the deduction needs that damage before it can stand alone.
+  - **A second review run in the same folder:** `skip_distributions`, `batch_offset` and `start_from` in the script's
+    `args`. Move the batch files already merged into `merged/` first, or the checker audits them again and a
+    re-merge would undo later fixes.
+  - **The export hung for ten minutes and would have run for hours:** `item_clause_pick` tried every combination of
+    builds, which was fine at 5 builds a record and not at 30. It now keeps each record's best build per item and
+    cuts a branch that cannot beat the best found: the whole store in 0.1 s, the same answers on 4,000 random cases.
+  - **Old no-evidence records were re-settled** with the new distributions (the 2,956 `auto:rules` records of 9 to
+    18 Dec; `refresh-no-evidence.json`, made with `builds_autoreview.py --all --keys`). The store grew to 60 MB and
+    `seen_teams_o.json` to 30 MB, and the exports of 9 to 17 Dec changed (unbrought members' builds), so CG was told
+    to take those days again. Deduction records were not redone: against the reviewer the new table was no closer
+    than the old (same items and spreads, fewer shared move sets).
+  - **Speed conflicts "in every build": read the log for Baton Pass before fixing any.** Walls recorded with 0
+    Speed points had moved before our 105-Speed Archaludon, and no fact against our Archaludon was impossible, so I
+    gave 24 automatic records the nearest spread that fits (`batch-speed-fixes.json`, `batch-speed-fixes-2.json`).
+    The checker then found 8 of them were Baton Pass receivers holding +1 to +6 Speed from Scolipede, Espathra or
+    Lopunny (three Clefable, Umbreon, Empoleon, Espeon, Scolipede, Corviknight): their bounds are void, and it put
+    those builds back. For the rest it swapped the nature before shaving points (no Jolly on 6 Speed points) and
+    checked the hits: plain damage contradicted 6 of the 24. Both files were merged again after the checker.
+    `conflicts` now lists 48 records, all explained: 21 speed (11 Baton Pass receivers, 8 Choice Scarf alternatives
+    agents kept, Ditto after Imposter, one tightened bound) and 26 without a stone where damage or turn order pins
+    another item.
+  - **The automatic records of 9 to 17 Dec were not damage-checked.** `output/builds_sweep/scratch/checker/dmg18b.py`
+    tests every plain hit we took against every build; run it over them in the next sweep.
+  - **Card bug fixed: the side moving second had its speed state read too late,** as its own move started, so after
+    what the first move did to it. Weak Armor's +2 after our hit gave three Ceruledge the bounds 94..97; a paralysis
+    from our Thunderbolt halved their Speed for a turn it was not halved; our own Speed was read after their Icy
+    Wind or Thunder Wave (9 of 25 facts against our Ceruledge were impossible). `CardTracker` now keeps the stages,
+    paralysis and tailwind of the turn's first move. 85 facts on 84 cards changed and 31 bounds. Only the cards'
+    `speed` sections were replaced, from a re-extract into a scratch folder (a full re-extract would also replace
+    every `pool_matches`), then `builds_store.py refresh`.
+  - **Two battles were left out on purpose:** battle 17 of run 115801 (the run was stopped in it) and the 14:56
+    battle the laptop's crash cut. Each would record a partial bring as the team's bring.
+  - **For the extractor, from the reviewers:** add the damage we take (our HP is logged in exact numbers; it pinned
+    Expert Belt, Choice Specs and Choice Band and several 0-Atk spreads); make the turn-order facts the cards skip
+    (`output/builds_sweep/scratch/checker/order18.py` reads them from the midturn messages: 141 facts in 23
+    battles); compare every "used X" message with the log; take move power from CG's table (First Impression is 100).
+    Exact HP also comes from recoil on a knock-out, Pain Split and Leech Seed's heal. Contact that triggers nothing
+    rules items out (Rough Skin's damage alone: no Rocky Helmet; no switch after our contact move: no Red Card).
+  - **Card bugs still open:** a Baton Pass receiver is read at +0 (two bounds void in one chain); our Speed ignores
+    an item we received by Trick; Trick still hides the item it gives; a Mega's bounds are in base-form Speed; the
+    final turn's moves and Mega Evolutions are not in the store's confirmed parts (15 more this sweep).
+  - **To check with CG:** recoil looks floored, not rounded (five readings); Knock Off from a Meowscarada showed no
+    Protean message and it kept its Grass type; no Corviknight showed Pressure on entry; Electro Shot's power and
+    SpA rise against `moves.json` (three hits fit 144-169 SpA only). CG's "attacks with no investment" warning
+    fires on a real singles spread (Gengar 24/0/0/10/0/32, pinned by Pain Split): keep those builds.
+  - **Live belief, 37 cases in 74 battles (25 in losses):** the worlds lack whole classes that decided games:
+    Choice Band Terrakion, Meowscarada and Dragonite, Choice Specs Archaludon (three times), physical Mega Heatran,
+    Choice Scarf Persian-Alola, 32 HP Dragonite and Salamence, bulky Mega Gengar on 24/0/0/10/0/32, Careful Gliscor,
+    0-Atk Impish Dondozo, a bulky Trick Room Chandelure. "Generated" world sets were wrong every time, and worlds
+    kept items the battle had ruled out (Life Orb after four hits with no recoil, Leftovers, White Herb).

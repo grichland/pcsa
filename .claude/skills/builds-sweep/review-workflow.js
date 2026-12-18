@@ -45,6 +45,12 @@ BUILD RULES (the owner's; follow exactly):
   * (9 Dec) TURN ORDER THE CARD SKIPS: when our Pokemon chose a non-priority move and fainted before moving, the opponent was faster: that is a speed fact.
   * (9 Dec) EVIDENCE TO LOOK FOR: screens or weather lasting 8 turns (Light Clay, Damp Rock), sand ending after 5 (no Smooth Rock), a third of HP back on re-entry (Regenerator), 100% to 1% under a knock-out hit (Focus Sash), the same move every time it came in (a Choice item).
   * (7 Dec) The battle log and the card MISS the battle's final turn and any turn where our Pokemon fainted before our next move menu (the log panel was not opened). What the opponent showed there (a Mega Evolution, a move, an item, an ability, weather from an ability) was still read on screen: look in the run's events file, ${ROOT}\output\runs\<run>\events.jsonl, at the "midturn_message" lines between this battle's battle_start and battle_end (the battle_start line carries the battle_id; the card names the run and battle folder). Treat a move, item, Mega or ability named there as CONFIRMED and say so in the reason (source "confirmed"). Example: run 20261207-011651-run battle 7, Charizard: "Charizardite ... is reacting", "The sunlight turned harsh!" (Drought = Charizardite Y), "used Solar Beam!".
+  * (18 Dec) MOVE POWER comes from ${ROOT}\\assets\\game\\cg\\moves.json, never from memory: First Impression is 100 in Champions (90 in Showdown).
+  * (18 Dec) DAMAGE WE TAKE pins more than damage we deal, and the cards carry none of it: our HP is logged in exact numbers. Compute their hits on us (it gave Expert Belt Dragonite, Choice Specs Archaludon, Choice Band Rillaboom, 0-Atk Mega Metagross, a special Meowscarada). Tells: damage at 4x that is not a multiple of four means a final 1.2x or 1.3x item (Expert Belt, Life Orb); recoil shows the user's HP. Our own side changes the numbers: Primarina's Torrent below a third HP, a burn on our attacker, Protean working once per entry.
+  * (18 Dec) When damage pins only the bulk (say 32 HP), do not copy one slow spread into every build: check championsbattledata singles for where the other 32 points go and keep a fast alternative with a share. Cached singles files: ${ROOT}\\output\\builds_sweep\\scratch\\distributions (cbd and r1218 folders); use them before fetching.
+  * (18 Dec) A part the record confirms has source "confirmed" on EVERY build, also on builds copied from ${DIST}. When you swap a status move for an attack, re-check the three-attack rule. The leftover 2 points never go to Speed or an unused attacking stat unless a listed singles spread does exactly that.
+  * (18 Dec) Compare every "used X" midturn message with the log, not only the final turn's: a move can be missing from the log mid-battle.
+  * (18 Dec) merge sorts a record's builds by share, so listing a less likely build first does nothing. Keep six different items possible within each battle's builds instead.
 `
 
 const RECORD = `
@@ -80,6 +86,7 @@ const REVIEW_SCHEMA = {
 }
 
 const batches = args.batches
+const OFFSET = args.batch_offset || 0  // batch files are numbered from OFFSET + 1 (a second review run in the same sweep folder)
 log(`${batches.length} batches, ${batches.reduce((n, b) => n + b.length, 0)} battles`)
 
 phase('Distributions')
@@ -88,7 +95,8 @@ const DIST_SCHEMA = {
   properties: { file: { type: 'string' }, species: { type: 'integer' }, added: { type: 'array', items: { type: 'string' } }, fixed: { type: 'array', items: { type: 'string' } }, lessons: { type: 'array', items: { type: 'string' } } },
   required: ['file', 'species', 'added', 'fixed', 'lessons'],
 }
-const dist = await agent(
+// args.skip_distributions: the sweep's distributions.json exists already (a second review run in the same folder)
+const dist = args.skip_distributions ? { file: DIST, skipped: true } : await agent(
 `You refresh pcsa's shared no-evidence build distributions before the review of the builds sweep. Do NOT touch the phone, adb, scrcpy or any pcsa run; write only ${DIST} and files in your own scratch folder ${ROOT}\\output\\builds_sweep\\scratch\\distributions. Never edit Champions Gym.
 Start from the previous file ${args.prev_distributions || (ROOT + '\\output\\builds_sweep\\consistency\\distributions.json')} (read its "note" for the format and the data order; keep that format). Write the new file to ${DIST} with "generated": "${args.today || ''}".
 - Cover every species that appears in the store ${ROOT}\\assets\\sets\\builds_md.json (records keyed "<battle_id>/<species_id>") or in the cards ${JSON.stringify(args.cards || [])} in ${ROOT}\\output\\builds_sweep (cards keyed the same, under "cards"). Read the files with short python filters (${PY}); they are large.
@@ -103,14 +111,14 @@ phase('Review')
 const reviewers = batches.map((ids, i) => () => agent(
 `You review opposing Pokemon builds for pcsa (${ROOT}). Do NOT touch the phone, adb, scrcpy or any pcsa run, and do not edit anything under ${ROOT} except your own output file. Never edit Champions Gym.
 
-Your batch: ${ids.length} battles (batch ${i + 1}). Battle ids: ${JSON.stringify(ids)}.
+Your batch: ${ids.length} battles (batch ${i + 1 + OFFSET}). Battle ids: ${JSON.stringify(ids)}.
 Today is ${args.today || 'the date your shell prints'}. Evidence cards: the files ${JSON.stringify(args.cards || ['cards-*.json'])} in ${ROOT}\\output\\builds_sweep ({"cards": {"<battle_id>/<species_id>": card}} or a list — inspect first). The files are large: read only your battles' cards with a short python filter (${PY}). Each card: species, brought, revealed (moves/item/item_how/ability/mega), speed facts and bounds, damage notes, world_builds (builds CG's lookahead believed, with weight), pool_matches. If a card is unclear, the battle's own log is at ${ROOT}\\output\\runs\\<card.run>\\battle-*\\battle_log.txt (find the battle by battle_id.json).
 ${RULES}
 ${RECORD}
-Write your file to ${OUT}\\batch-${i + 1}.json (create the folder). Cover EVERY card of your battles (6 per battle).
+Write your file to ${OUT}\\batch-${i + 1 + OFFSET}.json (create the folder). Cover EVERY card of your battles (6 per battle).${args.start_from ? `\nA FIRST VERSION of every record of your battles is in ${args.start_from} (same format; the automatic review: Champions Gym's own deduction for the brought Pokemon, the shared distribution for the ones with no evidence). Copy the no-evidence records as they are, apart from a mistake you notice: they already follow the shared-distribution rule. Spend your effort on the brought Pokemon: the automatic review ignores most damage and the turn order the cards skip, so check each against the battle log (damage both ways, turn order, midturn messages) and correct item, nature, spread and moves where the battle pins them. Against a reviewer its first build differed on half of the brought records, mostly in spread or nature.` : ''}
 Also, per battle, compare what CG believed (world_builds) with the confirmed facts and your reviewed builds; report the cases where the live belief was clearly wrong or implausible in a way that could have changed a decision (like a Glimmora given Glimmoranite most of the weight when it held a Focus Sash).
 Return the structured summary.`,
-  { label: `review:batch-${i + 1}`, phase: 'Review', schema: REVIEW_SCHEMA }))
+  { label: `review:batch-${i + 1 + OFFSET}`, phase: 'Review', schema: REVIEW_SCHEMA }))
 
 const research = () => agent(
 `You fill build GAPS for pcsa: species seen on the Reg M-D ladder for which neither Champions Gym's pool nor pcsa's data has any build. Do NOT touch the phone or any pcsa run; write only your output file. Never edit Champions Gym.
@@ -139,7 +147,7 @@ const CHECK_SCHEMA = {
 }
 const check = await agent(
 `You audit the reviewed builds of pcsa's builds sweep for coherence and fix them in place. Files: ${OUT}\\batch-*.json and, if it exists, ${OUT}\\catalog.json. Today is ${args.today || 'the date your shell prints'}. Do not touch the phone or any pcsa run; edit only those files. Never edit Champions Gym.
-Write a python script (under ${ROOT}\\output\\builds_sweep\\scratch\\checker) that checks EVERY record mechanically, then fix what it finds, then re-run until clean:
+Write a python script (under ${ROOT}\\output\\builds_sweep\\scratch\\checker; the 18 Dec audit's scripts are there and can be reused: check18.py the main audit, dist18.py no-evidence records against distributions.json, order18.py turn order from the midturn messages, verify18.py damage) that checks EVERY record mechanically, then fix what it finds, then re-run until clean:
 - schema as below; 4 distinct moves; shares sum to 1 (+-0.01); points each <=32, total <=66 and >=60 unless a reason says otherwise;
 - confirmed moves/item/ability present in every build of the record; speed bounds respected (compute Speed with CG's formula: ${PY} -c "import champions_gym as cg; help(cg)" to find a stat helper, or src\\pcsa\\network\\evidence.py stat_from_points);
 - nature/spread/moveset coherence (special moves with SpA investment and a SpA or neutral-SpA nature, physical with Atk, no points in an unused attacking stat, Choice/Assault Vest with no status moves);

@@ -116,7 +116,8 @@ def split(rows: dict, share: float) -> tuple[dict, dict | None]:
 def tune(net: model.Net, rows: dict, a: argparse.Namespace, log=print, heldout: dict | None = None) -> list[dict]:
     """Trains `net` in place; returns one entry per epoch. Without held-out rows: stops at `a.target` or after
     `a.patience` epochs without a better top-1. With them: keeps the lowest held-out log-loss and stops after
-    `a.patience` epochs without a better one; `a.target` is not used."""
+    `a.patience` epochs without a better one; `a.target` is not used, unless `a.until_target` says to go on until
+    the training rows reach it (the held-out numbers of every epoch are then what the run is for)."""
     before = copy.deepcopy(net).eval()
     for p in before.parameters():
         p.requires_grad_(False)
@@ -145,7 +146,10 @@ def tune(net: model.Net, rows: dict, a: argparse.Namespace, log=print, heldout: 
         if heldout is not None:
             if best is None or got["held"]["loss"] < best["held"]["loss"]:
                 best, kept = got, copy.deepcopy(net.state_dict())
-            if epoch - best["epoch"] >= a.patience:
+            if getattr(a, "until_target", False):
+                if got["top1"] >= a.target:
+                    break
+            elif epoch - best["epoch"] >= a.patience:
                 break
             continue
         if best is None or got["top1"] > best["top1"]:
@@ -181,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="the most recent share of the battles held out; the best network is then the one that names "
                          "them best (lowest log-loss), and --target is not used")  # fmt: skip
     ap.add_argument("--keep-last", action="store_true", help="keep the last epoch's network, not the best one")
+    ap.add_argument("--until-target", action="store_true",
+                    help="with --holdout: train until the training rows reach --target, whatever the held-out loss does")
     ap.add_argument("--workers", type=int, default=12, help="processes rebuilding stale rows first (1: in this one)")
     a = ap.parse_args(argv)
     if a.device.startswith("cuda"):
@@ -206,7 +212,8 @@ def main(argv: list[str] | None = None) -> int:
     last = {k: v for k, v in history[-1].items() if k not in ("epoch", "kept")}
     run = max(h["epoch"] for h in history)
     if held is not None:
-        ended = "held-out loss stopped falling" if run < a.max_epochs else "out of epochs"
+        reached = getattr(a, "until_target", False) and last["top1"] >= a.target
+        ended = "target" if reached else "held-out loss stopped falling" if run < a.max_epochs else "out of epochs"
     else:
         ended = "target" if last["top1"] >= a.target else "stalled" if run < a.max_epochs else "out of epochs"
     name = a.name or f"{start.stem}-live-{len(rows['label']):05d}"

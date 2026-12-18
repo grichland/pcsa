@@ -3,7 +3,12 @@
 Each iteration the learner holds one seat of every game, by default against its earlier snapshots (more games
 against those it loses to). PPO on the outcome: GAE from the value head, one lambda-return target for the value,
 the played cell and row. A heuristic-build row takes its true-build twin's advantage and return, its policy term
-weighted by pi(a | heuristic) / pi(a | true), capped."""
+weighted by pi(a | heuristic) / pi(a | true), capped.
+
+Against the clone (the owner, 18 Dec 2026): `clone` names a network tuned on what real opponents did; it plays the
+other seat's turns from its odds of the opponent's action (collect.Cloner). With `agent_teams` the learner plays
+the teams file's last teams (ours) from seat 0 against the teams before them (the ladder teams, bringing what they
+brought when `picker` says "observed"), and with `team_focus` the opposing teams it loses to are drawn more often."""
 
 from __future__ import annotations
 
@@ -25,6 +30,7 @@ from pcsa.network.scorer.contract import ACTIONS, INPUTS
 from pcsa.network.scorer.model import Net
 
 LEARNER = collect.MODEL
+CLONE = collect.CLONE
 EXTRA = ("advantage", "pg_weight")
 
 
@@ -71,6 +77,18 @@ class LeagueConfig:
     # those ladder teams), "pool" (the gym's shipped pool), or a teams file
     seen_share: float = 0.0  # with teams "seen": the share of each seat's team draws that are a ladder team
     # (trainer/data/seen_teams.json); 0: every team of the file is equally likely
+    clone: str = ""  # a checkpoint tuned on real opponents' turns (finetune_live.py): the opponent "clone"; empty: none
+    clone_share: float = 1.0  # with a clone: its share of the learner's games (snapshot_share and builtin as before)
+    clone_sharpen: float = 1.0  # the clone's odds to this power before its action is drawn
+    agent_teams: int = 0  # >0: the last N teams of the teams file are the learner's alone (it is seat 0 of every game)
+    # and the teams before them the other seat's alone; 0: both seats draw from the whole file
+    picker: str = ""  # who picks the three at team preview, the gym's names: one for both seats, or "a,b" for seat 0
+    # and seat 1 ("random,observed:tower": ours at random, theirs as they were seen to bring); empty: random
+    team_focus: float = 0.0  # with agent_teams: an opposing team is drawn in proportion to (1 - the learner's win
+    # rate against it) ** team_focus; 0: every opposing team equally often
+    team_floor: float = 0.1  # no opposing team's weight below this share of the largest
+    team_window: int = 30  # games a team's record remembers
+    team_prior: float = 4.0  # a team's record is shrunk toward 0.5 by this many games
     loss: losses.LossConfig = field(default_factory=lambda: losses.LossConfig(bc=False))
 
 
@@ -123,6 +141,25 @@ class League:
         self.cfg, self.out_dir = cfg, out_dir
         self.nets: dict[str, Net] = {}
         self.records: dict[str, deque] = {}
+        self.teams: dict[int, deque] = {}  # the learner's results by the opposing team's place in the teams file
+
+    def team_rate(self, team: int) -> float:
+        k, res = self.cfg.team_prior, self.teams.get(team, ())
+        return (sum(res) + 0.5 * k) / (len(res) + k)
+
+    def team_weights(self, count: int) -> tuple[tuple[float, ...], tuple[float, ...]] | None:
+        """(the learner's seat's weights, the other seat's) over the `count` teams of the file, or None without
+        `agent_teams`. The other seat's follow `team_focus`."""
+        own = self.cfg.agent_teams
+        if own <= 0:
+            return None
+        if not 0 < own < count - 1:
+            raise ValueError(f"agent_teams {own}: the file has {count} teams and the other seat needs two or more")
+        other = count - own
+        w = np.ones(other)
+        if self.cfg.team_focus > 0:
+            w = pfsp(np.asarray([self.team_rate(t) for t in range(other)]), self.cfg.team_focus, self.cfg.team_floor) * other
+        return (0.0,) * other + (1.0,) * own, tuple(float(x) for x in w) + (0.0,) * own
 
     def rate(self, name: str) -> float:
         k, res = self.cfg.prior_games, self.records.get(name, ())
@@ -146,19 +183,23 @@ class League:
         """(name, share) of the learner's opponents in the next collection."""
         cfg = self.cfg
         out = [(LEARNER, cfg.self_share)]
+        clone = cfg.clone_share if cfg.clone else 0.0
+        if clone > 0:
+            out.append((CLONE, clone))
         names = list(self.nets)
         if names:
             w = pfsp(np.asarray([self.rate(n) for n in names]), cfg.alpha, cfg.floor)
             out += [(n, cfg.snapshot_share * float(x)) for n, x in zip(names, w, strict=True)]
         total = sum(w for _, w in cfg.builtin)
-        left = max(1.0 - cfg.self_share - cfg.snapshot_share, 0.0)
+        left = max(1.0 - cfg.self_share - cfg.snapshot_share - clone, 0.0)
         out += [(n, left * w / total) for n, w in cfg.builtin]
         out = [(n, w) for n, w in out if w > 0]
         whole = sum(w for _, w in out)
         return tuple((n, w / whole) for n, w in out)
 
-    def record(self, d: dict, learner: int) -> dict:
-        """Adds the loaded games' results. -> this collection's (score, games) per opponent."""
+    def record(self, d: dict, learner: int, file_index: np.ndarray | None = None) -> dict:
+        """Adds the loaded games' results. -> this collection's (score, games) per opponent. With `file_index`
+        (the gym's pool index -> place in the teams file) the results are also kept by opposing team."""
         now: dict = {}
         for i in d["sequence_of"]:
             me, other = (int(x) for x in d["seq_actor"][i])
@@ -168,16 +209,30 @@ class League:
             self.records.setdefault(name, deque(maxlen=self.cfg.window)).append(score)
             s, g = now.get(name, (0.0, 0))
             now[name] = (s + score, g + 1)
+            if file_index is not None:
+                team = int(file_index[int(d["seq_team"][i][1])])
+                self.teams.setdefault(team, deque(maxlen=self.cfg.team_window)).append(score)
         return now
 
+    def team_summary(self, worst: int = 8, min_games: int = 8) -> dict:
+        """How the learner stands against the opposing teams it has met `min_games` times or more."""
+        met = {t: (sum(r) / len(r), len(r)) for t, r in self.teams.items() if len(r) >= min_games}
+        rates = np.asarray([r for r, _ in met.values()])
+        low = sorted(met.items(), key=lambda kv: kv[1][0])[:worst]
+        return {"teams_met": len(self.teams), "teams_judged": len(met), "mean": round(float(rates.mean()), 3) if len(met) else None,
+                "lowest": round(float(rates.min()), 3) if len(met) else None, "below_half": int((rates < 0.5).sum()),
+                "below_60": int((rates < 0.6).sum()), "worst": [[t, round(r, 2), g] for t, (r, g) in low]}  # fmt: skip
+
     def state(self) -> dict:
-        return {"snapshots": list(self.nets), "records": {n: list(r) for n, r in self.records.items()}}
+        return {"snapshots": list(self.nets), "records": {n: list(r) for n, r in self.records.items()},
+                "teams": {str(t): list(r) for t, r in self.teams.items()}}  # fmt: skip
 
     def restore(self, state: dict, device) -> None:
         for name in state["snapshots"]:
             net, _ = train.load(Path(self.out_dir) / f"snapshot-{name}.pt", device)
             self.nets[name] = net.eval().requires_grad_(False)
         self.records = {n: deque(r, maxlen=self.cfg.window) for n, r in state["records"].items()}
+        self.teams = {int(t): deque(r, maxlen=self.cfg.team_window) for t, r in state.get("teams", {}).items()}
 
 
 def returns(d: dict, learner: int, gamma: float, lam: float) -> dict:
@@ -355,27 +410,43 @@ def run(net: Net, cfg: LeagueConfig, out_dir: Path | str, data_dir: Path | str, 
 
 def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league, start, history, write, show, t_run, pool, full, base) -> list[dict]:
     weights = team_weights(cfg)
+    clone_net, file_index, team_count, picker = None, None, 0, None
+    if cfg.clone:
+        clone_net = train.load(cfg.clone, device)[0].eval().requires_grad_(False)
+    if cfg.agent_teams > 0:
+        probe = cg.BatchEnv(teams_file(cfg), 2, seed=1, threads=1)
+        file_index = np.asarray(probe.team_file_index).astype(np.int64)
+        team_count = int(probe.team_file_count)
+        del probe
+    if cfg.picker:
+        picker = tuple(x.strip() for x in cfg.picker.split(",")) if "," in cfg.picker else cfg.picker
     for it in range(start + 1, cfg.iterations + 1):
         extra = {"iteration": it, "trained_iterations": base + it, "league": asdict(cfg)}
         t0 = time.perf_counter()
         for group, rate in zip(optimizer.param_groups, full, strict=True):
             group["lr"] = rate * rate_at(cfg, it) / cfg.lr
         players = league.players()
+        own_w, other_w = league.team_weights(team_count) or (None, weights)
         ccfg = collect.CollectConfig(games=cfg.games, envs=cfg.envs, seed=cfg.seed * 100000 + it, threads=cfg.threads, players=players,
                                      learner=LEARNER, branch_per_game=cfg.branch_per_game, finishers=cfg.finishers,
-                                     heuristic_per_seat=cfg.heuristic_per_seat, teams=teams_file(cfg), team_weights=weights)  # fmt: skip
+                                     heuristic_per_seat=cfg.heuristic_per_seat, teams=teams_file(cfg), team_weights=other_w,
+                                     agent_weights=own_w, picker=picker, clone=CLONE if clone_net is not None else "",
+                                     clone_sharpen=cfg.clone_sharpen)  # fmt: skip
         where = _fresh(data_dir / f"iter-{it:05d}")
+        others = {**league.nets, **({CLONE: clone_net} if clone_net is not None else {})}
         if pool is None:
-            info = collect.collect(ccfg, where, net, device, log=lambda *_: None, nets=league.nets)
+            info = collect.collect(ccfg, where, net, device, log=lambda *_: None, nets=others)
         else:  # the collectors read the networks from their files
             workers._release(device)
             train.save(out_dir / "learner.pt", net, None, {"before_iteration": it})
             files = {LEARNER: out_dir / "learner.pt", **{n: out_dir / f"snapshot-{n}.pt" for n in league.nets}}
+            if clone_net is not None:
+                files[CLONE] = Path(cfg.clone).resolve()
             info = pool.collect(ccfg, where, files)
         t1 = time.perf_counter()
         d = data.load(sorted(where.glob("**/shard-*.npz")), gamma=cfg.gamma)
         learner = d["players"].index(LEARNER)
-        results = league.record(d, learner)
+        results = league.record(d, learner, file_index)
         line = {"iteration": it, "data": where.name, "games": info["games"], "rows": info["rows"], "mb": info["mb"], "lr": rate_at(cfg, it)}
         line.update(returns(d, learner, cfg.gamma, cfg.lam))
         line.update(heuristic_rows(net, d, learner, cfg.weight_max, device))
@@ -384,6 +455,8 @@ def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league
         t3 = time.perf_counter()
         line["results"] = {n: [round(s, 1), g] for n, (s, g) in results.items()}
         line["shares"] = {n: round(w, 3) for n, w in players}
+        if file_index is not None:
+            line["teams"] = league.team_summary()
         line["copies"] = {k: info["copies"][k] for k in ("roots", "pairs", "played", "void", "seconds")} if "copies" in info else {}
         line["collect_stats"] = info["stats"]
         if it % cfg.snapshot_every == 0:
@@ -405,6 +478,10 @@ def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league
             f"update {line['update_s']} s ({line['optimizer_steps']} steps) | won {won} | kl {line.get('approx_kl', 0):.4f} "
             f"clip {line.get('clip_frac', 0):.3f} entropy {line.get('entropy', 0):.3f} value {line.get('value', 0):.3f} "
             f"explained {line['explained']:.2f} tau {line.get('tau', 0):.4f} skipped {line['skipped']}")  # fmt: skip
+        if "teams" in line:
+            t = line["teams"]
+            log(f"iteration {it} teams: {t['teams_judged']} judged of {t['teams_met']} met, mean {t['mean']}, lowest {t['lowest']}, "
+                f"{t['below_half']} below 50%, {t['below_60']} below 60%; worst {t['worst'][:5]}")  # fmt: skip
         if "eval" in line:
             log(f"iteration {it} evaluation ({line['eval_s']} s): {show(line['eval'])}")
     return history

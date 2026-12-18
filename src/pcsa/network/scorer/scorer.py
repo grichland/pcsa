@@ -28,7 +28,9 @@ from .deeper import Decision
 from .windows import Windows
 
 ARRAYS = ("rows", "row_ids", "field", "last", "last_ids", "mask", "opp_prior", "opp_preview", "opp_preview_seen")
-CHUNK = 256  # leaves or between positions stepped together
+# Leaves or between positions stepped together. 2048 (18 Dec 2026): on a three-deep turn of 65,600 positions the
+# network's time fell from 7.2 s at 256 to 5.1 s (12 threads), the scores equal to 1e-8; 4096 was no faster.
+CHUNK = 2048
 PREVIEW_CHUNK = 1024  # team preview positions through the network together
 NO_CHOICE = 3  # obs kind of a leaf where we have no choice (SCORER.md section 6)
 SOFT_MARGIN = 0.1  # the top and bottom tenth of the scale take every value beyond it, in order

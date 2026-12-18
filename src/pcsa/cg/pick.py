@@ -1,4 +1,5 @@
-"""Our three at team preview, chosen again from CG's own preview search (cg.lead_odds, cg.avoid_leads).
+"""Our three at team preview, chosen again from CG's own preview search (cg.lead_odds, cg.avoid_leads,
+cg.avoid_together).
 
 Live results follow an option's average value over the opponent's worlds; its worst case and CG's playouts, which
 decide CG's pick, showed no relation to them (1,220 battles, 16 Dec 2026). CG also spreads the opponent's lead almost
@@ -44,7 +45,7 @@ def repick(picks: Picks, reply: dict, cfg: CGConfig) -> Picks:
     options, worlds, matrix = (search.get(k) or [] for k in ("options", "worlds", "matrix"))
     if not options or any(not o.get("mons") or len(o.get("picks") or ()) != len(picks) for o in options):
         return picks
-    allowed = [i for i, o in enumerate(options) if to_id(o["mons"][0]) not in cfg.avoid_leads]
+    allowed = [i for i, o in enumerate(options) if _allowed([to_id(m) for m in o["mons"]], cfg)]
     if cfg.lead_odds and allowed and len(matrix) == len(options) and worlds and all(w.get("lead") for w in worlds):
         values = np.array(matrix, float)
         if values.shape == (len(options), len(worlds)) and np.isfinite(values).all():
@@ -53,8 +54,17 @@ def repick(picks: Picks, reply: dict, cfg: CGConfig) -> Picks:
     own = next((i for i, o in enumerate(options) if tuple(o["picks"]) == picks), None)
     if own is None or own in allowed:
         return picks
-    same = [i for i in allowed if set(options[i]["picks"]) == set(picks) and options[i].get("score") is not None]
-    return _picks(options[max(same, key=lambda i: options[i]["score"])]) if same else picks
+    scored = [i for i in allowed if options[i].get("score") is not None]
+    same = [i for i in scored if set(options[i]["picks"]) == set(picks)]
+    if not same and to_id(options[own]["mons"][0]) in cfg.avoid_leads:
+        return picks  # only the lead is unwanted and CG scored no other order of these three
+    best = same or scored
+    return _picks(options[max(best, key=lambda i: options[i]["score"])]) if best else picks
+
+
+def _allowed(mons: list[str], cfg: CGConfig) -> bool:
+    """Not led by an avoided species and holding no group of species that is not brought together."""
+    return mons[0] not in cfg.avoid_leads and not any(set(group) <= set(mons) for group in cfg.avoid_together)
 
 
 def _picks(option: dict) -> Picks:
