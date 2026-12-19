@@ -69,10 +69,10 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # the opponent's bring rates at team preview
     scorer: pcsa.network.scorer:Scorer
-    scorer_args: {checkpoint: assets/models/ladder-trained-00600-live-all-3ep.pt, device: cpu, threads: 12, history: 15}
+    scorer_args: {checkpoint: assets/models/clone-1218-iter-00100.pt, device: cpu, threads: 12, history: 15}
     # threads 12 (18 Dec 2026): one heavy turn (65,600 positions, three deep) took 14.1 s of scorer time with 6 threads and
     # 10.0 s with 12 (16 was no faster), the same answer; with the 16 s budget this keeps more third turns inside it.
-    # checkpoint (16 Dec 2026, owner): live-all-3ep (the network that reached 2027) with its value tuned on 988 battles' results. device: cuda or cpu. threads:
+    # checkpoint: live-all-3ep after 100 iterations against the clone of real opponents (65% vs the clone). device: cuda or cpu. threads:
     # CPU threads for torch. history: earlier requests CG sends with each world (at most 15).
 
   # Time limits
