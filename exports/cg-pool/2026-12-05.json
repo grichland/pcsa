@@ -94,7 +94,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -211,7 +211,7 @@
    },
    {
     "species": "Cinderace",
-    "item": "Wide Lens",
+    "item": "Choice Scarf",
     "ability": "Libero",
     "nature": "Jolly",
     "evs": {
@@ -394,7 +394,7 @@
    },
    {
     "species": "Arboliva",
-    "item": "Grassy Seed",
+    "item": "Sitrus Berry",
     "ability": "Seed Sower",
     "nature": "Bold",
     "evs": {
@@ -562,7 +562,7 @@
   "team": [
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -884,7 +884,7 @@
    },
    {
     "species": "Tyranitar",
-    "item": "Smooth Rock",
+    "item": "Weakness Policy",
     "ability": "Sand Stream",
     "nature": "Careful",
     "evs": {
@@ -1023,7 +1023,7 @@
    },
    {
     "species": "Cinderace",
-    "item": "Wide Lens",
+    "item": "Focus Sash",
     "ability": "Libero",
     "nature": "Jolly",
     "evs": {
@@ -1996,7 +1996,7 @@
    },
    {
     "species": "Salamence",
-    "item": "Expert Belt",
+    "item": "Shell Bell",
     "ability": "Intimidate",
     "nature": "Naive",
     "evs": {
@@ -2018,7 +2018,7 @@
    },
    {
     "species": "Kingambit",
-    "item": "Black Glasses",
+    "item": "Sitrus Berry",
     "ability": "Supreme Overlord",
     "nature": "Adamant",
     "evs": {
@@ -2062,7 +2062,7 @@
    },
    {
     "species": "Mimikyu",
-    "item": "Mental Herb",
+    "item": "Rocky Helmet",
     "ability": "Disguise",
     "nature": "Adamant",
     "evs": {
@@ -2091,7 +2091,7 @@
   "team": [
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -2391,7 +2391,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -2457,9 +2457,9 @@
    },
    {
     "species": "Porygon-Z",
-    "item": "Choice Scarf",
+    "item": "Choice Specs",
     "ability": "Download",
-    "nature": "Timid",
+    "nature": "Modest",
     "evs": {
      "hp": 2,
      "atk": 0,
@@ -2470,8 +2470,8 @@
     },
     "moves": [
      "Tri Attack",
-     "Ice Beam",
      "Thunderbolt",
+     "Ice Beam",
      "Shadow Ball"
     ],
     "level": 50,
@@ -2713,7 +2713,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -3759,7 +3759,7 @@
   "team": [
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -4264,7 +4264,7 @@
    },
    {
     "species": "Dondozo",
-    "item": "Mirror Herb",
+    "item": "Rocky Helmet",
     "ability": "Unaware",
     "nature": "Adamant",
     "evs": {
@@ -4498,7 +4498,7 @@
    },
    {
     "species": "Garchomp",
-    "item": "Choice Band",
+    "item": "Sitrus Berry",
     "ability": "Rough Skin",
     "nature": "Jolly",
     "evs": {
@@ -4659,7 +4659,7 @@
    },
    {
     "species": "Mamoswine",
-    "item": "Choice Scarf",
+    "item": "Life Orb",
     "ability": "Oblivious",
     "nature": "Adamant",
     "evs": {
@@ -4718,145 +4718,6 @@
      "Draco Meteor",
      "Flash Cannon",
      "Thunderbolt",
-     "Stealth Rock"
-    ],
-    "level": 50,
-    "gender": "M"
-   }
-  ]
- },
- {
-  "date": "2026-12-05",
-  "source": "pcsa-ladder",
-  "id": "20261205T045702-ad42fcbc",
-  "team": [
-   {
-    "species": "Venusaur",
-    "item": "Venusaurite",
-    "ability": "Overgrow",
-    "nature": "Bold",
-    "evs": {
-     "hp": 32,
-     "atk": 0,
-     "def": 32,
-     "spa": 0,
-     "spd": 2,
-     "spe": 0
-    },
-    "moves": [
-     "Leech Seed",
-     "Earth Power",
-     "Giga Drain",
-     "Synthesis"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Hydreigon",
-    "item": "Choice Scarf",
-    "ability": "Levitate",
-    "nature": "Modest",
-    "evs": {
-     "hp": 2,
-     "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Draco Meteor",
-     "Dark Pulse",
-     "Flamethrower",
-     "U-turn"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Gholdengo",
-    "item": "Life Orb",
-    "ability": "Good as Gold",
-    "nature": "Timid",
-    "evs": {
-     "hp": 1,
-     "atk": 0,
-     "def": 1,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Thunderbolt",
-     "Shadow Ball",
-     "Make It Rain",
-     "Dazzling Gleam"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Regidrago",
-    "item": "Choice Specs",
-    "ability": "Dragon's Maw",
-    "nature": "Modest",
-    "evs": {
-     "hp": 32,
-     "atk": 0,
-     "def": 2,
-     "spa": 32,
-     "spd": 0,
-     "spe": 0
-    },
-    "moves": [
-     "Dragon Energy",
-     "Draco Meteor",
-     "Earth Power",
-     "Dragon Pulse"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Baxcalibur",
-    "item": "Baxcalibrite",
-    "ability": "Thermal Exchange",
-    "nature": "Adamant",
-    "evs": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Glaive Rush",
-     "Earthquake",
-     "Ice Shard",
-     "Swords Dance"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Glimmora",
-    "item": "Focus Sash",
-    "ability": "Toxic Debris",
-    "nature": "Timid",
-    "evs": {
-     "hp": 2,
-     "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Power Gem",
-     "Sludge Wave",
-     "Earth Power",
      "Stealth Rock"
     ],
     "level": 50,
@@ -5010,9 +4871,9 @@
   "team": [
    {
     "species": "Gallade",
-    "item": "Life Orb",
+    "item": "Galladite",
     "ability": "Sharpness",
-    "nature": "Adamant",
+    "nature": "Jolly",
     "evs": {
      "hp": 2,
      "atk": 32,
@@ -5025,29 +4886,29 @@
      "Leaf Blade",
      "Psycho Cut",
      "Sacred Sword",
-     "Shadow Sneak"
+     "Triple Axel"
     ],
     "level": 50,
     "gender": "M"
    },
    {
     "species": "Regigigas",
-    "item": "Chople Berry",
+    "item": "Leftovers",
     "ability": "Slow Start",
-    "nature": "Adamant",
+    "nature": "Careful",
     "evs": {
      "hp": 32,
      "atk": 32,
-     "def": 2,
+     "def": 0,
      "spa": 0,
-     "spd": 0,
+     "spd": 2,
      "spe": 0
     },
     "moves": [
      "Crush Grip",
-     "Drain Punch",
-     "High Horsepower",
-     "Thunder Wave"
+     "Knock Off",
+     "Substitute",
+     "Protect"
     ],
     "level": 50,
     "gender": "M"
@@ -5098,22 +4959,22 @@
    },
    {
     "species": "Gholdengo",
-    "item": "Leftovers",
+    "item": "Air Balloon",
     "ability": "Good as Gold",
-    "nature": "Modest",
+    "nature": "Timid",
     "evs": {
-     "hp": 32,
+     "hp": 1,
      "atk": 0,
-     "def": 0,
+     "def": 1,
      "spa": 32,
      "spd": 0,
-     "spe": 2
+     "spe": 32
     },
     "moves": [
-     "Make It Rain",
-     "Nasty Plot",
      "Shadow Ball",
-     "Substitute"
+     "Make It Rain",
+     "Recover",
+     "Nasty Plot"
     ],
     "level": 50,
     "gender": "M"
@@ -5193,7 +5054,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -5354,7 +5215,7 @@
    },
    {
     "species": "Heatran",
-    "item": "Assault Vest",
+    "item": "Air Balloon",
     "ability": "Flash Fire",
     "nature": "Modest",
     "evs": {
@@ -5471,7 +5332,7 @@
    },
    {
     "species": "Archaludon",
-    "item": "Choice Scarf",
+    "item": "Assault Vest",
     "ability": "Sturdy",
     "nature": "Modest",
     "evs": {
@@ -5537,7 +5398,7 @@
    },
    {
     "species": "Primarina",
-    "item": "Assault Vest",
+    "item": "Choice Specs",
     "ability": "Torrent",
     "nature": "Modest",
     "evs": {
@@ -5551,8 +5412,8 @@
     "moves": [
      "Moonblast",
      "Sparkling Aria",
-     "Aqua Jet",
-     "Flip Turn"
+     "Energy Ball",
+     "Psychic Noise"
     ],
     "level": 50,
     "gender": "M"
@@ -5793,7 +5654,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Life Orb",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -5866,7 +5727,7 @@
    },
    {
     "species": "Dondozo",
-    "item": "Mirror Herb",
+    "item": "Rocky Helmet",
     "ability": "Unaware",
     "nature": "Impish",
     "evs": {
@@ -6119,7 +5980,7 @@
   "team": [
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -6280,7 +6141,7 @@
    },
    {
     "species": "Snorlax",
-    "item": "Sitrus Berry",
+    "item": "Leftovers",
     "ability": "Thick Fat",
     "nature": "Impish",
     "evs": {
@@ -6419,7 +6280,7 @@
    },
    {
     "species": "Azumarill",
-    "item": "Assault Vest",
+    "item": "Choice Band",
     "ability": "Huge Power",
     "nature": "Adamant",
     "evs": {
@@ -6434,14 +6295,14 @@
      "Liquidation",
      "Play Rough",
      "Aqua Jet",
-     "Knock Off"
+     "Superpower"
     ],
     "level": 50,
     "gender": "M"
    },
    {
     "species": "Dondozo",
-    "item": "Mirror Herb",
+    "item": "Assault Vest",
     "ability": "Unaware",
     "nature": "Impish",
     "evs": {
@@ -6456,7 +6317,7 @@
      "Wave Crash",
      "Order Up",
      "Earthquake",
-     "Rest"
+     "Avalanche"
     ],
     "level": 50,
     "gender": "M"
@@ -6580,7 +6441,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -6675,7 +6536,7 @@
   "team": [
    {
     "species": "Garchomp",
-    "item": "Choice Band",
+    "item": "Rocky Helmet",
     "ability": "Rough Skin",
     "nature": "Jolly",
     "evs": {
@@ -6878,7 +6739,7 @@
    {
     "species": "Greninja",
     "item": "Focus Sash",
-    "ability": "Torrent",
+    "ability": "Battle Bond",
     "nature": "Timid",
     "evs": {
      "hp": 2,
@@ -6933,10 +6794,10 @@
      "spe": 0
     },
     "moves": [
-     "Recover",
-     "Focus Blast",
      "Acid Armor",
-     "Calm Mind"
+     "Calm Mind",
+     "Focus Blast",
+     "Recover"
     ],
     "level": 50,
     "gender": "M"
@@ -7060,7 +6921,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -7272,8 +7133,8 @@
    },
    {
     "species": "Primarina",
-    "item": "Chesto Berry",
-    "ability": "Liquid Voice",
+    "item": "Leftovers",
+    "ability": "Torrent",
     "nature": "Modest",
     "evs": {
      "hp": 32,
@@ -7294,7 +7155,7 @@
    },
    {
     "species": "Hippowdon",
-    "item": "Leftovers",
+    "item": "Rocky Helmet",
     "ability": "Sand Stream",
     "nature": "Impish",
     "evs": {
@@ -7306,8 +7167,8 @@
      "spe": 0
     },
     "moves": [
-     "Yawn",
      "Earthquake",
+     "Yawn",
      "Stealth Rock",
      "Slack Off"
     ],
@@ -7572,7 +7433,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -7872,7 +7733,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -8223,7 +8084,7 @@
    },
    {
     "species": "Mudsdale",
-    "item": "Focus Sash",
+    "item": "Chesto Berry",
     "ability": "Stamina",
     "nature": "Adamant",
     "evs": {
@@ -8384,7 +8245,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -8567,7 +8428,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -9079,7 +8940,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -9145,7 +9006,7 @@
    },
    {
     "species": "Indeedee-F",
-    "item": "Life Orb",
+    "item": "Terrain Extender",
     "ability": "Psychic Surge",
     "nature": "Modest",
     "evs": {
@@ -9335,7 +9196,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -9423,7 +9284,7 @@
    },
    {
     "species": "Latias",
-    "item": "Leftovers",
+    "item": "Sitrus Berry",
     "ability": "Levitate",
     "nature": "Bold",
     "evs": {
@@ -9496,22 +9357,22 @@
    },
    {
     "species": "Rotom-Wash",
-    "item": "Assault Vest",
+    "item": "Leftovers",
     "ability": "Levitate",
-    "nature": "Modest",
+    "nature": "Calm",
     "evs": {
      "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 2,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
      "spe": 0
     },
     "moves": [
+     "Volt Switch",
+     "Will-O-Wisp",
      "Hydro Pump",
-     "Discharge",
-     "Dark Pulse",
-     "Volt Switch"
+     "Pain Split"
     ],
     "level": 50,
     "gender": "M"
@@ -9818,7 +9679,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -10286,8 +10147,8 @@
   "team": [
    {
     "species": "Archaludon",
-    "item": "Sitrus Berry",
-    "ability": "Stamina",
+    "item": "Red Card",
+    "ability": "Sturdy",
     "nature": "Modest",
     "evs": {
      "hp": 32,
@@ -10298,9 +10159,9 @@
      "spe": 0
     },
     "moves": [
-     "Draco Meteor",
      "Flash Cannon",
      "Thunderbolt",
+     "Draco Meteor",
      "Stealth Rock"
     ],
     "level": 50,
@@ -10330,8 +10191,8 @@
    },
    {
     "species": "Qwilfish",
-    "item": "Life Orb",
-    "ability": "Poison Point",
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
     "nature": "Adamant",
     "evs": {
      "hp": 2,
@@ -11186,7 +11047,7 @@
    },
    {
     "species": "Greninja",
-    "item": "Choice Specs",
+    "item": "Leftovers",
     "ability": "Protean",
     "nature": "Timid",
     "evs": {
@@ -11281,7 +11142,7 @@
    },
    {
     "species": "Toucannon",
-    "item": "King's Rock",
+    "item": "Focus Sash",
     "ability": "Skill Link",
     "nature": "Adamant",
     "evs": {
@@ -11559,7 +11420,7 @@
    },
    {
     "species": "Hippowdon",
-    "item": "Sitrus Berry",
+    "item": "Rocky Helmet",
     "ability": "Sand Stream",
     "nature": "Impish",
     "evs": {
@@ -11647,7 +11508,7 @@
    },
    {
     "species": "Vaporeon",
-    "item": "Chesto Berry",
+    "item": "Sitrus Berry",
     "ability": "Water Absorb",
     "nature": "Bold",
     "evs": {
@@ -11720,7 +11581,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -11881,7 +11742,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -12181,7 +12042,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -12203,7 +12064,7 @@
    },
    {
     "species": "Cryogonal",
-    "item": "Light Clay",
+    "item": "Sitrus Berry",
     "ability": "Levitate",
     "nature": "Timid",
     "evs": {
@@ -12459,7 +12320,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -12810,7 +12671,7 @@
    },
    {
     "species": "Kingambit",
-    "item": "Black Glasses",
+    "item": "Leftovers",
     "ability": "Supreme Overlord",
     "nature": "Adamant",
     "evs": {
@@ -12832,7 +12693,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -13110,7 +12971,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -13315,7 +13176,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -14339,7 +14200,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -14939,7 +14800,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -14983,7 +14844,7 @@
    },
    {
     "species": "Rotom-Wash",
-    "item": "Assault Vest",
+    "item": "Choice Specs",
     "ability": "Levitate",
     "nature": "Modest",
     "evs": {
@@ -15100,7 +14961,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {

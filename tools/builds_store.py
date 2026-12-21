@@ -46,14 +46,19 @@ from pcsa.network.builds import Dex
 
 
 def candidates(card: dict) -> list[tuple[dict, str, str]]:
-    """(build, source, why) in the order a first guess takes them: those that agree with the reveal (world builds
-    first), then every one by how much of the reveal it holds."""
+    """(build, source, why) in the order a first guess takes them: those that agree with the reveal, then every one
+    by how much of the reveal it holds. Within each: our own sightings (ladder, reviewed store), then CG's pool, and
+    the search's world builds last. A world build is no evidence: the search draws its worlds from the table our own
+    exports fill, so a guess taken from a world comes back as its own support (20 Dec 2026: Miracle Seed Rillaboom,
+    13% of CG's original pool, grew to 136 builds through our exports)."""
     shown = card["revealed"]
     world = [(b, "world", f"world build (share {b['share']})") for b in card["world_builds"]["builds"]]
     near = [(b, "ladder" if b["source"] in ("ladder", "store") else "pool", f"{b['source']} build (count {b['count']})")
             for b in card["pool_matches"]]  # fmt: skip
-    first = [(b, src, f"heaviest agreeing {why}") for b, src, why in world + near if agrees(b, shown)]
-    rest = sorted(world + near, key=lambda c: agreement(c[0], shown), reverse=True)
+    rank = {"ladder": 0, "pool": 1, "world": 2}
+    ordered = sorted(near + world, key=lambda c: rank[c[1]])  # stable: each source keeps its own order
+    first = [(b, src, f"heaviest agreeing {why}") for b, src, why in ordered if agrees(b, shown)]
+    rest = sorted(ordered, key=lambda c: agreement(c[0], shown), reverse=True)
     return first + [(b, src, f"nearest {why}") for b, src, why in rest]
 
 
@@ -238,6 +243,35 @@ def gaps(args: argparse.Namespace) -> int:
     return 0
 
 
+def reitem(args: argparse.Namespace) -> int:
+    """Re-item the records by what nobody saw (tools/builds_reapply.py). Prints the counts; writes the store only
+    with --apply."""
+    import builds_reapply
+    from builds_common import json_text, pool_builds
+
+    path = args.distributions or max((SWEEP / "reviewed").glob("*/distributions.json"), default=None)
+    if path is None:
+        raise SystemExit("no distributions.json: pass --distributions")
+    dist = json.loads(Path(path).read_text(encoding="utf-8"))["species"]
+    lex, dex, store = Lex(), Dex.load(), load_store(args.store)
+    import builds_teams
+
+    doc = builds_teams.load_teams()  # the splits are met in CG's weighting of the teams, not per record
+    weights = builds_reapply.cg_weights(doc, store["records"]) if doc else None
+    new, changes = builds_reapply.reapply(store["records"], load_cards(args.cards), dist, lex, dex, pool_builds(),
+                                          weights)  # fmt: skip
+    out = {"distributions": str(path), "records": len(store["records"]), **builds_reapply.summary(changes),
+           "applied": bool(args.apply)}  # fmt: skip
+    if args.changes:
+        write_text(args.changes, json_text(changes))
+    if args.apply:
+        for key, builds in new.items():
+            store["records"][key] = {**store["records"][key], "builds": builds, "updated": today()}
+        write_text(args.store, store_text(store))
+    print(json_text(out))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--store", type=Path, default=STORE)
@@ -256,8 +290,16 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("conflicts", help="records whose builds contradict their confirmed parts or evidence")
     c.add_argument("--cards", type=Path, default=SWEEP)
     c.add_argument("--out", type=Path)
+    ri = sub.add_parser("reitem", help="re-item records by what nobody saw; a dry run unless --apply")
+    ri.add_argument("--cards", type=Path, default=SWEEP)
+    ri.add_argument("--distributions", type=Path, help="the sweep's distributions.json (default: the newest reviewed)")
+    ri.add_argument("--changes", type=Path, help="write every change to this file")
+    ri.add_argument("--dry-run", action="store_true", help="the default: counts only, nothing written")
+    ri.add_argument("--apply", action="store_true", help="write the store")
     args = ap.parse_args(argv)
-    commands = {"seed": seed, "merge": merge, "gaps": gaps, "refresh": refresh, "conflicts": conflicts}
+    if getattr(args, "apply", False) and getattr(args, "dry_run", False) and args.command == "reitem":
+        ap.error("--apply and --dry-run together")
+    commands = {"seed": seed, "merge": merge, "gaps": gaps, "refresh": refresh, "conflicts": conflicts, "reitem": reitem}
     return commands[args.command](args)
 
 

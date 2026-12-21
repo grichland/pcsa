@@ -35,7 +35,9 @@ def test_a_dimmed_frame_waits_while_the_timer_allows() -> None:
 
 
 def test_a_readable_roster_or_a_held_sheet_never_waits() -> None:
-    assert not roster_unread(session(), obs(("Charizard",) + (None,) * 5, "01:30"), 90, WAIT_UNTIL_S)
+    assert not roster_unread(session(), obs(("Charizard",) * 6, "01:30"), 90, WAIT_UNTIL_S)
+    # one name unread with no sheet held: an earlier run's sheet could not be taken, so wait for a better frame
+    assert roster_unread(session(), obs(("Charizard",) * 5 + (None,), "01:30"), 90, WAIT_UNTIL_S)
     assert not roster_unread(session(team=object()), obs((None,) * 6, "01:30"), 90, WAIT_UNTIL_S)
 
 

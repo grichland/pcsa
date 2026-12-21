@@ -39,13 +39,18 @@ def world_weights(worlds: list[dict], strength: dict[str, float]) -> np.ndarray:
     return out / out.sum()
 
 
-def repick(picks: Picks, reply: dict, cfg: CGConfig) -> Picks:
-    """The three to bring, lead first; CG's `picks` when nothing is configured or its notes hold no preview search."""
+def repick(picks: Picks, reply: dict, cfg: CGConfig, opponent: tuple[str | None, ...] = ()) -> Picks:
+    """The three to bring, lead first; CG's `picks` when nothing is configured or its notes hold no preview search.
+    `opponent`: their six at team preview, for cg.bring_against."""
     search = (reply.get("notes") or {}).get("search") or {}
     options, worlds, matrix = (search.get(k) or [] for k in ("options", "worlds", "matrix"))
     if not options or any(not o.get("mons") or len(o.get("picks") or ()) != len(picks) for o in options):
         return picks
     allowed = [i for i, o in enumerate(options) if _allowed([to_id(m) for m in o["mons"]], cfg)]
+    needed = required(cfg, opponent)
+    held = {i: len(needed & {to_id(m) for m in options[i]["mons"]}) for i in allowed}
+    most = max(held.values(), default=0)  # their six can ask for more than three of ours: the lineups holding most
+    allowed = [i for i in allowed if held[i] == most]  # a species not on our team asks for nothing
     if cfg.lead_odds and allowed and len(matrix) == len(options) and worlds and all(w.get("lead") for w in worlds):
         values = np.array(matrix, float)
         if values.shape == (len(options), len(worlds)) and np.isfinite(values).all():
@@ -60,6 +65,17 @@ def repick(picks: Picks, reply: dict, cfg: CGConfig) -> Picks:
         return picks  # only the lead is unwanted and CG scored no other order of these three
     best = same or scored
     return _picks(options[max(best, key=lambda i: options[i]["score"])]) if best else picks
+
+
+def required(cfg: CGConfig, opponent: tuple[str | None, ...]) -> set[str]:
+    """Our species that cg.bring_against asks for against any of their six (a form counts as its base species)."""
+    theirs = {to_id(name) for name in opponent if name}
+    return {
+        to_id(ours)
+        for species, bring in cfg.bring_against.items()
+        if any(name.startswith(to_id(species)) for name in theirs)
+        for ours in bring
+    }
 
 
 def _allowed(mons: list[str], cfg: CGConfig) -> bool:

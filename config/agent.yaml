@@ -26,6 +26,13 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   # Search: depth = turns searched (one scorer call per turn; deeper turns are pruned by the network's odds for
   # both sides). worlds = guesses of the opponent's three and their builds. blend = weight of the replies'
   # odds-weighted mean against the worst reply, at the root; innerblend = the same below the root.
+  # depth 2 (19 Dec 2026, owner: lean on the network more than the search if it is not playing well): the new network
+  # at depth 3 went 10-10 over its first 20 battles, losing to switches into a hit. Eight of those switch turns
+  # replayed: depth 2 attacked instead on 3, depth 1 on 4, depth 3 with blend 1.0 on none, with blend 0.3 on 2;
+  # rewardmix 0 or 0.05 made no difference. Depth 1 is the next step if depth 2 still loses to them.
+  # depth 1 (20 Dec 2026): depth 2 went 14-15 over three ranked runs, then 8-12 in the last of them (1,946 to 1,864).
+  # back to depth 3 (20 Dec 2026): depth 1 went 18-22 over 40 ranked battles (1,864 to 1,783), 7-13 in the last 20.
+  # On clone-1218-iter-00100: depth 3 12-10, depth 2 22-27, depth 1 18-22.
   # blend 0.65 with innerblend 0.3: 18 Dec 2026, over 2,967 recorded turns of 678 battles the root re-scored at 0.65
   # chose actions worth +0.004 more (95% +0.002 to +0.006) against the reply the opponent really made, judged on
   # worlds the choice was not made on; 0.3 below the root is what those turns were searched with. rewardmix = share of a line's value from CG's reward (HP, and above all faints: theirs +, ours -). rootkeep = root
@@ -46,11 +53,41 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   # avoid_leads: 16 Dec 2026, leading Salamence won 44% of 126 battles against 56% for the other leads.
   # gallade (18 Dec 2026): at 1880 and above, leading Gallade won 32% of 22 battles where the preview search expected
   # 68%, against 48% of 176 for Archaludon, Basculegion, Golisopod and Primarina leads; brought behind it won 46% of 13.
-  avoid_leads: [salamence, gallade]
+  # ceruledge (18 Dec 2026, the Dragonite/Gholdengo/Greninja/Ceruledge/Primarina/Golisopod team): leading Ceruledge
+  # won 2 of 6 battles (both by forfeit) where the preview search expected 72%; the other leads won 7 of 7. The next
+  # option cost 0.08 of search value on average. Thin: look again after 20 battles with the other leads.
+  # golisopod, primarina (19 Dec 2026, same team, Ceruledge and Greninja not brought): leading either won 10 of 20
+  # battles where the preview search expected 70%; Dragonite leading won 13 of 15 and Gholdengo leading 14 of 24.
+  # The next option costs 0.08 of search value on average. Take both out again if the 16 Dec team comes back:
+  # there they were the better leads.
+  # 19 Dec 2026, new six (Garchomp and Basculegion for Greninja and Ceruledge) on a new network: the bars above for
+  # ceruledge, golisopod and primarina are lifted; set them again only from this network's own records.
+  # 20 Dec 2026 (owner: back to the settings that reached the 2,000s): the lead bars and the network of run
+  # 20261219-081151 (peak 2,030.1), which this six shares four of (Ceruledge and Greninja are off the team).
+  avoid_leads: [salamence, gallade, ceruledge, golisopod, primarina]
   # avoid_together: 17 Dec 2026, over 348 battles of this team Primarina with Salamence won 46% of 122 against 59%
   # for the other trios, on every day and in every rating band, where the preview search expected 3 points less;
   # the next trio costs 0.04 of search value on average. Gallade with Golisopod won 38% of 21.
-  avoid_together: [[primarina, salamence], [gallade, golisopod]]
+  # [ceruledge] alone (18 Dec 2026, the Dragonite/Gholdengo/Greninja/Ceruledge/Primarina/Golisopod team): not brought
+  # at all. Over this team's first 24 battles the trios with Ceruledge won 8 of 17 (2 of 6 leading, 6 of 11 behind)
+  # and the trios without it 7 of 7, where the preview search expected the same of both (0.45 and 0.46); the best trio
+  # without it costs 0.05 of search value on average. All nine losses had it. Look again after 20 battles without it.
+  # [greninja] alone (19 Dec 2026, same team): not brought either. Without Ceruledge, the trios with Greninja won 2 of 9
+  # (Dragonite leading Greninja and Primarina lost 6 of 6) and the others 25 of 38, where the preview search expected
+  # the same of both (0.40); the best trio without it costs 0.06 of search value on average.
+  avoid_together: [[primarina, salamence], [gallade, golisopod], [ceruledge], [greninja]]
+  # bring_against (20 Dec 2026, owner): when their six hold the species on the left, ours on the right must be among
+  # the three brought, if it is on our team and in a lineup CG scored. It only narrows the choice; the order and the
+  # other two still come from the preview search. When their six ask for more of ours than three can hold, the lineups
+  # holding the most of them are kept. corviknight -> gholdengo is the owner's; the rest are from the last 250 battles
+  # (20 Dec 2026, 137 wins): pairs with 6+ battles with ours brought and 5+ without, and 30+ points between them.
+  # wins/battles with ours brought, then without: kingambit 5/7, 1/5; baxcalibur 6/10, 2/12; metagross 12/14, 11/21
+  # (dragonite) and 5/7, 2/6 (garchomp); primarina 33/58, 1/7; dragonite 23/30, 6/13; clefable 7/9, 2/6;
+  # corviknight 5/8, 1/5 (garchomp); rotom 7/11, 2/6. Small counts: refit as battles come in.
+  # 20 Dec 2026: only the owner's own rule is kept. The pairs fitted from 250 battles (kingambit, baxcalibur and
+  # metagross -> dragonite; metagross, corviknight and rotom -> garchomp; primarina -> basculegion; dragonite and
+  # clefable -> golisopod) were not part of the settings that reached the 2,000s and are off.
+  bring_against: {corviknight: [gholdengo]}
   # standoff_turns, standoff_lead: once our active has stayed in this many turns in a row, a switch or pivot CG
   # scores within standoff_lead of its choice is played. 18 Dec 2026, 1,363 battles: in such spots attacking again
   # won 35% of 109 battles (the search expected 43%) and the switch was expected to win 41%. null: off.
@@ -69,7 +106,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # the opponent's bring rates at team preview
     scorer: pcsa.network.scorer:Scorer
-    scorer_args: {checkpoint: assets/models/clone-1218-iter-00100.pt, device: cpu, threads: 12, history: 15}
+    scorer_args: {checkpoint: assets/models/ladder-trained-00600-live-all-3ep.pt, device: cpu, threads: 12, history: 15}
     # threads 12 (18 Dec 2026): one heavy turn (65,600 positions, three deep) took 14.1 s of scorer time with 6 threads and
     # 10.0 s with 12 (16 was no faster), the same answer; with the 16 s budget this keeps more third turns inside it.
     # checkpoint: live-all-3ep after 100 iterations against the clone of real opponents (65% vs the clone). device: cuda or cpu. threads:

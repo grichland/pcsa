@@ -365,11 +365,21 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     Lopunny (three Clefable, Umbreon, Empoleon, Espeon, Scolipede, Corviknight): their bounds are void, and it put
     those builds back. For the rest it swapped the nature before shaving points (no Jolly on 6 Speed points) and
     checked the hits: plain damage contradicted 6 of the 24. Both files were merged again after the checker.
-    `conflicts` now lists 48 records, all explained: 21 speed (11 Baton Pass receivers, 8 Choice Scarf alternatives
-    agents kept, Ditto after Imposter, one tightened bound) and 26 without a stone where damage or turn order pins
-    another item.
-  - **The automatic records of 9 to 17 Dec were not damage-checked.** `output/builds_sweep/scratch/checker/dmg18b.py`
-    tests every plain hit we took against every build; run it over them in the next sweep.
+    `conflicts` lists 85 records at the end, all explained: 21 speed (11 Baton Pass receivers, 8 Choice Scarf
+    alternatives agents kept, Ditto after Imposter, one tightened bound) and 63 without a stone where damage or turn
+    order pins another item (37 of them from the damage fixes below).
+  - **Damage we took, applied to the automatic records of 9 to 18 Dec** (`output/builds_sweep/scratch/damage/dmg_fix.py`,
+    on the checker's `dmg18b.py`; `batch-damage-fixes.json`). Of 2,517 automatic brought records, 1,151 had a hit
+    that could be judged: 768 fit, 117 lost the builds a hit contradicts (others fit), 237 had no fitting build and
+    got the nearest change to the attacking side that fits every hit (points 0 or 32, nature, or Choice Band,
+    Choice Specs, Life Orb or Expert Belt), 29 fit nothing and were left. Hits are skipped when our side changes the
+    damage in a way the script does not model (our Multiscale, Focus Sash at 1 HP, resist berries, screens on our
+    team, a Mega of ours with an unknown ability, sand or snow). **Checked first against the agents:** the same
+    method on the day's automatic records moved the 35 it changed towards the reviewers' builds (attacking side
+    0.26 to 0.63 overlap, item 0.81 to 0.87, nature 0.40 to 0.69, spread 0.26 to 0.40) and no measure fell. A
+    record's stone build is kept at 0.05 on the new top build unless the damage needs a boosting item: 37 records
+    are newly listed without a stone, all holding Choice Band, Choice Specs or Expert Belt. Run `dmg_fix.py validate`
+    then `apply` in each sweep after the merge, until the deduction uses the damage itself.
   - **Card bug fixed: the side moving second had its speed state read too late,** as its own move started, so after
     what the first move did to it. Weak Armor's +2 after our hit gave three Ceruledge the bounds 94..97; a paralysis
     from our Thunderbolt halved their Speed for a turn it was not halved; our own Speed was read after their Icy
@@ -385,8 +395,11 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     battles); compare every "used X" message with the log; take move power from CG's table (First Impression is 100).
     Exact HP also comes from recoil on a knock-out, Pain Split and Leech Seed's heal. Contact that triggers nothing
     rules items out (Rough Skin's damage alone: no Rocky Helmet; no switch after our contact move: no Red Card).
-  - **Card bugs still open:** a Baton Pass receiver is read at +0 (two bounds void in one chain); our Speed ignores
-    an item we received by Trick; Trick still hides the item it gives; a Mega's bounds are in base-form Speed; the
+  - **Baton Pass fixed in the cards the same evening:** the Pokémon that comes in on a Baton Pass keeps the Speed
+    stage passed to it (`CardTracker._state`). 103 facts on 29 cards changed and 19 bounds, the eleven void ones
+    among them; speed sections patched and the store refreshed as above. `conflicts` then lists 75 records (11 speed).
+  - **Card bugs still open:** Baton-Passed stages of other stats are not carried into the damage notes; our Speed
+    ignores an item we received by Trick; Trick still hides the item it gives; a Mega's bounds are in base-form Speed; the
     final turn's moves and Mega Evolutions are not in the store's confirmed parts (15 more this sweep).
   - **To check with CG:** recoil looks floored, not rounded (five readings); Knock Off from a Meowscarada showed no
     Protean message and it kept its Grass type; no Corviknight showed Pressure on entry; Electro Shot's power and

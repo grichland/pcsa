@@ -884,7 +884,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -2757,7 +2757,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -3108,7 +3108,7 @@
    },
    {
     "species": "Kingambit",
-    "item": "Black Glasses",
+    "item": "Leftovers",
     "ability": "Supreme Overlord",
     "nature": "Adamant",
     "evs": {
@@ -3269,7 +3269,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -3665,7 +3665,7 @@
    {
     "species": "Goodra-Hisui",
     "item": "Assault Vest",
-    "ability": "Sap Sipper",
+    "ability": "Gooey",
     "nature": "Modest",
     "evs": {
      "hp": 32,
@@ -3847,7 +3847,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -4059,7 +4059,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -4242,7 +4242,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -4315,7 +4315,7 @@
   "team": [
    {
     "species": "Cinderace",
-    "item": "Wide Lens",
+    "item": "Focus Sash",
     "ability": "Libero",
     "nature": "Jolly",
     "evs": {
@@ -4359,7 +4359,7 @@
    },
    {
     "species": "Rotom-Wash",
-    "item": "Assault Vest",
+    "item": "Rocky Helmet",
     "ability": "Levitate",
     "nature": "Modest",
     "evs": {
@@ -4476,7 +4476,7 @@
    },
    {
     "species": "Arboliva",
-    "item": "Grassy Seed",
+    "item": "Leftovers",
     "ability": "Seed Sower",
     "nature": "Bold",
     "evs": {
@@ -4776,7 +4776,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -4842,7 +4842,7 @@
    },
    {
     "species": "Basculegion",
-    "item": "Choice Scarf",
+    "item": "Focus Sash",
     "ability": "Adaptability",
     "nature": "Jolly",
     "evs": {
@@ -4893,7 +4893,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Life Orb",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -5120,7 +5120,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -5193,7 +5193,7 @@
    },
    {
     "species": "Grafaiai",
-    "item": "Sitrus Berry",
+    "item": "Focus Sash",
     "ability": "Prankster",
     "nature": "Impish",
     "evs": {
@@ -5310,7 +5310,7 @@
    },
    {
     "species": "Garchomp",
-    "item": "Choice Scarf",
+    "item": "Sitrus Berry",
     "ability": "Rough Skin",
     "nature": "Jolly",
     "evs": {
@@ -5354,7 +5354,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -5771,7 +5771,7 @@
    },
    {
     "species": "Cinderace",
-    "item": "Wide Lens",
+    "item": "Choice Scarf",
     "ability": "Libero",
     "nature": "Jolly",
     "evs": {
@@ -5866,7 +5866,7 @@
    },
    {
     "species": "Mamoswine",
-    "item": "Leftovers",
+    "item": "Focus Sash",
     "ability": "Oblivious",
     "nature": "Adamant",
     "evs": {
@@ -5932,7 +5932,7 @@
    },
    {
     "species": "Pawmot",
-    "item": "Focus Sash",
+    "item": "Life Orb",
     "ability": "Iron Fist",
     "nature": "Jolly",
     "evs": {
@@ -5944,10 +5944,10 @@
      "spe": 32
     },
     "moves": [
-     "Close Combat",
-     "Double Shock",
-     "Ice Punch",
-     "Revival Blessing"
+     "Mach Punch",
+     "Revival Blessing",
+     "Nuzzle",
+     "Double Shock"
     ],
     "level": 50,
     "gender": "M"
@@ -5983,7 +5983,7 @@
   "team": [
    {
     "species": "Sylveon",
-    "item": "Leftovers",
+    "item": "Assault Vest",
     "ability": "Pixilate",
     "nature": "Bold",
     "evs": {
@@ -5996,9 +5996,9 @@
     },
     "moves": [
      "Hyper Voice",
-     "Yawn",
-     "Wish",
-     "Protect"
+     "Mystical Fire",
+     "Quick Attack",
+     "Shadow Ball"
     ],
     "level": 50,
     "gender": "M"
@@ -6093,7 +6093,7 @@
    },
    {
     "species": "Dondozo",
-    "item": "Mirror Herb",
+    "item": "Leftovers",
     "ability": "Unaware",
     "nature": "Adamant",
     "evs": {
@@ -6122,7 +6122,7 @@
   "team": [
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -6422,7 +6422,7 @@
    },
    {
     "species": "Dondozo",
-    "item": "Sitrus Berry",
+    "item": "Leftovers",
     "ability": "Unaware",
     "nature": "Adamant",
     "evs": {
@@ -7373,7 +7373,7 @@
   "team": [
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -8435,7 +8435,7 @@
    {
     "species": "Swampert",
     "item": "Sitrus Berry",
-    "ability": "Damp",
+    "ability": "Torrent",
     "nature": "Quiet",
     "evs": {
      "hp": 32,
@@ -8507,7 +8507,7 @@
    },
    {
     "species": "Gyarados",
-    "item": "Expert Belt",
+    "item": "Rocky Helmet",
     "ability": "Intimidate",
     "nature": "Adamant",
     "evs": {
@@ -8519,10 +8519,10 @@
      "spe": 0
     },
     "moves": [
-     "Waterfall",
-     "Power Whip",
+     "Temper Flare",
+     "Avalanche",
      "Earthquake",
-     "Temper Flare"
+     "Power Whip"
     ],
     "level": 50,
     "gender": "M"
@@ -8573,44 +8573,44 @@
    },
    {
     "species": "Dondozo",
-    "item": "Mirror Herb",
+    "item": "Leftovers",
     "ability": "Unaware",
-    "nature": "Adamant",
+    "nature": "Impish",
     "evs": {
      "hp": 32,
-     "atk": 32,
-     "def": 2,
+     "atk": 0,
+     "def": 32,
      "spa": 0,
-     "spd": 0,
+     "spd": 2,
      "spe": 0
     },
     "moves": [
+     "Curse",
      "Wave Crash",
-     "Order Up",
-     "Earthquake",
-     "Rest"
+     "Rest",
+     "Sleep Talk"
     ],
     "level": 50,
     "gender": "M"
    },
    {
     "species": "Gholdengo",
-    "item": "Leftovers",
+    "item": "Air Balloon",
     "ability": "Good as Gold",
-    "nature": "Modest",
+    "nature": "Timid",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
-     "Make It Rain",
-     "Nasty Plot",
      "Shadow Ball",
-     "Substitute"
+     "Make It Rain",
+     "Recover",
+     "Nasty Plot"
     ],
     "level": 50,
     "gender": "M"
@@ -8851,7 +8851,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -9363,7 +9363,7 @@
    },
    {
     "species": "Latios",
-    "item": "Choice Specs",
+    "item": "Life Orb",
     "ability": "Levitate",
     "nature": "Timid",
     "evs": {
@@ -9375,9 +9375,9 @@
      "spe": 32
     },
     "moves": [
+     "Luster Purge",
      "Thunderbolt",
      "Draco Meteor",
-     "Luster Purge",
      "Aura Sphere"
     ],
     "level": 50,
@@ -9407,7 +9407,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -9597,7 +9597,7 @@
   "team": [
    {
     "species": "Cinderace",
-    "item": "Wide Lens",
+    "item": "Focus Sash",
     "ability": "Libero",
     "nature": "Jolly",
     "evs": {
@@ -9611,8 +9611,8 @@
     "moves": [
      "Pyro Ball",
      "High Jump Kick",
-     "Gunk Shot",
-     "Sucker Punch"
+     "Sucker Punch",
+     "Gunk Shot"
     ],
     "level": 50,
     "gender": "M"
@@ -9876,7 +9876,7 @@
    {
     "species": "Clefable",
     "item": "Focus Sash",
-    "ability": "Magic Guard",
+    "ability": "Unaware",
     "nature": "Timid",
     "evs": {
      "hp": 32,
@@ -9897,7 +9897,7 @@
    },
    {
     "species": "Gholdengo",
-    "item": "Light Clay",
+    "item": "Air Balloon",
     "ability": "Good as Gold",
     "nature": "Timid",
     "evs": {
@@ -9963,7 +9963,7 @@
    },
    {
     "species": "Gallade",
-    "item": "Life Orb",
+    "item": "Assault Vest",
     "ability": "Sharpness",
     "nature": "Adamant",
     "evs": {
@@ -10497,7 +10497,7 @@
    },
    {
     "species": "Kingambit",
-    "item": "Black Glasses",
+    "item": "Sitrus Berry",
     "ability": "Supreme Overlord",
     "nature": "Adamant",
     "evs": {
@@ -10658,7 +10658,7 @@
    },
    {
     "species": "Kingambit",
-    "item": "Black Glasses",
+    "item": "Sitrus Berry",
     "ability": "Supreme Overlord",
     "nature": "Adamant",
     "evs": {
@@ -11332,7 +11332,7 @@
    {
     "species": "Clefable",
     "item": "Leftovers",
-    "ability": "Magic Guard",
+    "ability": "Unaware",
     "nature": "Modest",
     "evs": {
      "hp": 32,
@@ -11565,7 +11565,7 @@
    },
    {
     "species": "Basculegion",
-    "item": "Spell Tag",
+    "item": "Focus Sash",
     "ability": "Adaptability",
     "nature": "Adamant",
     "evs": {
@@ -12048,7 +12048,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Life Orb",
+    "item": "Choice Scarf",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {

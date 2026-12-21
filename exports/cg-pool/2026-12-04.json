@@ -723,7 +723,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -745,7 +745,7 @@
    },
    {
     "species": "Farigiraf",
-    "item": "Rocky Helmet",
+    "item": "Sitrus Berry",
     "ability": "Armor Tail",
     "nature": "Quiet",
     "evs": {
@@ -1440,7 +1440,7 @@
    },
    {
     "species": "Slowbro",
-    "item": "Leftovers",
+    "item": "Rocky Helmet",
     "ability": "Regenerator",
     "nature": "Bold",
     "evs": {
@@ -1784,7 +1784,7 @@
    },
    {
     "species": "Serperior",
-    "item": "Kebia Berry",
+    "item": "Focus Sash",
     "ability": "Contrary",
     "nature": "Timid",
     "evs": {
@@ -2041,7 +2041,7 @@
    {
     "species": "Primarina",
     "item": "Chesto Berry",
-    "ability": "Liquid Voice",
+    "ability": "Torrent",
     "nature": "Modest",
     "evs": {
      "hp": 32,
@@ -2201,7 +2201,7 @@
    },
    {
     "species": "Cobalion",
-    "item": "Focus Sash",
+    "item": "Choice Band",
     "ability": "Justified",
     "nature": "Jolly",
     "evs": {
@@ -2213,10 +2213,10 @@
      "spe": 32
     },
     "moves": [
-     "Stealth Rock",
-     "Iron Head",
      "Close Combat",
-     "Taunt"
+     "Iron Head",
+     "Stone Edge",
+     "Quick Attack"
     ],
     "level": 50,
     "gender": "M"
@@ -2340,7 +2340,7 @@
    },
    {
     "species": "Arboliva",
-    "item": "Grassy Seed",
+    "item": "Focus Sash",
     "ability": "Seed Sower",
     "nature": "Bold",
     "evs": {
@@ -2530,7 +2530,7 @@
    },
    {
     "species": "Kleavor",
-    "item": "Focus Sash",
+    "item": "Choice Band",
     "ability": "Sharpness",
     "nature": "Jolly",
     "evs": {
@@ -2543,9 +2543,9 @@
     },
     "moves": [
      "Stone Axe",
+     "Night Slash",
      "X-Scissor",
-     "Close Combat",
-     "Tailwind"
+     "Close Combat"
     ],
     "level": 50,
     "gender": "M"
@@ -2596,7 +2596,7 @@
    },
    {
     "species": "Greninja",
-    "item": "Choice Specs",
+    "item": "Focus Sash",
     "ability": "Battle Bond",
     "nature": "Timid",
     "evs": {
@@ -2773,145 +2773,6 @@
      "Knock Off",
      "Protect",
      "Toxic"
-    ],
-    "level": 50,
-    "gender": "M"
-   }
-  ]
- },
- {
-  "date": "2026-12-04",
-  "source": "pcsa-ladder",
-  "id": "20261204T181625-04356bb5",
-  "team": [
-   {
-    "species": "Overqwil",
-    "item": "Black Belt",
-    "ability": "Swift Swim",
-    "nature": "Adamant",
-    "evs": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Swords Dance",
-     "Crunch",
-     "Poison Jab",
-     "Liquidation"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Scolipede",
-    "item": "Leftovers",
-    "ability": "Speed Boost",
-    "nature": "Bold",
-    "evs": {
-     "hp": 32,
-     "atk": 0,
-     "def": 32,
-     "spa": 0,
-     "spd": 2,
-     "spe": 0
-    },
-    "moves": [
-     "Iron Defense",
-     "Protect",
-     "Substitute",
-     "Baton Pass"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Grafaiai",
-    "item": "Focus Sash",
-    "ability": "Prankster",
-    "nature": "Jolly",
-    "evs": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Toxic Spikes",
-     "Taunt",
-     "Gunk Shot",
-     "U-turn"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Beedrill",
-    "item": "Beedrillite",
-    "ability": "Swarm",
-    "nature": "Jolly",
-    "evs": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
-     "spa": 0,
-     "spd": 0,
-     "spe": 32
-    },
-    "moves": [
-     "Poison Jab",
-     "Drill Run",
-     "U-turn",
-     "Knock Off"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Salazzle",
-    "item": "Sitrus Berry",
-    "ability": "Corrosion",
-    "nature": "Calm",
-    "evs": {
-     "hp": 32,
-     "atk": 0,
-     "def": 2,
-     "spa": 0,
-     "spd": 32,
-     "spe": 0
-    },
-    "moves": [
-     "Acid Spray",
-     "Toxic",
-     "Flamethrower",
-     "Will-O-Wisp"
-    ],
-    "level": 50,
-    "gender": "M"
-   },
-   {
-    "species": "Venusaur",
-    "item": "Venusaurite",
-    "ability": "Overgrow",
-    "nature": "Bold",
-    "evs": {
-     "hp": 32,
-     "atk": 0,
-     "def": 32,
-     "spa": 0,
-     "spd": 2,
-     "spe": 0
-    },
-    "moves": [
-     "Leech Seed",
-     "Earth Power",
-     "Giga Drain",
-     "Synthesis"
     ],
     "level": 50,
     "gender": "M"
@@ -4056,7 +3917,7 @@
    },
    {
     "species": "Seviper",
-    "item": "Life Orb",
+    "item": "Focus Sash",
     "ability": "Infiltrator",
     "nature": "Modest",
     "evs": {
@@ -4561,7 +4422,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -4612,7 +4473,7 @@
    },
    {
     "species": "Mimikyu",
-    "item": "Red Card",
+    "item": "Rocky Helmet",
     "ability": "Disguise",
     "nature": "Adamant",
     "evs": {
@@ -4678,7 +4539,7 @@
    },
    {
     "species": "Regice",
-    "item": "Mirror Herb",
+    "item": "Chople Berry",
     "ability": "Clear Body",
     "nature": "Calm",
     "evs": {
@@ -4868,7 +4729,7 @@
   "team": [
    {
     "species": "Kingambit",
-    "item": "Black Glasses",
+    "item": "Sitrus Berry",
     "ability": "Supreme Overlord",
     "nature": "Adamant",
     "evs": {
@@ -5007,7 +4868,7 @@
   "team": [
    {
     "species": "Vaporeon",
-    "item": "Assault Vest",
+    "item": "Mystic Water",
     "ability": "Water Absorb",
     "nature": "Modest",
     "evs": {
@@ -5021,8 +4882,8 @@
     "moves": [
      "Ice Beam",
      "Hydro Pump",
-     "Flip Turn",
-     "Shadow Ball"
+     "Wish",
+     "Protect"
     ],
     "level": 50,
     "gender": "M"
@@ -5117,22 +4978,22 @@
    },
    {
     "species": "Sylveon",
-    "item": "Life Orb",
+    "item": "Assault Vest",
     "ability": "Pixilate",
     "nature": "Modest",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
+     "def": 2,
      "spa": 32,
      "spd": 0,
-     "spe": 32
+     "spe": 0
     },
     "moves": [
      "Hyper Voice",
-     "Shadow Ball",
-     "Hyper Beam",
-     "Quick Attack"
+     "Mystical Fire",
+     "Quick Attack",
+     "Shadow Ball"
     ],
     "level": 50,
     "gender": "M"
@@ -5234,7 +5095,7 @@
    },
    {
     "species": "Gyarados",
-    "item": "Expert Belt",
+    "item": "Rocky Helmet",
     "ability": "Intimidate",
     "nature": "Adamant",
     "evs": {
@@ -5329,7 +5190,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -5490,7 +5351,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -5812,7 +5673,7 @@
    },
    {
     "species": "Blaziken",
-    "item": "Focus Sash",
+    "item": "Life Orb",
     "ability": "Speed Boost",
     "nature": "Adamant",
     "evs": {
@@ -6002,7 +5863,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -6814,7 +6675,7 @@
   "team": [
    {
     "species": "Gallade",
-    "item": "Life Orb",
+    "item": "Assault Vest",
     "ability": "Sharpness",
     "nature": "Adamant",
     "evs": {
@@ -6858,7 +6719,7 @@
    },
    {
     "species": "Rillaboom",
-    "item": "Miracle Seed",
+    "item": "Choice Band",
     "ability": "Grassy Surge",
     "nature": "Adamant",
     "evs": {
@@ -6902,7 +6763,7 @@
    },
    {
     "species": "Primarina",
-    "item": "Assault Vest",
+    "item": "Leftovers",
     "ability": "Torrent",
     "nature": "Modest",
     "evs": {
@@ -6917,7 +6778,7 @@
      "Moonblast",
      "Sparkling Aria",
      "Aqua Jet",
-     "Flip Turn"
+     "Encore"
     ],
     "level": 50,
     "gender": "M"
@@ -7063,7 +6924,7 @@
    },
    {
     "species": "Regieleki",
-    "item": "Focus Sash",
+    "item": "Choice Specs",
     "ability": "Transistor",
     "nature": "Modest",
     "evs": {

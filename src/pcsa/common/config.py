@@ -180,6 +180,7 @@ class CGConfig(Strict):
     margin_s: float = Field(ge=0)  # our answer is back this long before the runner stops waiting
     avoid_leads: list[str] = []  # species ids not led with (pcsa.cg.pick)
     avoid_together: list[list[str]] = []  # groups of species ids not brought together (pcsa.cg.pick)
+    bring_against: dict[str, list[str]] = {}  # their species id -> ours that must be among the three (pcsa.cg.pick)
     standoff_turns: int | None = Field(default=None, ge=1)  # turns in a row in before a close switch is taken
     standoff_lead: float = Field(default=0.2, ge=0)  # how far behind CG's choice that switch may score (cg.standoff)
     standoff_min_hp: float = Field(default=0.25, ge=0, le=1)

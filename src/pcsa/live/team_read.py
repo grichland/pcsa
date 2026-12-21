@@ -252,7 +252,11 @@ def fill_from_previous(team: Team, runs: Path) -> Team:
 def roster_unread(s, obs: Observation, seconds_left: int | None, wait_until_s: float) -> bool:
     """True: none of our six names reads and no sheet is held, so the lineup would be chosen blind; wait for
     another frame while more than `wait_until_s` selection seconds are left (an Android dialog can dim the game)."""
-    if s.team is not None or any(obs.fields.get("roster") or ()):
+    roster = obs.fields.get("roster") or ()
+    # One name unread is as bad as none while no sheet is held: an earlier run's sheet is only taken when all six
+    # names and items match, and without it the battle is played blind (20 Dec 2026: Dragonite unread on the first
+    # frame of a competition battle).
+    if s.team is not None or (roster and all(roster)):
         return False
     previous = s.previous.screen if s.previous is not None else None
     if seconds_left is None and previous == Screen.TEAM_SELECT:

@@ -15,11 +15,11 @@ the old picture and is thrown away by the next install.
 - **Start from the pre-trained network**, `assets/models/ladder-trained-00600.pt`, not from the live one, and tune
   only the opponent head on the high-quality games (owner, 9 Dec 2026: "start with a pre-trained model then fine
   tune the opponent head on high quality games"). Each new model is a fresh tune of that base on all rows to date.
-- **Hold out the most recent battles** (owner, 11 Dec 2026, replacing the 7 Dec "overfit most of the way"): the
-  9 Dec network named 82% of its own rows and 37.9% of the battles after them, worse than the untuned base.
-  `--holdout 0.2` keeps the most recent 20% of battles out of training and keeps the epoch of lowest held-out
-  log-loss; `--target` is then unused. Report held-out top-1, top-3, odds and log-loss against the base and the live
-  network on the same held-out rows.
+- **The recipe is the one that made `ladder-trained-00600-live-all-3ep.pt`** (owner, 20 Dec 2026: "make it follow
+  this recipe"; the network that reached 2,030): **3 epochs at `--lr 5e-3` on all live rows, the last epoch kept, no
+  hold-out.** The 11 Dec held-out runs are why it is 3 epochs: the 9 Dec network trained 192 epochs, named 82% of
+  its own rows and 37.9% of the battles after them, worse than the untuned base; held-out loss was lowest at epoch
+  3. A hold-out run (`--holdout 0.2`) is now only a check to make when asked, not the model that ships.
 - Only `opp_query` trains (`--train query`): the value and the matrix stay exactly the base network's. Our own
   policy still moves a little, since it weighs the matrix by their odds; the report gives how often.
 - Live play changes only when the owner says so.
@@ -43,15 +43,20 @@ the old picture and is thrown away by the next install.
    12 processes rebuilt 503 battles in 137 s on 9 Dec 2026; one process takes about an hour. It prints the battles,
    the rows, the rows left out and why, and the live scorer's top-1 on them. Any `error` line: read it before going
    on (a battle the replay cannot follow is reported and skipped, not trained on).
-3. **Fine-tune:**
-   `..\.venv\Scripts\python.exe -u finetune_live.py --start ..\assets\models\ladder-trained-00600.pt --holdout 0.2 --patience 15 --max-epochs 300 --lr 5e-3 --smooth 0.05 --train query`
-   (`-u` so the log can be watched as it runs: `Get-Content <log> -Wait`)
-   (`--workers 12` is the default and finds the rows already built). It runs on the GPU, held to half its memory.
-   About 2 minutes on 11 Dec (18 epochs; the held-out loss stops falling within a few). It writes `assets/models/ladder-trained-00600-live-<rows>.pt`
-   and `network/runs/live/<that name>.json`.
-4. **Report to the owner** from the JSON: battles and rows used and left out (by reason), held-out and training
-   top-1, top-3, the mean odds of what they did and the log-loss before and after, the same held-out numbers for the
-   live network, how it ended (target, stalled, out of epochs) and at which epoch, `value_moved`
+3. **Fine-tune** (the 11 Dec recipe, every setting as in `network/runs/live/ladder-trained-00600-live-all-3ep.json`):
+   `..\.venv\Scripts\python.exe -u finetune_live.py --start ..\assets\models\ladder-trained-00600.pt --max-epochs 3 --target 1.0 --keep-last --lr 5e-3 --smooth 0.05 --train query --batch 64 --seed 7 --name ladder-trained-00600-live-all-3ep-<MMDD>`
+   - `--target 1.0` so it never stops early, `--keep-last` so epoch 3 is kept (without it the tool keeps the epoch
+     of best training top-1, which was epoch 2 on 11 Dec). No `--holdout`.
+   - `--name` with the day, so the 11 Dec file is never overwritten.
+   - It took 16 s on the GPU on 11 Dec (4,535 rows). When the GPU is not allowed, add `--device cpu`: three epochs
+     of a few thousand rows is small enough.
+   - `--workers 12` is the default and finds the rows already built. It writes `assets/models/<name>.pt` and
+     `network/runs/live/<name>.json`.
+   - Check the JSON's `settings` against the 11 Dec file's: `start`, `max_epochs` 3, `lr` 0.005, `smooth` 0.05,
+     `train` query, `batch` 64, `seed` 7, `holdout` 0.0, `keep_last` true must all match.
+4. **Report to the owner** from the JSON: battles and rows used and left out (by reason), top-1, top-3, the mean
+   odds of what they did and the log-loss before and after (on the training rows: there is no hold-out), beside the
+   11 Dec model's (top-1 49.5% to 50.6%, top-3 84.7% to 85.1%, log-loss 1.69 to 1.31), `value_moved`
    and `matrix_moved` (both must be 0.0 with `--train query`), `policy_top_flips` and `policy_top2_flips`, the
    seconds. Compare with the previous model's JSON. Top-1 is on the training rows.
 5. **Switch live play, only on the owner's word**, between battles with no run going:

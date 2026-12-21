@@ -1,0 +1,212 @@
+{
+ "note": "What the owner has said is real about opposing builds. tools/builds_dist.py never lowers the share of an item listed here or replaces an ability listed here, and a review never flags them from a website. Add a line when the owner corrects a review.",
+ "facts": [
+  {
+   "species": "Greninja",
+   "part": "ability",
+   "value": "Battle Bond",
+   "said": "2026-12-20",
+   "why": "popular now: the December online competition's prize; usage sites still showed 0%"
+  },
+  {
+   "species": "Garchomp",
+   "part": "move",
+   "value": "Fire Blast",
+   "said": "2026-12-20",
+   "why": "the Mega Garchomp (Garchompite Z) special set"
+  },
+  {
+   "species": "Goodra-Hisui",
+   "part": "item",
+   "value": "Shuca Berry",
+   "said": "2026-12-20",
+   "why": "a real set"
+  }
+ ],
+ "item_shares_note": "The owner's item split for species whose main items never show in battle (Assault Vest, Choice items), 20 Dec 2026. tools/builds_dist.py takes these shares as given; 'other' is spread over the species' remaining items as the usage data and our sightings have them; 'never' items get no share.",
+ "item_shares": {
+  "Primarina": {
+   "confirm": "the current split is right (Assault Vest most)"
+  },
+  "Basculegion": {
+   "shares": {
+    "Choice Scarf": 0.75,
+    "Focus Sash": 0.25
+   },
+   "status_move_item": "Focus Sash"
+  },
+  "Rillaboom": {
+   "shares": {
+    "Choice Band": 1.0
+   },
+   "fallback": [
+    "Assault Vest"
+   ],
+   "note": "owner, 20 Dec 2026: Choice Band 100%; Assault Vest when Band cannot be held (a teammate holds it, or it was ruled out)"
+  },
+  "Regieleki": {
+   "shares": {
+    "Choice Specs": 0.7,
+    "Light Clay": 0.3
+   },
+   "status_move_item": "Light Clay"
+  },
+  "Gholdengo": {
+   "shares": {
+    "Air Balloon": 0.25,
+    "Leftovers": 0.25,
+    "Choice Specs": 0.25,
+    "other": 0.25
+   }
+  },
+  "Cinderace": {
+   "shares": {
+    "Life Orb": 0.34,
+    "Focus Sash": 0.33,
+    "Choice Scarf": 0.33
+   },
+   "never": [
+    "Wide Lens"
+   ]
+  },
+  "Kingambit": {
+   "shares": {
+    "Sitrus Berry": 0.5,
+    "Leftovers": 0.5
+   },
+   "fallback": [
+    "Black Glasses"
+   ],
+   "note": "owner, 20 Dec 2026: Black Glasses only when Sitrus Berry and Leftovers cannot be held"
+  },
+  "Meowscarada": {
+   "shares": {
+    "Choice Scarf": 0.5,
+    "Focus Sash": 0.4,
+    "Life Orb": 0.1
+   }
+  },
+  "Aegislash": {
+   "confirm": "an even split over its items is fine"
+  },
+  "Archaludon": {
+   "follow": "reveals of the last 4 days of data",
+   "start": {
+    "Sitrus Berry": 0.45,
+    "Red Card": 0.35,
+    "Leftovers": 0.15,
+    "other": 0.05
+   },
+   "note": "owner, 20 Dec 2026: follow the last 4 days (Sitrus 45, Red Card 35, Leftovers 15 on 15-18 Dec)"
+  },
+  "Dragonite": {
+   "confirm": "owner, 20 Dec 2026: leave as it is (Weakness Policy ahead); do not force the reveal split"
+  },
+  "Garchomp": {
+   "follow": "reveals",
+   "note": "owner, 20 Dec 2026 (hidden-item list): use what they showed; no Choice item or Assault Vest share"
+  },
+  "Rotom-Wash": {
+   "follow": "reveals",
+   "note": "owner, 20 Dec 2026 (hidden-item list): use what they showed; no Choice item or Assault Vest share"
+  },
+  "Heatran": {
+   "follow": "reveals",
+   "note": "owner, 20 Dec 2026 (hidden-item list): use what they showed; no Choice item or Assault Vest share"
+  },
+  "Greninja": {
+   "follow": "reveals",
+   "note": "owner, 20 Dec 2026 (hidden-item list): use what they showed; no Choice item or Assault Vest share"
+  },
+  "Baxcalibur": {
+   "follow": "reveals",
+   "note": "owner, 20 Dec 2026 (hidden-item list): use what they showed; no Choice item or Assault Vest share"
+  },
+  "Rotom-Heat": {
+   "follow": "reveals",
+   "note": "owner, 20 Dec 2026 (hidden-item list): use what they showed; no Choice item or Assault Vest share"
+  },
+  "Latias": {
+   "follow": "reveals",
+   "note": "owner, 20 Dec 2026 (hidden-item list): use what they showed, plus Choice Scarf, Choice Specs",
+   "plus": [
+    "Choice Scarf",
+    "Choice Specs"
+   ]
+  },
+  "Annihilape": {
+   "follow": "reveals",
+   "note": "owner, 20 Dec 2026 (hidden-item list): use what they showed, plus Assault Vest",
+   "plus": [
+    "Assault Vest"
+   ]
+  },
+  "Regidrago": {
+   "shares": {
+    "Choice Specs": 1.0
+   },
+   "note": "owner, 20 Dec 2026 (hidden-item list): use Specs"
+  },
+  "Mamoswine": {
+   "shares": {
+    "Focus Sash": 0.8,
+    "Life Orb": 0.2
+   },
+   "note": "owner, 20 Dec 2026 (hidden-item list): Focus Sash and Life Orb (shares from the reveals, 7 and 1; my split)"
+  },
+  "Salamence": {
+   "shares": {
+    "Salamencite": 0.97,
+    "other": 0.03
+   },
+   "note": "owner, 20 Dec 2026 (hidden-item list): Salamencite nearly always; no Choice Scarf",
+   "never": [
+    "Choice Scarf"
+   ]
+  },
+  "Dondozo": {
+   "follow": "reveals",
+   "only": [
+    "Leftovers",
+    "Rocky Helmet"
+   ],
+   "plus": [
+    "Assault Vest"
+   ],
+   "note": "owner, 20 Dec 2026 (hidden-item list): Leftovers and Rocky Helmet, along with Assault Vest"
+  },
+  "Sylveon": {
+   "shares": {
+    "Leftovers": 0.34,
+    "Assault Vest": 0.33,
+    "Choice Specs": 0.33
+   },
+   "note": "owner, 20 Dec 2026 (hidden-item list): Leftovers, Assault Vest, Specs (even thirds is my split)"
+  },
+  "Kleavor": {
+   "shares": {
+    "Choice Band": 0.5,
+    "Focus Sash": 0.5
+   },
+   "note": "owner, 20 Dec 2026 (hidden-item list): Choice Band and Focus Sash, both fine (even is my split)"
+  },
+  "Hydreigon": {
+   "confirm": "not mentioned by the owner: Choice Specs kept as it is"
+  }
+ },
+ "rules": [
+  {
+   "said": "2026-12-20",
+   "rule": "A status move shown in battle is real: the Pokémon then holds the non-Choice item of its split (Focus Sash Basculegion, Light Clay Regieleki), and the split applies to those that showed no status move. A status move is never replaced to keep a Choice item."
+  },
+  {
+   "said": "2026-12-20",
+   "rule": "Hidden items (Choice items, Assault Vest, type boosters) are never settled from guesses: each sweep, bring the owner the short list of species where a hidden item is a large part of what we assume and no split has been given."
+  },
+  {
+   "said": "2026-12-20",
+   "rule": "A status move that was only guessed (never shown in battle) gives way to the owner's split: it is replaced by an attacking move so the species lands on the split overall. Only a status move actually shown changes the item."
+  }
+ ],
+ "plus_note": "`plus` items are hidden items the owner allows beside the reveals: each keeps the share it has now, capped at 15% of the species; the reveals share the rest in proportion."
+}

@@ -148,9 +148,15 @@ def _result_banner(c: Ctx) -> dict | None:
     return None
 
 
+COMPETITION_OPTIONS = (700, 935, 1700, 1045)
+
+
 def _options(c: Ctx) -> dict | None:
     cont, quit_ = c.t.joined((1470, 935, 1985, 1045)), c.t.joined((350, 935, 875, 1045))
-    return {} if cont == "continue battling" and quit_ == "quit battling" else None
+    if cont == "continue battling" and quit_ == "quit battling":
+        return {}
+    # An online competition's options: two buttons (no Edit Team), Quit Battling then Continue Battling, mid-screen
+    return {} if c.t.joined(COMPETITION_OPTIONS) == "quit battling continue battling" else None
 
 
 def _rewards(c: Ctx) -> dict | None:

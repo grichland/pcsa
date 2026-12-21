@@ -85,6 +85,22 @@ def test_the_side_moving_second_keeps_the_speed_state_the_order_was_decided_in(l
     assert [(f["they_moved_first"], f["their_stage"]) for f in facts] == [(False, 0), (True, 2)]
 
 
+def test_a_baton_pass_receiver_keeps_the_speed_stage_passed_to_it(lex) -> None:
+    """Scolipede passed +2 Speed to a Clefable, which then moved before our Garchomp: the card read it at +0 and gave
+    Clefable a minimum Speed above ours (18 Dec 2026)."""
+    boost = {"k": "boost", "side": "opp", "mon": "scolipede", "stats": ["spe"], "by": 2}
+    passed = [{"k": "turn", "n": 2}, boost, {"k": "move", "side": "opp", "mon": "scolipede", "move": "batonpass"},
+              {"k": "withdraw", "side": "opp", "mon": "scolipede", "pivot": True},
+              {"k": "enter", "side": "opp", "mon": "clefable"},
+              {"k": "move", "side": "own", "mon": "garchomp", "move": "earthquake"}]  # fmt: skip
+    facts = _facts(_enter("scolipede") + passed + _turn(3, "clefable", "moonblast"), lex, ["scolipede", "clefable"])
+    assert (facts[-1]["their_mon"], facts[-1]["their_stage"], facts[-1]["they_moved_first"]) == ("clefable", 2, True)
+    switched = _enter("scolipede") + [{"k": "turn", "n": 2}, boost, {"k": "enter", "side": "opp", "mon": "clefable"}]
+    assert (
+        _facts(switched + _turn(3, "clefable", "moonblast"), lex, ["scolipede", "clefable"])[-1]["their_stage"] == 0
+    )
+
+
 def test_turn_orders_that_say_nothing_of_speed_are_kept_unusable(lex) -> None:
     """Grassy Glide in Grassy Terrain, Prankster on a status move (Grimmsnarl got min_speed 122 from Reflect), a
     Shell Smash whose boost row was missed, and Illusion."""

@@ -64,6 +64,7 @@ class CardTracker(Tracker):
     snap: dict[str, dict] = field(default_factory=dict)  # per side, the speed state its first move's order had
     # stages, paralysis and tailwind as the turn's first move started: what decided the turn's order
     decided: tuple[dict, set, set] | None = None
+    passing: set[str] = field(default_factory=set)  # sides whose Pokémon used Baton Pass this turn: its stages go on
     terrain: str = ""
     shown_ability: dict[str, str] = field(default_factory=dict)  # their mon -> the ability it showed last
     boosting: tuple[str, str, int] | None = None  # their (mon, Speed-raising move, turn) awaiting its boost row
@@ -96,7 +97,24 @@ class CardTracker(Tracker):
         if fact is not None:
             self.facts.append(fact)
         self.snap, self.decided = {}, None
+        self.passing.clear()
         super()._close_turn()
+
+    def _state(self, e: dict) -> None:
+        """Tracker's, but the Pokémon that comes in on a Baton Pass keeps the Speed stage passed to it (18 Dec 2026:
+        eleven receivers of +1 to +6 were read at +0, and their bounds were void)."""
+        k, side = e.get("k"), e.get("side")
+        if k == "move" and side in ("own", "opp") and to_id(e.get("move")) == "batonpass" and not e.get("called_by"):
+            self.passing.add(str(side))
+        elif k == "fail" and side in self.passing:
+            self.passing.discard(str(side))
+        if k == "enter" and side in self.passing:
+            kept = self.stage.get(str(side), 0)
+            super()._state(e)
+            self.stage[str(side)] = kept
+            self.passing.discard(str(side))
+            return
+        super()._state(e)
 
     def _snapshot(self, e: dict) -> dict:
         """The speed state of this side's first move of the turn: stages, paralysis and tailwind as the turn's

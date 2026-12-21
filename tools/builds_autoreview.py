@@ -24,11 +24,13 @@ from builds_common import (
     load_cards,
     load_store,
     normalize,
+    pool_builds,
     to_id,
     to_teams_set,
     today,
     write_text,
 )
+from builds_dist import cleaned_all
 from builds_refresh import mega_stone, speed_fits, stone_table
 from replay_decision import RUNS
 
@@ -219,6 +221,78 @@ def keep(b: dict, confirmed: dict, stone: str | None, taken: set[str], lex: Lex,
     return None
 
 
+CHOICE = ("choiceband", "choicescarf", "choicespecs")
+NO_STATUS = (*CHOICE, "assaultvest")  # a set with a status move does not hold these
+
+
+def has_status_move(b: dict) -> bool:
+    from pcsa.battle import game
+
+    table = game.cg_table("moves")
+    return any((table.get(to_id(m)) or {}).get("category") == "status" for m in b.get("moves") or [])
+
+
+def item_order(entry: dict) -> list[str]:
+    """The species' items, most held first (summed share over its shared builds)."""
+    held: Counter = Counter()
+    for b in entry.get("builds") or []:
+        held[b["item"]] += float(b["share"])
+    return [item for item, _ in sorted(held.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+def with_other_item(b: dict, entry: dict, confirmed: dict, taken: set[str], lex: Lex, dex: Dex) -> dict | None:
+    """The same set holding the species' next most-held item that no teammate holds and the set can use (no Choice
+    item or Assault Vest beside a status move; no Mega stone: that is another set), else None. Item Clause: a
+    teammate's confirmed item rules the item out, not the moves, nature and spread that came with it."""
+    stones = {to_id(x) for x in STONES.setdefault("table", stone_table(lex)).get(lex.base(to_id(b["species"]))) or []}
+    status = has_status_move(b)
+    for item in item_order(entry):
+        iid = to_id(item)
+        if iid == to_id(b["item"]) or iid in taken or iid in stones or (status and iid in NO_STATUS):
+            continue
+        swapped = {**b, "item": item, "source": {**(b.get("source") or {}), "item": "authored"},
+                   "reason": f"{b.get('reason') or ''} Item Clause: a teammate holds {b['item']}, so this set takes "
+                             f"{item}, the species' next most held.".strip()}  # fmt: skip
+        if keep(swapped, confirmed, None, taken, lex, dex) is None:
+            return swapped
+    return None
+
+
+RARE_ITEM = 0.10  # an item under this share of the species' cleaned builds is "a rare one"
+
+
+def reitem(rec: dict, card: dict | None, entry: dict, lex: Lex, dex: Dex) -> tuple[list[dict], int]:
+    """A reviewed record's builds with every item that only a sampled world supplied, and that the species' cleaned
+    distribution (tools/builds_dist.py) holds on under RARE_ITEM of its builds, replaced by the species' most-held
+    item the battle allows; the set is kept. (the builds, how many changed). A confirmed item, a confirmed Mega and
+    an item still common without the worlds are left alone. For the records the rules do not re-settle: those of
+    reviewers, seeds and the deduction."""
+    confirmed = rec.get("confirmed") or {}
+    if confirmed.get("item") or confirmed.get("mega") or not entry.get("builds"):
+        return rec.get("builds") or [], 0
+    held: Counter = Counter()
+    for b in entry["builds"]:
+        held[to_id(b["item"])] += float(b["share"])
+    taken = teammate_items(card, rec["species"]) | {to_id(i) for i in confirmed.get("ruled_out") or []}
+    out, changed = [], 0
+    for b in rec.get("builds") or []:
+        src = b.get("source") if isinstance(b.get("source"), dict) else {}
+        if src.get("item") == "world" and held[to_id(b["item"])] < RARE_ITEM:
+            other = with_other_item({**b, "species": rec["species"]}, entry, confirmed, taken, lex, dex)
+            if other is not None and held[to_id(other["item"])] >= RARE_ITEM:
+                other["reason"] = (f"{b.get('reason') or ''} Item: {other['item']}, the species' most held that the "
+                                   f"battle allows; {b['item']} was only a sampled world's.").strip()  # fmt: skip
+                out.append(other)
+                changed += 1
+                continue
+        out.append(b)
+    merged: dict[tuple, dict] = {}
+    for b in out:
+        k = same_build(b)
+        merged[k] = {**merged[k], "share": merged[k]["share"] + b["share"]} if k in merged else b
+    return list(merged.values()), changed
+
+
 def shares(builds: list[dict]) -> list[dict]:
     """The builds' shares renormalised to sum to exactly 1 at SHARE_DIGITS, the largest absorbing the rounding."""
     total = sum(b["share"] for b in builds)
@@ -241,11 +315,25 @@ def settle(rec: dict, card: dict | None, dist: dict, lex: Lex, dex: Dex) -> tupl
     taken = teammate_items(card, rec["species"])
     kept, dropped = [], Counter()
     for b in entry["builds"]:
-        why = keep({**b, "species": rec["species"]}, confirmed, stone, taken, lex, dex)
+        b = {**b, "species": rec["species"]}
+        why = keep(b, confirmed, stone, taken, lex, dex)
+        if why == "item a teammate holds" and not confirmed.get("item") and not stone:
+            # the set still stands (20 Dec 2026): dropping it left the heaviest other build, often a rare one with
+            # its own odd moves and ability; only the item is replaced
+            other = with_other_item(b, entry, confirmed, taken, lex, dex) if keep(b, confirmed, stone, set(), lex, dex) is None else None
+            if other is not None:
+                kept.append(other)
+                dropped["item a teammate holds: item replaced"] += 1
+                continue
         if why:
             dropped[why] += 1
         else:
             kept.append(b)
+    merged: dict[tuple, dict] = {}
+    for b in kept:  # a replaced item can make two builds the same one
+        k = same_build(b)
+        merged[k] = {**merged[k], "share": merged[k]["share"] + b["share"]} if k in merged else b
+    kept = list(merged.values())
     if not kept:
         return None, f"no shared build holds the evidence ({dict(dropped)})"
     mass = sum(b["share"] for b in kept) / sum(b["share"] for b in entry["builds"])
@@ -321,6 +409,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--flagged", type=Path, default=None, help="default: <out> with -flagged before .json")
     ap.add_argument("--worlds", type=int, default=WORLDS, help="the worlds of each deduction (CG allows 1..64)")
     ap.add_argument("--keys", type=Path, default=None, help="a JSON list of store keys: only these")
+    ap.add_argument("--raw-distributions", action="store_true",
+                    help="use the distributions as written (items and abilities a sampled world supplied included)")
     ap.add_argument("--all", action="store_true", help="reviewed records too (to compare with an agents' review)")
     ap.add_argument(
         "--compare", type=Path, nargs="+", default=None, help="an agents' reviewed files: report agreement"
@@ -329,6 +419,9 @@ def main(argv: list[str] | None = None) -> int:
     lex, dex, store = Lex(), Dex.load(), load_store()
     cards = load_cards()
     dist = json.loads(a.distributions.read_text(encoding="utf-8"))["species"]
+    if not a.raw_distributions:  # the worlds' share taken out of the shared builds' support (tools/builds_dist.py)
+        dist, cleaned_notes = cleaned_all(dist, pool_builds())
+        print(json.dumps({"distributions_cleaned": len(cleaned_notes)}))
     wanted = set(json.loads(a.keys.read_text(encoding="utf-8"))) if a.keys else None
     todo = {key: rec for key, rec in sorted(store["records"].items())
             if (key in wanted if wanted is not None else a.all or not rec.get("reviewed_by"))}  # fmt: skip

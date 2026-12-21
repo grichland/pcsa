@@ -10,7 +10,8 @@ from pcsa.common.config import CGConfig
 
 def config(**kw):
     return CGConfig.model_construct(
-        avoid_leads=kw.get("avoid", []), lead_odds=kw.get("odds"), avoid_together=kw.get("together", [])
+        avoid_leads=kw.get("avoid", []), lead_odds=kw.get("odds"), avoid_together=kw.get("together", []),
+        bring_against=kw.get("bring", {}),
     )
 
 
@@ -65,3 +66,16 @@ def test_species_not_brought_together_are_never_chosen(odds):
     assert pick.repick((4, 3, 5), r, config(odds=odds, together=together)) == (5, 3, 4)
     assert pick.repick((4, 3, 5), r, config(together=together)) == (5, 3, 4)  # without odds: CG's next best score
     assert pick.repick((4, 3, 5), r, config(together=[["primarina", "golisopod"]])) == (4, 3, 5)
+
+
+def test_bring_against_keeps_the_named_species_in_the_three(odds):
+    names = [(["ceruledge", "primarina", "golisopod"], (3, 4, 5)), (["gholdengo", "ceruledge", "golisopod"], (1, 3, 5))]
+    options = [{"mons": mons, "picks": list(p), "score": s} for (mons, p), s in zip(names, (0.9, 0.1), strict=True)]
+    worlds = [{"lead": "pelipper", "weight": 0.5}, {"lead": "snorlax", "weight": 0.5}]
+    r = {"notes": {"search": {"options": options, "worlds": worlds, "matrix": [[0.9, 0.9], [0.1, 0.1]]}}}
+    bring = {"corviknight": ["gholdengo"]}
+    theirs = ("Corviknight", "Garchomp", None)
+    assert pick.repick((3, 4, 5), r, config(bring=bring), theirs) == (1, 3, 5)
+    assert pick.repick((3, 4, 5), r, config(odds=odds, bring=bring), theirs) == (1, 3, 5)
+    assert pick.repick((3, 4, 5), r, config(bring=bring), ("Garchomp",)) == (3, 4, 5)  # no Corviknight
+    assert pick.repick((3, 4, 5), r, config(bring={"corviknight": ["dragonite"]}), theirs) == (3, 4, 5)  # not ours

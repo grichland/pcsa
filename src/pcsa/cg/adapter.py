@@ -113,7 +113,7 @@ class CGPlayer:
         picks = slots.picks_of(reply)
         stream = self._stream(request.battle_tag)
         stream.picks = picks  # CG's own answer; the stream sends it the three brought when they differ
-        brought = pick.repick(picks, reply, self.cfg)
+        brought = pick.repick(picks, reply, self.cfg, request.opponent_preview)
         if brought != picks:
             stream.repicked = brought
             notes = {**notes, "repicked": {"cg": list(picks), "brought": list(brought)}}

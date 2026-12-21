@@ -19,8 +19,10 @@ from pcsa.live.midturn import outcome_since
 from pcsa.live.move_confirm import finish_move, taps_pending
 from pcsa.live.team_read import TeamReadSession, adopt_previous_team, own_team, roster_unread, tap_lineup
 from pcsa.phone.log_merge import BattleLog
+from pcsa.phone.texts import Texts
 from pcsa.run.battle_state import BattleRecord, reconcile_roster
 
+OPTIONS_BAND = (300, 935, 2040, 1045)  # the row of buttons under the post-battle options
 MAX_RATING_STEP = 100.0  # a larger change is a misread, not one battle
 # Team selection seen again after a communication error is the same match: repair its lineup, not a new battle.
 RECONNECT_SCREENS = (Screen.COMM_ERROR, Screen.UNKNOWN, Screen.DIALOG)
@@ -30,17 +32,25 @@ def on_lobby(s, obs: Observation) -> None:
     if s.battle is not None and not s.battle.finished:
         finalize(s, None)  # the battle ended while pcsa was away
     drop_pending(s)
+    if competition_lobby(obs):
+        s.competition = True
+    elif getattr(s, "competition", False):
+        # A communication error sent the game to the title and the walk back ends in the ranked lobby: stop there
+        log.warning("left_competition", reason="the lobby reached is not the competition's")
+        s.finished = True
+        return
     if s.team is None:
         if s.previous is not None and s.previous.screen in (Screen.OPTIONS, Screen.MATCHMAKING):
             s.pause()  # Continue Battling started matchmaking: no menu taps; a second lobby poll is a real lobby
             return
-        sheet, team = TeamReadSession(s.phone, s.agent.timing).read()
-        s.team = team
-        s.state.team_record = team.record()
-        s.rec.write_json("own_team.json", {"sheet": sheet.record(), "team": team.record()})
-        s.rec.write_text("own_team.txt", export_text(teambuilder_team(team)))
-        s.state.save()
-        return
+        if not competition_lobby(obs):
+            sheet, team = TeamReadSession(s.phone, s.agent.timing).read()
+            s.team = team
+            s.state.team_record = team.record()
+            s.rec.write_json("own_team.json", {"sheet": sheet.record(), "team": team.record()})
+            s.rec.write_text("own_team.txt", export_text(teambuilder_team(team)))
+            s.state.save()
+            return
     if s.state.done():  # the battles, or run.stop_rating once a rating read reaches it (supervisor logs which)
         s.finished = True
         return
@@ -48,6 +58,25 @@ def on_lobby(s, obs: Observation) -> None:
         s.begin_taps += 1
         s.tap("begin_matchmaking", obs)
     s.clock.sleep(s.agent.timing.lobby_settle_s)
+
+
+def competition_lobby(obs: Observation) -> bool:
+    """An online competition's lobby: its registered team's card does not open, so no sheet is read here; team
+    selection takes an earlier run's sheet of the same six (adopt_previous_team)."""
+    return Texts(obs.texts).has(r".*times battled today.*")
+
+
+def tap_continue(s, obs: Observation) -> None:
+    """Continue Battling where the screen draws it: an online competition shows two buttons, not three, so its label
+    sits left of the ranked screen's configured spot."""
+    found = Texts(obs.texts).find(r"continue(?: battling)?", OPTIONS_BAND)
+    spot = s.phone.executor.rect("continue_battling")
+    if len(found) == 1 and not spot.x1 <= found[0].center[0] <= spot.x2:
+        tap = s.phone.executor.point_at_box("continue_battling", found[0])
+        s.phone.executor.execute([tap], obs.screen, s.phone.device, s.clock, 0.0, Texts(obs.texts))
+        s.progress()
+        return
+    s.tap("continue_battling", obs)
 
 
 def drop_pending(s) -> None:
@@ -324,6 +353,8 @@ def on_forfeit(s, obs: Observation) -> None:
 
 
 def on_options(s, obs: Observation) -> None:
+    if Texts(obs.texts).has(r".*online competitions.*"):
+        s.competition = True
     finalize(s, None)
     drop_pending(s)
     if s.state.done():
@@ -334,7 +365,7 @@ def on_options(s, obs: Observation) -> None:
         log.warning("continue_not_accepted", taps=s.continue_taps)
         s.phone.navigator.reach(Screen.LOBBY, Deadline.after(s.clock, 60))
         return
-    s.tap("continue_battling", obs)
+    tap_continue(s, obs)
     s.clock.sleep(3.0)
 
 
