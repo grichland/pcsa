@@ -172,7 +172,7 @@ def test_the_agent_config_starts_lookahead_with_its_brings_rules_and_scorer() ->
     """config/agent.yaml: lookahead with the network as its scorer, its files and checkpoint found from the repo root,
     and the start-up rules for a scorer passed (a stated depth from 1 to 4, a history from 1 to 15)."""
     given = load_config(repo_root() / "config" / "agent.yaml", environ={}).agent.cg
-    assert given.player == "lookahead@depth=1,worlds=16,blend=1,innerblend=1,rewardmix=0,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=0,onemega=1,unseen=1,budget_ms=16000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000" and startup.with_scorer(given)
+    assert given.player == "lookahead@depth=3,worlds=24,blend=1,innerblend=1,rewardmix=0,rootkeep=3,rules=1,maxsame=4,maxswitches=2,keepswitches=0,onemega=1,unseen=0,budget_ms=16000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000" and startup.with_scorer(given)
     cfg = startup.resolved(given)  # raises ConfigError on a missing file, a deeper search or a bad history
     args = json.loads(startup.command_line(cfg)[-1])
     # no builds: Champions Gym's own pool is the builds table

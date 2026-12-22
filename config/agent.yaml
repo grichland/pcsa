@@ -19,37 +19,15 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   python_path: []         # directories first on sys.path (inprocess) or the child's PYTHONPATH; relative: repo root
   env: {}                 # subprocess: extra environment variables
   run_log_dir: cg         # CG's log folder inside the run folder; null: none.
-  # CLEAN START, 20 Dec 2026 (owner): a baseline to iterate from. Everything fitted to an earlier network or six is
-  # off or neutral; what is left states the game (rules, onemega, unseen), the machine (budget_ms, threads,
-  # memory_mb) or bounds that keep the search inside the move timer (depth, worlds, maxsame, maxswitches, rootkeep).
-  # Add a setting back only from this network's own battles, one at a time, with the count beside it.
-  #   depth 1, blend 1 (owner, 20 Dec 2026: pure network at the start): the nearest the search gets to the network
-  #   alone. Champions Gym refuses depth=0 (1 is its least). At depth 1 each of our actions is played against each of
-  #   their replies for ONE turn and the network values where that leaves us; blend 1 weighs those by the network's
-  #   own odds for their reply, with no worst-case term. Nothing is searched past this turn.
-  #   rewardmix = 0: no share of the value from CG's reward.
-  #   For reference, on another network on 20 Dec: depth 3 12-10, depth 2 22-27, depth 1 (blend 0.65) 18-22.
-  player: lookahead@depth=1,worlds=16,blend=1,innerblend=1,rewardmix=0,rootkeep=5,rules=1,maxsame=4,maxswitches=2,keepswitches=0,onemega=1,unseen=1,budget_ms=16000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000
+  player: lookahead@depth=3,worlds=24,blend=1,innerblend=1,rewardmix=0,rootkeep=3,rules=1,maxsame=4,maxswitches=2,keepswitches=0,onemega=1,unseen=0,budget_ms=16000,threads=8,memory_mb=16000,previewdraws=2,previewplayouts=1,previewms=45000
   avoid_leads: []          # species not led with: none until this network's own records name one
   avoid_together: []       # groups not brought together: none
   bring_against: {corviknight: [gholdengo]}   # the owner's rule; the fitted pairs are off
-  # standoff_turns, standoff_lead, standoff_min_hp, standoff_drowsy_lead: off (left out). The drowsy rule is the
-  # first to try again if Yawn losses return: 18 Dec, staying in drowsy won 27% of 37 battles against 59% expected.
-  # lead_odds: our three are the ones with the best average value against the leads they really use, in place of
-   # CG's pick (average + worst case, then playouts). null: CG's pick.
   lead_odds: assets/sets/opp_leads.json
-  # read_top_p: reading them: an action's worst case counts only their likeliest replies, up to this share of the
-  # odds (lower: harder reads). null: every reply, as CG scores it.
-  # off 17 Dec 2026: read_top_p: 0.5
   player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # the opponent's bring rates at team preview
     scorer: pcsa.network.scorer:Scorer
     scorer_args: {checkpoint: assets/models/live-1221-iter-00040.pt, device: cpu, threads: 12, history: 15}
-    # threads 12 (18 Dec 2026): one heavy turn (65,600 positions, three deep) took 14.1 s of scorer time with 6 threads and
-    # 10.0 s with 12 (16 was no faster), the same answer; with the 16 s budget this keeps more third turns inside it.
-    # checkpoint: live-all-3ep after 40 iterations against all scripted players, the clone and itself (live-1221, 21 Dec 2026). device: cuda or cpu. threads:
-    # CPU threads for torch. history: earlier requests CG sends with each world (at most 15).
-
   # Time limits
   timeout_s: 30.0         # per call: budget_ms plus the scorer call under way, which CG never cuts; never past the
                           # decision's deadline less the tap reserve
