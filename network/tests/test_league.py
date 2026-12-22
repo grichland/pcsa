@@ -37,6 +37,13 @@ def test_the_rate_falls_in_a_straight_line():
     assert league.rate_at(league.LeagueConfig(lr=1e-4), 80) == 1e-4  # no end rate: no decay
 
 
+def test_the_rate_warms_up_then_falls():
+    cfg = league.LeagueConfig(lr=3e-3, lr_end=3e-6, lr_warmup_iterations=5, lr_warmup_start=3e-4, lr_decay_start=5, lr_decay_iterations=495)
+    assert abs(league.rate_at(cfg, 1) - 3e-4) < 1e-15 and abs(league.rate_at(cfg, 3) - 1.65e-3) < 1e-12
+    assert abs(league.rate_at(cfg, 5) - 3e-3) < 1e-15 and abs(league.rate_at(cfg, 6) - (3e-3 - (3e-3 - 3e-6) / 495)) < 1e-12
+    assert abs(league.rate_at(cfg, 250) - (3e-3 + (3e-6 - 3e-3) * 245 / 495)) < 1e-12 and abs(league.rate_at(cfg, 500) - 3e-6) < 1e-15
+
+
 def test_training_plays_the_ladder_teams_alone_by_default(monkeypatch, tmp_path):
     cfg = league.LeagueConfig()
     assert league.teams_file(cfg) == str(league.LADDER_TEAMS) and league.team_weights(cfg) is None

@@ -5,7 +5,7 @@ The network itself (model, contract, decide) and the loader are pcsa's own: `pcs
 
 from __future__ import annotations
 
-from dataclasses import asdict
+from dataclasses import asdict, fields, replace
 from pathlib import Path
 
 import torch
@@ -13,7 +13,7 @@ import torch
 from pcsa.network.scorer import contract
 from pcsa.network.scorer.checkpoint import load  # noqa: F401  (train.load)
 from pcsa.network.scorer.contract import INPUTS
-from pcsa.network.scorer.model import Net
+from pcsa.network.scorer.model import Config, Net
 from trainer import losses
 
 
@@ -57,6 +57,38 @@ def save(path: Path | str, net: Net, optimizer: torch.optim.Optimizer | None, ex
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     torch.save({"model": net.state_dict(), "config": asdict(net.cfg), "layout": net.layout.describe(), "cg": contract.cg_contract(),
                 "optimizer": None if optimizer is None else optimizer.state_dict(), "extra": extra}, path)  # fmt: skip
+
+
+def arch(text: str) -> dict:
+    """"d=128,heads=8,matchups=1" -> {field of the network's Config: value of its type}."""
+    types = {f.name: type(f.default) for f in fields(Config)}
+    out: dict = {}
+    for part in filter(None, text.split(",")):
+        k, _, v = (x.strip() for x in part.partition("="))
+        if k not in types:
+            raise ValueError(f"{k!r} is not a network setting ({', '.join(types)})")
+        t = types[k]
+        out[k] = v.lower() in ("1", "true", "yes") if t is bool else tuple(int(x) for x in v.split("/")) if t is tuple else t(v)
+    return out
+
+
+def fresh(like: Path | str, device="cpu", seed: int = 0, changes: dict | None = None) -> tuple[Net, dict]:
+    """A new network with random weights, built as the checkpoint `like` is but for `changes` (Config fields); its
+    checkpoint dict has no training."""
+    old, _ = load(like, "cpu")
+    cfg = replace(old.cfg, **(changes or {}))
+    if cfg.d % cfg.heads or (cfg.d // cfg.heads) % 2:
+        raise ValueError(f"d {cfg.d} must split into {cfg.heads} heads of an even width")
+    torch.manual_seed(seed)
+    net = Net(old.layout, cfg).to(device)
+    return net, {"config": asdict(net.cfg), "layout": old.layout.describe(), "extra": {}}
+
+
+def rebuilt(net: Net, changes: dict) -> Net:
+    """The same weights in a network with these Config changes, which must add or drop none (attention)."""
+    out = Net(net.layout, replace(net.cfg, **changes)).to(next(net.parameters()).device)
+    out.load_state_dict(net.state_dict())
+    return out
 
 
 def trained(ck: dict) -> int:

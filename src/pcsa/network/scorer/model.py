@@ -1,12 +1,17 @@
 """The stage 2 network on the CG 0.7 layout: token encoders, a causal transformer, and the decision-matrix outputs.
 
-Tokens (8 per decision, each `d` wide): field, six Pokemon (ours 0-2, theirs 3-5), last turn.
-Causal transformer: a decision is passed as the last of a rolling window of up to `window` decisions; its tokens
-attend to each other and to every token of the earlier decisions in that window, which are computed afresh in
-every window. A game of 18 decisions at window 16 is three entries: 1-16, 2-17, 3-18. Step-by-step play gives
-the same result from a Cache: the newest decision alone over kept keys and values while the window still starts
-at the game's first decision, the whole window from kept tokens after that. Outputs, all reading the field token
-as the state:
+Tokens (8 per decision, each `d` wide): field, six Pokemon (ours 0-2, theirs 3-5), last turn; with `matchups`, then
+one per pair (ours i, theirs j), 17 in all.
+Causal transformer, by `attention`:
+  rolling   a decision is passed as the last of a rolling window of up to `window` decisions; its tokens attend to
+            each other and to every token of the earlier decisions in that window, which are computed afresh in
+            every window. A game of 18 decisions at window 16 is three entries: 1-16, 2-17, 3-18. Step-by-step play
+            gives the same result from a Cache: the newest decision alone over kept keys and values while the
+            window still starts at the game's first decision, the whole window from kept tokens after that.
+  sliding   each decision's tokens are computed once per block: in every block a token attends to the tokens of
+            its own decision and of the `window - 1` before it, in that block (banded causal attention over the
+            game). Step-by-step play keeps each block's keys and values of the last `window - 1` decisions.
+Outputs, all reading the field token as the state:
   opp_scores [14]   the opponent's action (log-probabilities, live only where opp_prior is)
   matrix [14, 14]   the value of every pair (our action, their action), in game-outcome units
   scores [14]       our action: the matrix's rows weighted by the opponent's predicted action, over the temperature
@@ -26,9 +31,12 @@ from torch import Tensor, nn
 from pcsa.network.scorer import decide
 from pcsa.network.scorer.contract import ACTIONS, INPUTS, MOVE_SLOTS, OPP_ACTIVE, OWN_ROWS, REAL_ACTIONS, ROWS, Layout
 
-TOKENS = ROWS + 2
+TOKENS = ROWS + 2  # without matchups; a network's own count is Net.tokens
+MATCHUPS = OWN_ROWS * (ROWS - OWN_ROWS)
 FIELD, LAST = 0, TOKENS - 1
 LOG_TAU_MIN, LOG_TAU_MAX = -7.0, 1.0  # temperature between about 0.001 and 2.7
+ATTENTION = ("rolling", "sliding")
+BAND_CHUNK = 8  # sliding, whole games: query decisions per attention block, each also seeing the window - 1 before
 
 
 @dataclass(frozen=True)
@@ -49,6 +57,8 @@ class Config:
     max_prob: float = 0.9  # no action of either side is given more than this while another is possible
     tau: float = 0.05  # starting temperature: the matrix is in game-outcome units (-1..1)
     bounded: bool = False  # the cells and the value pass through tanh, and are trained as win probabilities
+    matchups: bool = False  # a token per (our Pokemon, their Pokemon) pair after the eight
+    attention: str = "rolling"  # rolling or sliding (module docstring)
 
 
 def chain(*widths: int) -> nn.Sequential:
@@ -117,13 +127,17 @@ class Cache:
     decisions, before the transformer, and, for the game's first `window - 1` decisions, their keys and values
     in every block. While the window still starts at the game's first decision those keys and values are what a
     fresh pass would compute, so only the newest decision is passed; after that the whole window is.
-    Size: slots x (window - 1) x 8 x d x (1 + 2 x layers) floats (0.28 MB per slot at the defaults)."""
+    Size: slots x (window - 1) x S x d x (1 + 2 x layers) floats (0.28 MB per slot at the defaults).
+    With sliding attention no tokens are kept: the keys and values of the last `window - 1` decisions are a ring
+    (decision i at i % size), the newest decision alone is passed over them."""
 
     def __init__(self, net: Net, slots: int, device=None) -> None:
         cfg = net.cfg
         self.size = max(cfg.window - 1, 1)
-        self.tokens = torch.zeros(slots, self.size, TOKENS, cfg.d, device=device)  # a ring, newest at count - 1
-        shape = (slots, max(cfg.layers, 1), cfg.heads, self.size, TOKENS, cfg.d // cfg.heads)
+        self.sliding = cfg.attention == "sliding"
+        kept = 0 if self.sliding else self.size
+        self.tokens = torch.zeros(slots, kept, net.tokens, cfg.d, device=device)  # a ring, newest at count - 1
+        shape = (slots, max(cfg.layers, 1), cfg.heads, self.size, net.tokens, cfg.d // cfg.heads)
         self.keys, self.values = torch.zeros(shape, device=device), torch.zeros(shape, device=device)  # by decision
         self.count = torch.zeros(slots, dtype=torch.long, device=device)  # decisions passed so far
 
@@ -155,9 +169,10 @@ class Cache:
         self.keys[dst], self.values[dst] = other.keys[src], other.values[src]
 
     def push(self, slots: Tensor, x: Tensor) -> None:
-        """One more decision of these slots: its encoded tokens x [B, 8, d]."""
+        """One more decision of these slots: its encoded tokens x [B, S, d]."""
         count = self.count[slots]
-        self.tokens[slots, count % self.size] = x
+        if not self.sliding:
+            self.tokens[slots, count % self.size] = x
         self.count[slots] = count + 1
 
 
@@ -165,6 +180,8 @@ class Net(nn.Module):
     def __init__(self, layout: Layout, cfg: Config | None = None) -> None:
         super().__init__()
         self.cfg = cfg = cfg or Config()
+        if cfg.attention not in ATTENTION:
+            raise ValueError(f"attention {cfg.attention!r}: one of {', '.join(ATTENTION)}")
         self.layout = lay = layout
         d, hid, hh, act = cfg.d, tuple(cfg.enc_hidden), cfg.head_hidden, cfg.act
         self.species = nn.Embedding(lay.species, cfg.emb_species, padding_idx=0)
@@ -197,10 +214,16 @@ class Net(nn.Module):
         self.base = chain(d, hh, d, REAL_ACTIONS)  # one baseline per own action from the state
         self.log_tau = nn.Parameter(torch.tensor(float(cfg.tau)).log())
         self.value = chain(d, hh, d, 1)
+        self.tokens = TOKENS + (MATCHUPS if cfg.matchups else 0)
+        if cfg.matchups:  # made last: a network without them is built as before
+            self.matchup_net = chain(2 * d, d, d)
+            self.matchup_type = nn.Parameter(torch.randn(d) * 0.02)
+            self.matchup_own = nn.Parameter(torch.randn(OWN_ROWS, d) * 0.02)
+            self.matchup_opp = nn.Parameter(torch.randn(ROWS - OWN_ROWS, d) * 0.02)
 
     # Encoders ----------------------------------------------------------------------------------------------------
     def embed(self, b: dict) -> tuple[Tensor, Tensor]:
-        """-> (tokens [N, 8, d] before the transformer, move-slot vectors [N, 6, 4, d])."""
+        """-> (tokens [N, S, d] before the transformer, S = self.tokens; move-slot vectors [N, 6, 4, d])."""
         lay = self.layout
         rows, ids = b["rows"].float(), b["row_ids"].long()
         n = rows.shape[0]
@@ -224,7 +247,17 @@ class Net(nn.Module):
         last_emb = [self.move(li[:, i]) for i in lay.last_moves] + [self.species(li[:, i]) for i in lay.last_species]
         last = self.last_net(torch.cat([b["last"].float(), *last_emb], dim=-1))
         x = torch.cat([self.field_net(b["field"].float())[:, None], pokemon, last[:, None]], dim=1) + self.token_type
+        if self.cfg.matchups:
+            x = torch.cat([x, self._matchups(x[:, 1 : 1 + ROWS])], dim=1)
         return x, moves
+
+    def _matchups(self, pokemon: Tensor) -> Tensor:
+        """[N, 6, d] Pokemon tokens -> [N, 9, d]: (ours i, theirs j), i-major."""
+        own, opp = pokemon[:, :OWN_ROWS], pokemon[:, OWN_ROWS:]
+        n, a, b, d = own.shape[0], own.shape[1], opp.shape[1], own.shape[2]
+        pair = torch.cat([own[:, :, None].expand(n, a, b, d), opp[:, None].expand(n, a, b, d)], dim=-1)
+        m = self.matchup_net(pair) + self.matchup_type + self.matchup_own[:, None] + self.matchup_opp[None]
+        return m.reshape(n, a * b, d)
 
     # Causal transformer ------------------------------------------------------------------------------------------
     def _windows(self, h: Tensor, valid: Tensor, last_only: bool = False) -> Tensor:
@@ -242,15 +275,52 @@ class Net(nn.Module):
         h = self.final(h)
         return h[:, -s:] if last_only else h.view(e, length, s, d)
 
+    def _band(self, h: Tensor) -> Tensor:
+        """Sliding attention over whole games. h [G, T, S, d], oldest first; padding only after a game's last
+        decision (no earlier decision sees it). -> [G, T, S, d] after the final norm. Queries go in blocks of
+        BAND_CHUNK decisions, each over its own keys and the window - 1 decisions before it."""
+        g, t, s, d = h.shape
+        w = self.cfg.window
+        c = min(t, BAND_CHUNK)
+        nb = -(-t // c)
+        tp, p = nb * c, (w - 1 if nb > 1 else 0)  # padded length; key decisions before a block
+        kl = c + p
+        if tp > t:
+            h = torch.cat([h, h.new_zeros(g, tp - t, s, d)], dim=1)
+        back = torch.arange(c, device=h.device)[:, None] + p - torch.arange(kl, device=h.device)[None]  # [c, kl]
+        first = torch.arange(nb, device=h.device)[:, None, None] * c - p + torch.arange(kl, device=h.device)  # key decision
+        allowed = (back >= 0) & (back < w) & (first >= 0)  # [nb, c, kl]
+        allowed = allowed.repeat_interleave(s, 1).repeat_interleave(s, 2).repeat(g, 1, 1)[:, None]  # [G * nb, 1, cS, klS]
+        dec = torch.arange(tp, device=h.device).repeat_interleave(s)
+        x = h.flatten(1, 2)
+        for block in self.blocks:
+            q, k, v = block._qkv(x, dec[None])  # [G, H, tp S, ch]
+            hh, ch = q.shape[1], q.shape[-1]
+            q = q.view(g, hh, nb, c * s, ch).transpose(1, 2).flatten(0, 1)
+            if nb > 1:
+                k, v = (F.pad(z, (0, 0, p * s, 0)).unfold(2, kl * s, c * s).permute(0, 2, 1, 4, 3).flatten(0, 1) for z in (k, v))
+            a = F.scaled_dot_product_attention(q, k, v, attn_mask=allowed)  # [G * nb, H, cS, ch]
+            x = block._finish(x, a.view(g, nb, hh, c * s, ch).transpose(1, 2).reshape(g, hh, tp * s, ch))
+        return self.final(x).view(g, tp, s, d)[:, :t]
+
     def _transformer(self, x: Tensor, seq: Tensor, need: Tensor | None = None) -> Tensor:
         """Tokens [N, S, d] and games `seq` [G, T] (row numbers, oldest first, -1 = padding) -> [N, S, d]: each
-        decision's tokens after the blocks. A game is cut into rolling entries: its first `window` decisions
-        together, then one entry per later decision, ending at it. Rows outside `need` [N] are left at zero."""
+        decision's tokens after the blocks. Rolling: a game is cut into entries, its first `window` decisions
+        together, then one entry per later decision, ending at it. Sliding: each game is passed once (padding only
+        at its end). Rows outside `need` [N] are left at zero."""
         w = self.cfg.window
         want = seq >= 0
         if need is not None:
             want = want & need[seq.clamp_min(0)]
         out = torch.zeros_like(x)
+        if self.cfg.attention == "sliding":  # whole games, up to their last needed decision
+            keep = want.any(-1)
+            seq, want = seq[keep], want[keep]
+            if len(seq):
+                t = int(want.any(0).nonzero().max()) + 1
+                seq, want = seq[:, :t], want[:, :t]
+                out[seq[want]] = self._band(x[seq.clamp_min(0)])[want]
+            return out
         if seq.shape[1] > w:
             wins, each = seq.unfold(1, w, 1), want.unfold(1, w, 1)  # [G, K, w]
             first, take = wins[:, 0], each[:, 0]
@@ -271,6 +341,8 @@ class Net(nn.Module):
         keys and values; after that the whole window is passed, from the kept tokens."""
         w, s = self.cfg.window, x.shape[1]
         count = cache.count[slots]
+        if self.cfg.attention == "sliding":
+            return self._slide_step(x, cache, slots, count)
         young = count < w
         out = torch.empty_like(x)
         if young.any():
@@ -291,6 +363,21 @@ class Net(nn.Module):
             out[old] = self._windows(window, torch.ones(window.shape[:2], dtype=torch.bool, device=x.device), last_only=True)
         cache.push(slots, x)
         return out
+
+    def _slide_step(self, x: Tensor, cache: Cache, slots: Tensor, count: Tensor) -> Tensor:
+        """Sliding: the newest decision alone over every block's ring of the last window - 1 decisions' keys and
+        values; its own then replace the oldest."""
+        s, held = x.shape[1], self.cfg.window - 1
+        ok = (torch.arange(cache.size, device=x.device)[None] < count.clamp_max(held)[:, None]).repeat_interleave(s, dim=1)
+        at = count % cache.size
+        h = x
+        for layer, block in enumerate(self.blocks):
+            h, k, v = block.step(h, count, cache.keys[slots, layer].flatten(2, 3), cache.values[slots, layer].flatten(2, 3), ok)
+            if held:
+                cache.keys[slots, layer, :, at] = k
+                cache.values[slots, layer, :, at] = v
+        cache.push(slots, x)
+        return self.final(h)
 
     # Outputs -----------------------------------------------------------------------------------------------------
     def _action_vectors(self, pokemon: Tensor, moves: Tensor, bench: Tensor, move_net, switch_net) -> Tensor:
@@ -366,6 +453,13 @@ class Net(nn.Module):
         out["action"], out["logp"] = decide.choose(out["pi"], out["legal"], greedy, generator)
         return out
 
+    @property
+    def reach(self) -> int:
+        """Earlier decisions that can change a decision's outputs: window - 1, or with sliding attention that in
+        every block."""
+        back = self.cfg.window - 1
+        return back * max(self.cfg.layers, 1) if self.cfg.attention == "sliding" else back
+
     def temperature(self) -> Tensor:
         return self.log_tau.clamp(LOG_TAU_MIN, LOG_TAU_MAX).exp()
 
@@ -375,7 +469,7 @@ class Net(nn.Module):
         parts = {
             "embeddings": count(self.species, self.item, self.ability, self.move),
             "encoders": count(self.slot_net, self.slot_pos, self.empty_slot, self.pokemon_net, self.moves_to_pokemon,
-                              self.field_net, self.last_net, self.token_type),  # fmt: skip
+                              self.field_net, self.last_net, self.token_type, *self._matchup_parts()),  # fmt: skip
             "transformer": count(self.blocks, self.final),
             "action_vectors": count(self.own_move, self.opp_move, self.own_switch, self.opp_switch),
             "opponent_head": count(self.opp_query),
@@ -386,29 +480,38 @@ class Net(nn.Module):
         assert total == sum(parts.values())
         return {"config": asdict(self.cfg), "parameters": total, "parts": parts, "multiply_adds": self.multiply_adds()}
 
+    def _matchup_parts(self) -> list:
+        if not self.cfg.matchups:
+            return []
+        return [self.matchup_net, self.matchup_type, self.matchup_own, self.matchup_opp]
+
     def multiply_adds(self) -> dict:
         """Multiplications per decision in step-by-step play, from the layer sizes: every Linear counts inputs x
         outputs per token it is applied to; attention counts its two products. `first` and `last_reused` are a
         game's first decision and its `window`-th, which pass the newest decision alone; `total` is any later
-        decision, which passes the whole window (the last block for the newest decision only)."""
+        decision, which passes the whole window (the last block for the newest decision only) when rolling, the
+        newest decision alone when sliding."""
         lin = lambda m: sum(layer.in_features * layer.out_features for layer in m.modules() if isinstance(layer, nn.Linear))  # noqa: E731
         cfg, d, act = self.cfg, self.cfg.d, self.cfg.act
         enc = (ROWS * MOVE_SLOTS * lin(self.slot_net) + ROWS * (lin(self.pokemon_net) + lin(self.moves_to_pokemon))
                + lin(self.field_net) + lin(self.last_net))  # fmt: skip
+        if cfg.matchups:
+            enc += MATCHUPS * lin(self.matchup_net)
+        tokens = self.tokens
         block = self.blocks[0]
         per_token = lin(block.qkv) + lin(block.proj) + lin(block.gate_up) + lin(block.down)
         w = cfg.window
 
         def reused(decisions: int) -> int:  # the newest decision over `decisions` in view
-            return cfg.layers * (TOKENS * per_token + 2 * TOKENS * TOKENS * decisions * d)
+            return cfg.layers * (tokens * per_token + 2 * tokens * tokens * decisions * d)
 
-        whole = TOKENS * w * per_token + 2 * TOKENS * TOKENS * (w * (w + 1) // 2) * d  # one block, every token
-        tail = TOKENS * w * lin(block.qkv) + TOKENS * (per_token - lin(block.qkv)) + 2 * TOKENS * TOKENS * w * d
-        sliding = (cfg.layers - 1) * whole + tail
+        whole = tokens * w * per_token + 2 * tokens * tokens * (w * (w + 1) // 2) * d  # one block, every token
+        tail = tokens * w * lin(block.qkv) + tokens * (per_token - lin(block.qkv)) + 2 * tokens * tokens * w * d
+        later = reused(w) if cfg.attention == "sliding" else (cfg.layers - 1) * whole + tail
         heads = (2 * 2 * MOVE_SLOTS * lin(self.own_move) + 2 * OWN_ROWS * lin(self.own_switch) + lin(self.opp_query)
                  + REAL_ACTIONS * (act + lin(self.pair) + lin(self.a_bias) + lin(self.b_bias))
                  + REAL_ACTIONS * REAL_ACTIONS * act + lin(self.base) + lin(self.value))  # fmt: skip
-        return {"encoders": enc, "transformer": sliding, "heads": heads, "total": enc + sliding + heads,
+        return {"encoders": enc, "transformer": later, "heads": heads, "total": enc + later + heads,
                 "first": enc + reused(1) + heads, "last_reused": enc + reused(w) + heads}  # fmt: skip
 
 
@@ -416,15 +519,17 @@ class Net(nn.Module):
 def replay(net: Net, memory: Cache, slots: list[int], histories: list[dict], device=None) -> int:
     """The cache of each slot made again from scratch: slot i is reset and takes histories[i], a dict of input
     arrays [T_i, ...] (its game's earlier decisions, oldest first). A history shorter than the window is stepped
-    through, which also makes its keys and values; a longer one needs its tokens only. -> decisions passed."""
+    through, which also makes its keys and values; a longer one needs its tokens only (rolling; with sliding
+    attention every history is stepped through). -> decisions passed."""
     memory.reset(slots)
     lengths = [len(h["mask"]) for h in histories]
+    sliding = net.cfg.attention == "sliding"
     for k in range(max(lengths, default=0)):
         rows = [i for i, n in enumerate(lengths) if n > k]
         b = {key: torch.stack([torch.as_tensor(histories[i][key][k]) for i in rows]).to(device) for key in INPUTS}
         x = net.embed(b)[0]
         sl = torch.as_tensor([slots[i] for i in rows], dtype=torch.long, device=device)
-        short = torch.as_tensor([lengths[i] < net.cfg.window for i in rows], dtype=torch.bool, device=x.device)
+        short = torch.as_tensor([sliding or lengths[i] < net.cfg.window for i in rows], dtype=torch.bool, device=x.device)
         if short.any():
             net._transformer_step(x[short], memory, sl[short])
         if not short.all():

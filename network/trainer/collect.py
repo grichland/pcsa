@@ -23,6 +23,7 @@ from pcsa.network.scorer.contract import ACTIONS, INPUTS, KIND_TURN, MOVE_SLOTS,
 
 MODEL = "model"
 CLONE = "clone"  # a network whose turn actions are its own guess of the opponent's action, read in the other seat's view
+MATCH = "match"  # a finisher: each seat of the copy played by whoever held it in the game
 IDLE, NEED_A, NEED_B, RUN = 0, 1, 2, 3
 LABEL_DTYPES = {"own_action": np.int8, "opp_action": np.int8, "opp_forced": np.uint8, "opp_move": np.int32, "opp_shown": np.uint8}
 TRUE_SHAPES = {"opp_true_slot": ((3,), np.int8), "opp_true_moves": ((3, 4), np.int32), "opp_true_item": ((3,), np.int32),
@@ -45,7 +46,7 @@ class CollectConfig:
     live_order: bool = True  # a replace decision before its turn's rows, as on the phone
     max_steps: int = 1000
     branch_per_game: float = 1.0  # turns copied per game, on average; each gives both seats' rows their cells
-    finishers: tuple = (("tower", 1.0),)  # who plays a copy to the end, drawn per copied turn; "model" allowed
+    finishers: tuple = (("tower", 1.0),)  # who plays a copy to the end, drawn per copied turn; "model" and "match" allowed
     copy_slots: int = 1024  # copies played at once
     copy_batch: int = 64  # copied turns gathered before their copies are played together
     heuristic_per_seat: float = 0.0  # heuristic-build sequences per seat per game, on average
@@ -60,6 +61,7 @@ class CollectConfig:
     # the opponent's action in the other seat's view (what the live tune of the opponent head fits); its replacements
     # are the network's own
     clone_sharpen: float = 1.0  # the clone's odds are raised to this power before the draw (above 1: fewer unlikely moves)
+    balanced_seats: bool = False  # with agent_weights: the learner is seat g % 2 of game slot g instead of seat 0
 
 
 def _team_weights(cfg: CollectConfig) -> list[float] | tuple[list[float], list[float]] | None:
@@ -72,11 +74,11 @@ def _team_weights(cfg: CollectConfig) -> list[float] | tuple[list[float], list[f
     return None if cfg.team_weights is None else [float(w) for w in cfg.team_weights]
 
 
-def _env_args(cfg: CollectConfig) -> dict:
-    """The gym's arguments for the teams' draws and picks."""
+def _env_args(cfg: CollectConfig, n: int) -> dict:
+    """The gym's arguments for the teams' draws and picks, for `n` games."""
     out: dict = {"team_weights": _team_weights(cfg)}
     if cfg.agent_weights is not None:
-        out["agent_seat"] = 0
+        out["agent_seat"] = [g % 2 for g in range(n)] if cfg.balanced_seats else 0
     if cfg.picker:
         out["picker"] = tuple(cfg.picker) if isinstance(cfg.picker, (tuple, list)) else cfg.picker
     return out
@@ -202,6 +204,14 @@ class Cloner:
     def reset(self, g: int) -> None:
         self.mem.reset([2 * g, 2 * g + 1])
 
+    def save(self, slot: int) -> dict:
+        """A copy of one memory slot (2 x game + viewing seat)."""
+        return {k: getattr(self.mem, k)[slot].clone() for k in ("tokens", "keys", "values", "count")}
+
+    def load(self, slot: int, saved: dict) -> None:
+        for k, v in saved.items():
+            getattr(self.mem, k)[slot] = v
+
     @torch.no_grad()
     def watch(self, obs, rows: np.ndarray, seat: np.ndarray) -> None:
         """The viewer's own decisions `rows` (its replace requests) join the memory of its view."""
@@ -231,19 +241,40 @@ class Cloner:
 
 
 class Brancher:
-    """Game copies: every legal pair of actions of a turn, each played to the end in a second BatchEnv."""
+    """Game copies: every legal pair of actions of a turn, each played to the end in a second BatchEnv. A finisher
+    plays both seats, or with "match" each seat is played by whoever held it in the game: a network with its
+    memory of the game replayed, the clone with its memory of the other seat's view carried over."""
 
-    def __init__(self, cfg: CollectConfig, lay: contract.Layout, net: model.Net | None, device, rng: np.random.Generator) -> None:
-        self.cfg, self.lay, self.net, self.device, self.rng = cfg, lay, net, device, rng
+    def __init__(self, cfg: CollectConfig, lay: contract.Layout, nets: dict[str, model.Net], device, rng: np.random.Generator,
+                 players: list[str] | tuple = ()) -> None:  # fmt: skip
+        self.cfg, self.lay, self.nets, self.device, self.rng = cfg, lay, nets, device, rng
         self.names, self.weights = _weights(cfg.finishers)
-        self.builtin = [x for x in self.names if x != MODEL] + ["random"]  # the last one steps slots with no copy
-        self.to_builtin = np.asarray([self.builtin.index(x) if x != MODEL else -1 for x in self.names], np.int64)
-        self.gen = torch.Generator(device=device).manual_seed(cfg.seed + 1) if net is not None else None
+        pool = [x for x in self.names if x != MATCH] + (list(players) if MATCH in self.names else [])
+        self.builtin = list(dict.fromkeys(x for x in pool if x not in nets)) + ["random"]  # the last steps slots with no copy
+        self.netnames = list(dict.fromkeys(x for x in pool if x in nets))
+        self.gen = torch.Generator(device=device).manual_seed(cfg.seed + 1) if self.netnames else None
         self.stats: Counter = Counter()
+        self.finished: Counter = Counter()  # copies played out, by who finished them
         self.seconds = 0.0
+        self.mem: dict[str, tuple] = {}  # network kind -> (root memory, copies' memory), kept between runs
+        self.cloner: Cloner | None = None
 
-    def root(self, env, g: int, s: int, mask: np.ndarray, store: Store, pos: int) -> dict | None:
-        """Game g at the turn decision of seat s, the first seat asked this turn: its copy and the legal pairs."""
+    def code(self, name: str) -> int:
+        """A player's number in the copies: its builtin index, or -1 - its network's place in `netnames`."""
+        return -1 - self.netnames.index(name) if name in self.nets else self.builtin.index(name)
+
+    def label(self, root: dict) -> str:
+        """Who finished a root's copies: the finisher, or with "match" the learner's opponent."""
+        a, b = root["who"]
+        if self.names[root["fin"]] != MATCH:
+            return a
+        if a == b:
+            return f"{MATCH}:{a}"
+        return f"{MATCH}:{b if a == self.cfg.learner else a if b == self.cfg.learner else a + '|' + b}"
+
+    def root(self, env, g: int, s: int, mask: np.ndarray, store: Store, pos: int, seats: tuple = (), cloner: Cloner | None = None) -> dict | None:
+        """Game g at the turn decision of seat s, the first seat asked this turn: its copy and the legal pairs.
+        `seats`: the players of the game's two seats; `cloner`: the clone's turns, when one of them is the clone."""
         snap = env.snapshot(g, views=True)
         if tuple(snap.kinds()) != (KIND_TURN, KIND_TURN):
             return None
@@ -253,9 +284,13 @@ class Brancher:
         if len(mine) * len(theirs) < 2:
             return None
         fin = int(self.rng.choice(len(self.names), p=self.weights))
-        root = {"g": g, "s": s, "snap": snap, "mine": mine, "theirs": theirs, "fin": fin, "other": snap.tensors(1 - s, oracle=True)}
-        if self.names[fin] == MODEL:  # the model's memory of the game so far, for both seats
-            root["hist"] = (store.history(g, s, pos), store.history(g, 1 - s, int(store.count[g, 1 - s])))
+        name = self.names[fin]
+        who = (str(seats[0]), str(seats[1])) if name == MATCH else (name, name)
+        root = {"g": g, "s": s, "snap": snap, "mine": mine, "theirs": theirs, "fin": fin, "who": who, "other": snap.tensors(1 - s, oracle=True)}
+        # a network's memory of the game so far, per seat it plays; seat s's decision now is asked again in the copy
+        root["hist"] = {k: store.history(g, k, pos if k == s else int(store.count[g, k])) for k in (0, 1) if who[k] in self.nets}
+        if self.cfg.clone and cloner is not None:  # the clone's memory of the other seat's view; this turn's is in it at seat s
+            root["clone"] = [(k, cloner.save(2 * g + 1 - k), k == s) for k in (0, 1) if who[k] == self.cfg.clone]
         return root
 
     @torch.no_grad()
@@ -268,28 +303,50 @@ class Brancher:
         res = np.zeros((len(roots), ACTIONS, ACTIONS), np.float32)
         ok = np.zeros((len(roots), ACTIONS, ACTIONS), np.bool_)
         benv = cg.BatchEnv(cfg.teams, m, seed=int(self.rng.integers(1, 2**31 - 1)), max_steps=cfg.max_steps, threads=cfg.threads,
-                           replace_before_rows=cfg.live_order, **_env_args(cfg))  # fmt: skip
+                           replace_before_rows=cfg.live_order, **_env_args(cfg, m))  # fmt: skip
         seeds = [int(self.rng.integers(1, 2**31 - 1)) for _ in roots]  # one per turn: every pair has the same luck
-        with_model = [i for i, r in enumerate(roots) if self.names[r["fin"]] == MODEL]
-        if with_model:
-            rootmem = model.Cache(self.net, 2 * len(roots), dev)
-            model.replay(self.net, rootmem, [2 * i + k for i in with_model for k in (0, 1)],
-                         [roots[i]["hist"][k if roots[i]["s"] == 0 else 1 - k] for i in with_model for k in (0, 1)], dev)  # fmt: skip
-            bmem = model.Cache(self.net, 2 * m, dev)
+        kind_of = {x: str(self.nets[x].cfg) for x in self.netnames}  # one memory for all networks of a kind
+        rootmem, bmem = {}, {}
+        for x in self.netnames:
+            on = [(i, k) for i, r in enumerate(roots) for k in (0, 1) if r["who"][k] == x]
+            if not on:
+                continue
+            kd = kind_of[x]
+            if kd not in self.mem:
+                self.mem[kd] = (model.Cache(self.nets[x], 2 * len(roots), dev), model.Cache(self.nets[x], 2 * m, dev))
+            rootmem[kd], bmem[kd] = self.mem[kd]
+            rootmem[kd].grow(2 * len(roots))
+            bmem[kd].grow(2 * m)
+            model.replay(self.nets[x], rootmem[kd], [2 * i + k for i, k in on], [roots[i]["hist"][k] for i, k in on], dev)
+        cloner = None
+        if any(r.get("clone") for r in roots):
+            if self.cloner is None:
+                self.cloner = Cloner(self.nets[cfg.clone], m, dev, self.lay, cfg.seed + 3, cfg.clone_sharpen)
+            cloner = self.cloner
+            cloner.mem.grow(2 * m)
+        idle = len(self.builtin) - 1
         job = np.full(m, -1, np.int64)
         phase = np.full(m, IDLE, np.int64)
-        fin = np.full(m, len(self.builtin) - 1, np.int64)  # builtin index; -1: the model
+        code = np.full((m, 2), idle, np.int64)  # per seat: builtin index; -1 - k: network k of netnames
+        cl, skip = np.zeros((m, 2), np.bool_), np.zeros((m, 2), np.bool_)  # the clone's seats; its turn already in memory
         first, a_of, b_of = np.zeros(m, np.int64), np.zeros(m, np.int64), np.zeros(m, np.int64)
         queue = 0
 
         def start(slot: int) -> None:
             nonlocal queue
             i, a, b = jobs[queue]
-            benv.restore(slot, roots[i]["snap"], seeds[i])
-            job[slot], phase[slot], fin[slot] = queue, NEED_A, self.to_builtin[roots[i]["fin"]]
-            first[slot], a_of[slot], b_of[slot] = roots[i]["s"], a, b
-            if fin[slot] < 0:
-                bmem.copy_from(rootmem, [2 * i, 2 * i + 1], [2 * slot, 2 * slot + 1])
+            r = roots[i]
+            benv.restore(slot, r["snap"], seeds[i])
+            job[slot], phase[slot] = queue, NEED_A
+            code[slot] = [self.code(x) for x in r["who"]]
+            first[slot], a_of[slot], b_of[slot] = r["s"], a, b
+            for k, x in enumerate(r["who"]):
+                if x in self.nets:
+                    bmem[kind_of[x]].copy_from(rootmem[kind_of[x]], [2 * i + k], [2 * slot + k])
+            cl[slot], skip[slot] = False, False
+            for k, saved, stepped in r.get("clone", ()):
+                cloner.load(2 * slot + 1 - k, saved)
+                cl[slot, k], skip[slot, k] = True, stepped
             queue += 1
 
         for slot in range(m):
@@ -297,15 +354,27 @@ class Brancher:
         left, sl = n_jobs, np.arange(m)
         while left > 0:
             seat, kind = (np.asarray(x).astype(np.int64) for x in benv.pending())
-            player = np.where(phase == IDLE, len(self.builtin) - 1, fin)
-            acts = np.asarray(benv.builtin_actions_multi(self.builtin, player.astype(np.int32))).astype(np.int64)
-            rows = np.flatnonzero(player < 0)
-            if len(rows):  # every decision of a copy is a step of the model's memory, the two fixed ones too
-                o = benv.observe_tensors(oracle=True)
-                b = {k: torch.from_numpy(np.ascontiguousarray(np.asarray(getattr(o, k))[rows])).to(dev) for k in INPUTS}
-                out = self.net.act(b, generator=self.gen, memory=bmem, slots=torch.as_tensor(2 * rows + seat[rows], device=dev))
-                acts[rows] = out["action"].cpu().numpy()
-                self.stats["model_decisions"] += len(rows)
+            player = np.where(phase == IDLE, idle, code[sl, seat])
+            acts = np.asarray(benv.builtin_actions_multi(self.builtin, np.maximum(player, -1).astype(np.int32))).astype(np.int64)
+            o = None
+            for j, x in enumerate(self.netnames):
+                rows = np.flatnonzero(player == -1 - j)
+                if len(rows):  # every decision of a copy is a step of the network's memory, the two fixed ones too
+                    o = benv.observe_tensors(oracle=True) if o is None else o
+                    b = {k: torch.from_numpy(np.ascontiguousarray(np.asarray(getattr(o, k))[rows])).to(dev) for k in INPUTS}
+                    out = self.nets[x].act(b, generator=self.gen, memory=bmem[kind_of[x]], slots=torch.as_tensor(2 * rows + seat[rows], device=dev))
+                    acts[rows] = out["action"].cpu().numpy()
+                    self.stats["model_decisions"] += len(rows)
+            if cloner is not None:
+                busy = phase != IDLE
+                rows = np.flatnonzero(busy & cl[sl, seat] & (kind == KIND_TURN) & ~skip[sl, seat])
+                watch = np.flatnonzero(busy & cl[sl, 1 - seat] & (kind != KIND_TURN))
+                if len(rows) or len(watch):
+                    o = benv.observe_tensors(oracle=True) if o is None else o
+                if len(rows):
+                    acts[rows] = cloner.actions(benv, o, rows, seat, acts[rows], self.stats)
+                cloner.watch(o, watch, seat)
+                skip[sl, seat] = False
             need_a, need_b = phase == NEED_A, phase == NEED_B
             legal = np.asarray(benv.masks()).astype(bool)
             put_a = need_a & (seat == first) & legal[sl, a_of]
@@ -333,6 +402,7 @@ class Brancher:
                         w = int(r.winner[slot])
                         r0 = 0.0 if w < 0 else (1.0 if w == 0 else -1.0)
                         res[i, a, b], ok[i, a, b] = (r0 if roots[i]["s"] == 0 else -r0), True
+                        self.finished[self.label(roots[i])] += 1
                     left -= 1
                 elif phase[slot] != IDLE:  # the game ended before the pair was in
                     self.stats["void"] += 1
@@ -340,7 +410,7 @@ class Brancher:
                 if queue < n_jobs:
                     start(int(slot))
                 else:
-                    phase[slot], fin[slot] = IDLE, len(self.builtin) - 1
+                    phase[slot], code[slot], cl[slot] = IDLE, idle, False
         self.stats["roots"] += len(roots)
         self.stats["pairs"] += n_jobs
         self.stats["played"] += int(ok.sum())
@@ -383,7 +453,7 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
         x.eval()
     rng = np.random.default_rng(cfg.seed)
     env = cg.BatchEnv(cfg.teams, n, seed=cfg.seed, max_steps=cfg.max_steps, threads=cfg.threads, replace_before_rows=cfg.live_order,
-                      **_env_args(cfg))  # fmt: skip
+                      **_env_args(cfg, n))  # fmt: skip
     builtin = [x for x in names if x not in nets] + ["random"]  # the last steps slots done with their share
     to_builtin = np.asarray([builtin.index(x) if x not in nets else -1 for x in names], np.int64)
     learner = names.index(cfg.learner) if cfg.learner else -1
@@ -394,14 +464,18 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
         raise ValueError(f"the clone {cfg.clone!r} is a player but no network of that name was given")
     cloner = Cloner(nets[cfg.clone], n, device, lay, cfg.seed + 2, cfg.clone_sharpen) if clone >= 0 else None
 
-    def draw(k: int) -> np.ndarray:
-        """[k, 2]: the two players of k new games."""
+    def draw(slots: np.ndarray) -> np.ndarray:
+        """[k, 2]: the two players of new games in these slots."""
+        k = len(slots)
         a = rng.choice(len(names), size=(k, 2), p=weights).astype(np.int8)
-        if learner >= 0:  # seat 0 when the learner's seat has teams of its own (the gym's agent seat)
-            a[np.arange(k), 0 if cfg.agent_weights is not None else rng.integers(0, 2, k)] = learner
+        if learner >= 0:  # the gym's agent seat when the learner's seat has teams of its own
+            if cfg.agent_weights is not None:
+                a[np.arange(k), slots % 2 if cfg.balanced_seats else 0] = learner
+            else:
+                a[np.arange(k), rng.integers(0, 2, k)] = learner
         return a
 
-    actor = draw(n)
+    actor = draw(np.arange(n))
     quota = np.asarray([cfg.games // n + (1 if g < cfg.games % n else 0) for g in range(n)])
     recorded = np.zeros(n, np.int64)
     store = Store(n)
@@ -420,7 +494,7 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
     battles: dict[tuple[int, int], list] = {}  # (g, seat) -> [(Battle, View)] by the seat's decision count
     heur_open: dict[tuple[int, int, int], dict] = {}  # (g, seat, decision) -> heuristic sequence awaiting its label
     heur_done: dict[int, list[dict]] = {}  # g -> labelled heuristic sequences waiting for the game's result
-    brancher = Brancher(cfg, lay, net, device, rng) if cfg.branch_per_game > 0 else None
+    brancher = Brancher(cfg, lay, nets, device, rng, names) if cfg.branch_per_game > 0 else None
     turn_seen = np.full((n, 2), -1, np.int64)
     other_cf: dict[int, tuple] = {}  # g -> the second seat's cells of a copied turn, waiting for its row
     perm_check: dict[int, tuple] = {}  # g -> (seat, decision, perm, step): to check the numbering against the labels
@@ -513,7 +587,7 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
                     if waiting is not None and waiting[:2] == (turn, s):
                         store.cf.setdefault((g, s), []).append((int(pos[g]), *waiting[2:]))
                 elif rng.random() < cfg.branch_per_game / turn_rate:
-                    root = brancher.root(env, g, s, np.asarray(obs.mask[g]), store, int(pos[g]))
+                    root = brancher.root(env, g, s, np.asarray(obs.mask[g]), store, int(pos[g]), (names[actor[g, 0]], names[actor[g, 1]]), cloner)
                     if root is not None:
                         o = root["other"]
                         own_rows, own_ids = np.asarray(obs.rows[g]), np.asarray(obs.row_ids[g])
@@ -592,7 +666,7 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
                 battles.pop((g, s), None)
             for key in [k for k in heur_open if k[0] == g]:
                 del heur_open[key]
-            actor[g] = draw(1)[0]
+            actor[g] = draw(np.asarray([g]))[0]
             game_id[g] = cfg.seed * 10**9 + next_id
             next_id += 1
             for mem in shared.values():
@@ -617,6 +691,6 @@ def collect(cfg: CollectConfig, out_dir: Path | str, net: model.Net | None = Non
         b = brancher.stats
         out["copies"] = {**dict(b), "seconds": round(brancher.seconds, 1), "pairs_per_turn": round(b["pairs"] / max(b["roots"], 1), 1),
                          "copied_turns_per_s": round(b["roots"] / max(brancher.seconds, 1e-9), 2),
-                         "ms_per_copied_turn": round(1000 * brancher.seconds / max(b["roots"], 1), 1)}  # fmt: skip
+                         "ms_per_copied_turn": round(1000 * brancher.seconds / max(b["roots"], 1), 1), "finished": dict(brancher.finished)}  # fmt: skip
     (out_dir / "collect.json").write_text(json.dumps({"config": asdict(cfg), "result": out, "meta": meta}, indent=1), encoding="utf-8")
     return out

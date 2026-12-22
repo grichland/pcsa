@@ -4,6 +4,8 @@ A leaf with between positions b1..bn reads the last `window` decisions of its wo
 (world, start) is its context. Every context is passed once (right-aligned, keys and values kept), each between
 position is stepped once per context, and each leaf is stepped over its context and between positions. Rotary
 positions are relative, so this equals a fresh pass over each window.
+With sliding attention a world's whole sequence is its one context, passed once with the banded mask; a between
+position or leaf sees, in every block, the last window - 1 decisions before it there (its context's and its line's).
 """
 
 from __future__ import annotations
@@ -45,15 +47,16 @@ class Plan:
     before: list[list[int]]  # per instance: the instances before it in its line
 
 
-def plan(lengths: list[int], world: list[int], chains: list[list[int]], window: int) -> Plan:
+def plan(lengths: list[int], world: list[int], chains: list[list[int]], window: int, rolling: bool = True) -> Plan:
     """The contexts and between instances for leaves of these worlds (`lengths`: decisions in each world's sequence)
-    with these chains of between rows."""
+    with these chains of between rows. Without `rolling` every leaf reads its world's whole sequence."""
     p = Plan({(w, 0): w for w in range(len(lengths))}, [], [], [], [], [])  # a world's root context first
     instances: dict[tuple[int, int], int] = {}
     for w, chain in zip(world, chains, strict=True):
         if len(chain) > window - 2:
             raise ValueError(f"scorer batch: a line with {len(chain)} between positions; the window holds {window}")
-        c = p.contexts.setdefault((w, max(0, lengths[w] + len(chain) + 1 - window)), len(p.contexts))
+        start = max(0, lengths[w] + len(chain) + 1 - window) if rolling else 0
+        c = p.contexts.setdefault((w, start), len(p.contexts))
         ids: list[int] = []
         for row in chain:
             i = instances.get((row, c))
@@ -75,13 +78,14 @@ class Windows:
         self.net = net
         self.blocks = [cast(model.Block, block) for block in net.blocks]
         self.window = int(net.cfg.window)
+        self.sliding = net.cfg.attention == "sliding"
 
     def run(self, seqs: list[Tensor], leaves: Tensor, world: list[int], chains: list[list[int]], x: Tensor,
             chunk: int) -> tuple[Tensor, Tensor]:  # fmt: skip
         """seqs [L_w, S, d] per world (any sequence ending at a leaf's ancestor); leaves [B, S, d] with their worlds
         and chains of between rows into x [N, S, d]. -> (roots' tokens [W, S, d], leaves' tokens [B, S, d]), both
         after the final norm."""
-        p = plan([len(s) for s in seqs], world, chains, self.window)
+        p = plan([len(s) for s in seqs], world, chains, self.window, not self.sliding)
         root_out, store = self._contexts(seqs, p.contexts)
         self._betweens(p, x, store, chunk)
         out = x.new_empty(leaves.shape)
@@ -135,7 +139,12 @@ class Windows:
         real = before >= 0
         pos = (store.length + real.sum(1))[:, None].expand(b, s)
         own = torch.ones(b, s, dtype=torch.bool, device=x.device)
-        allowed = torch.cat([own, store.ok[ctx], real.repeat_interleave(s, dim=1)], dim=1)[:, None, None, :]
+        seen = store.ok[ctx]
+        if self.sliding:  # the context's last window - 1 decisions less those of its line
+            first = store.length - (self.window - 1) + real.sum(1)
+            band = torch.arange(store.length, device=x.device)[None] >= first[:, None]
+            seen = seen & band.repeat_interleave(s, dim=1)
+        allowed = torch.cat([own, seen, real.repeat_interleave(s, dim=1)], dim=1)[:, None, None, :]
         at = before.clamp_min(0)
         h, out_keys, out_values = x, [], []
         for layer, block in enumerate(self.blocks):
@@ -153,12 +162,16 @@ class Windows:
 
     def _pass(self, seq: Tensor, valid: Tensor) -> tuple[Tensor, list[Tensor], list[Tensor]]:
         """A fresh causal pass over seq [G, L, S, d] (oldest first; valid [G, L]: padding is seen by no other
-        decision), as Net._windows makes it. -> (the last decision's tokens after the final norm [G, S, d], and every
-        block's keys and values [G, h, L * S, c], as Block.forward computes them)."""
+        decision), as Net._windows makes it (Net._band with sliding attention). -> (the last decision's tokens after
+        the final norm [G, S, d], and every block's keys and values [G, h, L * S, c], as Block.forward computes
+        them)."""
         g, length, s, d = seq.shape
         dec = torch.arange(length, device=seq.device).repeat_interleave(s)
         back = dec[:, None] - dec[None, :]
-        allowed = ((back >= 0) & (valid.repeat_interleave(s, dim=1)[:, None, :] | (back == 0)))[:, None]
+        allowed = (back >= 0) & (valid.repeat_interleave(s, dim=1)[:, None, :] | (back == 0))
+        if self.sliding:
+            allowed = allowed & (back < self.window)
+        allowed = allowed[:, None]
         h = seq.flatten(1, 2)
         keys, values = [], []
         for i, block in enumerate(self.blocks):

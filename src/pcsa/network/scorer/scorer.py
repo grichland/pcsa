@@ -76,12 +76,13 @@ class Scorer:
             net, _ = ckpt.load(checkpoint, device)
         self.net, self.device = net.to(device).eval(), torch.device(device)
         self.window = int(net.cfg.window)
+        self.reach = net.reach  # earlier requests a decision's outputs can depend on
         self.windows = Windows(self.net)
         self.scale = (-1.0, 1.0)
         self.history = self.window - 1 if history is None else int(history)
-        if not 1 <= self.history < self.window:
-            raise ValueError(f"history: 1 to {self.window - 1} earlier requests, not {self.history}")
-        self.decision = Decision(self.window)  # the calls of the decision under way (SCORER.md 0.4)
+        if not 1 <= self.history <= self.reach:
+            raise ValueError(f"history: 1 to {self.reach} earlier requests, not {self.history}")
+        self.decision = Decision(self.reach + 1)  # the calls of the decision under way (SCORER.md 0.4)
         self.lock = threading.Lock()
         self.counts: Counter = Counter()
         self.last: dict[str, Any] = {}
@@ -194,10 +195,10 @@ class Scorer:
 
     # The network -------------------------------------------------------------------------------------------------
     def _root_sequences(self, b: Batch, x: Tensor, hist: list[list[Tensor]]) -> list[Tensor]:
-        """Each world's sequence: its last `window - 1` earlier requests and its root [L, S, d]."""
+        """Each world's sequence: its last `reach` earlier requests and its root [L, S, d]."""
         out = []
         for w, r in enumerate(b.roots().tolist()):
-            h = min(len(hist[w]), self.window - 1)
+            h = min(len(hist[w]), self.reach)
             out.append(torch.cat([torch.stack(hist[w][len(hist[w]) - h :]), x[r][None]]) if h else x[r][None])
         return out
 

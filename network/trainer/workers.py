@@ -59,6 +59,12 @@ def _merge(infos: list[dict]) -> dict:
     copies = [i["copies"] for i in infos if "copies" in i]
     if copies:
         out["copies"] = {k: round(sum(c[k] for c in copies), 1) for k in ("roots", "pairs", "played", "void", "seconds")}
+        finished: dict = {}
+        for c in copies:
+            for k, v in c.get("finished", {}).items():
+                finished[k] = finished.get(k, 0) + v
+        if finished:
+            out["copies"]["finished"] = finished
     return out
 
 
