@@ -43,7 +43,7 @@ Champions Gym and the player it runs (pcsa.cg)
 | `cg.player_args` |  | lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root |
 | `cg.player_args.brings` | `assets/sets/lookahead_brings.json` | the opponent's bring rates at team preview |
 | `cg.player_args.scorer` | `pcsa.network.scorer:Scorer` |  |
-| `cg.player_args.scorer_args` | `{checkpoint: assets/models/live-1221-iter-00040.pt, device: cpu, threads: 12, history: 15}` | Time limits |
+| `cg.player_args.scorer_args` | `{checkpoint: assets/models/live-1221-iter-00040-live-1222.pt, device: cpu, threads: 12, history: 15}` | Time limits |
 | `cg.timeout_s` | `30.0` | per call: budget_ms plus the scorer call under way, which CG never cuts; never past the decision's deadline less the tap reserve |
 | `cg.preview_timeout_s` | `50.0` | the team preview call: previewms plus a margin, still capped by the selection timer. If it runs out, the first three in box order are brought |
 | `cg.margin_s` | `0.5` | the answer must be back this long before the runner stops waiting |

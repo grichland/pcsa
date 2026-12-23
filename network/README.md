@@ -67,6 +67,12 @@ network). Against 18 scripted players (5,400 games each way) guessed builds rose
 71.4% to 71.7%. Its opponent head is not tuned on live turns. The run was stopped at iteration 53 of 100; iteration 50 scored
 68.5% with guessed builds, below iteration 40.
 
+Since 22 Dec live play uses `live-1221-iter-00040-live-1222.pt`: iteration 40 of the live-1221 league run with its
+opponent head tuned on the 103 battles of 21-22 Dec that iteration 40 played (after the 22 Dec builds sweep): 794
+rows from 102 battles, 3 epochs at `--lr 5e-3`, `--train query`, the last epoch kept, no hold-out. On those rows
+top-1 43.0% to 45.8%, top-3 83.3% to 87.0%, log-loss 1.50 to 1.30; value and matrix unchanged, our first action
+changed in 4.7% of the rows. Champions Gym had not yet taken in that sweep's pools.
+
 ## Search teams by play
 
 ```

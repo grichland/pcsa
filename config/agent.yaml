@@ -27,7 +27,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # the opponent's bring rates at team preview
     scorer: pcsa.network.scorer:Scorer
-    scorer_args: {checkpoint: assets/models/live-1221-iter-00040.pt, device: cpu, threads: 12, history: 15}
+    scorer_args: {checkpoint: assets/models/live-1221-iter-00040-live-1222.pt, device: cpu, threads: 12, history: 15}
   # Time limits
   timeout_s: 30.0         # per call: budget_ms plus the scorer call under way, which CG never cuts; never past the
                           # decision's deadline less the tap reserve
