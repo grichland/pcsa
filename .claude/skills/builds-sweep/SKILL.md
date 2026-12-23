@@ -410,3 +410,28 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     Choice Scarf Persian-Alola, 32 HP Dragonite and Salamence, bulky Mega Gengar on 24/0/0/10/0/32, Careful Gliscor,
     0-Atk Impish Dondozo, a bulky Trick Room Chandelure. "Generated" world sets were wrong every time, and worlds
     kept items the battle had ruled out (Life Orb after four hits with no recoil, Leftovers, White Herb).
+- 22 Dec 2026 sweep (430 battles from 18 Dec 14:30 to 22 Dec 07:45, 2,580 new records; desktop, no review agents;
+  label `2026-12-22-1`):
+  - **Runs imported from another machine:** first move what can't be used into `output/runs-unused/` (never delete):
+    runs with no battle folder, and battles with no `battle_end` (the run was stopped in them or the phone crashed).
+    The extractor's "in play" test reads the file time, and copying makes every file new, so an unfinished copied
+    battle is taken for one still being played.
+  - **No `output/builds_sweep` on the machine:** extracting from the first run folder present (`--since 20261212`)
+    rebuilt the cards of the 746 stored battles that still have runs, as well as the new ones. Cards of battles whose
+    runs are archived stay missing; the team layer then lacks only their items ruled out.
+  - **No earlier distributions file:** the review workflow can run its distributions stage alone (`batches: []`,
+    `gaps: []`; the script stops after it). The agent wrote `output/builds_sweep/scratch/distributions/gen.py`
+    (store + cards + pool + cached championsbattledata singles, about 10 s) and `audit.py`; rerun them next time
+    instead of an agent. It leaves the `auto:rules` records out as sources (they came from the old distributions).
+    Result: 228 species, 4,635 builds; the automatic review then settled 2,564 of 2,580 and flagged 16.
+  - **Flagged records by hand** (`scratch/fixes/flagged_fix.py`: the species' top three shared builds the battle
+    allows, confirmed parts put in), then judgment on each: drop sets incoherent with what the battle showed (Choice
+    Specs with Encore, Toxic Orb Jolly on special moves, Bold under a Speed floor), a Curse/Night Shade wall gets a
+    bulky spread, Chesto Berry needs Rest. Every merged record needs `reviewed_by`.
+  - **A cosmetic form from the screen** ("florgesyellow") is unknown to CG: give its builds the species `Florges`.
+  - **Speed conflicts:** 18 new records; 14 lost the builds the turn order contradicts (`scratch/fixes/speed_fix.py`,
+    from the conflicts file's text), which put 6 records on `no_stone_despite_data`. Left: Ditto after Imposter, two
+    Mega Banette and a Mega Gengar, where the check uses the base form's Speed (the open card bug).
+  - **The damage pass did not run:** `scratch/damage/dmg_fix.py` lives only on the laptop. Copy `output/builds_sweep/scratch`
+    with the runs, or move the script into `tools/`.
+  - CG's gate accepted all 528 teams of 18-22 Dec; the only warnings are the Gengar 24/0/0/10/0/32 spread (kept).

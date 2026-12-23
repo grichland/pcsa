@@ -105,7 +105,10 @@ Start from the previous file ${args.prev_distributions || (ROOT + '\\output\\bui
 ${RULES.split('LESSONS from earlier sweeps')[0]}
 ${RECORD}
 Validate every build with cg.check_teams as described. Return the structured summary: file, species (count), added (species new to the file), fixed (species whose builds changed for a reason above), lessons.`,
-  { label: 'distributions', phase: 'Distributions', schema: DIST_SCHEMA })
+  { label: 'distributions', phase: 'Distributions', schema: DIST_SCHEMA, model: args.model || 'sonnet' })
+
+// No batches and no gaps: the distributions alone (a sweep settled by the automatic review, 22 Dec 2026)
+if (!(args.batches || []).length && !(args.gaps || []).length) return { distributions: dist }
 
 phase('Review')
 const reviewers = batches.map((ids, i) => () => agent(
@@ -118,7 +121,7 @@ ${RECORD}
 Write your file to ${OUT}\\batch-${i + 1 + OFFSET}.json (create the folder). Cover EVERY card of your battles (6 per battle).${args.start_from ? `\nA FIRST VERSION of every record of your battles is in ${args.start_from} (same format; the automatic review: Champions Gym's own deduction for the brought Pokemon, the shared distribution for the ones with no evidence). Copy the no-evidence records as they are, apart from a mistake you notice: they already follow the shared-distribution rule. Spend your effort on the brought Pokemon: the automatic review ignores most damage and the turn order the cards skip, so check each against the battle log (damage both ways, turn order, midturn messages) and correct item, nature, spread and moves where the battle pins them. Against a reviewer its first build differed on half of the brought records, mostly in spread or nature.` : ''}
 Also, per battle, compare what CG believed (world_builds) with the confirmed facts and your reviewed builds; report the cases where the live belief was clearly wrong or implausible in a way that could have changed a decision (like a Glimmora given Glimmoranite most of the weight when it held a Focus Sash).
 Return the structured summary.`,
-  { label: `review:batch-${i + 1 + OFFSET}`, phase: 'Review', schema: REVIEW_SCHEMA }))
+  { label: `review:batch-${i + 1 + OFFSET}`, phase: 'Review', schema: REVIEW_SCHEMA, model: args.model || 'sonnet' }))
 
 const research = () => agent(
 `You fill build GAPS for pcsa: species seen on the Reg M-D ladder for which neither Champions Gym's pool nor pcsa's data has any build. Do NOT touch the phone or any pcsa run; write only your output file. Never edit Champions Gym.
@@ -128,7 +131,7 @@ ${RULES}
 Write ${OUT}\\catalog.json as {"schema": "pcsa-catalog-unseen/1", "species": {"<CG display name>": [{"share", "item", "ability", "nature", "points", "moves", "level": 50, "source", "reason"}]}} and validate every set with CG as described:
 ${RECORD}
 Return the structured summary (file, records = number of builds written, gaps = species you could not find anything for, live_quality = [], lessons).`,
-  { label: 'research:gaps', phase: 'Review', schema: REVIEW_SCHEMA })
+  { label: 'research:gaps', phase: 'Review', schema: REVIEW_SCHEMA, model: args.model || 'sonnet' })
 
 // No researcher without gap species: a species with M-D battles gets its builds from its battle's reviewer.
 const results = (await parallel(args.gaps && args.gaps.length ? [...reviewers, research] : reviewers)).filter(Boolean)
@@ -156,6 +159,6 @@ Write a python script (under ${ROOT}\\output\\builds_sweep\\scratch\\checker; th
 ${RULES}
 ${RECORD}
 Return the structured summary.`,
-  { label: 'check:coherence', phase: 'Check', schema: CHECK_SCHEMA })
+  { label: 'check:coherence', phase: 'Check', schema: CHECK_SCHEMA, model: args.model || 'sonnet' })
 
 return { distributions: dist, reviews: results, check }
