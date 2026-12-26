@@ -7875,9 +7875,9 @@
    },
    {
     "species": "Garchomp",
-    "item": "Garchompite",
+    "item": "Charcoal",
     "ability": "Rough Skin",
-    "nature": "Jolly",
+    "nature": "Adamant",
     "evs": {
      "hp": 2,
      "atk": 32,

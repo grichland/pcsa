@@ -11553,31 +11553,6 @@
    "ability": "Stamina",
    "count": 50,
    "dates": [
-    "2026-12-15"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 2,
-    "hp": 32,
-    "spa": 32,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Assault Vest",
-   "level": 50,
-   "moves": [
-    "Aura Sphere",
-    "Thunderbolt",
-    "Flash Cannon",
-    "Draco Meteor"
-   ],
-   "nature": "Modest",
-   "species": "Archaludon"
-  },
-  {
-   "ability": "Stamina",
-   "count": 50,
-   "dates": [
     "2026-12-16"
    ],
    "evs": {
@@ -13445,6 +13420,31 @@
    "ability": "Stamina",
    "count": 33,
    "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Dark Pulse",
+    "Draco Meteor",
+    "Flash Cannon",
+    "Thunderbolt"
+   ],
+   "nature": "Modest",
+   "species": "Archaludon"
+  },
+  {
+   "ability": "Stamina",
+   "count": 33,
+   "dates": [
     "2026-12-11"
    ],
    "evs": {
@@ -13620,7 +13620,7 @@
    "ability": "Stamina",
    "count": 30,
    "dates": [
-    "2026-12-12"
+    "2026-12-15"
    ],
    "evs": {
     "atk": 0,
@@ -13633,12 +13633,12 @@
    "item": "Assault Vest",
    "level": 50,
    "moves": [
+    "Aura Sphere",
     "Thunderbolt",
     "Flash Cannon",
-    "Aura Sphere",
     "Draco Meteor"
    ],
-   "nature": "Modest",
+   "nature": "Timid",
    "species": "Archaludon"
   },
   {
@@ -13780,6 +13780,31 @@
     "Draco Meteor"
    ],
    "nature": "Modest",
+   "species": "Archaludon"
+  },
+  {
+   "ability": "Stamina",
+   "count": 30,
+   "dates": [
+    "2026-12-12"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 2,
+    "hp": 32,
+    "spa": 0,
+    "spd": 32,
+    "spe": 0
+   },
+   "item": "Assault Vest",
+   "level": 50,
+   "moves": [
+    "Thunderbolt",
+    "Flash Cannon",
+    "Aura Sphere",
+    "Draco Meteor"
+   ],
+   "nature": "Calm",
    "species": "Archaludon"
   },
   {
@@ -15638,7 +15663,7 @@
    "ability": "Stamina",
    "count": 20,
    "dates": [
-    "2026-12-12"
+    "2026-12-15"
    ],
    "evs": {
     "atk": 0,
@@ -15651,37 +15676,12 @@
    "item": "Red Card",
    "level": 50,
    "moves": [
+    "Aura Sphere",
     "Thunderbolt",
     "Flash Cannon",
-    "Aura Sphere",
     "Draco Meteor"
    ],
    "nature": "Timid",
-   "species": "Archaludon"
-  },
-  {
-   "ability": "Stamina",
-   "count": 20,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Sitrus Berry",
-   "level": 50,
-   "moves": [
-    "Dark Pulse",
-    "Draco Meteor",
-    "Flash Cannon",
-    "Thunderbolt"
-   ],
-   "nature": "Modest",
    "species": "Archaludon"
   },
   {
@@ -15846,6 +15846,31 @@
     "Dragon Tail",
     "Flash Cannon",
     "Electro Shot"
+   ],
+   "nature": "Calm",
+   "species": "Archaludon"
+  },
+  {
+   "ability": "Stamina",
+   "count": 20,
+   "dates": [
+    "2026-12-12"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 2,
+    "hp": 32,
+    "spa": 0,
+    "spd": 32,
+    "spe": 0
+   },
+   "item": "Red Card",
+   "level": 50,
+   "moves": [
+    "Thunderbolt",
+    "Flash Cannon",
+    "Aura Sphere",
+    "Draco Meteor"
    ],
    "nature": "Calm",
    "species": "Archaludon"
@@ -16429,31 +16454,6 @@
    "ability": "Stamina",
    "count": 18,
    "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 2,
-    "hp": 32,
-    "spa": 32,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Sitrus Berry",
-   "level": 50,
-   "moves": [
-    "Dark Pulse",
-    "Draco Meteor",
-    "Flash Cannon",
-    "Thunderbolt"
-   ],
-   "nature": "Modest",
-   "species": "Archaludon"
-  },
-  {
-   "ability": "Stamina",
-   "count": 18,
-   "dates": [
     "2026-12-09"
    ],
    "evs": {
@@ -16666,6 +16666,31 @@
     "Dark Pulse",
     "Draco Meteor",
     "Aura Sphere"
+   ],
+   "nature": "Timid",
+   "species": "Archaludon"
+  },
+  {
+   "ability": "Stamina",
+   "count": 17,
+   "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Dark Pulse",
+    "Draco Meteor",
+    "Flash Cannon",
+    "Thunderbolt"
    ],
    "nature": "Timid",
    "species": "Archaludon"
@@ -18075,31 +18100,6 @@
     "Thunderbolt",
     "Draco Meteor",
     "Stealth Rock"
-   ],
-   "nature": "Timid",
-   "species": "Archaludon"
-  },
-  {
-   "ability": "Stamina",
-   "count": 12,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Sitrus Berry",
-   "level": 50,
-   "moves": [
-    "Dark Pulse",
-    "Draco Meteor",
-    "Flash Cannon",
-    "Aura Sphere"
    ],
    "nature": "Timid",
    "species": "Archaludon"
@@ -82713,6 +82713,31 @@
    "ability": "Multiscale",
    "count": 50,
    "dates": [
+    "2026-12-24"
+   ],
+   "evs": {
+    "atk": 2,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Rocky Helmet",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Roost",
+    "Dragon Tail",
+    "Extreme Speed"
+   ],
+   "nature": "Adamant",
+   "species": "Dragonite"
+  },
+  {
+   "ability": "Multiscale",
+   "count": 50,
+   "dates": [
     "2026-12-20"
    ],
    "evs": {
@@ -83404,31 +83429,6 @@
     "Ice Spinner",
     "Extreme Speed",
     "Earthquake",
-    "Roost"
-   ],
-   "nature": "Adamant",
-   "species": "Dragonite"
-  },
-  {
-   "ability": "Multiscale",
-   "count": 46,
-   "dates": [
-    "2026-12-24"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 2,
-    "hp": 32,
-    "spa": 0,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Rocky Helmet",
-   "level": 50,
-   "moves": [
-    "Dragon Tail",
-    "Earthquake",
-    "Extreme Speed",
     "Roost"
    ],
    "nature": "Adamant",
@@ -88414,33 +88414,6 @@
    "ability": "Multiscale",
    "count": 12,
    "dates": [
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-24"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Rocky Helmet",
-   "level": 50,
-   "moves": [
-    "Earthquake",
-    "Extreme Speed",
-    "Roost",
-    "Dragon Dance"
-   ],
-   "nature": "Jolly",
-   "species": "Dragonite"
-  },
-  {
-   "ability": "Multiscale",
-   "count": 12,
-   "dates": [
     "2026-12-06"
    ],
    "evs": {
@@ -90630,6 +90603,32 @@
     "Dragon Dance"
    ],
    "nature": "Adamant",
+   "species": "Dragonite"
+  },
+  {
+   "ability": "Multiscale",
+   "count": 8,
+   "dates": [
+    "2026-12-18",
+    "2026-12-19"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Rocky Helmet",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Extreme Speed",
+    "Roost",
+    "Dragon Dance"
+   ],
+   "nature": "Jolly",
    "species": "Dragonite"
   },
   {
@@ -103232,36 +103231,6 @@
   {
    "ability": "Rough Skin",
    "count": 60,
-   "dates": [
-    "2026-12-06",
-    "2026-12-09",
-    "2026-12-13",
-    "2026-12-18",
-    "2026-12-18",
-    "2026-12-25"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Garchompite Z",
-   "level": 50,
-   "moves": [
-    "Earthquake",
-    "Scale Shot",
-    "Swords Dance",
-    "Substitute"
-   ],
-   "nature": "Jolly",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 60,
    "evs": {
     "atk": 32,
     "def": 0,
@@ -104065,6 +104034,31 @@
    "ability": "Rough Skin",
    "count": 50,
    "dates": [
+    "2026-12-14"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Charcoal",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Fire Fang",
+    "Dragon Claw",
+    "Swords Dance"
+   ],
+   "nature": "Adamant",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 50,
+   "dates": [
     "2026-12-25"
    ],
    "evs": {
@@ -104203,6 +104197,35 @@
     "Stealth Rock"
    ],
    "nature": "Adamant",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 50,
+   "dates": [
+    "2026-12-06",
+    "2026-12-09",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Garchompite Z",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Scale Shot",
+    "Swords Dance",
+    "Substitute"
+   ],
+   "nature": "Jolly",
    "species": "Garchomp"
   },
   {
@@ -105388,6 +105411,31 @@
     "Power Gem"
    ],
    "nature": "Rash",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 45,
+   "dates": [
+    "2026-12-25"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Band",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Outrage",
+    "Poison Jab",
+    "Fire Fang"
+   ],
+   "nature": "Adamant",
    "species": "Garchomp"
   },
   {
@@ -106788,34 +106836,6 @@
     "Rock Tomb"
    ],
    "nature": "Adamant",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 36,
-   "dates": [
-    "2026-12-19",
-    "2026-12-20",
-    "2026-12-24",
-    "2026-12-25"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Stealth Rock",
-    "Flamethrower",
-    "Earthquake",
-    "Dragon Tail"
-   ],
-   "nature": "Jolly",
    "species": "Garchomp"
   },
   {
@@ -109513,6 +109533,33 @@
    "ability": "Rough Skin",
    "count": 27,
    "dates": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-24"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Focus Sash",
+   "level": 50,
+   "moves": [
+    "Stealth Rock",
+    "Flamethrower",
+    "Earthquake",
+    "Dragon Tail"
+   ],
+   "nature": "Jolly",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 27,
+   "dates": [
     "2026-12-16",
     "2026-12-19",
     "2026-12-25"
@@ -110332,42 +110379,6 @@
    "ability": "Rough Skin",
    "count": 24,
    "dates": [
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-19",
-    "2026-12-19",
-    "2026-12-23",
-    "2026-12-25",
-    "2026-12-25",
-    "2026-12-25",
-    "2026-12-25",
-    "2026-12-25",
-    "2026-12-26",
-    "2026-12-26"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Earthquake",
-    "Dragon Tail",
-    "Rock Tomb",
-    "Stealth Rock"
-   ],
-   "nature": "Jolly",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 24,
-   "dates": [
     "2026-12-15"
    ],
    "evs": {
@@ -110987,6 +110998,41 @@
    "ability": "Rough Skin",
    "count": 22,
    "dates": [
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-19",
+    "2026-12-19",
+    "2026-12-23",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-26"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Focus Sash",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Dragon Tail",
+    "Rock Tomb",
+    "Stealth Rock"
+   ],
+   "nature": "Jolly",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 22,
+   "dates": [
     "2026-12-14"
    ],
    "evs": {
@@ -111341,33 +111387,6 @@
     "Outrage"
    ],
    "nature": "Jolly",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 21,
-   "dates": [
-    "2026-12-23",
-    "2026-12-24",
-    "2026-12-25"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Earthquake",
-    "Dragon Tail",
-    "Rock Tomb",
-    "Stealth Rock"
-   ],
-   "nature": "Adamant",
    "species": "Garchomp"
   },
   {
@@ -112781,31 +112800,6 @@
    "ability": "Rough Skin",
    "count": 18,
    "dates": [
-    "2026-12-25"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 10,
-    "spa": 0,
-    "spd": 0,
-    "spe": 24
-   },
-   "item": "Garchompite Z",
-   "level": 50,
-   "moves": [
-    "Earthquake",
-    "Flamethrower",
-    "Substitute",
-    "Protect"
-   ],
-   "nature": "Adamant",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 18,
-   "dates": [
     "2026-12-19",
     "2026-12-20",
     "2026-12-24"
@@ -113037,31 +113031,6 @@
     "Protect",
     "Fire Blast",
     "Earthquake",
-    "Swords Dance"
-   ],
-   "nature": "Jolly",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 18,
-   "dates": [
-    "2026-12-14"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Garchompite",
-   "level": 50,
-   "moves": [
-    "Earthquake",
-    "Fire Fang",
-    "Dragon Claw",
     "Swords Dance"
    ],
    "nature": "Jolly",
@@ -113559,31 +113528,6 @@
     "Scale Shot",
     "Swords Dance",
     "Substitute"
-   ],
-   "nature": "Jolly",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 17,
-   "dates": [
-    "2026-12-14"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Rocky Helmet",
-   "level": 50,
-   "moves": [
-    "Earthquake",
-    "Fire Fang",
-    "Stealth Rock",
-    "Dragon Tail"
    ],
    "nature": "Jolly",
    "species": "Garchomp"
@@ -114609,31 +114553,6 @@
    "ability": "Rough Skin",
    "count": 15,
    "dates": [
-    "2026-12-14"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Earthquake",
-    "Fire Fang",
-    "Stealth Rock",
-    "Outrage"
-   ],
-   "nature": "Jolly",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 15,
-   "dates": [
     "2026-12-07"
    ],
    "evs": {
@@ -115212,6 +115131,32 @@
     "Fire Fang"
    ],
    "nature": "Jolly",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 14,
+   "dates": [
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Focus Sash",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Dragon Tail",
+    "Rock Tomb",
+    "Stealth Rock"
+   ],
+   "nature": "Adamant",
    "species": "Garchomp"
   },
   {
@@ -119852,34 +119797,6 @@
    "ability": "Rough Skin",
    "count": 8,
    "dates": [
-    "2026-12-19",
-    "2026-12-23",
-    "2026-12-25",
-    "2026-12-26"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Garchompite Z",
-   "level": 50,
-   "moves": [
-    "Earth Power",
-    "Power Gem",
-    "Outrage",
-    "Earthquake"
-   ],
-   "nature": "Hasty",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 8,
-   "dates": [
     "2026-12-18",
     "2026-12-22"
    ],
@@ -121359,36 +121276,6 @@
    "ability": "Rough Skin",
    "count": 6,
    "dates": [
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-19",
-    "2026-12-20",
-    "2026-12-25",
-    "2026-12-25"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Scale Shot",
-    "Earthquake",
-    "Rock Tomb",
-    "Stealth Rock"
-   ],
-   "nature": "Jolly",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 6,
-   "dates": [
     "2026-12-19",
     "2026-12-22"
    ],
@@ -121421,6 +121308,33 @@
     "2026-12-24",
     "2026-12-24",
     "2026-12-25"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Garchompite Z",
+   "level": 50,
+   "moves": [
+    "Earth Power",
+    "Power Gem",
+    "Outrage",
+    "Earthquake"
+   ],
+   "nature": "Hasty",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 6,
+   "dates": [
+    "2026-12-19",
+    "2026-12-23",
+    "2026-12-26"
    ],
    "evs": {
     "atk": 32,
@@ -122402,6 +122316,35 @@
    "ability": "Rough Skin",
    "count": 5,
    "dates": [
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-25"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Focus Sash",
+   "level": 50,
+   "moves": [
+    "Scale Shot",
+    "Earthquake",
+    "Rock Tomb",
+    "Stealth Rock"
+   ],
+   "nature": "Jolly",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 5,
+   "dates": [
     "2026-12-24"
    ],
    "evs": {
@@ -122546,35 +122489,6 @@
     "Earthquake"
    ],
    "nature": "Naive",
-   "species": "Garchomp"
-  },
-  {
-   "ability": "Rough Skin",
-   "count": 5,
-   "dates": [
-    "2026-12-19",
-    "2026-12-22",
-    "2026-12-23",
-    "2026-12-25",
-    "2026-12-26"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Garchompite Z",
-   "level": 50,
-   "moves": [
-    "Protect",
-    "Fire Blast",
-    "Earthquake",
-    "Swords Dance"
-   ],
-   "nature": "Jolly",
    "species": "Garchomp"
   },
   {
@@ -122952,6 +122866,31 @@
     "Earthquake",
     "Rock Tomb",
     "Outrage"
+   ],
+   "nature": "Adamant",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 5,
+   "dates": [
+    "2026-12-25"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 2,
+    "hp": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Band",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Outrage",
+    "Poison Jab",
+    "Fire Fang"
    ],
    "nature": "Adamant",
    "species": "Garchomp"
@@ -123808,6 +123747,34 @@
     "Earthquake",
     "Dragon Tail",
     "Outrage"
+   ],
+   "nature": "Jolly",
+   "species": "Garchomp"
+  },
+  {
+   "ability": "Rough Skin",
+   "count": 4,
+   "dates": [
+    "2026-12-19",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Garchompite Z",
+   "level": 50,
+   "moves": [
+    "Protect",
+    "Fire Blast",
+    "Earthquake",
+    "Swords Dance"
    ],
    "nature": "Jolly",
    "species": "Garchomp"
@@ -127919,6 +127886,31 @@
    "ability": "Cursed Body",
    "count": 50,
    "dates": [
+    "2026-12-20"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 32,
+    "spa": 2,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Gengarite",
+   "level": 50,
+   "moves": [
+    "Protect",
+    "Shadow Ball",
+    "Will-O-Wisp",
+    "Sludge Wave"
+   ],
+   "nature": "Timid",
+   "species": "Gengar"
+  },
+  {
+   "ability": "Cursed Body",
+   "count": 50,
+   "dates": [
     "2026-12-13"
    ],
    "evs": {
@@ -129437,31 +129429,6 @@
     "Sludge Wave"
    ],
    "nature": "Modest",
-   "species": "Gengar"
-  },
-  {
-   "ability": "Cursed Body",
-   "count": 24,
-   "dates": [
-    "2026-12-20"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Gengarite",
-   "level": 50,
-   "moves": [
-    "Protect",
-    "Shadow Ball",
-    "Sludge Wave",
-    "Will-O-Wisp"
-   ],
-   "nature": "Timid",
    "species": "Gengar"
   },
   {
@@ -131676,31 +131643,6 @@
    ],
    "evs": {
     "atk": 0,
-    "def": 0,
-    "hp": 32,
-    "spa": 32,
-    "spd": 0,
-    "spe": 2
-   },
-   "item": "Gengarite",
-   "level": 50,
-   "moves": [
-    "Destiny Bond",
-    "Protect",
-    "Shadow Ball",
-    "Sludge Wave"
-   ],
-   "nature": "Modest",
-   "species": "Gengar"
-  },
-  {
-   "ability": "Cursed Body",
-   "count": 11,
-   "dates": [
-    "2026-12-20"
-   ],
-   "evs": {
-    "atk": 0,
     "def": 1,
     "hp": 14,
     "spa": 25,
@@ -132372,31 +132314,6 @@
    "level": 50,
    "moves": [
     "Destiny Bond",
-    "Icy Wind",
-    "Shadow Ball",
-    "Sludge Wave"
-   ],
-   "nature": "Modest",
-   "species": "Gengar"
-  },
-  {
-   "ability": "Cursed Body",
-   "count": 9,
-   "dates": [
-    "2026-12-20"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Gengarite",
-   "level": 50,
-   "moves": [
-    "Protect",
     "Icy Wind",
     "Shadow Ball",
     "Sludge Wave"
@@ -134345,31 +134262,6 @@
    "ability": "Cursed Body",
    "count": 4,
    "dates": [
-    "2026-12-20"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Gengarite",
-   "level": 50,
-   "moves": [
-    "Shadow Ball",
-    "Destiny Bond",
-    "Sludge Wave",
-    "Protect"
-   ],
-   "nature": "Modest",
-   "species": "Gengar"
-  },
-  {
-   "ability": "Cursed Body",
-   "count": 4,
-   "dates": [
     "2026-12-20",
     "2026-12-22"
    ],
@@ -135538,31 +135430,6 @@
   },
   {
    "ability": "Cursed Body",
-   "count": 2,
-   "dates": [
-    "2026-12-20"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 2,
-    "hp": 32,
-    "spa": 32,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Gengarite",
-   "level": 50,
-   "moves": [
-    "Protect",
-    "Sludge Bomb",
-    "Shadow Ball",
-    "Destiny Bond"
-   ],
-   "nature": "Modest",
-   "species": "Gengar"
-  },
-  {
-   "ability": "Cursed Body",
    "count": 1,
    "dates": [
     "2026-12-23"
@@ -136668,6 +136535,31 @@
   },
   {
    "ability": "Good as Gold",
+   "count": 40,
+   "dates": [
+    "2026-12-20"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Leftovers",
+   "level": 50,
+   "moves": [
+    "Shadow Ball",
+    "Nasty Plot",
+    "Recover",
+    "Make It Rain"
+   ],
+   "nature": "Timid",
+   "species": "Gholdengo"
+  },
+  {
+   "ability": "Good as Gold",
    "count": 38,
    "dates": [
     "2026-12-08"
@@ -136764,31 +136656,6 @@
     "Nasty Plot"
    ],
    "nature": "Timid",
-   "species": "Gholdengo"
-  },
-  {
-   "ability": "Good as Gold",
-   "count": 37,
-   "dates": [
-    "2026-12-20"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 31,
-    "spa": 0,
-    "spd": 24,
-    "spe": 11
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Shadow Ball",
-    "Make It Rain",
-    "Recover",
-    "Nasty Plot"
-   ],
-   "nature": "Calm",
    "species": "Gholdengo"
   },
   {
@@ -136998,6 +136865,31 @@
   {
    "ability": "Good as Gold",
    "count": 30,
+   "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Shadow Ball",
+    "Make It Rain",
+    "Thunderbolt",
+    "Focus Blast"
+   ],
+   "nature": "Timid",
+   "species": "Gholdengo"
+  },
+  {
+   "ability": "Good as Gold",
+   "count": 30,
    "evs": {
     "atk": 0,
     "def": 0,
@@ -137128,31 +137020,6 @@
     "Focus Blast"
    ],
    "nature": "Timid",
-   "species": "Gholdengo"
-  },
-  {
-   "ability": "Good as Gold",
-   "count": 28,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 32,
-    "spa": 32,
-    "spd": 0,
-    "spe": 2
-   },
-   "item": "Choice Scarf",
-   "level": 50,
-   "moves": [
-    "Shadow Ball",
-    "Make It Rain",
-    "Thunderbolt",
-    "Focus Blast"
-   ],
-   "nature": "Modest",
    "species": "Gholdengo"
   },
   {
@@ -137511,31 +137378,6 @@
    "ability": "Good as Gold",
    "count": 22,
    "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 32,
-    "spa": 32,
-    "spd": 0,
-    "spe": 2
-   },
-   "item": "Air Balloon",
-   "level": 50,
-   "moves": [
-    "Shadow Ball",
-    "Make It Rain",
-    "Thunderbolt",
-    "Dazzling Gleam"
-   ],
-   "nature": "Modest",
-   "species": "Gholdengo"
-  },
-  {
-   "ability": "Good as Gold",
-   "count": 22,
-   "dates": [
     "2026-12-05"
    ],
    "evs": {
@@ -137627,6 +137469,31 @@
     "Recover"
    ],
    "nature": "Calm",
+   "species": "Gholdengo"
+  },
+  {
+   "ability": "Good as Gold",
+   "count": 20,
+   "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 32,
+    "spa": 32,
+    "spd": 0,
+    "spe": 2
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Shadow Ball",
+    "Make It Rain",
+    "Thunderbolt",
+    "Focus Blast"
+   ],
+   "nature": "Modest",
    "species": "Gholdengo"
   },
   {
@@ -138866,31 +138733,6 @@
    "ability": "Good as Gold",
    "count": 12,
    "dates": [
-    "2026-12-20"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 32,
-    "hp": 32,
-    "spa": 0,
-    "spd": 0,
-    "spe": 2
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Nasty Plot",
-    "Recover",
-    "Make It Rain",
-    "Shadow Ball"
-   ],
-   "nature": "Bold",
-   "species": "Gholdengo"
-  },
-  {
-   "ability": "Good as Gold",
-   "count": 12,
-   "dates": [
     "2026-12-16"
    ],
    "evs": {
@@ -139262,6 +139104,31 @@
     "Make It Rain",
     "Thunderbolt",
     "Focus Blast"
+   ],
+   "nature": "Timid",
+   "species": "Gholdengo"
+  },
+  {
+   "ability": "Good as Gold",
+   "count": 10,
+   "dates": [
+    "2026-12-20"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 1,
+    "hp": 1,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Leftovers",
+   "level": 50,
+   "moves": [
+    "Shadow Ball",
+    "Nasty Plot",
+    "Recover",
+    "Make It Rain"
    ],
    "nature": "Timid",
    "species": "Gholdengo"
@@ -140928,31 +140795,6 @@
     "Dazzling Gleam"
    ],
    "nature": "Modest",
-   "species": "Gholdengo"
-  },
-  {
-   "ability": "Good as Gold",
-   "count": 1,
-   "dates": [
-    "2026-12-20"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 32,
-    "hp": 32,
-    "spa": 0,
-    "spd": 2,
-    "spe": 0
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Nasty Plot",
-    "Recover",
-    "Shadow Ball",
-    "Make It Rain"
-   ],
-   "nature": "Bold",
    "species": "Gholdengo"
   }
  ],
@@ -168710,6 +168552,31 @@
    "ability": "Battle Bond",
    "count": 35,
    "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Dark Pulse",
+    "Hydro Pump",
+    "Ice Beam",
+    "Sludge Wave"
+   ],
+   "nature": "Timid",
+   "species": "Greninja"
+  },
+  {
+   "ability": "Battle Bond",
+   "count": 35,
+   "dates": [
     "2026-12-23"
    ],
    "evs": {
@@ -169153,31 +169020,6 @@
     "Counter",
     "Surf",
     "Dark Pulse",
-    "Sludge Wave"
-   ],
-   "nature": "Timid",
-   "species": "Greninja"
-  },
-  {
-   "ability": "Battle Bond",
-   "count": 30,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Dark Pulse",
-    "Hydro Pump",
-    "Ice Beam",
     "Sludge Wave"
    ],
    "nature": "Timid",
@@ -170969,6 +170811,31 @@
    "ability": "Battle Bond",
    "count": 15,
    "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Dark Pulse",
+    "Hydro Pump",
+    "Ice Beam",
+    "Sludge Wave"
+   ],
+   "nature": "Modest",
+   "species": "Greninja"
+  },
+  {
+   "ability": "Battle Bond",
+   "count": 15,
+   "dates": [
     "2026-12-08"
    ],
    "evs": {
@@ -171516,31 +171383,6 @@
     "Surf"
    ],
    "nature": "Timid",
-   "species": "Greninja"
-  },
-  {
-   "ability": "Battle Bond",
-   "count": 13,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Dark Pulse",
-    "Hydro Pump",
-    "Ice Beam",
-    "Sludge Wave"
-   ],
-   "nature": "Modest",
    "species": "Greninja"
   },
   {
@@ -173425,31 +173267,6 @@
     "Dark Pulse",
     "Ice Beam",
     "Surf"
-   ],
-   "nature": "Timid",
-   "species": "Greninja"
-  },
-  {
-   "ability": "Battle Bond",
-   "count": 7,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Leftovers",
-   "level": 50,
-   "moves": [
-    "Dark Pulse",
-    "Surf",
-    "Ice Beam",
-    "Sludge Wave"
    ],
    "nature": "Timid",
    "species": "Greninja"
@@ -180116,31 +179933,6 @@
   },
   {
    "ability": "Intimidate",
-   "count": 37,
-   "dates": [
-    "2026-12-19"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 2,
-    "hp": 32,
-    "spa": 0,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Expert Belt",
-   "level": 50,
-   "moves": [
-    "Temper Flare",
-    "Avalanche",
-    "Earthquake",
-    "Power Whip"
-   ],
-   "nature": "Adamant",
-   "species": "Gyarados"
-  },
-  {
-   "ability": "Intimidate",
    "count": 36,
    "dates": [
     "2026-12-13"
@@ -180736,6 +180528,31 @@
     "Earthquake"
    ],
    "nature": "Impish",
+   "species": "Gyarados"
+  },
+  {
+   "ability": "Intimidate",
+   "count": 28,
+   "dates": [
+    "2026-12-19"
+   ],
+   "evs": {
+    "atk": 2,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Assault Vest",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Power Whip",
+    "Waterfall",
+    "Ice Fang"
+   ],
+   "nature": "Adamant",
    "species": "Gyarados"
   },
   {
@@ -183040,6 +182857,31 @@
    "ability": "Intimidate",
    "count": 15,
    "dates": [
+    "2026-12-19"
+   ],
+   "evs": {
+    "atk": 2,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Assault Vest",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Power Whip",
+    "Waterfall",
+    "Temper Flare"
+   ],
+   "nature": "Adamant",
+   "species": "Gyarados"
+  },
+  {
+   "ability": "Intimidate",
+   "count": 15,
+   "dates": [
     "2026-12-20"
    ],
    "evs": {
@@ -183869,31 +183711,6 @@
     "Waterfall",
     "Earthquake",
     "Ice Fang"
-   ],
-   "nature": "Adamant",
-   "species": "Gyarados"
-  },
-  {
-   "ability": "Intimidate",
-   "count": 13,
-   "dates": [
-    "2026-12-19"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 2,
-    "hp": 32,
-    "spa": 0,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Expert Belt",
-   "level": 50,
-   "moves": [
-    "Temper Flare",
-    "Waterfall",
-    "Earthquake",
-    "Power Whip"
    ],
    "nature": "Adamant",
    "species": "Gyarados"
@@ -186254,6 +186071,31 @@
     "Power Whip"
    ],
    "nature": "Impish",
+   "species": "Gyarados"
+  },
+  {
+   "ability": "Intimidate",
+   "count": 7,
+   "dates": [
+    "2026-12-19"
+   ],
+   "evs": {
+    "atk": 2,
+    "def": 32,
+    "hp": 32,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Gyaradosite",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Power Whip",
+    "Dragon Dance",
+    "Waterfall"
+   ],
+   "nature": "Adamant",
    "species": "Gyarados"
   },
   {
@@ -218602,32 +218444,6 @@
    "species": "Kingambit"
   },
   {
-   "ability": "Supreme Overlord",
-   "count": 56,
-   "dates": [
-    "2026-12-06",
-    "2026-12-24"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 32,
-    "spa": 0,
-    "spd": 2,
-    "spe": 0
-   },
-   "item": "Black Glasses",
-   "level": 50,
-   "moves": [
-    "Sucker Punch",
-    "Kowtow Cleave",
-    "Iron Head",
-    "Swords Dance"
-   ],
-   "nature": "Adamant",
-   "species": "Kingambit"
-  },
-  {
    "ability": "Defiant",
    "count": 50,
    "dates": [
@@ -219454,6 +219270,56 @@
    "ability": "Supreme Overlord",
    "count": 28,
    "dates": [
+    "2026-12-24"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 32,
+    "spa": 0,
+    "spd": 2,
+    "spe": 0
+   },
+   "item": "Assault Vest",
+   "level": 50,
+   "moves": [
+    "Kowtow Cleave",
+    "Sucker Punch",
+    "Iron Head",
+    "Low Kick"
+   ],
+   "nature": "Adamant",
+   "species": "Kingambit"
+  },
+  {
+   "ability": "Supreme Overlord",
+   "count": 28,
+   "dates": [
+    "2026-12-06"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 32,
+    "spa": 0,
+    "spd": 2,
+    "spe": 0
+   },
+   "item": "Black Glasses",
+   "level": 50,
+   "moves": [
+    "Sucker Punch",
+    "Kowtow Cleave",
+    "Iron Head",
+    "Swords Dance"
+   ],
+   "nature": "Adamant",
+   "species": "Kingambit"
+  },
+  {
+   "ability": "Supreme Overlord",
+   "count": 28,
+   "dates": [
     "2026-12-18",
     "2026-12-19",
     "2026-12-20",
@@ -219709,6 +219575,31 @@
   },
   {
    "ability": "Supreme Overlord",
+   "count": 22,
+   "dates": [
+    "2026-12-24"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 32,
+    "spa": 0,
+    "spd": 0,
+    "spe": 2
+   },
+   "item": "Focus Sash",
+   "level": 50,
+   "moves": [
+    "Kowtow Cleave",
+    "Sucker Punch",
+    "Iron Head",
+    "Swords Dance"
+   ],
+   "nature": "Adamant",
+   "species": "Kingambit"
+  },
+  {
+   "ability": "Supreme Overlord",
    "count": 21,
    "dates": [
     "2026-12-18"
@@ -219895,31 +219786,6 @@
     "spa": 0,
     "spd": 2,
     "spe": 0
-   },
-   "item": "Black Glasses",
-   "level": 50,
-   "moves": [
-    "Sucker Punch",
-    "Kowtow Cleave",
-    "Iron Head",
-    "Swords Dance"
-   ],
-   "nature": "Adamant",
-   "species": "Kingambit"
-  },
-  {
-   "ability": "Supreme Overlord",
-   "count": 17,
-   "dates": [
-    "2026-12-24"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 32,
-    "spa": 0,
-    "spd": 0,
-    "spe": 2
    },
    "item": "Black Glasses",
    "level": 50,
@@ -220814,32 +220680,6 @@
    "ability": "Supreme Overlord",
    "count": 10,
    "dates": [
-    "2026-12-14",
-    "2026-12-24"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 2,
-    "hp": 32,
-    "spa": 0,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Black Glasses",
-   "level": 50,
-   "moves": [
-    "Sucker Punch",
-    "Kowtow Cleave",
-    "Iron Head",
-    "Low Kick"
-   ],
-   "nature": "Adamant",
-   "species": "Kingambit"
-  },
-  {
-   "ability": "Supreme Overlord",
-   "count": 10,
-   "dates": [
     "2026-12-18"
    ],
    "evs": {
@@ -221446,6 +221286,31 @@
     "Kowtow Cleave",
     "Iron Head",
     "Stealth Rock"
+   ],
+   "nature": "Adamant",
+   "species": "Kingambit"
+  },
+  {
+   "ability": "Supreme Overlord",
+   "count": 5,
+   "dates": [
+    "2026-12-14"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 2,
+    "hp": 32,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Black Glasses",
+   "level": 50,
+   "moves": [
+    "Sucker Punch",
+    "Kowtow Cleave",
+    "Iron Head",
+    "Low Kick"
    ],
    "nature": "Adamant",
    "species": "Kingambit"
@@ -252563,6 +252428,31 @@
    "ability": "Protean",
    "count": 40,
    "dates": [
+    "2026-12-24"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Band",
+   "level": 50,
+   "moves": [
+    "Triple Axel",
+    "U-turn",
+    "Sucker Punch",
+    "Knock Off"
+   ],
+   "nature": "Jolly",
+   "species": "Meowscarada"
+  },
+  {
+   "ability": "Protean",
+   "count": 40,
+   "dates": [
     "2026-12-05"
    ],
    "evs": {
@@ -252703,6 +252593,31 @@
     "Flower Trick",
     "Knock Off",
     "Triple Axel"
+   ],
+   "nature": "Jolly",
+   "species": "Meowscarada"
+  },
+  {
+   "ability": "Protean",
+   "count": 38,
+   "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Band",
+   "level": 50,
+   "moves": [
+    "Knock Off",
+    "Flower Trick",
+    "Triple Axel",
+    "U-turn"
    ],
    "nature": "Jolly",
    "species": "Meowscarada"
@@ -252861,31 +252776,6 @@
    "ability": "Protean",
    "count": 36,
    "dates": [
-    "2026-12-24"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Choice Scarf",
-   "level": 50,
-   "moves": [
-    "U-turn",
-    "Triple Axel",
-    "Sucker Punch",
-    "Flower Trick"
-   ],
-   "nature": "Jolly",
-   "species": "Meowscarada"
-  },
-  {
-   "ability": "Protean",
-   "count": 36,
-   "dates": [
     "2026-12-13"
    ],
    "evs": {
@@ -252903,6 +252793,31 @@
     "Knock Off",
     "Triple Axel",
     "U-turn"
+   ],
+   "nature": "Jolly",
+   "species": "Meowscarada"
+  },
+  {
+   "ability": "Protean",
+   "count": 35,
+   "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Band",
+   "level": 50,
+   "moves": [
+    "Thunder Punch",
+    "Flower Trick",
+    "Knock Off",
+    "Triple Axel"
    ],
    "nature": "Jolly",
    "species": "Meowscarada"
@@ -253319,31 +253234,6 @@
    "ability": "Protean",
    "count": 30,
    "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Knock Off",
-    "Flower Trick",
-    "Triple Axel",
-    "U-turn"
-   ],
-   "nature": "Jolly",
-   "species": "Meowscarada"
-  },
-  {
-   "ability": "Protean",
-   "count": 30,
-   "dates": [
     "2026-12-05"
    ],
    "evs": {
@@ -253560,31 +253450,6 @@
     "Sucker Punch"
    ],
    "nature": "Adamant",
-   "species": "Meowscarada"
-  },
-  {
-   "ability": "Protean",
-   "count": 28,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Thunder Punch",
-    "Flower Trick",
-    "Knock Off",
-    "Triple Axel"
-   ],
-   "nature": "Jolly",
    "species": "Meowscarada"
   },
   {
@@ -254973,6 +254838,31 @@
    "ability": "Protean",
    "count": 15,
    "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Expert Belt",
+   "level": 50,
+   "moves": [
+    "Thunder Punch",
+    "Flower Trick",
+    "Knock Off",
+    "U-turn"
+   ],
+   "nature": "Jolly",
+   "species": "Meowscarada"
+  },
+  {
+   "ability": "Protean",
+   "count": 15,
+   "dates": [
     "2026-12-08"
    ],
    "evs": {
@@ -255039,31 +254929,6 @@
     "Low Kick",
     "Flower Trick",
     "Knock Off",
-    "U-turn"
-   ],
-   "nature": "Jolly",
-   "species": "Meowscarada"
-  },
-  {
-   "ability": "Protean",
-   "count": 15,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Thunder Punch",
-    "Flower Trick",
-    "Triple Axel",
     "U-turn"
    ],
    "nature": "Jolly",
@@ -255295,31 +255160,6 @@
     "spd": 0,
     "spe": 32
    },
-   "item": "Choice Scarf",
-   "level": 50,
-   "moves": [
-    "Knock Off",
-    "Flower Trick",
-    "Triple Axel",
-    "Low Kick"
-   ],
-   "nature": "Jolly",
-   "species": "Meowscarada"
-  },
-  {
-   "ability": "Protean",
-   "count": 13,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
    "item": "Life Orb",
    "level": 50,
    "moves": [
@@ -255485,6 +255325,31 @@
     "Flower Trick",
     "Knock Off",
     "Triple Axel"
+   ],
+   "nature": "Jolly",
+   "species": "Meowscarada"
+  },
+  {
+   "ability": "Protean",
+   "count": 12,
+   "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 2,
+    "hp": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Band",
+   "level": 50,
+   "moves": [
+    "Knock Off",
+    "Flower Trick",
+    "Triple Axel",
+    "U-turn"
    ],
    "nature": "Jolly",
    "species": "Meowscarada"
@@ -255901,6 +255766,31 @@
   },
   {
    "ability": "Protean",
+   "count": 10,
+   "dates": [
+    "2026-12-24"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 2,
+    "hp": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Band",
+   "level": 50,
+   "moves": [
+    "Triple Axel",
+    "U-turn",
+    "Sucker Punch",
+    "Knock Off"
+   ],
+   "nature": "Jolly",
+   "species": "Meowscarada"
+  },
+  {
+   "ability": "Protean",
    "count": 9,
    "dates": [
     "2026-12-22",
@@ -256026,31 +255916,6 @@
     "Triple Axel"
    ],
    "nature": "Jolly",
-   "species": "Meowscarada"
-  },
-  {
-   "ability": "Protean",
-   "count": 9,
-   "dates": [
-    "2026-12-24"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Triple Axel",
-    "Sucker Punch",
-    "U-turn",
-    "Flower Trick"
-   ],
-   "nature": "Adamant",
    "species": "Meowscarada"
   },
   {
@@ -256365,31 +256230,6 @@
    "ability": "Protean",
    "count": 7,
    "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Choice Scarf",
-   "level": 50,
-   "moves": [
-    "Knock Off",
-    "Flower Trick",
-    "U-turn",
-    "Sucker Punch"
-   ],
-   "nature": "Jolly",
-   "species": "Meowscarada"
-  },
-  {
-   "ability": "Protean",
-   "count": 7,
-   "dates": [
     "2026-12-06"
    ],
    "evs": {
@@ -256509,31 +256349,6 @@
     "Knock Off"
    ],
    "nature": "Jolly",
-   "species": "Meowscarada"
-  },
-  {
-   "ability": "Protean",
-   "count": 7,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Focus Sash",
-   "level": 50,
-   "moves": [
-    "Thunder Punch",
-    "Knock Off",
-    "Flower Trick",
-    "Triple Axel"
-   ],
-   "nature": "Adamant",
    "species": "Meowscarada"
   },
   {
@@ -256911,31 +256726,6 @@
     "Sucker Punch",
     "Flower Trick",
     "Knock Off"
-   ],
-   "nature": "Jolly",
-   "species": "Meowscarada"
-  },
-  {
-   "ability": "Protean",
-   "count": 5,
-   "dates": [
-    "2026-12-24"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Choice Band",
-   "level": 50,
-   "moves": [
-    "Triple Axel",
-    "U-turn",
-    "Sucker Punch",
-    "Flower Trick"
    ],
    "nature": "Jolly",
    "species": "Meowscarada"
@@ -268381,31 +268171,6 @@
   },
   {
    "ability": "Disguise",
-   "count": 44,
-   "dates": [
-    "2026-12-24"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 1,
-    "hp": 1,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Lum Berry",
-   "level": 50,
-   "moves": [
-    "Play Rough",
-    "Shadow Claw",
-    "Shadow Sneak",
-    "Swords Dance"
-   ],
-   "nature": "Jolly",
-   "species": "Mimikyu"
-  },
-  {
-   "ability": "Disguise",
    "count": 43,
    "dates": [
     "2026-12-19"
@@ -269353,6 +269118,31 @@
     "Shadow Sneak",
     "Play Rough",
     "Swords Dance"
+   ],
+   "nature": "Adamant",
+   "species": "Mimikyu"
+  },
+  {
+   "ability": "Disguise",
+   "count": 30,
+   "dates": [
+    "2026-12-24"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 0,
+    "hp": 2,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Lum Berry",
+   "level": 50,
+   "moves": [
+    "Swords Dance",
+    "Shadow Claw",
+    "Shadow Sneak",
+    "Play Rough"
    ],
    "nature": "Adamant",
    "species": "Mimikyu"
@@ -270495,6 +270285,31 @@
    "ability": "Disguise",
    "count": 20,
    "dates": [
+    "2026-12-24"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 2,
+    "hp": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Lum Berry",
+   "level": 50,
+   "moves": [
+    "Swords Dance",
+    "Shadow Claw",
+    "Shadow Sneak",
+    "Play Rough"
+   ],
+   "nature": "Adamant",
+   "species": "Mimikyu"
+  },
+  {
+   "ability": "Disguise",
+   "count": 20,
+   "dates": [
     "2026-12-18"
    ],
    "evs": {
@@ -271460,32 +271275,6 @@
     "Play Rough",
     "Shadow Sneak",
     "Swords Dance"
-   ],
-   "nature": "Adamant",
-   "species": "Mimikyu"
-  },
-  {
-   "ability": "Disguise",
-   "count": 12,
-   "dates": [
-    "2026-12-24",
-    "2026-12-26"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 2,
-    "hp": 32,
-    "spa": 0,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Lum Berry",
-   "level": 50,
-   "moves": [
-    "Swords Dance",
-    "Play Rough",
-    "Shadow Sneak",
-    "Shadow Claw"
    ],
    "nature": "Adamant",
    "species": "Mimikyu"
@@ -272752,6 +272541,31 @@
     "Shadow Claw",
     "Shadow Sneak",
     "Swords Dance"
+   ],
+   "nature": "Adamant",
+   "species": "Mimikyu"
+  },
+  {
+   "ability": "Disguise",
+   "count": 6,
+   "dates": [
+    "2026-12-26"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 2,
+    "hp": 32,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Lum Berry",
+   "level": 50,
+   "moves": [
+    "Swords Dance",
+    "Play Rough",
+    "Shadow Sneak",
+    "Shadow Claw"
    ],
    "nature": "Adamant",
    "species": "Mimikyu"
@@ -292109,31 +291923,6 @@
    "ability": "Torrent",
    "count": 50,
    "dates": [
-    "2026-12-20"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 2,
-    "hp": 32,
-    "spa": 32,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Assault Vest",
-   "level": 50,
-   "moves": [
-    "Moonblast",
-    "Sparkling Aria",
-    "Aqua Jet",
-    "Flip Turn"
-   ],
-   "nature": "Quiet",
-   "species": "Primarina"
-  },
-  {
-   "ability": "Torrent",
-   "count": 50,
-   "dates": [
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
@@ -294261,6 +294050,31 @@
   },
   {
    "ability": "Torrent",
+   "count": 38,
+   "dates": [
+    "2026-12-20"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 20,
+    "hp": 32,
+    "spa": 14,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Assault Vest",
+   "level": 50,
+   "moves": [
+    "Moonblast",
+    "Sparkling Aria",
+    "Aqua Jet",
+    "Flip Turn"
+   ],
+   "nature": "Quiet",
+   "species": "Primarina"
+  },
+  {
+   "ability": "Torrent",
    "count": 37,
    "dates": [
     "2026-12-24"
@@ -295183,31 +294997,6 @@
    "moves": [
     "Moonblast",
     "Surf",
-    "Aqua Jet",
-    "Flip Turn"
-   ],
-   "nature": "Modest",
-   "species": "Primarina"
-  },
-  {
-   "ability": "Torrent",
-   "count": 32,
-   "dates": [
-    "2026-12-26"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 2,
-    "hp": 32,
-    "spa": 32,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Assault Vest",
-   "level": 50,
-   "moves": [
-    "Sparkling Aria",
-    "Moonblast",
     "Aqua Jet",
     "Flip Turn"
    ],
@@ -297671,6 +297460,31 @@
    "ability": "Torrent",
    "count": 25,
    "dates": [
+    "2026-12-26"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 20,
+    "hp": 32,
+    "spa": 14,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Sparkling Aria",
+    "Moonblast",
+    "Aqua Jet",
+    "Flip Turn"
+   ],
+   "nature": "Modest",
+   "species": "Primarina"
+  },
+  {
+   "ability": "Torrent",
+   "count": 25,
+   "dates": [
     "2026-12-22"
    ],
    "evs": {
@@ -299756,31 +299570,6 @@
    "ability": "Torrent",
    "count": 18,
    "dates": [
-    "2026-12-26"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 2,
-    "hp": 32,
-    "spa": 32,
-    "spd": 0,
-    "spe": 0
-   },
-   "item": "Assault Vest",
-   "level": 50,
-   "moves": [
-    "Sparkling Aria",
-    "Moonblast",
-    "Aqua Jet",
-    "Flip Turn"
-   ],
-   "nature": "Quiet",
-   "species": "Primarina"
-  },
-  {
-   "ability": "Torrent",
-   "count": 18,
-   "dates": [
     "2026-12-06"
    ],
    "evs": {
@@ -301108,6 +300897,31 @@
    "ability": "Torrent",
    "count": 15,
    "dates": [
+    "2026-12-26"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 2,
+    "hp": 32,
+    "spa": 32,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Mystic Water",
+   "level": 50,
+   "moves": [
+    "Sparkling Aria",
+    "Moonblast",
+    "Aqua Jet",
+    "Flip Turn"
+   ],
+   "nature": "Modest",
+   "species": "Primarina"
+  },
+  {
+   "ability": "Torrent",
+   "count": 15,
+   "dates": [
     "2026-12-06"
    ],
    "evs": {
@@ -301811,6 +301625,31 @@
    "ability": "Torrent",
    "count": 12,
    "dates": [
+    "2026-12-20"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 18,
+    "hp": 32,
+    "spa": 16,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Assault Vest",
+   "level": 50,
+   "moves": [
+    "Moonblast",
+    "Sparkling Aria",
+    "Aqua Jet",
+    "Flip Turn"
+   ],
+   "nature": "Quiet",
+   "species": "Primarina"
+  },
+  {
+   "ability": "Torrent",
+   "count": 12,
+   "dates": [
     "2026-12-06"
    ],
    "evs": {
@@ -302506,6 +302345,31 @@
     "Sparkling Aria",
     "Aqua Jet",
     "Energy Ball"
+   ],
+   "nature": "Timid",
+   "species": "Primarina"
+  },
+  {
+   "ability": "Torrent",
+   "count": 10,
+   "dates": [
+    "2026-12-26"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Sparkling Aria",
+    "Moonblast",
+    "Aqua Jet",
+    "Flip Turn"
    ],
    "nature": "Timid",
    "species": "Primarina"
@@ -311488,32 +311352,6 @@
    "ability": "Transistor",
    "count": 100,
    "dates": [
-    "2026-12-15",
-    "2026-12-19"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Light Clay",
-   "level": 50,
-   "moves": [
-    "Protect",
-    "Volt Switch",
-    "Thunderbolt",
-    "Substitute"
-   ],
-   "nature": "Timid",
-   "species": "Regieleki"
-  },
-  {
-   "ability": "Transistor",
-   "count": 100,
-   "dates": [
     "2026-12-17",
     "2026-12-18"
    ],
@@ -311725,6 +311563,31 @@
    "ability": "Transistor",
    "count": 50,
    "dates": [
+    "2026-12-15"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Light Clay",
+   "level": 50,
+   "moves": [
+    "Protect",
+    "Volt Switch",
+    "Thunderbolt",
+    "Substitute"
+   ],
+   "nature": "Timid",
+   "species": "Regieleki"
+  },
+  {
+   "ability": "Transistor",
+   "count": 50,
+   "dates": [
     "2026-12-17"
    ],
    "evs": {
@@ -311792,6 +311655,31 @@
     "Thunder Cage",
     "Volt Switch",
     "Thunder"
+   ],
+   "nature": "Modest",
+   "species": "Regieleki"
+  },
+  {
+   "ability": "Transistor",
+   "count": 50,
+   "dates": [
+    "2026-12-19"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Magnet",
+   "level": 50,
+   "moves": [
+    "Protect",
+    "Volt Switch",
+    "Thunderbolt",
+    "Substitute"
    ],
    "nature": "Modest",
    "species": "Regieleki"
@@ -312448,6 +312336,31 @@
    "ability": "Transistor",
    "count": 30,
    "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Thunderbolt",
+    "Volt Switch",
+    "Electro Ball",
+    "Explosion"
+   ],
+   "nature": "Timid",
+   "species": "Regieleki"
+  },
+  {
+   "ability": "Transistor",
+   "count": 30,
+   "dates": [
     "2026-12-05"
    ],
    "evs": {
@@ -312755,31 +312668,6 @@
    "evs": {
     "atk": 0,
     "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Light Clay",
-   "level": 50,
-   "moves": [
-    "Thunderbolt",
-    "Volt Switch",
-    "Thunder Cage",
-    "Thunder"
-   ],
-   "nature": "Timid",
-   "species": "Regieleki"
-  },
-  {
-   "ability": "Transistor",
-   "count": 25,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
     "hp": 32,
     "spa": 0,
     "spd": 2,
@@ -313076,6 +312964,31 @@
    "ability": "Transistor",
    "count": 20,
    "dates": [
+    "2026-12-18"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Thunderbolt",
+    "Volt Switch",
+    "Electro Ball",
+    "Explosion"
+   ],
+   "nature": "Modest",
+   "species": "Regieleki"
+  },
+  {
+   "ability": "Transistor",
+   "count": 20,
+   "dates": [
     "2026-12-22"
    ],
    "evs": {
@@ -313346,31 +313259,6 @@
     "Thunder Wave"
    ],
    "nature": "Timid",
-   "species": "Regieleki"
-  },
-  {
-   "ability": "Transistor",
-   "count": 15,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Light Clay",
-   "level": 50,
-   "moves": [
-    "Thunderbolt",
-    "Volt Switch",
-    "Thunder Cage",
-    "Hyper Beam"
-   ],
-   "nature": "Modest",
    "species": "Regieleki"
   },
   {
@@ -313867,31 +313755,6 @@
     "Thunder Cage",
     "Volt Switch",
     "Thunder"
-   ],
-   "nature": "Timid",
-   "species": "Regieleki"
-  },
-  {
-   "ability": "Transistor",
-   "count": 10,
-   "dates": [
-    "2026-12-18"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 2,
-    "spa": 32,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Choice Specs",
-   "level": 50,
-   "moves": [
-    "Thunderbolt",
-    "Volt Switch",
-    "Electro Ball",
-    "Explosion"
    ],
    "nature": "Timid",
    "species": "Regieleki"
@@ -326104,31 +325967,6 @@
    "ability": "Levitate",
    "count": 50,
    "dates": [
-    "2026-12-25"
-   ],
-   "evs": {
-    "atk": 0,
-    "def": 0,
-    "hp": 32,
-    "spa": 32,
-    "spd": 2,
-    "spe": 0
-   },
-   "item": "Assault Vest",
-   "level": 50,
-   "moves": [
-    "Thunderbolt",
-    "Hydro Pump",
-    "Volt Switch",
-    "Foul Play"
-   ],
-   "nature": "Modest",
-   "species": "Rotom-Wash"
-  },
-  {
-   "ability": "Levitate",
-   "count": 50,
-   "dates": [
     "2026-12-11"
    ],
    "evs": {
@@ -326869,6 +326707,31 @@
   },
   {
    "ability": "Levitate",
+   "count": 30,
+   "dates": [
+    "2026-12-25"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
+    "spa": 2,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Assault Vest",
+   "level": 50,
+   "moves": [
+    "Hydro Pump",
+    "Foul Play",
+    "Volt Switch",
+    "Thunderbolt"
+   ],
+   "nature": "Bold",
+   "species": "Rotom-Wash"
+  },
+  {
+   "ability": "Levitate",
    "count": 28,
    "dates": [
     "2026-12-06"
@@ -327229,6 +327092,31 @@
     "Foul Play",
     "Will-O-Wisp",
     "Volt Switch"
+   ],
+   "nature": "Bold",
+   "species": "Rotom-Wash"
+  },
+  {
+   "ability": "Levitate",
+   "count": 20,
+   "dates": [
+    "2026-12-25"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 32,
+    "hp": 32,
+    "spa": 2,
+    "spd": 0,
+    "spe": 0
+   },
+   "item": "Rocky Helmet",
+   "level": 50,
+   "moves": [
+    "Hydro Pump",
+    "Foul Play",
+    "Volt Switch",
+    "Will-O-Wisp"
    ],
    "nature": "Bold",
    "species": "Rotom-Wash"
@@ -332012,32 +331900,6 @@
   },
   {
    "ability": "Intimidate",
-   "count": 100,
-   "dates": [
-    "2026-12-21",
-    "2026-12-25"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 1,
-    "hp": 1,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Salamencite",
-   "level": 50,
-   "moves": [
-    "Dragon Dance",
-    "Thrash",
-    "Hydro Pump",
-    "Earthquake"
-   ],
-   "nature": "Adamant",
-   "species": "Salamence"
-  },
-  {
-   "ability": "Intimidate",
    "count": 90,
    "dates": [
     "2026-12-18",
@@ -333117,6 +332979,31 @@
    "ability": "Intimidate",
    "count": 50,
    "dates": [
+    "2026-12-25"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 0,
+    "hp": 2,
+    "spa": 32,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Choice Specs",
+   "level": 50,
+   "moves": [
+    "Hydro Pump",
+    "Draco Meteor",
+    "Fire Blast",
+    "Hurricane"
+   ],
+   "nature": "Modest",
+   "species": "Salamence"
+  },
+  {
+   "ability": "Intimidate",
+   "count": 50,
+   "dates": [
     "2026-12-12"
    ],
    "evs": {
@@ -333442,31 +333329,6 @@
    "ability": "Intimidate",
    "count": 50,
    "dates": [
-    "2026-12-17"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 2,
-    "spa": 0,
-    "spd": 0,
-    "spe": 32
-   },
-   "item": "Salamencite",
-   "level": 50,
-   "moves": [
-    "Flamethrower",
-    "Double-Edge",
-    "Dragon Dance",
-    "Roost"
-   ],
-   "nature": "Naive",
-   "species": "Salamence"
-  },
-  {
-   "ability": "Intimidate",
-   "count": 50,
-   "dates": [
     "2026-12-13"
    ],
    "evs": {
@@ -333534,6 +333396,31 @@
     "Earthquake",
     "Roost",
     "Dragon Dance"
+   ],
+   "nature": "Adamant",
+   "species": "Salamence"
+  },
+  {
+   "ability": "Intimidate",
+   "count": 50,
+   "dates": [
+    "2026-12-21"
+   ],
+   "evs": {
+    "atk": 32,
+    "def": 1,
+    "hp": 1,
+    "spa": 0,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Salamencite",
+   "level": 50,
+   "moves": [
+    "Dragon Dance",
+    "Thrash",
+    "Hydro Pump",
+    "Earthquake"
    ],
    "nature": "Adamant",
    "species": "Salamence"
@@ -334555,6 +334442,31 @@
     "Fire Blast"
    ],
    "nature": "Timid",
+   "species": "Salamence"
+  },
+  {
+   "ability": "Intimidate",
+   "count": 33,
+   "dates": [
+    "2026-12-17"
+   ],
+   "evs": {
+    "atk": 19,
+    "def": 0,
+    "hp": 1,
+    "spa": 14,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Salamencite",
+   "level": 50,
+   "moves": [
+    "Flamethrower",
+    "Double-Edge",
+    "Dragon Dance",
+    "Roost"
+   ],
+   "nature": "Naive",
    "species": "Salamence"
   },
   {
@@ -337690,6 +337602,31 @@
     "Hyper Voice"
    ],
    "nature": "Calm",
+   "species": "Salamence"
+  },
+  {
+   "ability": "Intimidate",
+   "count": 17,
+   "dates": [
+    "2026-12-17"
+   ],
+   "evs": {
+    "atk": 21,
+    "def": 0,
+    "hp": 0,
+    "spa": 13,
+    "spd": 0,
+    "spe": 32
+   },
+   "item": "Salamencite",
+   "level": 50,
+   "moves": [
+    "Flamethrower",
+    "Double-Edge",
+    "Dragon Dance",
+    "Roost"
+   ],
+   "nature": "Naive",
    "species": "Salamence"
   },
   {
@@ -362673,31 +362610,6 @@
    "ability": "Thick Fat",
    "count": 50,
    "dates": [
-    "2026-12-17"
-   ],
-   "evs": {
-    "atk": 32,
-    "def": 0,
-    "hp": 32,
-    "spa": 0,
-    "spd": 2,
-    "spe": 0
-   },
-   "item": "Lum Berry",
-   "level": 50,
-   "moves": [
-    "Earthquake",
-    "Yawn",
-    "Rest",
-    "Ice Punch"
-   ],
-   "nature": "Adamant",
-   "species": "Snorlax"
-  },
-  {
-   "ability": "Thick Fat",
-   "count": 50,
-   "dates": [
     "2026-12-15"
    ],
    "evs": {
@@ -362945,6 +362857,56 @@
     "Protect"
    ],
    "nature": "Adamant",
+   "species": "Snorlax"
+  },
+  {
+   "ability": "Thick Fat",
+   "count": 25,
+   "dates": [
+    "2026-12-17"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 2,
+    "hp": 32,
+    "spa": 0,
+    "spd": 32,
+    "spe": 0
+   },
+   "item": "Lum Berry",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Yawn",
+    "Rest",
+    "Protect"
+   ],
+   "nature": "Careful",
+   "species": "Snorlax"
+  },
+  {
+   "ability": "Thick Fat",
+   "count": 25,
+   "dates": [
+    "2026-12-17"
+   ],
+   "evs": {
+    "atk": 0,
+    "def": 32,
+    "hp": 28,
+    "spa": 0,
+    "spd": 6,
+    "spe": 0
+   },
+   "item": "Lum Berry",
+   "level": 50,
+   "moves": [
+    "Earthquake",
+    "Yawn",
+    "Rest",
+    "Protect"
+   ],
+   "nature": "Impish",
    "species": "Snorlax"
   },
   {

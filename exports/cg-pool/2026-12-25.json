@@ -2318,22 +2318,22 @@
    },
    {
     "species": "Garchomp",
-    "item": "Garchompite Z",
+    "item": "Choice Band",
     "ability": "Rough Skin",
     "nature": "Adamant",
     "evs": {
-     "hp": 10,
+     "hp": 2,
      "atk": 32,
      "def": 0,
      "spa": 0,
      "spd": 0,
-     "spe": 24
+     "spe": 32
     },
     "moves": [
      "Earthquake",
-     "Flamethrower",
-     "Substitute",
-     "Protect"
+     "Outrage",
+     "Poison Jab",
+     "Fire Fang"
     ],
     "level": 50,
     "gender": "M"
@@ -3452,22 +3452,22 @@
    },
    {
     "species": "Salamence",
-    "item": "Salamencite",
+    "item": "Choice Specs",
     "ability": "Intimidate",
-    "nature": "Adamant",
+    "nature": "Modest",
     "evs": {
-     "hp": 1,
-     "atk": 32,
-     "def": 1,
-     "spa": 0,
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
      "spd": 0,
      "spe": 32
     },
     "moves": [
-     "Dragon Dance",
-     "Thrash",
      "Hydro Pump",
-     "Earthquake"
+     "Draco Meteor",
+     "Fire Blast",
+     "Hurricane"
     ],
     "level": 50,
     "gender": "M"
@@ -11235,20 +11235,20 @@
     "species": "Rotom-Wash",
     "item": "Assault Vest",
     "ability": "Levitate",
-    "nature": "Modest",
+    "nature": "Bold",
     "evs": {
      "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 2,
+     "def": 32,
+     "spa": 2,
+     "spd": 0,
      "spe": 0
     },
     "moves": [
-     "Thunderbolt",
      "Hydro Pump",
+     "Foul Play",
      "Volt Switch",
-     "Foul Play"
+     "Thunderbolt"
     ],
     "level": 50,
     "gender": "M"

@@ -189,14 +189,14 @@
    },
    {
     "species": "Primarina",
-    "item": "Assault Vest",
+    "item": "Choice Specs",
     "ability": "Torrent",
     "nature": "Modest",
     "evs": {
      "hp": 32,
      "atk": 0,
-     "def": 2,
-     "spa": 32,
+     "def": 20,
+     "spa": 14,
      "spd": 0,
      "spe": 0
     },

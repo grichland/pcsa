@@ -259321,24 +259321,24 @@
       "species": "Mimikyu",
       "item": "Lum Berry",
       "ability": "Disguise",
-      "nature": "Jolly",
+      "nature": "Adamant",
       "evs": {
-       "hp": 1,
+       "hp": 2,
        "atk": 32,
-       "def": 1,
+       "def": 0,
        "spa": 0,
        "spd": 0,
        "spe": 32
       },
       "moves": [
+       "Swords Dance",
        "Play Rough",
-       "Shadow Claw",
        "Shadow Sneak",
-       "Swords Dance"
+       "Shadow Claw"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.5
+      "share": 0.428572
      },
      {
       "species": "Mimikyu",
@@ -259361,7 +259361,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.414286
+      "share": 0.342857
      },
      {
       "species": "Mimikyu",
@@ -259369,22 +259369,22 @@
       "ability": "Disguise",
       "nature": "Adamant",
       "evs": {
-       "hp": 2,
+       "hp": 0,
        "atk": 32,
-       "def": 0,
+       "def": 2,
        "spa": 0,
        "spd": 0,
        "spe": 32
       },
       "moves": [
        "Swords Dance",
-       "Play Rough",
+       "Shadow Claw",
        "Shadow Sneak",
-       "Shadow Claw"
+       "Play Rough"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.085714
+      "share": 0.228571
      }
     ],
     "confirmed": {
@@ -658500,7 +658500,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.210667
+      "share": 0.214384
      },
      {
       "species": "Primarina",
@@ -658523,7 +658523,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.073667
+      "share": 0.074966
      },
      {
       "species": "Primarina",
@@ -658546,7 +658546,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.073333
+      "share": 0.074627
      },
      {
       "species": "Primarina",
@@ -658569,7 +658569,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.072333
+      "share": 0.073609
      },
      {
       "species": "Primarina",
@@ -658592,7 +658592,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.062667
+      "share": 0.063772
      },
      {
       "species": "Primarina",
@@ -658615,7 +658615,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.056667
+      "share": 0.057666
      },
      {
       "species": "Primarina",
@@ -658638,7 +658638,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.037667
+      "share": 0.038331
      },
      {
       "species": "Primarina",
@@ -658661,7 +658661,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.034333
+      "share": 0.034939
      },
      {
       "species": "Primarina",
@@ -658684,7 +658684,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.033333
+      "share": 0.033921
      },
      {
       "species": "Primarina",
@@ -658707,7 +658707,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.026667
+      "share": 0.027137
      },
      {
       "species": "Primarina",
@@ -658730,7 +658730,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.021
+      "share": 0.02137
      },
      {
       "species": "Primarina",
@@ -658753,7 +658753,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.019
+      "share": 0.019335
      },
      {
       "species": "Primarina",
@@ -658776,7 +658776,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.018667
+      "share": 0.018996
      },
      {
       "species": "Primarina",
@@ -658799,7 +658799,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.017
+      "share": 0.0173
      },
      {
       "species": "Primarina",
@@ -658822,7 +658822,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.016333
+      "share": 0.016621
      },
      {
       "species": "Primarina",
@@ -658845,7 +658845,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.016333
+      "share": 0.016621
      },
      {
       "species": "Primarina",
@@ -658868,30 +658868,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.015667
-     },
-     {
-      "species": "Primarina",
-      "item": "Choice Specs",
-      "ability": "Torrent",
-      "nature": "Modest",
-      "evs": {
-       "hp": 32,
-       "atk": 0,
-       "def": 2,
-       "spa": 32,
-       "spd": 0,
-       "spe": 0
-      },
-      "moves": [
-       "Moonblast",
-       "Sparkling Aria",
-       "Energy Ball",
-       "Psychic Noise"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.014
+      "share": 0.015943
      },
      {
       "species": "Primarina",
@@ -658914,7 +658891,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.013333
+      "share": 0.013569
      },
      {
       "species": "Primarina",
@@ -658937,7 +658914,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.012333
+      "share": 0.012551
      },
      {
       "species": "Primarina",
@@ -658960,7 +658937,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.012
+      "share": 0.012212
      },
      {
       "species": "Primarina",
@@ -658983,7 +658960,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.011667
+      "share": 0.011872
      },
      {
       "species": "Primarina",
@@ -659006,7 +658983,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.011
+      "share": 0.011194
      },
      {
       "species": "Primarina",
@@ -659029,7 +659006,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.009333
+      "share": 0.009498
      },
      {
       "species": "Primarina",
@@ -659052,7 +659029,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.009
+      "share": 0.009159
      },
      {
       "species": "Primarina",
@@ -659075,7 +659052,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.008333
+      "share": 0.00848
      },
      {
       "species": "Primarina",
@@ -659098,7 +659075,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.007667
+      "share": 0.007802
      },
      {
       "species": "Primarina",
@@ -659121,7 +659098,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.007667
+      "share": 0.007802
      },
      {
       "species": "Primarina",
@@ -659144,7 +659121,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.007
+      "share": 0.007123
      },
      {
       "species": "Primarina",
@@ -659167,7 +659144,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.006667
+      "share": 0.006784
      },
      {
       "species": "Primarina",
@@ -659190,7 +659167,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.006
+      "share": 0.006106
      },
      {
       "species": "Primarina",
@@ -659213,7 +659190,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.006
+      "share": 0.006106
      },
      {
       "species": "Primarina",
@@ -659236,7 +659213,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.006
+      "share": 0.006106
      },
      {
       "species": "Primarina",
@@ -659259,7 +659236,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.005
+      "share": 0.005088
      },
      {
       "species": "Primarina",
@@ -659282,7 +659259,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.005
+      "share": 0.005088
      },
      {
       "species": "Primarina",
@@ -659305,7 +659282,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.004
+      "share": 0.004071
      },
      {
       "species": "Primarina",
@@ -659328,7 +659305,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.004
+      "share": 0.004071
      },
      {
       "species": "Primarina",
@@ -659351,7 +659328,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.004
+      "share": 0.004071
      },
      {
       "species": "Primarina",
@@ -659374,7 +659351,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.003667
+      "share": 0.003731
      },
      {
       "species": "Primarina",
@@ -659397,30 +659374,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.003333
-     },
-     {
-      "species": "Primarina",
-      "item": "Choice Specs",
-      "ability": "Torrent",
-      "nature": "Bold",
-      "evs": {
-       "hp": 32,
-       "atk": 0,
-       "def": 20,
-       "spa": 14,
-       "spd": 0,
-       "spe": 0
-      },
-      "moves": [
-       "Moonblast",
-       "Sparkling Aria",
-       "Aqua Jet",
-       "Flip Turn"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.003333
+      "share": 0.003392
      },
      {
       "species": "Primarina",
@@ -659443,7 +659397,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.003333
+      "share": 0.003392
      },
      {
       "species": "Primarina",
@@ -659466,7 +659420,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.003
+      "share": 0.003053
      },
      {
       "species": "Primarina",
@@ -659489,7 +659443,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.002667
+      "share": 0.002714
      },
      {
       "species": "Primarina",
@@ -659512,7 +659466,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.002333
+      "share": 0.002374
      },
      {
       "species": "Primarina",
@@ -659535,7 +659489,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.002
+      "share": 0.002035
      },
      {
       "species": "Primarina",
@@ -659558,7 +659512,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.001
+      "share": 0.001018
      }
     ],
     "confirmed": {
@@ -659572,22 +659526,22 @@
     "builds": [
      {
       "species": "Salamence",
-      "item": "Salamencite",
+      "item": "Choice Specs",
       "ability": "Intimidate",
-      "nature": "Adamant",
+      "nature": "Modest",
       "evs": {
-       "hp": 1,
-       "atk": 32,
-       "def": 1,
-       "spa": 0,
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
        "spd": 0,
        "spe": 32
       },
       "moves": [
-       "Dragon Dance",
-       "Thrash",
        "Hydro Pump",
-       "Earthquake"
+       "Draco Meteor",
+       "Fire Blast",
+       "Hurricane"
       ],
       "level": 50,
       "gender": "M",
@@ -659596,6 +659550,7 @@
     ],
     "confirmed": {
      "moves": [
+      "Fire Blast",
       "Hydro Pump"
      ],
      "item": null,
@@ -701891,14 +701846,14 @@
       "species": "Archaludon",
       "item": "Assault Vest",
       "ability": "Stamina",
-      "nature": "Modest",
+      "nature": "Calm",
       "evs": {
-       "hp": 2,
+       "hp": 32,
        "atk": 0,
-       "def": 0,
-       "spa": 32,
-       "spd": 0,
-       "spe": 32
+       "def": 2,
+       "spa": 0,
+       "spd": 32,
+       "spe": 0
       },
       "moves": [
        "Thunderbolt",
@@ -701914,14 +701869,14 @@
       "species": "Archaludon",
       "item": "Red Card",
       "ability": "Stamina",
-      "nature": "Timid",
+      "nature": "Calm",
       "evs": {
-       "hp": 2,
+       "hp": 32,
        "atk": 0,
-       "def": 0,
-       "spa": 32,
-       "spd": 0,
-       "spe": 32
+       "def": 2,
+       "spa": 0,
+       "spd": 32,
+       "spe": 0
       },
       "moves": [
        "Thunderbolt",
@@ -983952,9 +983907,9 @@
     "builds": [
      {
       "species": "Garchomp",
-      "item": "Garchompite",
+      "item": "Charcoal",
       "ability": "Rough Skin",
-      "nature": "Jolly",
+      "nature": "Adamant",
       "evs": {
        "hp": 2,
        "atk": 32,
@@ -983971,53 +983926,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.35
-     },
-     {
-      "species": "Garchomp",
-      "item": "Rocky Helmet",
-      "ability": "Rough Skin",
-      "nature": "Jolly",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Earthquake",
-       "Fire Fang",
-       "Stealth Rock",
-       "Dragon Tail"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.35
-     },
-     {
-      "species": "Garchomp",
-      "item": "Focus Sash",
-      "ability": "Rough Skin",
-      "nature": "Jolly",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Earthquake",
-       "Fire Fang",
-       "Stealth Rock",
-       "Outrage"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.3
+      "share": 1.0
      }
     ],
     "confirmed": {
@@ -1086168,14 +1086077,14 @@
       "species": "Archaludon",
       "item": "Assault Vest",
       "ability": "Stamina",
-      "nature": "Modest",
+      "nature": "Timid",
       "evs": {
-       "hp": 32,
+       "hp": 2,
        "atk": 0,
-       "def": 2,
+       "def": 0,
        "spa": 32,
        "spd": 0,
-       "spe": 0
+       "spe": 32
       },
       "moves": [
        "Aura Sphere",
@@ -1086185,7 +1086094,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 1.0
+      "share": 0.6
+     },
+     {
+      "species": "Archaludon",
+      "item": "Red Card",
+      "ability": "Stamina",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Aura Sphere",
+       "Thunderbolt",
+       "Flash Cannon",
+       "Draco Meteor"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.4
      }
     ],
     "confirmed": {
@@ -1086200,6 +1086132,52 @@
    {
     "species": "Sylveon",
     "builds": [
+     {
+      "species": "Sylveon",
+      "item": "Assault Vest",
+      "ability": "Pixilate",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Hyper Voice",
+       "Mystical Fire",
+       "Quick Attack",
+       "Shadow Ball"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.38
+     },
+     {
+      "species": "Sylveon",
+      "item": "Assault Vest",
+      "ability": "Pixilate",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Hyper Voice",
+       "Mystical Fire",
+       "Quick Attack",
+       "Shadow Ball"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.263
+     },
      {
       "species": "Sylveon",
       "item": "Choice Specs",
@@ -1086221,7 +1086199,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.495799
+      "share": 0.177
      },
      {
       "species": "Sylveon",
@@ -1086244,7 +1086222,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.40056
+      "share": 0.143
      },
      {
       "species": "Sylveon",
@@ -1086267,7 +1086245,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.103641
+      "share": 0.037
      }
     ],
     "confirmed": {
@@ -1391596,24 +1391574,47 @@
       "species": "Snorlax",
       "item": "Lum Berry",
       "ability": "Thick Fat",
-      "nature": "Adamant",
+      "nature": "Careful",
       "evs": {
        "hp": 32,
-       "atk": 32,
-       "def": 0,
+       "atk": 0,
+       "def": 2,
        "spa": 0,
-       "spd": 2,
+       "spd": 32,
        "spe": 0
       },
       "moves": [
        "Earthquake",
        "Yawn",
        "Rest",
-       "Ice Punch"
+       "Protect"
       ],
       "level": 50,
       "gender": "M",
-      "share": 1.0
+      "share": 0.5
+     },
+     {
+      "species": "Snorlax",
+      "item": "Lum Berry",
+      "ability": "Thick Fat",
+      "nature": "Impish",
+      "evs": {
+       "hp": 28,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 6,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Rest",
+       "Protect"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.5
      }
     ],
     "confirmed": {
@@ -1391747,10 +1391748,10 @@
       "ability": "Intimidate",
       "nature": "Naive",
       "evs": {
-       "hp": 2,
-       "atk": 32,
+       "hp": 1,
+       "atk": 19,
        "def": 0,
-       "spa": 0,
+       "spa": 14,
        "spd": 0,
        "spe": 32
       },
@@ -1391762,7 +1391763,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 1.0
+      "share": 0.65
+     },
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Naive",
+      "evs": {
+       "hp": 0,
+       "atk": 21,
+       "def": 0,
+       "spa": 13,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Flamethrower",
+       "Double-Edge",
+       "Dragon Dance",
+       "Roost"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.35
      }
     ],
     "confirmed": {
@@ -1492349,52 +1492373,6 @@
     "builds": [
      {
       "species": "Regieleki",
-      "item": "Light Clay",
-      "ability": "Transistor",
-      "nature": "Timid",
-      "evs": {
-       "hp": 2,
-       "atk": 0,
-       "def": 0,
-       "spa": 32,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Thunderbolt",
-       "Volt Switch",
-       "Thunder Cage",
-       "Thunder"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.5
-     },
-     {
-      "species": "Regieleki",
-      "item": "Light Clay",
-      "ability": "Transistor",
-      "nature": "Modest",
-      "evs": {
-       "hp": 2,
-       "atk": 0,
-       "def": 0,
-       "spa": 32,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Thunderbolt",
-       "Volt Switch",
-       "Thunder Cage",
-       "Hyper Beam"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.3
-     },
-     {
-      "species": "Regieleki",
       "item": "Choice Specs",
       "ability": "Transistor",
       "nature": "Timid",
@@ -1492414,7 +1492392,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.2
+      "share": 0.6
+     },
+     {
+      "species": "Regieleki",
+      "item": "Choice Specs",
+      "ability": "Transistor",
+      "nature": "Modest",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Thunderbolt",
+       "Volt Switch",
+       "Electro Ball",
+       "Explosion"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.4
      }
     ],
     "confirmed": {
@@ -1500305,7 +1500306,7 @@
     "builds": [
      {
       "species": "Meowscarada",
-      "item": "Choice Scarf",
+      "item": "Choice Band",
       "ability": "Protean",
       "nature": "Jolly",
       "evs": {
@@ -1500320,21 +1500321,21 @@
        "Knock Off",
        "Flower Trick",
        "Triple Axel",
-       "Low Kick"
+       "U-turn"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.625
+      "share": 0.75
      },
      {
       "species": "Meowscarada",
-      "item": "Choice Scarf",
+      "item": "Choice Band",
       "ability": "Protean",
       "nature": "Jolly",
       "evs": {
-       "hp": 2,
+       "hp": 0,
        "atk": 32,
-       "def": 0,
+       "def": 2,
        "spa": 0,
        "spd": 0,
        "spe": 32
@@ -1500342,12 +1500343,12 @@
       "moves": [
        "Knock Off",
        "Flower Trick",
-       "U-turn",
-       "Sucker Punch"
+       "Triple Axel",
+       "U-turn"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.375
+      "share": 0.25
      }
     ],
     "confirmed": {
@@ -1501143,7 +1501144,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.429297
+      "share": 0.360042
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Luster Purge",
+       "Mystical Fire",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.122863
      },
      {
       "species": "Latios",
@@ -1501166,7 +1501190,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.09172
+      "share": 0.076923
      },
      {
       "species": "Latios",
@@ -1501189,7 +1501213,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.082803
+      "share": 0.069444
      },
      {
       "species": "Latios",
@@ -1501212,7 +1501236,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.082803
+      "share": 0.069444
      },
      {
       "species": "Latios",
@@ -1501235,7 +1501259,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.076433
+      "share": 0.064103
      },
      {
       "species": "Latios",
@@ -1501258,7 +1501282,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.059873
+      "share": 0.050214
      },
      {
       "species": "Latios",
@@ -1501281,7 +1501305,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.059873
+      "share": 0.050214
      },
      {
       "species": "Latios",
@@ -1501304,7 +1501328,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.049682
+      "share": 0.041667
      },
      {
       "species": "Latios",
@@ -1501327,7 +1501351,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.038217
+      "share": 0.032051
      },
      {
       "species": "Latios",
@@ -1501350,7 +1501374,53 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.029299
+      "share": 0.024573
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Dragon Pulse",
+       "Draco Meteor",
+       "Luster Purge",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.019231
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Ice Beam",
+       "Draco Meteor",
+       "Luster Purge",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.019231
      }
     ],
     "confirmed": {
@@ -1517258,7 +1517328,30 @@
     "builds": [
      {
       "species": "Gholdengo",
-      "item": "Air Balloon",
+      "item": "Choice Specs",
+      "ability": "Good as Gold",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Shadow Ball",
+       "Make It Rain",
+       "Thunderbolt",
+       "Focus Blast"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.6
+     },
+     {
+      "species": "Gholdengo",
+      "item": "Choice Specs",
       "ability": "Good as Gold",
       "nature": "Modest",
       "evs": {
@@ -1517273,11 +1517366,11 @@
        "Shadow Ball",
        "Make It Rain",
        "Thunderbolt",
-       "Dazzling Gleam"
+       "Focus Blast"
       ],
       "level": 50,
       "gender": "M",
-      "share": 1.0
+      "share": 0.4
      }
     ],
     "confirmed": {
@@ -1528188,6 +1528281,52 @@
     "builds": [
      {
       "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.248
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Careful",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 0,
+       "spd": 32,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Whirlwind"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.207
+     },
+     {
+      "species": "Hippowdon",
       "item": "Rocky Helmet",
       "ability": "Sand Stream",
       "nature": "Impish",
@@ -1528207,7 +1528346,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.184487
+      "share": 0.088
      },
      {
       "species": "Hippowdon",
@@ -1528230,7 +1528369,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.178197
+      "share": 0.085
      },
      {
       "species": "Hippowdon",
@@ -1528253,7 +1528392,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.136268
+      "share": 0.065
      },
      {
       "species": "Hippowdon",
@@ -1528276,7 +1528415,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.129979
+      "share": 0.062
      },
      {
       "species": "Hippowdon",
@@ -1528299,7 +1528438,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.121593
+      "share": 0.058
      },
      {
       "species": "Hippowdon",
@@ -1528322,7 +1528461,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.100629
+      "share": 0.048
      },
      {
       "species": "Hippowdon",
@@ -1528345,7 +1528484,53 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.060797
+      "share": 0.029
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Ice Fang",
+       "Stealth Rock",
+       "Yawn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.029
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Ice Fang",
+       "Slack Off",
+       "Yawn",
+       "Earthquake"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.024
      },
      {
       "species": "Hippowdon",
@@ -1528368,7 +1528553,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.044025
+      "share": 0.021
      },
      {
       "species": "Hippowdon",
@@ -1528391,7 +1528576,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.044025
+      "share": 0.021
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Slack Off",
+       "Stealth Rock",
+       "Whirlwind"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.015
      }
     ],
     "confirmed": {
@@ -1528405,7 +1528613,7 @@
     "builds": [
      {
       "species": "Meowscarada",
-      "item": "Focus Sash",
+      "item": "Choice Band",
       "ability": "Protean",
       "nature": "Jolly",
       "evs": {
@@ -1528424,11 +1528632,11 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.55
+      "share": 0.7
      },
      {
       "species": "Meowscarada",
-      "item": "Focus Sash",
+      "item": "Expert Belt",
       "ability": "Protean",
       "nature": "Jolly",
       "evs": {
@@ -1528442,35 +1528650,12 @@
       "moves": [
        "Thunder Punch",
        "Flower Trick",
-       "Triple Axel",
+       "Knock Off",
        "U-turn"
       ],
       "level": 50,
       "gender": "M",
       "share": 0.3
-     },
-     {
-      "species": "Meowscarada",
-      "item": "Focus Sash",
-      "ability": "Protean",
-      "nature": "Adamant",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Thunder Punch",
-       "Knock Off",
-       "Flower Trick",
-       "Triple Axel"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.15
      }
     ],
     "confirmed": {
@@ -1528956,7 +1529141,7 @@
     "builds": [
      {
       "species": "Archaludon",
-      "item": "Sitrus Berry",
+      "item": "Choice Specs",
       "ability": "Stamina",
       "nature": "Modest",
       "evs": {
@@ -1528975,34 +1529160,11 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.4
+      "share": 0.65
      },
      {
       "species": "Archaludon",
-      "item": "Sitrus Berry",
-      "ability": "Stamina",
-      "nature": "Modest",
-      "evs": {
-       "hp": 32,
-       "atk": 0,
-       "def": 2,
-       "spa": 32,
-       "spd": 0,
-       "spe": 0
-      },
-      "moves": [
-       "Dark Pulse",
-       "Draco Meteor",
-       "Flash Cannon",
-       "Thunderbolt"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.35
-     },
-     {
-      "species": "Archaludon",
-      "item": "Sitrus Berry",
+      "item": "Choice Specs",
       "ability": "Stamina",
       "nature": "Timid",
       "evs": {
@@ -1529017,11 +1529179,11 @@
        "Dark Pulse",
        "Draco Meteor",
        "Flash Cannon",
-       "Aura Sphere"
+       "Thunderbolt"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.25
+      "share": 0.35
      }
     ],
     "confirmed": {
@@ -1529056,7 +1529218,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.313406
+      "share": 0.227
      },
      {
       "species": "Primarina",
@@ -1529079,7 +1529241,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.188044
+      "share": 0.1362
      },
      {
       "species": "Primarina",
@@ -1529102,7 +1529264,76 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.160983
+      "share": 0.1166
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Encore"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.0712
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Calm Mind",
+       "Moonblast",
+       "Rest",
+       "Sparkling Aria"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.0568
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Surf",
+       "Moonblast",
+       "Flip Turn",
+       "Aqua Jet"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.0413
      },
      {
       "species": "Primarina",
@@ -1529125,7 +1529356,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.052741
+      "share": 0.0382
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Calm Mind",
+       "Aqua Jet"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.0372
      },
      {
       "species": "Primarina",
@@ -1529148,7 +1529402,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.049841
+      "share": 0.0361
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Calm Mind",
+       "Encore",
+       "Moonblast",
+       "Sparkling Aria"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.0341
      },
      {
       "species": "Primarina",
@@ -1529171,7 +1529448,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.03852
+      "share": 0.0279
      },
      {
       "species": "Primarina",
@@ -1529194,7 +1529471,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.035621
+      "share": 0.0258
      },
      {
       "species": "Primarina",
@@ -1529217,7 +1529494,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.032721
+      "share": 0.0237
      },
      {
       "species": "Primarina",
@@ -1529240,7 +1529517,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.028441
+      "share": 0.0206
      },
      {
       "species": "Primarina",
@@ -1529263,7 +1529540,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.024161
+      "share": 0.0175
      },
      {
       "species": "Primarina",
@@ -1529286,7 +1529563,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.0214
+      "share": 0.0155
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Surf",
+       "Moonblast",
+       "Flip Turn",
+       "Aqua Jet"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.0155
      },
      {
       "species": "Primarina",
@@ -1529309,7 +1529609,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.019881
+      "share": 0.0144
      },
      {
       "species": "Primarina",
@@ -1529332,7 +1529632,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.01712
+      "share": 0.0124
      },
      {
       "species": "Primarina",
@@ -1529355,7 +1529655,53 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.01712
+      "share": 0.0124
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Flip Turn",
+       "Encore"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.0103
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Calm Mind",
+       "Moonblast",
+       "Sparkling Aria",
+       "Protect"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.0093
      }
     ],
     "confirmed": {
@@ -1577356,7 +1577702,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.163748
+      "share": 0.159
      },
      {
       "species": "Clefable",
@@ -1577379,7 +1577725,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.141092
+      "share": 0.137
      },
      {
       "species": "Clefable",
@@ -1577402,7 +1577748,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.086509
+      "share": 0.084
      },
      {
       "species": "Clefable",
@@ -1577425,7 +1577771,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.085479
+      "share": 0.083
      },
      {
       "species": "Clefable",
@@ -1577448,7 +1577794,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.07724
+      "share": 0.075
      },
      {
       "species": "Clefable",
@@ -1577471,7 +1577817,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.060762
+      "share": 0.059
      },
      {
       "species": "Clefable",
@@ -1577494,7 +1577840,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.056643
+      "share": 0.055
      },
      {
       "species": "Clefable",
@@ -1577517,7 +1577863,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.055613
+      "share": 0.054
      },
      {
       "species": "Clefable",
@@ -1577540,7 +1577886,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.050463
+      "share": 0.049
      },
      {
       "species": "Clefable",
@@ -1577563,7 +1577909,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.050463
+      "share": 0.049
      },
      {
       "species": "Clefable",
@@ -1577586,7 +1577932,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.035015
+      "share": 0.034
      },
      {
       "species": "Clefable",
@@ -1577609,7 +1577955,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.028836
+      "share": 0.028
      },
      {
       "species": "Clefable",
@@ -1577632,7 +1577978,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.025747
+      "share": 0.025
+     },
+     {
+      "species": "Clefable",
+      "item": "Leftovers",
+      "ability": "Unaware",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Cosmic Power",
+       "Moonblast",
+       "Protect",
+       "Wish"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.022
      },
      {
       "species": "Clefable",
@@ -1577655,7 +1578024,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.018538
+      "share": 0.018
      },
      {
       "species": "Clefable",
@@ -1577678,7 +1578047,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.016478
+      "share": 0.016
      },
      {
       "species": "Clefable",
@@ -1577701,7 +1578070,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.015448
+      "share": 0.015
      },
      {
       "species": "Clefable",
@@ -1577724,7 +1578093,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.013388
+      "share": 0.013
      },
      {
       "species": "Clefable",
@@ -1577747,7 +1578116,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.010299
+      "share": 0.01
      },
      {
       "species": "Clefable",
@@ -1577770,7 +1578139,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.008239
+      "share": 0.008
+     },
+     {
+      "species": "Clefable",
+      "item": "Leftovers",
+      "ability": "Unaware",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Flamethrower",
+       "Calm Mind",
+       "Moonlight"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.007
      }
     ],
     "confirmed": {
@@ -1578058,7 +1578450,76 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.542146
+      "share": 0.283
+     },
+     {
+      "species": "Milotic",
+      "item": "Leftovers",
+      "ability": "Competitive",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Mirror Coat",
+       "Recover",
+       "Scald",
+       "Haze"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.175
+     },
+     {
+      "species": "Milotic",
+      "item": "Leftovers",
+      "ability": "Competitive",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Coil",
+       "Hypnosis",
+       "Scald",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.135
+     },
+     {
+      "species": "Milotic",
+      "item": "Leftovers",
+      "ability": "Marvel Scale",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Scald",
+       "Recover",
+       "Haze",
+       "Mirror Coat"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.114
      },
      {
       "species": "Milotic",
@@ -1578081,7 +1578542,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.122605
+      "share": 0.064
      },
      {
       "species": "Milotic",
@@ -1578104,7 +1578565,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.122605
+      "share": 0.064
      },
      {
       "species": "Milotic",
@@ -1578127,7 +1578588,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.10728
+      "share": 0.056
      },
      {
       "species": "Milotic",
@@ -1578150,7 +1578611,76 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.105364
+      "share": 0.055
+     },
+     {
+      "species": "Milotic",
+      "item": "Leftovers",
+      "ability": "Competitive",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Scald",
+       "Recover",
+       "Mirror Coat",
+       "Ice Beam"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.024
+     },
+     {
+      "species": "Milotic",
+      "item": "Leftovers",
+      "ability": "Marvel Scale",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 2,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Coil",
+       "Dragon Tail",
+       "Scald",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.023
+     },
+     {
+      "species": "Milotic",
+      "item": "Leftovers",
+      "ability": "Marvel Scale",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Scald",
+       "Recover",
+       "Haze",
+       "Dragon Tail"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.007
      }
     ],
     "confirmed": {
@@ -1578164,7 +1578694,7 @@
     "builds": [
      {
       "species": "Greninja",
-      "item": "Leftovers",
+      "item": "Choice Specs",
       "ability": "Battle Bond",
       "nature": "Timid",
       "evs": {
@@ -1578183,11 +1578713,11 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.6
+      "share": 0.7
      },
      {
       "species": "Greninja",
-      "item": "Leftovers",
+      "item": "Choice Specs",
       "ability": "Battle Bond",
       "nature": "Modest",
       "evs": {
@@ -1578206,30 +1578736,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.25
-     },
-     {
-      "species": "Greninja",
-      "item": "Leftovers",
-      "ability": "Battle Bond",
-      "nature": "Timid",
-      "evs": {
-       "hp": 2,
-       "atk": 0,
-       "def": 0,
-       "spa": 32,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Dark Pulse",
-       "Surf",
-       "Ice Beam",
-       "Sludge Wave"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.15
+      "share": 0.3
      }
     ],
     "confirmed": {
@@ -1742236,49 +1742743,72 @@
     "builds": [
      {
       "species": "Gyarados",
-      "item": "Expert Belt",
+      "item": "Assault Vest",
       "ability": "Intimidate",
       "nature": "Adamant",
       "evs": {
        "hp": 32,
-       "atk": 32,
-       "def": 2,
+       "atk": 2,
+       "def": 32,
        "spa": 0,
        "spd": 0,
        "spe": 0
       },
       "moves": [
-       "Temper Flare",
-       "Avalanche",
        "Earthquake",
-       "Power Whip"
+       "Power Whip",
+       "Waterfall",
+       "Ice Fang"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.749
+      "share": 0.55
      },
      {
       "species": "Gyarados",
-      "item": "Expert Belt",
+      "item": "Assault Vest",
       "ability": "Intimidate",
       "nature": "Adamant",
       "evs": {
        "hp": 32,
-       "atk": 32,
-       "def": 2,
+       "atk": 2,
+       "def": 32,
        "spa": 0,
        "spd": 0,
        "spe": 0
       },
       "moves": [
-       "Temper Flare",
-       "Waterfall",
        "Earthquake",
-       "Power Whip"
+       "Power Whip",
+       "Waterfall",
+       "Temper Flare"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.251
+      "share": 0.3
+     },
+     {
+      "species": "Gyarados",
+      "item": "Gyaradosite",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 2,
+       "def": 32,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Power Whip",
+       "Dragon Dance",
+       "Waterfall"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.15
      }
     ],
     "confirmed": {
@@ -1821013,9 +1821543,9 @@
     "builds": [
      {
       "species": "Regieleki",
-      "item": "Light Clay",
+      "item": "Magnet",
       "ability": "Transistor",
-      "nature": "Timid",
+      "nature": "Modest",
       "evs": {
        "hp": 2,
        "atk": 0,
@@ -2045654,8 +2046184,8 @@
       "evs": {
        "hp": 32,
        "atk": 0,
-       "def": 2,
-       "spa": 32,
+       "def": 20,
+       "spa": 14,
        "spd": 0,
        "spe": 0
       },
@@ -2045667,7 +2046197,30 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 1.0
+      "share": 0.75
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Quiet",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 18,
+       "spa": 16,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.25
      }
     ],
     "confirmed": {
@@ -2225382,70 +2225935,47 @@
       "species": "Gholdengo",
       "item": "Leftovers",
       "ability": "Good as Gold",
-      "nature": "Calm",
+      "nature": "Timid",
       "evs": {
-       "hp": 31,
+       "hp": 2,
        "atk": 0,
        "def": 0,
-       "spa": 0,
-       "spd": 24,
-       "spe": 11
-      },
-      "moves": [
-       "Shadow Ball",
-       "Make It Rain",
-       "Recover",
-       "Nasty Plot"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.735
-     },
-     {
-      "species": "Gholdengo",
-      "item": "Leftovers",
-      "ability": "Good as Gold",
-      "nature": "Bold",
-      "evs": {
-       "hp": 32,
-       "atk": 0,
-       "def": 32,
-       "spa": 0,
+       "spa": 32,
        "spd": 0,
-       "spe": 2
+       "spe": 32
       },
       "moves": [
-       "Nasty Plot",
-       "Recover",
-       "Make It Rain",
-       "Shadow Ball"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.234
-     },
-     {
-      "species": "Gholdengo",
-      "item": "Leftovers",
-      "ability": "Good as Gold",
-      "nature": "Bold",
-      "evs": {
-       "hp": 32,
-       "atk": 0,
-       "def": 32,
-       "spa": 0,
-       "spd": 2,
-       "spe": 0
-      },
-      "moves": [
-       "Nasty Plot",
-       "Recover",
        "Shadow Ball",
+       "Nasty Plot",
+       "Recover",
        "Make It Rain"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.031
+      "share": 0.8
+     },
+     {
+      "species": "Gholdengo",
+      "item": "Leftovers",
+      "ability": "Good as Gold",
+      "nature": "Timid",
+      "evs": {
+       "hp": 1,
+       "atk": 0,
+       "def": 1,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Shadow Ball",
+       "Nasty Plot",
+       "Recover",
+       "Make It Rain"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.2
      }
     ],
     "confirmed": {
@@ -2322738,114 +2323268,22 @@
       "ability": "Cursed Body",
       "nature": "Timid",
       "evs": {
-       "hp": 2,
+       "hp": 32,
        "atk": 0,
        "def": 0,
-       "spa": 32,
+       "spa": 2,
        "spd": 0,
        "spe": 32
       },
       "moves": [
        "Protect",
        "Shadow Ball",
-       "Sludge Wave",
-       "Will-O-Wisp"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.484
-     },
-     {
-      "species": "Gengar",
-      "item": "Gengarite",
-      "ability": "Cursed Body",
-      "nature": "Modest",
-      "evs": {
-       "hp": 32,
-       "atk": 0,
-       "def": 0,
-       "spa": 32,
-       "spd": 0,
-       "spe": 2
-      },
-      "moves": [
-       "Destiny Bond",
-       "Protect",
-       "Shadow Ball",
+       "Will-O-Wisp",
        "Sludge Wave"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.219
-     },
-     {
-      "species": "Gengar",
-      "item": "Gengarite",
-      "ability": "Cursed Body",
-      "nature": "Modest",
-      "evs": {
-       "hp": 2,
-       "atk": 0,
-       "def": 0,
-       "spa": 32,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Protect",
-       "Icy Wind",
-       "Shadow Ball",
-       "Sludge Wave"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.172
-     },
-     {
-      "species": "Gengar",
-      "item": "Gengarite",
-      "ability": "Cursed Body",
-      "nature": "Modest",
-      "evs": {
-       "hp": 2,
-       "atk": 0,
-       "def": 0,
-       "spa": 32,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Shadow Ball",
-       "Destiny Bond",
-       "Sludge Wave",
-       "Protect"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.078
-     },
-     {
-      "species": "Gengar",
-      "item": "Gengarite",
-      "ability": "Cursed Body",
-      "nature": "Modest",
-      "evs": {
-       "hp": 32,
-       "atk": 0,
-       "def": 2,
-       "spa": 32,
-       "spd": 0,
-       "spe": 0
-      },
-      "moves": [
-       "Protect",
-       "Sludge Bomb",
-       "Shadow Ball",
-       "Destiny Bond"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.047
+      "share": 1.0
      }
     ],
     "confirmed": {
@@ -2822657,52 +2823095,6 @@
     "builds": [
      {
       "species": "Meowscarada",
-      "item": "Choice Scarf",
-      "ability": "Protean",
-      "nature": "Jolly",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "U-turn",
-       "Triple Axel",
-       "Sucker Punch",
-       "Flower Trick"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.723
-     },
-     {
-      "species": "Meowscarada",
-      "item": "Focus Sash",
-      "ability": "Protean",
-      "nature": "Adamant",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Triple Axel",
-       "Sucker Punch",
-       "U-turn",
-       "Flower Trick"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.181
-     },
-     {
-      "species": "Meowscarada",
       "item": "Choice Band",
       "ability": "Protean",
       "nature": "Jolly",
@@ -2822718,11 +2823110,34 @@
        "Triple Axel",
        "U-turn",
        "Sucker Punch",
-       "Flower Trick"
+       "Knock Off"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.096
+      "share": 0.8
+     },
+     {
+      "species": "Meowscarada",
+      "item": "Choice Band",
+      "ability": "Protean",
+      "nature": "Jolly",
+      "evs": {
+       "hp": 0,
+       "atk": 32,
+       "def": 2,
+       "spa": 0,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Triple Axel",
+       "U-turn",
+       "Sucker Punch",
+       "Knock Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.2
      }
     ],
     "confirmed": {
@@ -2822759,7 +2823174,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.173
+      "share": 0.17387
      },
      {
       "species": "Garchomp",
@@ -2822782,7 +2823197,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.146
+      "share": 0.146734
      },
      {
       "species": "Garchomp",
@@ -2822805,7 +2823220,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.127
+      "share": 0.127638
      },
      {
       "species": "Garchomp",
@@ -2822828,7 +2823243,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.088
+      "share": 0.088442
      },
      {
       "species": "Garchomp",
@@ -2822851,7 +2823266,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.068
+      "share": 0.068342
      },
      {
       "species": "Garchomp",
@@ -2822874,7 +2823289,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.044
+      "share": 0.044221
      },
      {
       "species": "Garchomp",
@@ -2822897,7 +2823312,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.039
+      "share": 0.039196
      },
      {
       "species": "Garchomp",
@@ -2822920,7 +2823335,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.038
+      "share": 0.038191
      },
      {
       "species": "Garchomp",
@@ -2822943,7 +2823358,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.034
+      "share": 0.034171
      },
      {
       "species": "Garchomp",
@@ -2822966,7 +2823381,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.034
+      "share": 0.034171
      },
      {
       "species": "Garchomp",
@@ -2822989,7 +2823404,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.027
+      "share": 0.027136
      },
      {
       "species": "Garchomp",
@@ -2823012,7 +2823427,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.026
+      "share": 0.026131
      },
      {
       "species": "Garchomp",
@@ -2823035,7 +2823450,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.024
+      "share": 0.024121
      },
      {
       "species": "Garchomp",
@@ -2823058,7 +2823473,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.023
+      "share": 0.023116
      },
      {
       "species": "Garchomp",
@@ -2823081,7 +2823496,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.019
+      "share": 0.019095
      },
      {
       "species": "Garchomp",
@@ -2823104,7 +2823519,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.016
+      "share": 0.01608
      },
      {
       "species": "Garchomp",
@@ -2823127,7 +2823542,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.01
+      "share": 0.01005
      },
      {
       "species": "Garchomp",
@@ -2823150,7 +2823565,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.009
+      "share": 0.009045
      },
      {
       "species": "Garchomp",
@@ -2823173,7 +2823588,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.009
+      "share": 0.009045
      },
      {
       "species": "Garchomp",
@@ -2823196,7 +2823611,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.008
+      "share": 0.00804
      },
      {
       "species": "Garchomp",
@@ -2823219,7 +2823634,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.007
+      "share": 0.007035
      },
      {
       "species": "Garchomp",
@@ -2823242,7 +2823657,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.007
+      "share": 0.007035
      },
      {
       "species": "Garchomp",
@@ -2823265,30 +2823680,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.007
-     },
-     {
-      "species": "Garchomp",
-      "item": "Choice Band",
-      "ability": "Rough Skin",
-      "nature": "Jolly",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Earthquake",
-       "Dragon Tail",
-       "Rock Tomb",
-       "Outrage"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.005
+      "share": 0.007035
      },
      {
       "species": "Garchomp",
@@ -2823311,7 +2823703,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.004
+      "share": 0.00402
      },
      {
       "species": "Garchomp",
@@ -2823334,7 +2823726,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.004
+      "share": 0.00402
      },
      {
       "species": "Garchomp",
@@ -2823357,7 +2823749,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.003
+      "share": 0.003015
      },
      {
       "species": "Garchomp",
@@ -2823380,7 +2823772,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.001
+      "share": 0.001005
      }
     ],
     "confirmed": {
@@ -2978954,44 +2979346,21 @@
       "nature": "Adamant",
       "evs": {
        "hp": 32,
-       "atk": 32,
-       "def": 2,
+       "atk": 2,
+       "def": 32,
        "spa": 0,
        "spd": 0,
        "spe": 0
       },
       "moves": [
-       "Dragon Tail",
        "Earthquake",
-       "Extreme Speed",
-       "Roost"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.922
-     },
-     {
-      "species": "Dragonite",
-      "item": "Rocky Helmet",
-      "ability": "Multiscale",
-      "nature": "Jolly",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Earthquake",
-       "Extreme Speed",
        "Roost",
-       "Dragon Dance"
+       "Dragon Tail",
+       "Extreme Speed"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.078
+      "share": 1.0
      }
     ],
     "confirmed": {
@@ -3037638,7 +3038007,7 @@
     "builds": [
      {
       "species": "Kingambit",
-      "item": "Black Glasses",
+      "item": "Assault Vest",
       "ability": "Supreme Overlord",
       "nature": "Adamant",
       "evs": {
@@ -3037650,18 +3038019,18 @@
        "spe": 0
       },
       "moves": [
-       "Sucker Punch",
        "Kowtow Cleave",
+       "Sucker Punch",
        "Iron Head",
-       "Swords Dance"
+       "Low Kick"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.551
+      "share": 0.55
      },
      {
       "species": "Kingambit",
-      "item": "Black Glasses",
+      "item": "Focus Sash",
       "ability": "Supreme Overlord",
       "nature": "Adamant",
       "evs": {
@@ -3037673,37 +3038042,14 @@
        "spe": 2
       },
       "moves": [
-       "Sucker Punch",
        "Kowtow Cleave",
+       "Sucker Punch",
        "Iron Head",
        "Swords Dance"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.349
-     },
-     {
-      "species": "Kingambit",
-      "item": "Black Glasses",
-      "ability": "Supreme Overlord",
-      "nature": "Adamant",
-      "evs": {
-       "hp": 32,
-       "atk": 32,
-       "def": 2,
-       "spa": 0,
-       "spd": 0,
-       "spe": 0
-      },
-      "moves": [
-       "Sucker Punch",
-       "Kowtow Cleave",
-       "Iron Head",
-       "Low Kick"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.1
+      "share": 0.45
      }
     ],
     "confirmed": {
@@ -3085400,76 +3085746,7 @@
     "builds": [
      {
       "species": "Garchomp",
-      "item": "Garchompite Z",
-      "ability": "Rough Skin",
-      "nature": "Adamant",
-      "evs": {
-       "hp": 10,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 24
-      },
-      "moves": [
-       "Earthquake",
-       "Flamethrower",
-       "Substitute",
-       "Protect"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.349
-     },
-     {
-      "species": "Garchomp",
-      "item": "Garchompite Z",
-      "ability": "Rough Skin",
-      "nature": "Jolly",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Earthquake",
-       "Scale Shot",
-       "Swords Dance",
-       "Substitute"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.196
-     },
-     {
-      "species": "Garchomp",
-      "item": "Focus Sash",
-      "ability": "Rough Skin",
-      "nature": "Jolly",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Stealth Rock",
-       "Flamethrower",
-       "Earthquake",
-       "Dragon Tail"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.185
-     },
-     {
-      "species": "Garchomp",
-      "item": "Focus Sash",
+      "item": "Choice Band",
       "ability": "Rough Skin",
       "nature": "Adamant",
       "evs": {
@@ -3085482,105 +3085759,36 @@
       },
       "moves": [
        "Earthquake",
-       "Dragon Tail",
-       "Rock Tomb",
-       "Stealth Rock"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.147
-     },
-     {
-      "species": "Garchomp",
-      "item": "Garchompite Z",
-      "ability": "Rough Skin",
-      "nature": "Hasty",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Earth Power",
-       "Power Gem",
        "Outrage",
-       "Earthquake"
+       "Poison Jab",
+       "Fire Fang"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.047
+      "share": 0.9
      },
      {
       "species": "Garchomp",
-      "item": "Focus Sash",
+      "item": "Choice Band",
       "ability": "Rough Skin",
-      "nature": "Jolly",
+      "nature": "Adamant",
       "evs": {
-       "hp": 2,
+       "hp": 0,
        "atk": 32,
-       "def": 0,
+       "def": 2,
        "spa": 0,
        "spd": 0,
        "spe": 32
       },
       "moves": [
        "Earthquake",
-       "Dragon Tail",
-       "Rock Tomb",
-       "Stealth Rock"
+       "Outrage",
+       "Poison Jab",
+       "Fire Fang"
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.03
-     },
-     {
-      "species": "Garchomp",
-      "item": "Focus Sash",
-      "ability": "Rough Skin",
-      "nature": "Jolly",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Scale Shot",
-       "Earthquake",
-       "Rock Tomb",
-       "Stealth Rock"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.023
-     },
-     {
-      "species": "Garchomp",
-      "item": "Garchompite Z",
-      "ability": "Rough Skin",
-      "nature": "Jolly",
-      "evs": {
-       "hp": 2,
-       "atk": 32,
-       "def": 0,
-       "spa": 0,
-       "spd": 0,
-       "spe": 32
-      },
-      "moves": [
-       "Protect",
-       "Fire Blast",
-       "Earthquake",
-       "Swords Dance"
-      ],
-      "level": 50,
-      "gender": "M",
-      "share": 0.023
+      "share": 0.1
      }
     ],
     "confirmed": {
@@ -3214748,24 +3214956,47 @@
       "species": "Rotom-Wash",
       "item": "Assault Vest",
       "ability": "Levitate",
-      "nature": "Modest",
+      "nature": "Bold",
       "evs": {
        "hp": 32,
        "atk": 0,
-       "def": 0,
-       "spa": 32,
-       "spd": 2,
+       "def": 32,
+       "spa": 2,
+       "spd": 0,
        "spe": 0
       },
       "moves": [
-       "Thunderbolt",
        "Hydro Pump",
+       "Foul Play",
        "Volt Switch",
-       "Foul Play"
+       "Thunderbolt"
       ],
       "level": 50,
       "gender": "M",
-      "share": 1.0
+      "share": 0.6
+     },
+     {
+      "species": "Rotom-Wash",
+      "item": "Rocky Helmet",
+      "ability": "Levitate",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 2,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Hydro Pump",
+       "Foul Play",
+       "Volt Switch",
+       "Will-O-Wisp"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.4
      }
     ],
     "confirmed": {
@@ -3334862,7 +3335093,30 @@
     "builds": [
      {
       "species": "Primarina",
-      "item": "Assault Vest",
+      "item": "Choice Specs",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 20,
+       "spa": 14,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Sparkling Aria",
+       "Moonblast",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.5
+     },
+     {
+      "species": "Primarina",
+      "item": "Mystic Water",
       "ability": "Torrent",
       "nature": "Modest",
       "evs": {
@@ -3334881,20 +3335135,20 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.641
+      "share": 0.3
      },
      {
       "species": "Primarina",
-      "item": "Assault Vest",
+      "item": "Choice Specs",
       "ability": "Torrent",
-      "nature": "Quiet",
+      "nature": "Timid",
       "evs": {
-       "hp": 32,
+       "hp": 2,
        "atk": 0,
-       "def": 2,
+       "def": 0,
        "spa": 32,
        "spd": 0,
-       "spe": 0
+       "spe": 32
       },
       "moves": [
        "Sparkling Aria",
@@ -3334904,7 +3335158,7 @@
       ],
       "level": 50,
       "gender": "M",
-      "share": 0.359
+      "share": 0.2
      }
     ],
     "confirmed": {

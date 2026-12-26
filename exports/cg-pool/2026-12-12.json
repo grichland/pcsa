@@ -14843,14 +14843,14 @@
     "species": "Archaludon",
     "item": "Assault Vest",
     "ability": "Stamina",
-    "nature": "Modest",
+    "nature": "Calm",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
     },
     "moves": [
      "Thunderbolt",

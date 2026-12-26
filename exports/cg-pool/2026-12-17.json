@@ -5868,20 +5868,20 @@
     "species": "Snorlax",
     "item": "Lum Berry",
     "ability": "Thick Fat",
-    "nature": "Adamant",
+    "nature": "Careful",
     "evs": {
      "hp": 32,
-     "atk": 32,
-     "def": 0,
+     "atk": 0,
+     "def": 2,
      "spa": 0,
-     "spd": 2,
+     "spd": 32,
      "spe": 0
     },
     "moves": [
      "Earthquake",
      "Yawn",
      "Rest",
-     "Ice Punch"
+     "Protect"
     ],
     "level": 50,
     "gender": "M"
@@ -5936,10 +5936,10 @@
     "ability": "Intimidate",
     "nature": "Naive",
     "evs": {
-     "hp": 2,
-     "atk": 32,
+     "hp": 1,
+     "atk": 19,
      "def": 0,
-     "spa": 0,
+     "spa": 14,
      "spd": 0,
      "spe": 32
     },

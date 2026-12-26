@@ -5746,14 +5746,14 @@
    },
    {
     "species": "Primarina",
-    "item": "Assault Vest",
+    "item": "Sitrus Berry",
     "ability": "Torrent",
-    "nature": "Modest",
+    "nature": "Bold",
     "evs": {
      "hp": 32,
      "atk": 0,
-     "def": 2,
-     "spa": 32,
+     "def": 20,
+     "spa": 14,
      "spd": 0,
      "spe": 0
     },
@@ -5812,22 +5812,22 @@
    },
    {
     "species": "Gyarados",
-    "item": "Expert Belt",
+    "item": "Assault Vest",
     "ability": "Intimidate",
     "nature": "Adamant",
     "evs": {
      "hp": 32,
-     "atk": 32,
-     "def": 2,
+     "atk": 2,
+     "def": 32,
      "spa": 0,
      "spd": 0,
      "spe": 0
     },
     "moves": [
-     "Temper Flare",
-     "Avalanche",
      "Earthquake",
-     "Power Whip"
+     "Power Whip",
+     "Waterfall",
+     "Ice Fang"
     ],
     "level": 50,
     "gender": "M"
@@ -10946,9 +10946,9 @@
    },
    {
     "species": "Regieleki",
-    "item": "Light Clay",
+    "item": "Magnet",
     "ability": "Transistor",
-    "nature": "Timid",
+    "nature": "Modest",
     "evs": {
      "hp": 2,
      "atk": 0,

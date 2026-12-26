@@ -2735,16 +2735,16 @@
    },
    {
     "species": "Archaludon",
-    "item": "Assault Vest",
+    "item": "Red Card",
     "ability": "Stamina",
-    "nature": "Modest",
+    "nature": "Timid",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 32
     },
     "moves": [
      "Aura Sphere",
@@ -2757,22 +2757,22 @@
    },
    {
     "species": "Sylveon",
-    "item": "Choice Specs",
+    "item": "Assault Vest",
     "ability": "Pixilate",
-    "nature": "Modest",
+    "nature": "Bold",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
     },
     "moves": [
      "Hyper Voice",
      "Mystical Fire",
-     "Draining Kiss",
-     "Hyper Beam"
+     "Quick Attack",
+     "Shadow Ball"
     ],
     "level": 50,
     "gender": "M"

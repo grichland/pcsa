@@ -195,8 +195,8 @@
     "evs": {
      "hp": 32,
      "atk": 0,
-     "def": 2,
-     "spa": 32,
+     "def": 20,
+     "spa": 14,
      "spd": 0,
      "spe": 0
     },
@@ -10382,20 +10382,20 @@
     "species": "Gholdengo",
     "item": "Leftovers",
     "ability": "Good as Gold",
-    "nature": "Calm",
+    "nature": "Timid",
     "evs": {
-     "hp": 31,
+     "hp": 2,
      "atk": 0,
      "def": 0,
-     "spa": 0,
-     "spd": 24,
-     "spe": 11
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
     },
     "moves": [
      "Shadow Ball",
-     "Make It Rain",
+     "Nasty Plot",
      "Recover",
-     "Nasty Plot"
+     "Make It Rain"
     ],
     "level": 50,
     "gender": "M"
@@ -16270,18 +16270,18 @@
     "ability": "Cursed Body",
     "nature": "Timid",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
      "def": 0,
-     "spa": 32,
+     "spa": 2,
      "spd": 0,
      "spe": 32
     },
     "moves": [
      "Protect",
      "Shadow Ball",
-     "Sludge Wave",
-     "Will-O-Wisp"
+     "Will-O-Wisp",
+     "Sludge Wave"
     ],
     "level": 50,
     "gender": "M"

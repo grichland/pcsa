@@ -4337,7 +4337,7 @@
    },
    {
     "species": "Regieleki",
-    "item": "Light Clay",
+    "item": "Choice Specs",
     "ability": "Transistor",
     "nature": "Timid",
     "evs": {
@@ -4351,8 +4351,8 @@
     "moves": [
      "Thunderbolt",
      "Volt Switch",
-     "Thunder Cage",
-     "Thunder"
+     "Electro Ball",
+     "Explosion"
     ],
     "level": 50,
     "gender": "M"
@@ -5010,7 +5010,7 @@
   "team": [
    {
     "species": "Meowscarada",
-    "item": "Choice Scarf",
+    "item": "Choice Band",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -5025,7 +5025,7 @@
      "Knock Off",
      "Flower Trick",
      "Triple Axel",
-     "Low Kick"
+     "U-turn"
     ],
     "level": 50,
     "gender": "M"
@@ -6766,22 +6766,22 @@
    },
    {
     "species": "Gholdengo",
-    "item": "Air Balloon",
+    "item": "Choice Specs",
     "ability": "Good as Gold",
-    "nature": "Modest",
+    "nature": "Timid",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
      "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 2
+     "spe": 32
     },
     "moves": [
      "Shadow Ball",
      "Make It Rain",
      "Thunderbolt",
-     "Dazzling Gleam"
+     "Focus Blast"
     ],
     "level": 50,
     "gender": "M"
@@ -8229,7 +8229,7 @@
    },
    {
     "species": "Hippowdon",
-    "item": "Rocky Helmet",
+    "item": "Sitrus Berry",
     "ability": "Sand Stream",
     "nature": "Impish",
     "evs": {
@@ -8251,7 +8251,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Focus Sash",
+    "item": "Choice Band",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -8295,7 +8295,7 @@
    },
    {
     "species": "Archaludon",
-    "item": "Sitrus Berry",
+    "item": "Choice Specs",
     "ability": "Stamina",
     "nature": "Modest",
     "evs": {
@@ -13438,7 +13438,7 @@
    },
    {
     "species": "Greninja",
-    "item": "Leftovers",
+    "item": "Choice Specs",
     "ability": "Battle Bond",
     "nature": "Timid",
     "evs": {

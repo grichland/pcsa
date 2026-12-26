@@ -3269,7 +3269,7 @@
    },
    {
     "species": "Meowscarada",
-    "item": "Choice Scarf",
+    "item": "Choice Band",
     "ability": "Protean",
     "nature": "Jolly",
     "evs": {
@@ -3281,10 +3281,10 @@
      "spe": 32
     },
     "moves": [
-     "U-turn",
      "Triple Axel",
+     "U-turn",
      "Sucker Punch",
-     "Flower Trick"
+     "Knock Off"
     ],
     "level": 50,
     "gender": "M"
@@ -8436,20 +8436,20 @@
     "species": "Mimikyu",
     "item": "Lum Berry",
     "ability": "Disguise",
-    "nature": "Jolly",
+    "nature": "Adamant",
     "evs": {
-     "hp": 1,
+     "hp": 2,
      "atk": 32,
-     "def": 1,
+     "def": 0,
      "spa": 0,
      "spd": 0,
      "spe": 32
     },
     "moves": [
-     "Play Rough",
+     "Swords Dance",
      "Shadow Claw",
      "Shadow Sneak",
-     "Swords Dance"
+     "Play Rough"
     ],
     "level": 50,
     "gender": "M"
@@ -13955,17 +13955,17 @@
     "nature": "Adamant",
     "evs": {
      "hp": 32,
-     "atk": 32,
-     "def": 2,
+     "atk": 2,
+     "def": 32,
      "spa": 0,
      "spd": 0,
      "spe": 0
     },
     "moves": [
-     "Dragon Tail",
      "Earthquake",
-     "Extreme Speed",
-     "Roost"
+     "Roost",
+     "Dragon Tail",
+     "Extreme Speed"
     ],
     "level": 50,
     "gender": "M"
@@ -17352,7 +17352,7 @@
    },
    {
     "species": "Kingambit",
-    "item": "Black Glasses",
+    "item": "Focus Sash",
     "ability": "Supreme Overlord",
     "nature": "Adamant",
     "evs": {
@@ -17360,12 +17360,12 @@
      "atk": 32,
      "def": 0,
      "spa": 0,
-     "spd": 2,
-     "spe": 0
+     "spd": 0,
+     "spe": 2
     },
     "moves": [
-     "Sucker Punch",
      "Kowtow Cleave",
+     "Sucker Punch",
      "Iron Head",
      "Swords Dance"
     ],
