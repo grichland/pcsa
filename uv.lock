@@ -44,10 +44,10 @@ wheels = [
 
 [[package]]
 name = "champions-gym"
-version = "1.1.0"
-source = { url = "https://github.com/grichland/poke-champions-gym/releases/download/v1.1.0/champions_gym-1.1.0-cp312-cp312-win_amd64.whl" }
+version = "1.2.0"
+source = { url = "https://github.com/grichland/poke-champions-gym/releases/download/v1.2.0/champions_gym-1.2.0-cp312-cp312-win_amd64.whl" }
 wheels = [
-    { url = "https://github.com/grichland/poke-champions-gym/releases/download/v1.1.0/champions_gym-1.1.0-cp312-cp312-win_amd64.whl", hash = "sha256:e98360e1726f795b3a27d09a60d3cd9d84b79bed8d677a8bd704447c7a4c1c25" },
+    { url = "https://github.com/grichland/poke-champions-gym/releases/download/v1.2.0/champions_gym-1.2.0-cp312-cp312-win_amd64.whl", hash = "sha256:2dfb6907550e199eb03f960b51d594a383fcccb4c8732a2b44a1807ba17d30ca" },
 ]
 
 [package.metadata]
@@ -402,7 +402,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "av", specifier = ">=14" },
-    { name = "champions-gym", marker = "sys_platform == 'win32'", url = "https://github.com/grichland/poke-champions-gym/releases/download/v1.1.0/champions_gym-1.1.0-cp312-cp312-win_amd64.whl" },
+    { name = "champions-gym", marker = "sys_platform == 'win32'", url = "https://github.com/grichland/poke-champions-gym/releases/download/v1.2.0/champions_gym-1.2.0-cp312-cp312-win_amd64.whl" },
     { name = "numpy", specifier = ">=2.5" },
     { name = "onnxruntime", specifier = ">=1.31" },
     { name = "opencv-python-headless", specifier = ">=5.0" },
