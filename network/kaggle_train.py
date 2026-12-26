@@ -9,49 +9,75 @@ repository is installed. What it does, in order:
   3. installs Champions Gym from a LINUX wheel (see CG_WHEEL below) and pcsa itself;
   4. brings back an earlier session's run when one is attached under /kaggle/input, so training goes on from its
      last iteration (train.py resumes a run of the same --name by itself);
-  5. runs `network/train.py` with RECIPE, and stops it cleanly before the session's time limit;
+  5. runs `network/train.py` with RECIPE for LIMITS["train_hours"] (10 h), on every processor and the GPU, and stops
+     it on time whatever the log is doing (a Kaggle session ends at 12 h);
   6. copies the run (checkpoints, settings, log; not the games) to /kaggle/working/out, which Kaggle keeps as the
-     session's output. Attach that output to the next session to continue.
+     session's output, every few minutes while training and once more at the end. Attach that output to the next
+     session to continue.
 
-Champions Gym is released as a Windows x64 wheel only (v1.0.1, v1.1.0). Kaggle is Linux, so step 3 takes a Linux
+Champions Gym is released as a Windows x64 wheel only. Kaggle is Linux, so step 3 takes a Linux
 wheel when one is attached or given in CG_WHEEL, and otherwise builds one on the kernel from the tagged source (Rust
 through rustup, a few minutes). That build has never been run by Champions Gym's maintainers: the first Kaggle
 session is its first test, and its results are not bit-identical to Windows (the maths library differs).
 
 Everything a run needs to be told is in the three blocks below: RECIPE (train.py's flags), FILES and LIMITS.
-Environment variables of the same name override the simple ones (PCSA_REF, CG_WHEEL, RUN_NAME, HOURS)."""
+Environment variables of the same name override the simple ones (PCSA_REF, CG_WHEEL, RUN_NAME, TRAIN_HOURS,
+COLLECTORS, THREADS)."""
 
 from __future__ import annotations
 
 import glob
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
 # --- The recipe: train.py's flags. Every trainer.league.LeagueConfig setting is a flag (see network/train.py). ------
-# This one is the 18 Dec clone recipe (network/CLONE-1218.md, step 4) sized for Kaggle's 4 processors.
+# The owner's recipe: from live-1221 iteration 40, the learner's games are a quarter each against its own earlier
+# snapshots (with the start network), an exploiter trained in the run to beat it, the scripted players and a clone
+# fitted to 80% of real opponents' moves. Inside the snapshot and scripted groups the harder opponents are drawn
+# more often. Both seats draw from all teams; every team's win rate over the run goes to team_rates.json and the
+# ten best to top_teams.json; a game between teams of unequal strength counts less in the loss.
+# A collector is one process bound by its own Python, so every processor gets a collector with one gym thread
+# (a Kaggle GPU kernel has 4). The learner and the collectors' networks are on the GPU (train.py's default device);
+# the trainer uses one GPU, so the second T4 of a "T4 x2" kernel stays idle.
+CPUS = os.cpu_count() or 4
+SCRIPTED = ("random,max_damage,tower,best_matchup_max_damage,disciplined,endgame,lookahead,pilot_encore,pilot_weather,"
+            "pilot_hazard,pilot_priority,pilot_stall,pilot_pivot,pilot_sweeper,pilot_substitute,pilot_status,"
+            "pilot_screens,pilot_trickroom")  # fmt: skip
+START_NET = "assets/models/live-1221-iter-00040.pt"  # relative to the repository root
 RECIPE: dict[str, object] = {
-    "name": os.environ.get("RUN_NAME", "kaggle-clone"),
-    "start": "assets/models/ladder-trained-00600-live-all-3ep.pt",  # relative to the repository root
-    "clone": "assets/models/clone-human-4ep-1218.pt",
-    "clone-share": 0.75,
-    "clone-sharpen": 4,
+    "name": os.environ.get("RUN_NAME", "kaggle-league"),
+    "start": START_NET,
+    "group-focus": "true",  # four groups at fixed shares, the harder opponents first inside a group
     "snapshot-share": 0.25,
-    "teams": "trainer/data/clone_teams.json",  # relative to network/
-    "agent-teams": 1,
-    "picker": "random,observed:tower",
-    "team-focus": 1.5,
-    "iterations": 100,
+    "fixed": f"start={START_NET}",  # in the snapshot group, so it has a member before the first snapshot
+    "snapshot-every": 5,
+    "keep": 5,
+    "exploiter": START_NET,
+    "exploiter-share": 0.25,
+    "clone": os.environ.get("CLONE", "assets/models/clone-match80-1226.pt"),
+    "clone-share": 0.25,
+    "clone-sharpen": 4,
+    "builtin": SCRIPTED,  # the scripted players get the remaining quarter
+    "teams": "seen",  # the gym's pool and the ladder teams, both seats
+    "fair-floor": 0.25,
+    "team-min-games": 30,
+    "games": int(os.environ.get("GAMES", 3000)),  # per iteration: about a third of the desktop's, for 4 processors
+    "branch-per-game": 0.1,
+    "finishers": "match",
+    "iterations": 100000,  # never reached: LIMITS["train_hours"] ends the run
     "lr": 1e-4,
+    "lr-end": 1e-6,  # reached at LIMITS["train_hours"] (lr-hours is set from it in train_command)
     "eval-opponents": "tower,lookahead,max_damage",
-    # Kaggle gives a GPU kernel 4 processors; the Windows recipe used 3 collectors of 8 threads on 24.
-    "collectors": 2,
-    "threads": 2,
+    "collectors": int(os.environ.get("COLLECTORS", CPUS)),
+    "threads": int(os.environ.get("THREADS", 1)),
 }
 
 # --- Where things come from ------------------------------------------------------------------------------------------
@@ -59,9 +85,9 @@ FILES = {
     "pcsa_repo": "https://github.com/grichland/pcsa.git",
     "pcsa_ref": os.environ.get("PCSA_REF", "main"),
     # A Linux wheel of Champions Gym: a path or glob under /kaggle/input, or an https URL. The version must be the
-    # one pyproject.toml pins (1.0.1), or the generated team and build files will not match it.
+    # one pyproject.toml pins, or the generated team and build files will not match it.
     "cg_wheel": os.environ.get("CG_WHEEL", "/kaggle/input/**/champions_gym-*-cp312-*linux*_x86_64.whl"),
-    "cg_version": "1.0.1",
+    "cg_version": "1.1.0",  # replaced by pyproject.toml's pin once the repository is here (get_repo)
     "cg_repo": "https://github.com/grichland/poke-champions-gym.git",  # built from tag v<cg_version> when no wheel
     # An earlier session's output (this script's /kaggle/working/out), attached as an input, to continue its run.
     "previous_out": "/kaggle/input/**/out/runs",
@@ -69,8 +95,10 @@ FILES = {
 
 # --- Limits ----------------------------------------------------------------------------------------------------------
 LIMITS = {
-    "hours": float(os.environ.get("HOURS", "11.0")),  # a Kaggle session ends at 12 h (GPU: 30 h a week)
-    "wrap_up_minutes": 20.0,  # stop training this long before `hours` to copy the run out
+    "train_hours": float(os.environ.get("TRAIN_HOURS", "10.0")),  # of training itself (GPU quota: 30 h a week)
+    "session_hours": 11.75,  # a Kaggle session ends at 12 h: training stops earlier than train_hours if it must
+    "wrap_up_minutes": 10.0,  # kept free before session_hours to copy the run out
+    "save_every_minutes": 15.0,  # the run is also copied out this often, in case the session dies
     "keep_games": False,  # network/data/<name>/ (the games) is large; True copies it to the output too
 }
 
@@ -134,6 +162,10 @@ def get_repo() -> None:
         run(["git", "clone", "--depth", "1", "--branch", FILES["pcsa_ref"], url, str(REPO)], secret=token)
     head = subprocess.run(["git", "-C", str(REPO), "log", "-1", "--format=%h %s"], capture_output=True, text=True)
     say("pcsa at " + (head.stdout.strip() or "(no git history: an uploaded copy)"))
+    pin = re.search(r"champions-gym==([0-9][^;\"' ]*)", (REPO / "pyproject.toml").read_text(encoding="utf-8"))
+    if pin:
+        FILES["cg_version"] = pin.group(1)
+    say(f"Champions Gym {FILES['cg_version']} is the version pcsa pins")
     for name in ("start", "clone"):
         value = RECIPE.get(name)
         if value and not (REPO / str(value)).is_file():
@@ -218,51 +250,80 @@ def restore_previous() -> None:
 def train_command() -> list[str]:
     cmd = [sys.executable, "-u", "train.py"]
     for key, value in RECIPE.items():
-        if key in ("start", "clone") and value:  # stored relative to the repository root
+        if key in ("start", "clone", "exploiter") and value:  # stored relative to the repository root
             value = str(REPO / str(value))
+        elif key == "fixed" and value:
+            value = ",".join(f"{n}={REPO / f}" for n, f in (part.split("=", 1) for part in str(value).split(",")))
         cmd += [f"--{key}", str(value)]
-    return cmd
+    return [*cmd, "--lr-hours", str(LIMITS["train_hours"])]
 
 
 def train() -> int:
-    """train.py until it finishes or the session's time is nearly up; its log goes to the cell and to out/train.log."""
-    budget_s = LIMITS["hours"] * 3600 - LIMITS["wrap_up_minutes"] * 60 - (time.time() - START)
+    """train.py for LIMITS["train_hours"], less if the session would end first; its log goes to the cell and to
+    out/train.log. A timer stops it, so a long quiet iteration cannot run past the deadline."""
+    left_s = LIMITS["session_hours"] * 3600 - LIMITS["wrap_up_minutes"] * 60 - (time.time() - START)
+    budget_s = min(LIMITS["train_hours"] * 3600, left_s)
     if budget_s < 600:
         raise SystemExit("stopped: under ten minutes of the session are left for training")
+    if budget_s < LIMITS["train_hours"] * 3600:
+        say(f"the session leaves {budget_s / 3600:.1f} h, less than the {LIMITS['train_hours']:.1f} h asked for")
     OUT.mkdir(parents=True, exist_ok=True)
     cmd = train_command()
     say("$ " + " ".join(cmd))
-    say(f"training for at most {budget_s / 3600:.1f} h")
+    say(f"training for {budget_s / 3600:.1f} h with {RECIPE['collectors']} collectors of {RECIPE['threads']} "
+        f"thread(s) on {CPUS} processors")  # fmt: skip
     env = {**os.environ, "PYTHONUNBUFFERED": "1"}
     with open(OUT / "train.log", "a", encoding="utf-8") as log:
         log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {' '.join(cmd)}\n")
         job = subprocess.Popen(cmd, cwd=REPO / "network", env=env, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT, text=True, start_new_session=True)  # fmt: skip
-        deadline = time.time() + budget_s
+        done = threading.Event()
+        watcher = threading.Thread(target=watch, args=(job, time.time() + budget_s, done), daemon=True)
+        watcher.start()
         assert job.stdout is not None
         for line in job.stdout:
             sys.stdout.write(line)
             log.write(line)
             log.flush()
-            if time.time() > deadline:
-                say("the session's time is nearly up: stopping training (the run resumes from its last iteration)")
-                os.killpg(job.pid, signal.SIGINT)  # the collectors are its children
-                try:
-                    job.wait(timeout=120)
-                except subprocess.TimeoutExpired:
-                    os.killpg(job.pid, signal.SIGKILL)
-                break
-        return job.wait()
+        code = job.wait()
+        done.set()
+        watcher.join(timeout=300)
+    return 0 if STOPPED_ON_TIME else code
 
 
-def save() -> None:
+STOPPED_ON_TIME: list[float] = []  # the hours trained, once the timer has stopped the job
+
+
+def watch(job: subprocess.Popen, deadline: float, done: threading.Event) -> None:
+    """Beside the log reader: copies the run out every save_every_minutes and stops the job at the deadline (the
+    run resumes from its last finished iteration; the collectors are the job's children)."""
+    began, last_save = time.time(), time.time()
+    while not done.wait(timeout=20):
+        if time.time() >= deadline and job.poll() is None:
+            STOPPED_ON_TIME.append((time.time() - began) / 3600)
+            say(f"{STOPPED_ON_TIME[0]:.2f} h trained: stopping (the run resumes from its last iteration)")
+            os.killpg(job.pid, signal.SIGINT)
+            try:
+                job.wait(timeout=120)
+            except subprocess.TimeoutExpired:
+                os.killpg(job.pid, signal.SIGKILL)
+            return
+        if time.time() - last_save >= LIMITS["save_every_minutes"] * 60:
+            last_save = time.time()
+            try:
+                save(quiet=True)
+            except OSError as error:  # a file changing under the copy: the next save takes it
+                say(f"a save in passing failed ({error}); the next one follows")
+
+
+def save(quiet: bool = False) -> None:
     """The run's folder (and the games, when asked) to /kaggle/working/out, plus a short summary."""
     name = str(RECIPE["name"])
     source = REPO / "network" / "runs" / name
     if source.is_dir():
         shutil.copytree(source, OUT / "runs" / name, dirs_exist_ok=True)
     games = REPO / "network" / "data" / name
-    if LIMITS["keep_games"] and games.is_dir():
+    if LIMITS["keep_games"] and games.is_dir() and not quiet:
         shutil.copytree(games, OUT / "data" / name, dirs_exist_ok=True)
     made = sorted((OUT / "runs" / name).rglob("*.pt"), key=lambda p: p.stat().st_mtime) if source.is_dir() else []
     summary = {
@@ -271,11 +332,13 @@ def save() -> None:
         "pcsa_ref": FILES["pcsa_ref"],
         "champions_gym": FILES["cg_version"],
         "minutes": round((time.time() - START) / 60, 1),
+        "hours_trained": round(STOPPED_ON_TIME[0], 2) if STOPPED_ON_TIME else None,  # None: it ended by itself
         "checkpoints": [str(p.relative_to(OUT)) for p in made[-10:]],
         "newest": str(made[-1].relative_to(OUT)) if made else None,
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    say(f"saved to {OUT}: {len(made)} checkpoint file(s); newest {summary['newest']}")
+    if not quiet:
+        say(f"saved to {OUT}: {len(made)} checkpoint file(s); newest {summary['newest']}")
 
 
 def main() -> None:
@@ -289,6 +352,8 @@ def main() -> None:
     finally:
         save()
     say("training finished" if code == 0 else f"training ended with exit code {code} (see out/train.log)")
+    if code != 0:
+        raise SystemExit(code)
 
 
 if __name__ == "__main__":

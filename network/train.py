@@ -32,7 +32,7 @@ def pairs(text: str) -> tuple:
 
 
 def checkpoints(text: str) -> tuple:
-    """"name=file.pt,..." -> ((name, absolute path), ...)."""
+    """ "name=file.pt,..." -> ((name, absolute path), ...)."""
     out = []
     for part in filter(None, text.split(",")):
         name, eq, path = part.partition("=")
@@ -101,6 +101,8 @@ def main() -> None:
             ap.add_argument(f"--{f.name}", type=pairs, default=v)
         elif f.name == "fixed":
             ap.add_argument("--fixed", type=checkpoints, default=v)
+        elif f.name == "exploiter":
+            ap.add_argument("--exploiter", type=lambda s: str(Path(s).resolve()) if s else "", default=v)
         elif f.name == "eval_opponents":
             ap.add_argument("--eval-opponents", type=lambda s: tuple(filter(None, s.split(","))), default=v)
         elif isinstance(v, str):  # --teams ladder | seen | pool | <teams file>

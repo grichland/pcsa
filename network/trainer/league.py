@@ -11,7 +11,15 @@ the teams file's last teams (ours) from seat 0 against the teams before them (th
 brought when `picker` says "observed"), and with `team_focus` the opposing teams it loses to are drawn more often.
 
 `fixed` networks are frozen opponents for the whole run, played like snapshots but never dropped. With `focus_all`
-every opponent (scripted, clone, fixed, snapshot) shares the games left by `self_share` by its PFSP weight."""
+every opponent (scripted, clone, fixed, snapshot) shares the games left by `self_share` by its PFSP weight.
+
+With `group_focus` the opponents form four groups at fixed shares (snapshots with the fixed networks, the exploiter,
+the clone, the scripted players), each snapshot or scripted player taking its part of its group's share by its PFSP
+weight. The `exploiter` is a second network trained in the run on its games against the learner, to beat it.
+
+Whole-run team records: every true-build game counts for the team each seat played, whoever played it
+(team_rates.json, top_teams.json). With `fair_floor` a sequence's policy and value weights fall as its two teams' whole-run
+win rates part. With `lr_hours` the rate falls by training time instead of by iteration."""
 
 from __future__ import annotations
 
@@ -34,6 +42,7 @@ from pcsa.network.scorer.model import Net
 
 LEARNER = collect.MODEL
 CLONE = collect.CLONE
+EXPLOITER = "exploiter"
 EXTRA = ("advantage", "pg_weight")
 
 
@@ -97,6 +106,15 @@ class LeagueConfig:
     team_prior: float = 4.0  # a team's record is shrunk toward 0.5 by this many games
     fixed: tuple = ()  # (name, checkpoint) of frozen opponents kept all run, in snapshot_share with the snapshots
     focus_all: bool = False  # every opponent's share from its PFSP weight (alpha, floor), together; self_share as given
+    group_focus: bool = False  # shares by group: snapshot_share (snapshots, fixed), exploiter_share, clone_share, the
+    # rest the builtin players; PFSP inside the snapshot and scripted groups (builtin weights unused); an empty group's
+    # share goes to the others in proportion
+    exploiter: str = ""  # a checkpoint the exploiter starts from: trained in the run against the learner; empty: none
+    exploiter_share: float = 0.0  # with an exploiter: its share of the learner's games
+    lr_hours: float = 0.0  # >0 with lr_end: the rate falls linearly to lr_end over this many hours of training time
+    team_min_games: int = 30  # whole-run games a team needs for top_teams.json
+    fair_floor: float = 0.0  # >0: a sequence's policy and value weight is clip(1 - 2|rA - rB|, fair_floor, 1) from its
+    # two teams' whole-run win rates (shrunk by team_prior); 0: off
     loss: losses.LossConfig = field(default_factory=lambda: losses.LossConfig(bc=False))
 
 
@@ -142,6 +160,26 @@ def pfsp(win_rates: np.ndarray, alpha: float, floor: float) -> np.ndarray:
     return w / w.sum()
 
 
+def fairness(rate_a, rate_b, floor: float) -> np.ndarray:
+    """A matchup's weight from its two teams' win rates: clip(1 - 2|rA - rB|, floor, 1)."""
+    return np.clip(1.0 - 2.0 * np.abs(np.asarray(rate_a, np.float64) - np.asarray(rate_b, np.float64)), floor, 1.0)
+
+
+def species_of(path: str | None) -> list | None:
+    """The species of each team of a teams file (None for a team they cannot be read from; None without a file)."""
+    if not path:
+        return None
+    try:
+        every = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    out = []
+    for t in every:
+        team = t.get("team") if isinstance(t, dict) else None
+        out.append([m.get("species") for m in team] if isinstance(team, list) and all(isinstance(m, dict) for m in team) else None)
+    return out
+
+
 class League:
     """The snapshots, and the learner's record against every opponent (1 won, 0 lost, 0.5 drawn)."""
 
@@ -151,6 +189,8 @@ class League:
         self.fixed: dict[str, Net] = {}
         self.records: dict[str, deque] = {}
         self.teams: dict[int, deque] = {}  # the learner's results by the opposing team's place in the teams file
+        self.totals: dict[int, list] = {}  # every player's [wins, games] over the run by the team played's place
+        self.elapsed = 0.0  # seconds of training behind the run when last saved
 
     def team_rate(self, team: int) -> float:
         k, res = self.cfg.team_prior, self.teams.get(team, ())
@@ -197,7 +237,7 @@ class League:
 
     def load_fixed(self, device) -> None:
         """The `fixed` networks, frozen, each with a record of its own."""
-        taken = {LEARNER, CLONE, *self.nets, *(n for n, _ in self.cfg.builtin), *cg.BUILTIN_PLAYERS}
+        taken = {LEARNER, CLONE, EXPLOITER, *self.nets, *(n for n, _ in self.cfg.builtin), *cg.BUILTIN_PLAYERS}
         for name, path in self.cfg.fixed:
             if name in taken or name.startswith("snap-") or name in self.fixed:
                 raise ValueError(f"fixed opponent {name!r}: the name is taken")
@@ -208,25 +248,102 @@ class League:
         """(name, share) of the learner's opponents in the next collection."""
         cfg = self.cfg
         out = [(LEARNER, cfg.self_share)]
-        if cfg.focus_all:
+        ex = cfg.exploiter_share if cfg.exploiter else 0.0
+        if cfg.group_focus:
+            out += self._groups()
+        elif cfg.focus_all:
+            if ex > 0:
+                out.append((EXPLOITER, ex))
             names = ([CLONE] if cfg.clone else []) + [n for n, _ in cfg.builtin] + list(self.fixed) + list(self.nets)
             if names:
                 w = pfsp(np.asarray([self.rate(n) for n in names]), cfg.alpha, cfg.floor)
-                out += [(n, max(1.0 - cfg.self_share, 0.0) * float(x)) for n, x in zip(names, w, strict=True)]
+                out += [(n, max(1.0 - cfg.self_share - ex, 0.0) * float(x)) for n, x in zip(names, w, strict=True)]
         else:
             clone = cfg.clone_share if cfg.clone else 0.0
             if clone > 0:
                 out.append((CLONE, clone))
+            if ex > 0:
+                out.append((EXPLOITER, ex))
             names = list(self.nets) + list(self.fixed)
             if names:
                 w = pfsp(np.asarray([self.rate(n) for n in names]), cfg.alpha, cfg.floor)
                 out += [(n, cfg.snapshot_share * float(x)) for n, x in zip(names, w, strict=True)]
             total = sum(w for _, w in cfg.builtin)
-            left = max(1.0 - cfg.self_share - cfg.snapshot_share - clone, 0.0)
+            left = max(1.0 - cfg.self_share - cfg.snapshot_share - clone - ex, 0.0)
             out += [(n, left * w / total) for n, w in cfg.builtin]
         out = [(n, w) for n, w in out if w > 0]
         whole = sum(w for _, w in out)
         return tuple((n, w / whole) for n, w in out)
+
+    def _groups(self) -> list:
+        """With `group_focus`: (name, share) of the four groups' members, together 1 - self_share."""
+        cfg = self.cfg
+        ex = cfg.exploiter_share if cfg.exploiter else 0.0
+        clone = cfg.clone_share if cfg.clone else 0.0
+        groups = [(list(self.nets) + list(self.fixed), cfg.snapshot_share), ([EXPLOITER] if cfg.exploiter else [], ex),
+                  ([CLONE] if cfg.clone else [], clone),
+                  ([n for n, _ in cfg.builtin], max(1.0 - cfg.self_share - cfg.snapshot_share - ex - clone, 0.0))]  # fmt: skip
+        groups = [(names, max(share, 0.0)) for names, share in groups if names]
+        if not groups:
+            return []
+        whole = sum(share for _, share in groups)
+        left = max(1.0 - cfg.self_share, 0.0)
+        out = []
+        for names, share in groups:
+            part = left * (share / whole if whole > 0 else 1.0 / len(groups))
+            w = pfsp(np.asarray([self.rate(n) for n in names]), cfg.alpha, cfg.floor)
+            out += [(n, part * float(x)) for n, x in zip(names, w, strict=True)]
+        return out
+
+    def count_teams(self, d: dict, file_index: np.ndarray) -> None:
+        """Adds every true-build sequence's result to the whole-run record of the team its seat played."""
+        for i in d["sequence_of"]:
+            if d["seq_fill"][i] != 0:
+                continue
+            t = self.totals.setdefault(int(file_index[int(d["seq_team"][i][0])]), [0.0, 0])
+            t[0] += 0.5 * (float(d["seq_outcome"][i]) + 1.0)
+            t[1] += 1
+
+    def total_rate(self, team: int) -> float:
+        """A team's whole-run win rate, shrunk toward 0.5 by `team_prior` games."""
+        w, g = self.totals.get(team, (0.0, 0))
+        k = self.cfg.team_prior
+        return (w + 0.5 * k) / (g + k)
+
+    def fair_weights(self, d: dict, actor: int, file_index: np.ndarray) -> float:
+        """Scales `pg_weight` and sets `value_weight` on every sequence of `actor` by its matchup's fairness.
+        -> the mean weight of its trained rows."""
+        n = len(d["kind"])
+        if "value_weight" not in d:
+            d["value_weight"] = torch.ones(n)
+        pg, vw = d["pg_weight"].numpy(), d["value_weight"].numpy()
+        for rows, i in zip(d["sequences"], d["sequence_of"], strict=True):
+            if int(d["seq_actor"][i][0]) != actor:
+                continue
+            a, b = (int(file_index[int(x)]) for x in d["seq_team"][i])
+            w = float(fairness(self.total_rate(a), self.total_rate(b), self.cfg.fair_floor))
+            pg[rows] *= w
+            vw[rows] = w
+        used = d["valid"].numpy() > 0
+        mine = np.zeros(n, np.bool_)
+        for rows, i in zip(d["sequences"], d["sequence_of"], strict=True):
+            if int(d["seq_actor"][i][0]) == actor:
+                mine[rows] = True
+        sel = used & mine
+        return round(float(vw[sel].mean()), 4) if sel.any() else 1.0
+
+    def team_tables(self, count: int, species: list | None = None, best: int = 10) -> tuple[list, list]:
+        """(every team's whole-run record, the `best` teams by shrunk win rate among those with team_min_games)."""
+
+        def one(t: int) -> dict:
+            w, g = self.totals.get(t, (0.0, 0))
+            sp = species[t] if species is not None and t < len(species) else None
+            return {"team": t, "species": sp, "wins": w, "games": g, "win_rate": round(w / g, 4) if g else None}
+
+        rates = [one(t) for t in range(count)]
+        met = [t for t, (_, g) in self.totals.items() if g >= self.cfg.team_min_games]
+        top = sorted(met, key=lambda t: (-self.total_rate(t), t))[:best]
+        return rates, [{**one(t), "shrunk": round(self.total_rate(t), 4)} for t in top]
 
     def record(self, d: dict, learner: int, file_index: np.ndarray | None = None) -> dict:
         """Adds the loaded games' results. -> this collection's (score, games) per opponent. With `file_index`
@@ -256,7 +373,8 @@ class League:
 
     def state(self) -> dict:
         return {"snapshots": list(self.nets), "records": {n: list(r) for n, r in self.records.items()},
-                "teams": {str(t): list(r) for t, r in self.teams.items()}}  # fmt: skip
+                "teams": {str(t): list(r) for t, r in self.teams.items()},
+                "team_totals": {str(t): list(r) for t, r in self.totals.items()}, "elapsed_s": round(self.elapsed, 1)}  # fmt: skip
 
     def restore(self, state: dict, device) -> None:
         for name in state["snapshots"]:
@@ -264,6 +382,8 @@ class League:
             self.nets[name] = net.eval().requires_grad_(False)
         self.records = {n: deque(r, maxlen=self.cfg.window) for n, r in state["records"].items()}
         self.teams = {int(t): deque(r, maxlen=self.cfg.team_window) for t, r in state.get("teams", {}).items()}
+        self.totals = {int(t): [float(r[0]), int(r[1])] for t, r in state.get("team_totals", {}).items()}
+        self.elapsed = float(state.get("elapsed_s", 0.0))
 
 
 def returns(d: dict, learner: int, gamma: float, lam: float) -> dict:
@@ -349,11 +469,12 @@ def update(net: Net, optimizer: torch.optim.Optimizer, d: dict, cfg: LeagueConfi
     if cfg.normalise_advantage and used.sum() > 1:
         a = d["advantage"][torch.from_numpy(used)]
         d["advantage"] = (d["advantage"] - a.mean()) / a.std().clamp_min(1e-6)
+    extra = (*EXTRA, "value_weight") if "value_weight" in d else EXTRA
     total: dict = {}
     count = skipped = 0
     for _ in range(cfg.epochs):
         for picked in data.batches(seqs, cfg.minibatch, generator):
-            mb, seq = data.minibatch(d, picked, device, EXTRA)
+            mb, seq = data.minibatch(d, picked, device, extra)
             stats = train.step(net, optimizer, mb, seq, cfg.loss, cfg.max_grad_norm)
             if stats["skipped"]:
                 skipped += 1
@@ -376,14 +497,32 @@ def evaluate_now(net: Net, cfg: LeagueConfig, device) -> dict:
     return out
 
 
-def rate_at(cfg: LeagueConfig, it: int) -> float:
-    """The learning rate of iteration `it`."""
+def rate_at(cfg: LeagueConfig, it: int, hours: float = 0.0) -> float:
+    """The learning rate of iteration `it`, `hours` of training into the run."""
     if it <= cfg.lr_warmup_iterations:
         return cfg.lr_warmup_start + (cfg.lr - cfg.lr_warmup_start) * (it - 1) / max(cfg.lr_warmup_iterations - 1, 1)
+    if cfg.lr_end > 0 and cfg.lr_hours > 0:
+        return cfg.lr + (cfg.lr_end - cfg.lr) * min(max(hours, 0.0) / cfg.lr_hours, 1.0)
     if cfg.lr_end <= 0 or it <= cfg.lr_decay_start:
         return cfg.lr
     done = min((it - cfg.lr_decay_start) / max(cfg.lr_decay_iterations, 1), 1.0)
     return cfg.lr + (cfg.lr_end - cfg.lr) * done
+
+
+def _train_exploiter(exp, d: dict, cfg: LeagueConfig, league: League, file_index, results: dict, device, mix) -> dict:
+    """PPO for the exploiter on its own seat's rows of its games against the learner. -> its logged scalars."""
+    s, g = results.get(EXPLOITER, (0.0, 0))
+    out = {"win_rate": round(1.0 - s / g, 3) if g else None, "games": g}
+    if EXPLOITER not in d["players"] or not g:
+        return out
+    e = {k: v for k, v in d.items() if k not in ("advantage", "target", "valid", "pg_weight", "value_weight")}
+    me = d["players"].index(EXPLOITER)
+    out.update(returns(e, me, cfg.gamma, cfg.lam))
+    if cfg.fair_floor > 0:
+        out["fair_weight"] = league.fair_weights(e, me, file_index)
+    stats = update(exp[0], exp[1], e, cfg, device, mix)
+    out.update({k: stats[k] for k in ("loss", "pi", "value", "entropy", "approx_kl", "clip_frac", "optimizer_steps", "skipped") if k in stats})
+    return out
 
 
 def _by_kind(finished: dict) -> dict:
@@ -411,6 +550,10 @@ def run(net: Net, cfg: LeagueConfig, out_dir: Path | str, data_dir: Path | str, 
     where `net` came from. Both are kept in config.json."""
     out_dir, data_dir = Path(out_dir), Path(data_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    if cfg.exploiter and cfg.exploiter_share <= 0:
+        raise ValueError("an exploiter needs exploiter_share above 0")
+    if cfg.group_focus and cfg.focus_all:
+        raise ValueError("group_focus and focus_all: give one")
     torch.manual_seed(cfg.seed)
     optimizer = train.optimizer_for(net, cfg)
     full = [g["lr"] for g in optimizer.param_groups]  # each group's rate before any decay
@@ -426,7 +569,8 @@ def run(net: Net, cfg: LeagueConfig, out_dir: Path | str, data_dir: Path | str, 
     def show(ev: dict) -> str:
         return " | ".join(f"{k} {v['win_rate']:.3f}" for k, v in ev.items())
 
-    if resume and (out_dir / "league.json").exists():
+    resuming = resume and (out_dir / "league.json").exists()
+    if resuming:
         state = json.loads((out_dir / "league.json").read_text(encoding="utf-8"))
         ck = torch.load(out_dir / "last.pt", map_location=device, weights_only=False)
         net.load_state_dict(ck["model"])
@@ -435,8 +579,19 @@ def run(net: Net, cfg: LeagueConfig, out_dir: Path | str, data_dir: Path | str, 
         league.load_fixed(device)
         start = int(state["iteration"])
         log(f"resumed after iteration {start}: snapshots {list(league.nets)}")
-    else:
-        (out_dir / "config.json").write_text(json.dumps({"league": asdict(cfg), "model": net.describe(), "start": origin, "base": base}, indent=1), encoding="utf-8")
+    exp = None
+    if cfg.exploiter:  # (network, optimizer, each group's full rate); a run's own exploiter.pt once it has one
+        saved = out_dir / "exploiter.pt"
+        own = resuming and saved.exists()
+        exp_net = train.load(saved if own else cfg.exploiter, device)[0]
+        exp_opt = train.optimizer_for(exp_net, cfg)
+        if own:
+            exp_opt.load_state_dict(torch.load(saved, map_location=device, weights_only=False)["optimizer"])
+        exp = (exp_net, exp_opt, [g["lr"] for g in exp_opt.param_groups])
+    if not resuming:
+        (out_dir / "config.json").write_text(
+            json.dumps({"league": asdict(cfg), "model": net.describe(), "start": origin, "base": base}, indent=1), encoding="utf-8"
+        )
         league.load_fixed(device)
         league.add(net, "snap-00000")
         if cfg.eval_every:
@@ -446,38 +601,49 @@ def run(net: Net, cfg: LeagueConfig, out_dir: Path | str, data_dir: Path | str, 
     t_run = time.perf_counter()
     pool = workers.Collectors(cfg.collectors, device) if cfg.collectors > 1 else None
     try:
-        return _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league, start, history, write, show, t_run, pool, full, base)
+        return _iterations(
+            net, cfg, out_dir, data_dir, device, log, optimizer, mix, league, start, history, write, show, t_run, pool, full, base, exp
+        )
     finally:
         if pool is not None:
             pool.close()
 
 
-def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league, start, history, write, show, t_run, pool, full, base) -> list[dict]:
+def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league, start, history, write, show, t_run, pool, full, base,
+                exp=None) -> list[dict]:  # fmt: skip
     weights = team_weights(cfg)
-    clone_net, file_index, team_count, picker = None, None, 0, None
+    clone_net, picker = None, None
     if cfg.clone:
         clone_net = train.load(cfg.clone, device)[0].eval().requires_grad_(False)
-    if cfg.agent_teams > 0 or cfg.team_focus > 0:
-        probe = cg.BatchEnv(teams_file(cfg), 2, seed=1, threads=1)
-        file_index = np.asarray(probe.team_file_index).astype(np.int64)
-        team_count = int(probe.team_file_count)
-        del probe
+    probe = cg.BatchEnv(teams_file(cfg), 2, seed=1, threads=1)  # the gym's team -> its place in the file
+    file_index = np.asarray(probe.team_file_index).astype(np.int64)
+    team_count = int(probe.team_file_count)
+    del probe
+    focused = cfg.agent_teams > 0 or cfg.team_focus > 0
+    species = species_of(teams_file(cfg))
+    before = league.elapsed
     if cfg.picker:
         picker = tuple(x.strip() for x in cfg.picker.split(",")) if "," in cfg.picker else cfg.picker
     for it in range(start + 1, cfg.iterations + 1):
         extra = {"iteration": it, "trained_iterations": base + it, "league": asdict(cfg)}
         t0 = time.perf_counter()
+        hours = (before + t0 - t_run) / 3600.0
+        lr = rate_at(cfg, it, hours)
         for group, rate in zip(optimizer.param_groups, full, strict=True):
-            group["lr"] = rate * rate_at(cfg, it) / cfg.lr
+            group["lr"] = rate * lr / cfg.lr
+        if exp is not None:
+            for group, rate in zip(exp[1].param_groups, exp[2], strict=True):
+                group["lr"] = rate * lr / cfg.lr
         players = league.players()
-        own_w, other_w = league.team_weights(team_count, weights) or (None, weights)
+        own_w, other_w = league.team_weights(team_count if focused else 0, weights) or (None, weights)
         ccfg = collect.CollectConfig(games=cfg.games, envs=cfg.envs, seed=cfg.seed * 100000 + it, threads=cfg.threads, players=players,
                                      learner=LEARNER, branch_per_game=cfg.branch_per_game, finishers=cfg.finishers, copy_slots=cfg.copy_slots,
                                      heuristic_per_seat=cfg.heuristic_per_seat, teams=teams_file(cfg), team_weights=other_w,
                                      agent_weights=own_w, picker=picker, clone=CLONE if clone_net is not None else "",
                                      clone_sharpen=cfg.clone_sharpen, balanced_seats=own_w is not None and cfg.agent_teams <= 0)  # fmt: skip
         where = _fresh(data_dir / f"iter-{it:05d}")
-        others = {**league.nets, **league.fixed, **({CLONE: clone_net} if clone_net is not None else {})}
+        others = {**league.nets, **league.fixed, **({CLONE: clone_net} if clone_net is not None else {}),
+                  **({EXPLOITER: exp[0]} if exp is not None else {})}  # fmt: skip
         if pool is None:
             info = collect.collect(ccfg, where, net, device, log=lambda *_: None, nets=others)
         else:  # the collectors read the networks from their files
@@ -487,20 +653,30 @@ def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league
                      **{n: Path(p).resolve() for n, p in cfg.fixed}}  # fmt: skip
             if clone_net is not None:
                 files[CLONE] = Path(cfg.clone).resolve()
+            if exp is not None:
+                train.save(out_dir / "exploiter-play.pt", exp[0], None, {"before_iteration": it})
+                files[EXPLOITER] = out_dir / "exploiter-play.pt"
             info = pool.collect(ccfg, where, files)
         t1 = time.perf_counter()
         d = data.load(sorted(where.glob("**/shard-*.npz")), gamma=cfg.gamma)
         learner = d["players"].index(LEARNER)
-        results = league.record(d, learner, file_index)
-        line = {"iteration": it, "data": where.name, "games": info["games"], "rows": info["rows"], "mb": info["mb"], "lr": rate_at(cfg, it)}
+        results = league.record(d, learner, file_index if focused else None)
+        league.count_teams(d, file_index)
+        line = {"iteration": it, "data": where.name, "games": info["games"], "rows": info["rows"], "mb": info["mb"], "lr": lr}
+        if cfg.lr_hours > 0:
+            line["hours"] = round(hours, 3)
         line.update(returns(d, learner, cfg.gamma, cfg.lam))
         line.update(heuristic_rows(net, d, learner, cfg.weight_max, device))
+        if cfg.fair_floor > 0:
+            line["fair_weight"] = league.fair_weights(d, learner, file_index)
         t2 = time.perf_counter()
         line.update(update(net, optimizer, d, cfg, device, mix))
+        if exp is not None:
+            line["exploiter"] = _train_exploiter(exp, d, cfg, league, file_index, results, device, mix)
         t3 = time.perf_counter()
         line["results"] = {n: [round(s, 1), g] for n, (s, g) in results.items()}
         line["shares"] = {n: round(w, 3) for n, w in players}
-        if file_index is not None:
+        if focused:
             line["teams"] = league.team_summary()
         line["copies"] = {k: info["copies"][k] for k in ("roots", "pairs", "played", "void", "seconds")} if "copies" in info else {}
         if info.get("copies", {}).get("finished"):
@@ -509,7 +685,15 @@ def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league
         if it % cfg.snapshot_every == 0:
             gone = league.add(net, f"snap-{it:05d}")
             line["snapshot"] = {"added": f"snap-{it:05d}", "dropped": gone}
+        rates, top = league.team_tables(team_count, species)
+        line["top_teams"] = [[t["team"], t["shrunk"], t["games"]] for t in top]
+        (out_dir / "team_rates.json").write_text(json.dumps(rates), encoding="utf-8")
+        (out_dir / "top_teams.json").write_text(json.dumps({"iteration": it, "min_games": cfg.team_min_games, "prior": cfg.team_prior,
+                                                            "top": top}, indent=1), encoding="utf-8")  # fmt: skip
         train.save(out_dir / "last.pt", net, optimizer, extra)
+        if exp is not None:
+            train.save(out_dir / "exploiter.pt", exp[0], exp[1], {"iteration": it})
+        league.elapsed = before + time.perf_counter() - t_run
         (out_dir / "league.json").write_text(json.dumps({"iteration": it, **league.state()}), encoding="utf-8")
         if cfg.eval_every and it % cfg.eval_every == 0:
             train.save(out_dir / f"iter-{it:05d}.pt", net, None, extra)
@@ -525,6 +709,10 @@ def _iterations(net, cfg, out_dir, data_dir, device, log, optimizer, mix, league
             f"update {line['update_s']} s ({line['optimizer_steps']} steps) | won {won} | kl {line.get('approx_kl', 0):.4f} "
             f"clip {line.get('clip_frac', 0):.3f} entropy {line.get('entropy', 0):.3f} value {line.get('value', 0):.3f} "
             f"explained {line['explained']:.2f} tau {line.get('tau', 0):.4f} skipped {line['skipped']}")  # fmt: skip
+        if "exploiter" in line:
+            e = line["exploiter"]
+            log(f"iteration {it} exploiter: won {e['win_rate']} of {e['games']} against the learner, {e.get('true_rows', 0)} rows, "
+                f"{e.get('optimizer_steps', 0)} steps, kl {e.get('approx_kl', 0):.4f}")  # fmt: skip
         if "teams" in line:
             t = line["teams"]
             log(f"iteration {it} teams: {t['teams_judged']} judged of {t['teams_met']} met, mean {t['mean']}, lowest {t['lowest']}, "

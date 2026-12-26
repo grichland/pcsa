@@ -70,7 +70,7 @@ def copied_cells(out: dict, b: dict, plain: bool = False) -> tuple[Tensor, Tenso
 def compute(out: dict, b: dict, cfg: LossConfig) -> tuple[Tensor, dict]:
     """`b` (data.minibatch): kind, own_action, opp_action, opp_forced, opp_shown, target (G), valid, actor, and
     cf_result / cf_ok; for PPO also logp (the old one), advantage and, optionally, pg_weight (a row's weight in
-    the policy term). Returns (loss, logged scalars)."""
+    the policy term) and value_weight (its weight in the value term). Returns (loss, logged scalars)."""
     kind, action = b["kind"].long(), b["own_action"].long().clamp(0, ACTIONS - 1)
     valid = b["valid"].float()
     stats: dict = {}
@@ -102,8 +102,9 @@ def compute(out: dict, b: dict, cfg: LossConfig) -> tuple[Tensor, dict]:
 
     # who wins
     bounded = "matrix_raw" in out
-    value_mse = _mean(F.mse_loss(out["value"], b["target"], reduction="none"), valid)
-    l_value = _mean(_win_loss(out["value_raw"], b["target"]), valid) if bounded else value_mse
+    w_value = valid * b["value_weight"] if "value_weight" in b else valid
+    value_mse = _mean(F.mse_loss(out["value"], b["target"], reduction="none"), w_value)
+    l_value = _mean(_win_loss(out["value_raw"], b["target"]), w_value) if bounded else value_mse
 
     # the opponent's action. Left out: where they had no action at this step (a replace of ours
     # alone: the stand-in 0) and where they were forced; both leave one live entry and teach nothing.

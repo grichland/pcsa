@@ -513,7 +513,12 @@ def build(runs: Path = RUNS, limit: int | None = None, log: Any = print) -> tupl
                 left = json.loads(str(cached["left"]))
             else:
                 keeper = keeper or load_scorer()
-                rows, left = battle_rows(battle, store, keeper, Path(tmp))
+                try:
+                    rows, left = battle_rows(battle, store, keeper, Path(tmp))
+                except Exception as e:  # a battle the replay cannot follow is left out, not cached
+                    log(f"{battle.parent.name}/{battle.name}: error {type(e).__name__}: {e}")
+                    counts["left out"]["error"] = counts["left out"].get("error", 0) + 1
+                    continue
                 packed = _pack(rows)
                 np.savez_compressed(path, key=key, left=json.dumps(left), **packed)
                 log(f"{battle.parent.name}/{battle.name}: {len(packed['label'])} rows {left or ''}")
