@@ -99,6 +99,12 @@ scratchpad as `uvenv`) or `.venv\Scripts\python.exe`.
    `python tools/builds_store.py conflicts --out <file>` and go through the new records it lists: fix them with one
    more reviewed file in the sweep's folder (`batch-N-fixes.json`) and merge it. A flag stays only where the battle's
    damage or turn order pins another item, and the report says so.
+
+   Then the damage we took: `python tools/builds_damage.py validate --since <first date of the sweep>` prints how
+   many automatic records fit their hits, then `python tools/builds_damage.py apply --since <date> --label <label>`
+   writes `reviewed/<label>/batch-damage-fixes.json` (known builds of the species first, else a plausible built one)
+   and `damage-for-review.json` (records nothing plausible fits); merge the first like the other files (`--dry-run`
+   first) and give the second to a reviewer.
 6. **Export**: `python tools/builds_export.py`, then
    `cd network; ..\.venv\Scripts\python.exe make_build_table.py --data <CG>\data` (from `network`, so one more
    `..\`: `..\..\poke-champions-gym\data` on the owner's laptop).
@@ -368,8 +374,8 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     `conflicts` lists 85 records at the end, all explained: 21 speed (11 Baton Pass receivers, 8 Choice Scarf
     alternatives agents kept, Ditto after Imposter, one tightened bound) and 63 without a stone where damage or turn
     order pins another item (37 of them from the damage fixes below).
-  - **Damage we took, applied to the automatic records of 9 to 18 Dec** (`output/builds_sweep/scratch/damage/dmg_fix.py`,
-    on the checker's `dmg18b.py`; `batch-damage-fixes.json`). Of 2,517 automatic brought records, 1,151 had a hit
+  - **Damage we took, applied to the automatic records of 9 to 18 Dec** (now `tools/builds_damage.py`;
+    `batch-damage-fixes.json`). Of 2,517 automatic brought records, 1,151 had a hit
     that could be judged: 768 fit, 117 lost the builds a hit contradicts (others fit), 237 had no fitting build and
     got the nearest change to the attacking side that fits every hit (points 0 or 32, nature, or Choice Band,
     Choice Specs, Life Orb or Expert Belt), 29 fit nothing and were left. Hits are skipped when our side changes the
@@ -378,7 +384,7 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     method on the day's automatic records moved the 35 it changed towards the reviewers' builds (attacking side
     0.26 to 0.63 overlap, item 0.81 to 0.87, nature 0.40 to 0.69, spread 0.26 to 0.40) and no measure fell. A
     record's stone build is kept at 0.05 on the new top build unless the damage needs a boosting item: 37 records
-    are newly listed without a stone, all holding Choice Band, Choice Specs or Expert Belt. Run `dmg_fix.py validate`
+    are newly listed without a stone, all holding Choice Band, Choice Specs or Expert Belt. Run `tools/builds_damage.py validate`
     then `apply` in each sweep after the merge, until the deduction uses the damage itself.
   - **Card bug fixed: the side moving second had its speed state read too late,** as its own move started, so after
     what the first move did to it. Weak Armor's +2 after our hit gave three Ceruledge the bounds 94..97; a paralysis
@@ -432,8 +438,7 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
   - **Speed conflicts:** 18 new records; 14 lost the builds the turn order contradicts (`scratch/fixes/speed_fix.py`,
     from the conflicts file's text), which put 6 records on `no_stone_despite_data`. Left: Ditto after Imposter, two
     Mega Banette and a Mega Gengar, where the check uses the base form's Speed (the open card bug).
-  - **The damage pass did not run:** `scratch/damage/dmg_fix.py` lives only on the laptop. Copy `output/builds_sweep/scratch`
-    with the runs, or move the script into `tools/`.
+  - **The damage pass did not run:** the old script lived only on the laptop; it is now `tools/builds_damage.py`.
   - CG's gate accepted all 528 teams of 18-22 Dec; the only warnings are the Gengar 24/0/0/10/0/32 spread (kept).
 - 26 Dec 2026 sweep (219 battles, 1,314 records: 24 Dec battles 3-4 of run 223749, all of 25 Dec, 26 Dec to 11:57; run
   live, nice priority, no check or tests; label `2026-12-26-1`; no review agents):
@@ -451,8 +456,7 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     Imposter, so I removed those from the file before merging. A record that loses its only stone build gets one back
     at 0.05 (Garchompite Z Jolly 32, whose Speed holds the 149 floor).
   - **`conflicts` ends at 119** (116 before): the three new ones are Ditto, Mega Starmie and Mega Lucario Z, explained above.
-  - **The damage pass did not run again:** `scratch/damage/dmg_fix.py` is still not on this machine (the 22 Dec lesson).
-    Move it into `tools/` so a sweep can run it.
+  - **The damage pass did not run again** (the 22 Dec lesson); `tools/builds_damage.py` now does it.
   - **CG's gate warns on a pure wall:** Bold Archaludon with Dragon Tail "lowers the only attacking stat"; Impish fixes it.
   - **Don't pipe through `tail`** in PowerShell (`Select-Object -Last`); and set `(Get-Process -Id $PID).PriorityClass='Idle'`
     at the top of each call to keep jobs low priority (the scripts start no worker processes).

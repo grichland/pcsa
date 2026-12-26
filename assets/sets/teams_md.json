@@ -65502,7 +65502,6 @@
    ],
    "notes": [
     "Salamence: no build holds every battle's confirmed parts and items; kept 20261222T100912-49d74a5b/salamence",
-    "Golisopod: no build holds every battle's confirmed parts and items; kept 20261225T043247-48e366eb/golisopod",
     "Archaludon: no build holds every battle's confirmed parts and items; kept 20261219T020210-9a8e401f/archaludon"
    ]
   },
@@ -118924,9 +118923,7 @@
      ]
     }
    ],
-   "notes": [
-    "Dragonite: no build holds every battle's confirmed parts and items; kept 20261223T225240-0f15e2ce/dragonite"
-   ]
+   "notes": []
   },
   {
    "id": "garchomp-metagross-mimikyu-primarina-rotomheat-salamence",
@@ -220276,7 +220273,7 @@
      }
     },
     {
-     "species": "florgesyellow",
+     "species": "Florges",
      "records": [
       "20261220T104042-103003d3/florgesyellow"
      ],

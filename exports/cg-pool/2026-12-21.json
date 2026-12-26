@@ -1742,20 +1742,20 @@
     "species": "Archaludon",
     "item": "Leftovers",
     "ability": "Stamina",
-    "nature": "Modest",
+    "nature": "Calm",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
     },
     "moves": [
+     "Stealth Rock",
      "Draco Meteor",
-     "Electro Shot",
      "Flash Cannon",
-     "Thunderbolt"
+     "Dragon Tail"
     ],
     "level": 50,
     "gender": "M"
@@ -1879,16 +1879,16 @@
    },
    {
     "species": "Rotom-Wash",
-    "item": "Assault Vest",
+    "item": "Rocky Helmet",
     "ability": "Levitate",
-    "nature": "Modest",
+    "nature": "Timid",
     "evs": {
-     "hp": 32,
+     "hp": 2,
      "atk": 0,
      "def": 0,
      "spa": 32,
-     "spd": 2,
-     "spe": 0
+     "spd": 0,
+     "spe": 32
     },
     "moves": [
      "Thunderbolt",
@@ -2040,7 +2040,7 @@
    },
    {
     "species": "Archaludon",
-    "item": "Red Card",
+    "item": "Choice Specs",
     "ability": "Sturdy",
     "nature": "Timid",
     "evs": {
@@ -2052,23 +2052,23 @@
      "spe": 32
     },
     "moves": [
+     "Draco Meteor",
      "Flash Cannon",
      "Thunderbolt",
-     "Draco Meteor",
-     "Stealth Rock"
+     "Aura Sphere"
     ],
     "level": 50,
     "gender": "M"
    },
    {
     "species": "Gholdengo",
-    "item": "Choice Specs",
+    "item": "Choice Scarf",
     "ability": "Good as Gold",
-    "nature": "Modest",
+    "nature": "Timid",
     "evs": {
-     "hp": 2,
+     "hp": 1,
      "atk": 0,
-     "def": 0,
+     "def": 1,
      "spa": 32,
      "spd": 0,
      "spe": 32
@@ -2159,20 +2159,20 @@
     "species": "Clefable",
     "item": "Clefablite",
     "ability": "Unaware",
-    "nature": "Timid",
+    "nature": "Modest",
     "evs": {
-     "hp": 32,
+     "hp": 31,
      "atk": 0,
-     "def": 5,
-     "spa": 0,
-     "spd": 1,
-     "spe": 28
+     "def": 0,
+     "spa": 17,
+     "spd": 0,
+     "spe": 18
     },
     "moves": [
-     "Cosmic Power",
-     "Flamethrower",
-     "Moonlight",
-     "Moonblast"
+     "Stealth Rock",
+     "Moonblast",
+     "Encore",
+     "Flamethrower"
     ],
     "level": 50,
     "gender": "M"
