@@ -14,9 +14,10 @@ sees the same inputs live as it learned from.
 
 ## Achievement
 
-![Single Battle result after a ranked game: Master Ball tier, rank 1, placement No. 807, rating 1,950.138](docs/images/master-ball-807.jpg)
+![Single Battle result after a ranked game: Master Ball tier, rank 1, placement No. 337, rating 2,171.413](docs/images/master-ball-337.jpg)
 
-*The game's result screen after a ranked win: Master Ball tier, rank 1, placement 807, rating 1,950.*
+*The game's result screen after a ranked win on 23 Dec 2026, our best so far: Master Ball tier, rank 1, placement
+337, rating 2,171.*
 
 [![Silph Scope's Season 9 singles ladder filtered to North America: pcsa at No. 860, rating 1,950.138, 336 wins, 293 losses, 1 draw](docs/images/ladder-807.gif)](docs/images/ladder-807.mp4)
 
