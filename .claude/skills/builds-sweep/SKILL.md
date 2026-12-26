@@ -26,7 +26,7 @@ bottom, and change the steps when a lesson says to.
   agent-authored ones. They must be plausible, and they're tagged with their source.
 - **One canonical store, everything else generated**: builds seen in M-D and builds not seen in M-D stay
   separate and in sync.
-  - `assets/sets/builds_md.json`: seen in M-D, one record per Pokémon per battle.
+  - `assets/sets/builds_md.json.gz`: seen in M-D, one record per Pokémon per battle.
   - `assets/sets/catalog_unseen.json`: web or authored builds for species with no M-D sighting.
   - Nothing downstream is edited by hand.
 - **Live builds outweigh the pool**: a brought Pokémon's sighting counts as 5 CG pool sets in the derived builds
@@ -435,3 +435,24 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
   - **The damage pass did not run:** `scratch/damage/dmg_fix.py` lives only on the laptop. Copy `output/builds_sweep/scratch`
     with the runs, or move the script into `tools/`.
   - CG's gate accepted all 528 teams of 18-22 Dec; the only warnings are the Gengar 24/0/0/10/0/32 spread (kept).
+- 26 Dec 2026 sweep (219 battles, 1,314 records: 24 Dec battles 3-4 of run 223749, all of 25 Dec, 26 Dec to 11:57; run
+  live, nice priority, no check or tests; label `2026-12-26-1`; no review agents):
+  - **The live run's cards land in the day file of the run's name** (`cards-2026-12-25.json` holds battles dated 26 Dec),
+    and the extractor skips only the battle in play. A battle that ended with no readable result (`outcome: unknown`,
+    battle-88) and one stopped part-way (no `battle.json`, run 162440 battle-3) are still extracted: drop their cards
+    from the scratch file before copying the day files in.
+  - **Rebuilding the distributions took four steps:** copy `fetch/gen/audit24.py` to `*26.py`, change the label, the
+    `generated` date and `range(12,26)` in fetch; run fetch, gen, audit (230 species, 4,731 builds; 6 cosmetic forms 404
+    as before). The automatic review then settled 1,300 of 1,314 and flagged 14 (6 Illusion, 6 replays without worlds,
+    2 with no build holding the confirmed item); `flagged_fix26.py` plus two judgment edits (a mixed Garchomp Z set
+    dropped, a Bold Assault Vest Primarina dropped); no merge refused.
+  - **`speed_fix` needs a date cutoff** (the 24 Dec copy still held 18 Dec); it now takes records after the last sweep.
+    Do not let it touch a Mega's or Ditto's conflict: the bounds are the base form's (Lucario Z, Starmie) or void after
+    Imposter, so I removed those from the file before merging. A record that loses its only stone build gets one back
+    at 0.05 (Garchompite Z Jolly 32, whose Speed holds the 149 floor).
+  - **`conflicts` ends at 119** (116 before): the three new ones are Ditto, Mega Starmie and Mega Lucario Z, explained above.
+  - **The damage pass did not run again:** `scratch/damage/dmg_fix.py` is still not on this machine (the 22 Dec lesson).
+    Move it into `tools/` so a sweep can run it.
+  - **CG's gate warns on a pure wall:** Bold Archaludon with Dragon Tail "lowers the only attacking stat"; Impish fixes it.
+  - **Don't pipe through `tail`** in PowerShell (`Select-Object -Last`); and set `(Get-Process -Id $PID).PriorityClass='Idle'`
+    at the top of each call to keep jobs low priority (the scripts start no worker processes).

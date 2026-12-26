@@ -36,7 +36,7 @@ the old picture and is thrown away by the next install.
 ## Steps
 
 1. **Check the inputs.** The Champions Gym version installed (`pyproject.toml` pin) is the one that took the latest
-   sweep's pools; `assets/sets/builds_md.json` holds the sweep's merged records. Say which sweep and which release.
+   sweep's pools; `assets/sets/builds_md.json.gz` holds the sweep's merged records. Say which sweep and which release.
 2. **Rebuild the rows** (every key changes after a sweep, a Champions Gym release, a new builds file or a new live
    scorer, so all battles are rebuilt):
    `cd network; ..\.venv\Scripts\python.exe live_rows.py --workers 12`

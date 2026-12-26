@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SETS = ROOT / "assets" / "sets"
 BRINGS = SETS / "lookahead_brings.json"
 BUILDS = SETS / "lookahead_builds.json"
-STORE = SETS / "builds_md.json"  # the canonical store of Reg M-D builds (tools/builds_store.py)
+STORE = SETS / "builds_md.json.gz"  # the canonical store of Reg M-D builds (tools/builds_store.py)
 CATALOG = SETS / "catalog_unseen.json"  # sets for species no Reg M-D battle showed
 TEAM = 6  # CG reads teams of six
 
@@ -66,10 +66,11 @@ def produce(sets_dir: Path = SETS) -> tuple[str, list[str]]:
 def produce_builds(sets_dir: Path = SETS) -> tuple[str, list[str]]:
     """(the builds file's text, what was left out) from the store in `sets_dir` (tools/builds_export.py)."""
     store = sets_dir / STORE.name
-    if not store.is_file() or not json.loads(store.read_text(encoding="utf-8")).get("records"):
-        raise SystemExit(f"{store} has no records: run tools/builds_store.py first")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import builds_export  # noqa: PLC0415  (the store's writer; it loads CG's names)
+
+    if not store.is_file() or not builds_export.load_store(store).get("records"):
+        raise SystemExit(f"{store} has no records: run tools/builds_store.py first")
 
     return builds_export.lookahead_text(store, sets_dir / CATALOG.name)
 

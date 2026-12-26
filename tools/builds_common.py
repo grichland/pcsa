@@ -7,6 +7,7 @@ Not run on its own. A build here is {"species", "item", "ability", "nature", "po
 
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 from collections.abc import Iterable
@@ -24,7 +25,7 @@ from seen_builds import Names  # noqa: E402
 
 ROOT = TOOLS.parent
 SETS = ROOT / "assets" / "sets"
-STORE = SETS / "builds_md.json"  # the canonical store: one record per opposing Pokémon of every Reg M-D battle
+STORE = SETS / "builds_md.json.gz"  # the canonical store, gzipped: one record per opposing Pokémon per battle
 CATALOG = SETS / "catalog_unseen.json"  # sets for species no Reg M-D battle showed
 LADDER = SETS / "seen_builds_md.json"  # tools/seen_builds.py's sightings since Reg M-D began
 SWEEP = ROOT / "output" / "builds_sweep"  # the evidence cards (tools/builds_cards.py)
@@ -224,19 +225,27 @@ def json_text(obj: Any, indent: int | None = 1) -> str:
     return json.dumps(obj, indent=indent, ensure_ascii=False) + "\n"
 
 
+def read_text(path: Path) -> str:
+    """UTF-8 text; a .gz file is unpacked."""
+    data = path.read_bytes()
+    return (gzip.decompress(data) if path.suffix == ".gz" else data).decode("utf-8")
+
+
 def write_text(path: Path, text: str) -> bool:
-    """Write UTF-8 (no BOM) when the text changed; True when written."""
-    if path.is_file() and path.read_text(encoding="utf-8") == text:
+    """Write UTF-8 (no BOM) when the text changed; True when written. A .gz file is packed, the same bytes for
+    the same text."""
+    if path.is_file() and read_text(path) == text:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(text.encode("utf-8"))
+    data = text.encode("utf-8")
+    path.write_bytes(gzip.compress(data, compresslevel=6, mtime=0) if path.suffix == ".gz" else data)
     return True
 
 
 def load_store(path: Path = STORE) -> dict:
     if not path.is_file():
         return {"schema": STORE_SCHEMA, "records": {}}
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(read_text(path))
     if data.get("schema") != STORE_SCHEMA:
         raise SystemExit(f"{path}: schema {data.get('schema')!r}, not {STORE_SCHEMA}")
     return data

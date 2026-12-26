@@ -41,7 +41,7 @@ one).
 | `tools/seen_builds.py` | Learns the opposing builds recorded battles revealed into `assets/sets/seen_builds.json`. |
 | `tools/catalog/battle_log.py` | Measures every recorded battle-log row and writes `docs/reference/battle-log.md`. |
 | `tools/data/cg_tables.py`, `check_stopgap.py`, `stopgap_append.py` | Write, check and extend `assets/game/cg/` from a Champions Gym checkout. |
-| `tools/builds_*.py` | The builds sweep: evidence cards, the canonical store of opposing builds (`assets/sets/builds_md.json`), the team layer and the exports. Run as the steps of the builds-sweep skill (`.claude/skills/builds-sweep/SKILL.md`). |
+| `tools/builds_*.py` | The builds sweep: evidence cards, the canonical store of opposing builds (`assets/sets/builds_md.json.gz`), the team layer and the exports. Run as the steps of the builds-sweep skill (`.claude/skills/builds-sweep/SKILL.md`). |
 | `tools/replay_decision.py`, `replay_variants.py` | Replay one recorded decision through a fresh Champions Gym Server and ask it again, of a chosen player or of variants of the live player. |
 | `tools/data/showdown_wordings.py` | Lists Showdown battle messages of the Reg M-D pool that pcsa cannot read or convert yet. |
 | `scripts/curate_frames.py` | Builds the perception test corpus from saved run frames. |

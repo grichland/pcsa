@@ -21,7 +21,7 @@ from builds_teams_battles import MAX_BROUGHT, battle_folders, read_battle, ruled
 TEAMS = SETS / "teams_md.json"
 RUNS = ROOT / "output" / "runs"
 SCHEMA = "pcsa-teams-md/1"
-NOTE = ("the opposing teams of every Reg M-D battle in assets/sets/builds_md.json, one entry per distinct team "
+NOTE = ("the opposing teams of every Reg M-D battle in assets/sets/builds_md.json.gz, one entry per distinct team "
         "(the same six met again without contradicting confirmed parts or ruled-out items is one team); generated "
         "by tools/builds_teams.py, do not edit")  # fmt: skip
 Ruled = dict[str, list[str]]  # species id -> the items a battle ruled out (display names)

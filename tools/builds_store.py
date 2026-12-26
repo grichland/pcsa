@@ -1,4 +1,4 @@
-"""The canonical store of Reg M-D opposing builds, assets/sets/builds_md.json (schema pcsa-builds-md/1).
+"""The canonical store of Reg M-D opposing builds, assets/sets/builds_md.json.gz (schema pcsa-builds-md/1).
     uv run python tools/builds_store.py seed|merge REVIEWED.json ...|gaps|refresh|conflicts [--dry-run]
 One record per preview Pokémon, "<battle_id>/<species_id>". seed: a data-only first guess per new card; merge:
 reviewed records that pass every check; gaps: records with no complete build; refresh, conflicts:

@@ -8,6 +8,7 @@ action their active then took. Rows are cached per battle in data/live/cache; `-
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import sys
@@ -31,7 +32,7 @@ from pcsa.network.scorer.contract import INPUTS  # noqa: E402
 
 RUNS = ROOT / "output" / "runs"
 CACHE = HERE / "data" / "live" / "cache"
-STORE = ROOT / "assets" / "sets" / "builds_md.json"
+STORE = ROOT / "assets" / "sets" / "builds_md.json.gz"
 BUILDS = ROOT / "assets" / "sets" / "lookahead_builds.json"
 WINDOW = 16  # the request and up to 15 earlier ones
 PLAYER = "lookahead@depth=1,worlds=10,blend=1,rules=0,unseen=1,budget_ms=0,theirmega=1"
@@ -441,7 +442,7 @@ def _start_worker() -> None:
     import torch
 
     torch.set_num_threads(1)  # many processes side by side: one thread each
-    store_bytes = STORE.read_bytes()
+    store_bytes = gzip.decompress(STORE.read_bytes())
     _WORKER.update(store_bytes=store_bytes, store=json.loads(store_bytes), made_with=_made_with(),
                    keeper=load_scorer(), tmp=Path(tempfile.mkdtemp()))  # fmt: skip
 
@@ -494,7 +495,7 @@ def prefill(workers: int, runs: Path = RUNS, limit: int | None = None, log: Any 
 def build(runs: Path = RUNS, limit: int | None = None, log: Any = print) -> tuple[dict[str, np.ndarray], dict]:
     """(every clean row of every recorded battle as arrays, the counts): cached battles are read, the others
     replayed. Rows keep the order of the battles."""
-    store_bytes = STORE.read_bytes()
+    store_bytes = gzip.decompress(STORE.read_bytes())
     store, made_with = json.loads(store_bytes), _made_with()
     CACHE.mkdir(parents=True, exist_ok=True)
     keeper, parts, counts = None, [], {"battles": 0, "battles with rows": 0, "rows": 0, "left out": {}}

@@ -7,6 +7,7 @@ holds other items than one that comes in later (a lead Charizard is mostly Y); C
 
 from __future__ import annotations
 
+import gzip
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -22,7 +23,8 @@ def plain(name: str) -> str:
 def reviewed() -> dict[str, dict[str, str]]:
     """Battle id -> species -> the item a review confirmed."""
     out: dict[str, dict[str, str]] = defaultdict(dict)
-    records = json.loads((ROOT / "assets" / "sets" / "builds_md.json").read_text(encoding="utf-8"))["records"]
+    store = ROOT / "assets" / "sets" / "builds_md.json.gz"
+    records = json.loads(gzip.decompress(store.read_bytes()))["records"]
     for record in records.values():
         item = (record.get("confirmed") or {}).get("item")
         if item:
