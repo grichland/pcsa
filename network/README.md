@@ -80,6 +80,13 @@ after the 26 Dec builds sweeps: 3,244 rows from 443 battles (35 battles after 26
 log-loss 1.48 to 1.17; value unchanged, the matrix moved 0.086 on average, our first action changed in 18.4% of the
 rows. Not measured in play before the switch.
 
+That model lost a game the same evening by expecting a switch that never came (Leaf Blade into a Steel/Dragon at 9%),
+so live play moved to `live-1221-iter-00040-live-1226q.pt`: iteration 40 with only the query part tuned
+(`--train query`) on the 103 battles of 21 Dec plus the last 500: 4,043 rows from 546 battles, 3 epochs at
+`--lr 5e-3`, the last epoch kept, no hold-out. On those rows top-1 43.0% to 49.1%, top-3 84.8% to 87.1%, log-loss
+1.48 to 1.29; value and matrix unchanged, our first action changed in 7.5% of the rows. Replayed on that turn it
+picks the knockout, as the 22 Dec model does.
+
 ## Search teams by play
 
 ```
