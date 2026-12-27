@@ -73,6 +73,13 @@ rows from 102 battles, 3 epochs at `--lr 5e-3`, `--train query`, the last epoch 
 top-1 43.0% to 45.8%, top-3 83.3% to 87.0%, log-loss 1.50 to 1.30; value and matrix unchanged, our first action
 changed in 4.7% of the rows. Champions Gym had not yet taken in that sweep's pools.
 
+Since 26 Dec live play uses `live-1221-iter-00040-live-1226.pt`: the same iteration 40 with all three opponent parts
+tuned (`--train head`: query, move, switch) on the last 500 battles (22 Dec 19:52 to 26 Dec), on Champions Gym 1.2.0
+after the 26 Dec builds sweeps: 3,244 rows from 443 battles (35 battles after 26 Dec 13:52 were not in the store),
+3 epochs at `--lr 5e-3`, the last epoch kept, no hold-out. On those rows top-1 42.9% to 56.4%, top-3 85.1% to 90.3%,
+log-loss 1.48 to 1.17; value unchanged, the matrix moved 0.086 on average, our first action changed in 18.4% of the
+rows. Not measured in play before the switch.
+
 ## Search teams by play
 
 ```
