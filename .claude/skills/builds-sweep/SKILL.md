@@ -475,3 +475,15 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
     without a stone (a boosting item or the turn order pins another item) and 4 speed (Mega Clefable, Mega Floette
     twice, Ditto: the base-form bounds bug).
   - CG's gate accepted all 637 teams of 25-29 Dec; the only warnings are the Gengar 24/0/0/10/0/32 spread.
+  - **Quality clean after the merge** (owner, 29 Dec: "a full clean of the builds and assumed build logic"), scripts in
+    `output/builds_sweep/scratch29/clean/`: `scan.py` (every stored and shared build against its own moves, item and
+    nature), `clean29.py <out>` (repairs the store as a reviewed file and the sweep's `distributions.json` in place),
+    `damage_review29.py` (hand builds for `damage-for-review.json`, found with `scratch26c/rev.py`'s `search`, called
+    with `speed=False` when a bound is open), `item_clause29.py` (re-items the unconfirmed record of each clash).
+    Results: 212 Chesto Berry builds without Rest dropped or re-itemed, 38 Mega abilities on base forms, 26 natures or
+    spreads against the moves, 9 of 13 damage misfits rebuilt (the other four are calculator limits: an unlogged crit,
+    a Battle Bond boost count, a hit before the Mega Evolution), 17 Item Clause records. `conflicts` 177 -> 146, no
+    battle breaks the Item Clause. Not faults, leave them: Ditto, pure walls and screen setters with no attacking
+    points, Tatsugiri forms' stone, a Choice item with a confirmed Trick or Parting Shot, Seviper's Final Gambit spread.
+  - **`check_team.py` needs `--ruleset regmd-singles`.** CG's notes on single builds come from it, not from
+    `check_export.py`: run both before the hand-over.

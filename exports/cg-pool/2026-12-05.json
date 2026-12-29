@@ -4728,6 +4728,145 @@
  {
   "date": "2026-12-05",
   "source": "pcsa-ladder",
+  "id": "20261205T045702-ad42fcbc",
+  "team": [
+   {
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "ability": "Overgrow",
+    "nature": "Bold",
+    "evs": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Leech Seed",
+     "Earth Power",
+     "Giga Drain",
+     "Synthesis"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Hydreigon",
+    "item": "Sitrus Berry",
+    "ability": "Levitate",
+    "nature": "Modest",
+    "evs": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Draco Meteor",
+     "Dark Pulse",
+     "Flamethrower",
+     "U-turn"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Gholdengo",
+    "item": "Choice Scarf",
+    "ability": "Good as Gold",
+    "nature": "Timid",
+    "evs": {
+     "hp": 1,
+     "atk": 0,
+     "def": 1,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Thunderbolt",
+     "Shadow Ball",
+     "Make It Rain",
+     "Dazzling Gleam"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Regidrago",
+    "item": "Choice Specs",
+    "ability": "Dragon's Maw",
+    "nature": "Modest",
+    "evs": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dragon Energy",
+     "Draco Meteor",
+     "Earth Power",
+     "Dragon Pulse"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Baxcalibur",
+    "item": "Baxcalibrite",
+    "ability": "Thermal Exchange",
+    "nature": "Adamant",
+    "evs": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Glaive Rush",
+     "Earthquake",
+     "Ice Shard",
+     "Swords Dance"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Glimmora",
+    "item": "Focus Sash",
+    "ability": "Toxic Debris",
+    "nature": "Timid",
+    "evs": {
+     "hp": 2,
+     "atk": 0,
+     "def": 0,
+     "spa": 32,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Power Gem",
+     "Sludge Wave",
+     "Earth Power",
+     "Stealth Rock"
+    ],
+    "level": 50,
+    "gender": "M"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "source": "pcsa-ladder",
   "id": "20261205T050443-ed6c51d2",
   "team": [
    {
@@ -8099,7 +8238,7 @@
      "Rock Tomb",
      "Earthquake",
      "Body Press",
-     "Stealth Rock"
+     "Rest"
     ],
     "level": 50,
     "gender": "M"

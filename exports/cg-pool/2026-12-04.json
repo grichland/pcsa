@@ -2782,6 +2782,145 @@
  {
   "date": "2026-12-04",
   "source": "pcsa-ladder",
+  "id": "20261204T181625-04356bb5",
+  "team": [
+   {
+    "species": "Overqwil",
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "nature": "Adamant",
+    "evs": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Swords Dance",
+     "Crunch",
+     "Poison Jab",
+     "Liquidation"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Scolipede",
+    "item": "Leftovers",
+    "ability": "Speed Boost",
+    "nature": "Bold",
+    "evs": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Iron Defense",
+     "Protect",
+     "Substitute",
+     "Baton Pass"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Grafaiai",
+    "item": "Focus Sash",
+    "ability": "Prankster",
+    "nature": "Jolly",
+    "evs": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Toxic Spikes",
+     "Taunt",
+     "Gunk Shot",
+     "U-turn"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Beedrill",
+    "item": "Beedrillite",
+    "ability": "Swarm",
+    "nature": "Jolly",
+    "evs": {
+     "hp": 2,
+     "atk": 32,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 32
+    },
+    "moves": [
+     "Poison Jab",
+     "Drill Run",
+     "U-turn",
+     "Knock Off"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Salazzle",
+    "item": "Air Balloon",
+    "ability": "Corrosion",
+    "nature": "Calm",
+    "evs": {
+     "hp": 32,
+     "atk": 0,
+     "def": 2,
+     "spa": 0,
+     "spd": 32,
+     "spe": 0
+    },
+    "moves": [
+     "Acid Spray",
+     "Toxic",
+     "Flamethrower",
+     "Will-O-Wisp"
+    ],
+    "level": 50,
+    "gender": "M"
+   },
+   {
+    "species": "Venusaur",
+    "item": "Venusaurite",
+    "ability": "Overgrow",
+    "nature": "Bold",
+    "evs": {
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
+     "spa": 0,
+     "spd": 2,
+     "spe": 0
+    },
+    "moves": [
+     "Leech Seed",
+     "Earth Power",
+     "Giga Drain",
+     "Synthesis"
+    ],
+    "level": 50,
+    "gender": "M"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "source": "pcsa-ladder",
   "id": "20261204T182057-b267b987",
   "team": [
    {

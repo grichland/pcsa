@@ -6346,22 +6346,22 @@
    },
    {
     "species": "Swampert",
-    "item": "Assault Vest",
+    "item": "Rocky Helmet",
     "ability": "Torrent",
-    "nature": "Jolly",
+    "nature": "Bold",
     "evs": {
-     "hp": 2,
-     "atk": 32,
-     "def": 0,
+     "hp": 32,
+     "atk": 0,
+     "def": 32,
      "spa": 0,
-     "spd": 0,
-     "spe": 32
+     "spd": 2,
+     "spe": 0
     },
     "moves": [
-     "Earthquake",
      "Flip Turn",
-     "Wave Crash",
-     "Ice Punch"
+     "Stealth Rock",
+     "Yawn",
+     "Surf"
     ],
     "level": 50,
     "gender": "M"
@@ -6928,11 +6928,11 @@
     "ability": "Cursed Body",
     "nature": "Jolly",
     "evs": {
-     "hp": 2,
-     "atk": 32,
+     "hp": 32,
+     "atk": 0,
      "def": 0,
      "spa": 0,
-     "spd": 0,
+     "spd": 2,
      "spe": 32
     },
     "moves": [
@@ -8204,16 +8204,16 @@
   "team": [
    {
     "species": "Primarina",
-    "item": "Chesto Berry",
+    "item": "Focus Sash",
     "ability": "Torrent",
     "nature": "Modest",
     "evs": {
      "hp": 32,
      "atk": 0,
-     "def": 2,
+     "def": 0,
      "spa": 32,
      "spd": 0,
-     "spe": 0
+     "spe": 2
     },
     "moves": [
      "Calm Mind",

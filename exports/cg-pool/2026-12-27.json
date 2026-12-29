@@ -4870,10 +4870,10 @@
     "species": "Gallade",
     "item": "Galladite",
     "ability": "Sharpness",
-    "nature": "Adamant",
+    "nature": "Jolly",
     "evs": {
-     "hp": 2,
-     "atk": 32,
+     "hp": 32,
+     "atk": 2,
      "def": 0,
      "spa": 0,
      "spd": 0,
@@ -13623,13 +13623,13 @@
    {
     "species": "Empoleon",
     "item": "Air Balloon",
-    "ability": "Competitive",
-    "nature": "Bold",
+    "ability": "Torrent",
+    "nature": "Modest",
     "evs": {
      "hp": 32,
      "atk": 0,
-     "def": 32,
-     "spa": 2,
+     "def": 2,
+     "spa": 32,
      "spd": 0,
      "spe": 0
     },

@@ -1578,20 +1578,20 @@
     "species": "Heatran",
     "item": "Leftovers",
     "ability": "Flash Fire",
-    "nature": "Modest",
+    "nature": "Calm",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
      "def": 0,
-     "spa": 32,
-     "spd": 0,
-     "spe": 32
+     "spa": 0,
+     "spd": 18,
+     "spe": 16
     },
     "moves": [
+     "Flash Cannon",
      "Magma Storm",
      "Earth Power",
-     "Flash Cannon",
-     "Dark Pulse"
+     "Stealth Rock"
     ],
     "level": 50,
     "gender": "M"
@@ -11005,12 +11005,12 @@
     "species": "Greninja",
     "item": "Focus Sash",
     "ability": "Protean",
-    "nature": "Timid",
+    "nature": "Naive",
     "evs": {
-     "hp": 2,
-     "atk": 0,
+     "hp": 0,
+     "atk": 16,
      "def": 0,
-     "spa": 32,
+     "spa": 18,
      "spd": 0,
      "spe": 32
     },
@@ -14267,11 +14267,11 @@
     "ability": "Good as Gold",
     "nature": "Calm",
     "evs": {
-     "hp": 31,
+     "hp": 32,
      "atk": 0,
      "def": 0,
-     "spa": 0,
-     "spd": 24,
+     "spa": 8,
+     "spd": 15,
      "spe": 11
     },
     "moves": [
@@ -14942,15 +14942,15 @@
     "evs": {
      "hp": 32,
      "atk": 0,
-     "def": 32,
-     "spa": 0,
-     "spd": 2,
+     "def": 2,
+     "spa": 32,
+     "spd": 0,
      "spe": 0
     },
     "moves": [
      "Scald",
-     "Yawn",
-     "Wish",
+     "Calm Mind",
+     "Rest",
      "Protect"
     ],
     "level": 50,
@@ -16286,18 +16286,18 @@
     "ability": "Levitate",
     "nature": "Timid",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
+     "def": 2,
+     "spa": 0,
      "spd": 0,
      "spe": 32
     },
     "moves": [
-     "Draco Meteor",
-     "Flip Turn",
      "Luster Purge",
-     "Aura Sphere"
+     "Flip Turn",
+     "Draco Meteor",
+     "Recover"
     ],
     "level": 50,
     "gender": "M"

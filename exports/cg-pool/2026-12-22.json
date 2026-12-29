@@ -5670,7 +5670,7 @@
    },
    {
     "species": "Dondozo",
-    "item": "Chesto Berry",
+    "item": "Assault Vest",
     "ability": "Unaware",
     "nature": "Impish",
     "evs": {
@@ -5682,10 +5682,10 @@
      "spe": 0
     },
     "moves": [
-     "Curse",
      "Wave Crash",
-     "Protect",
-     "Sleep Talk"
+     "Avalanche",
+     "Earthquake",
+     "Body Press"
     ],
     "level": 50,
     "gender": "M"
@@ -11676,7 +11676,7 @@
   "team": [
    {
     "species": "Registeel",
-    "item": "Chesto Berry",
+    "item": "Leftovers",
     "ability": "Clear Body",
     "nature": "Impish",
     "evs": {
@@ -11786,7 +11786,7 @@
    },
    {
     "species": "Heatran",
-    "item": "Leftovers",
+    "item": "Heatranite",
     "ability": "Flash Fire",
     "nature": "Modest",
     "evs": {

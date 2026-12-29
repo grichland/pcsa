@@ -16705,14 +16705,14 @@
    },
    {
     "species": "Latias",
-    "item": "Latiasite",
+    "item": "Choice Specs",
     "ability": "Levitate",
     "nature": "Timid",
     "evs": {
-     "hp": 2,
+     "hp": 32,
      "atk": 0,
-     "def": 0,
-     "spa": 32,
+     "def": 2,
+     "spa": 0,
      "spd": 0,
      "spe": 32
     },
@@ -16720,7 +16720,7 @@
      "Mist Ball",
      "Draco Meteor",
      "Mystical Fire",
-     "Recover"
+     "Aura Sphere"
     ],
     "level": 50,
     "gender": "M"
