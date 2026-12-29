@@ -459,4 +459,19 @@ teammates' builds leaves free (Item Clause) is dropped and printed.
   - **The damage pass did not run again** (the 22 Dec lesson); `tools/builds_damage.py` now does it.
   - **CG's gate warns on a pure wall:** Bold Archaludon with Dragon Tail "lowers the only attacking stat"; Impish fixes it.
   - **Don't pipe through `tail`** in PowerShell (`Select-Object -Last`); and set `(Get-Process -Id $PID).PriorityClass='Idle'`
-    at the top of each call to keep jobs low priority (the scripts start no worker processes).
+    at the top of each call to keep jobs low priority (the scripts start no worker processes).- 29 Dec 2026 sweep (406 battles from 26 Dec 13:52 to 29 Dec 18:10, 2,436 records; run live, idle priority, no
+  review agents; label `2026-12-29-1`):
+  - **Three background chains, about 12 minutes in all:** extract the whole of 25 Dec onward into a scratch folder;
+    seed, `fetch29/gen29/audit29.py`, automatic review (2,422 settled, 14 flagged); then `flagged_fix29.py`, merge,
+    conflicts, `speed_fix29.py`, merge, `builds_damage.py validate` and `apply --since <first new battle id>`, merge,
+    conflicts, gaps; then export, `make_build_table.py`, CG's checker.
+  - **Cards to drop before copying the day files in:** a battle with no `battle.json` or with `outcome: unknown`, unless
+    the store already holds it (10 dropped this time).
+  - **The fix scripts read the store with `builds_common.load_store`** (the store is `builds_md.json.gz` now), and
+    `speed_fix29.py` skips Ditto and any record with a confirmed Mega or stone by itself.
+  - **`fetch` must skip day files that do not exist** (`range(12, 30)` with an exists test).
+  - **Damage pass:** 448 records fit, 129 lost contradicted builds, 7 got a constructed build, 13 fit nothing
+    (`damage-for-review.json`), 209 records written. `conflicts` ends at 175 (149 before): the 26 new ones are 23
+    without a stone (a boosting item or the turn order pins another item) and 4 speed (Mega Clefable, Mega Floette
+    twice, Ditto: the base-form bounds bug).
+  - CG's gate accepted all 637 teams of 25-29 Dec; the only warnings are the Gengar 24/0/0/10/0/32 spread.
