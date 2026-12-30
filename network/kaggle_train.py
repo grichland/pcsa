@@ -87,7 +87,7 @@ FILES = {
     # A Linux wheel of Champions Gym: a path or glob under /kaggle/input, or an https URL. The version must be the
     # one pyproject.toml pins, or the generated team and build files will not match it.
     "cg_wheel": os.environ.get("CG_WHEEL", "/kaggle/input/**/champions_gym-*-cp312-*linux*_x86_64.whl"),
-    "cg_version": "1.2.0",  # replaced by pyproject.toml's pin once the repository is here (get_repo)
+    "cg_version": "1.3.0",  # replaced by pyproject.toml's pin once the repository is here (get_repo)
     "cg_repo": "https://github.com/grichland/poke-champions-gym.git",  # built from tag v<cg_version> when no wheel
     # An earlier session's output (this script's /kaggle/working/out), attached as an input, to continue its run.
     "previous_out": "/kaggle/input/**/out/runs",
