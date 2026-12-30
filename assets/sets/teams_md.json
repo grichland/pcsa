@@ -16789,19 +16789,18 @@
   {
    "id": "golisopod-heatran-hippowdon-latios-primarina-salamence",
    "stats": {
-    "appearances": 2,
+    "appearances": 1,
     "wins": 0,
-    "losses": 1,
+    "losses": 0,
     "forfeits": 1,
     "first": "2026-12-05",
-    "last": "2026-12-28"
+    "last": "2026-12-05"
    },
    "members": [
     {
      "species": "Golisopod",
      "records": [
-      "20261205T112834-8fbf4640/golisopod",
-      "20261228T014838-10b91ab8/golisopod"
+      "20261205T112834-8fbf4640/golisopod"
      ],
      "confirmed": {
       "moves": [],
@@ -16813,14 +16812,11 @@
     {
      "species": "Heatran",
      "records": [
-      "20261205T112834-8fbf4640/heatran",
-      "20261228T014838-10b91ab8/heatran"
+      "20261205T112834-8fbf4640/heatran"
      ],
      "confirmed": {
-      "moves": [
-       "flashcannon"
-      ],
-      "item": "leftovers",
+      "moves": [],
+      "item": null,
       "ability": null,
       "mega": null
      }
@@ -16828,8 +16824,7 @@
     {
      "species": "Latios",
      "records": [
-      "20261205T112834-8fbf4640/latios",
-      "20261228T014838-10b91ab8/latios"
+      "20261205T112834-8fbf4640/latios"
      ],
      "confirmed": {
       "moves": [],
@@ -16841,8 +16836,7 @@
     {
      "species": "Primarina",
      "records": [
-      "20261205T112834-8fbf4640/primarina",
-      "20261228T014838-10b91ab8/primarina"
+      "20261205T112834-8fbf4640/primarina"
      ],
      "confirmed": {
       "moves": [
@@ -16857,8 +16851,7 @@
     {
      "species": "Hippowdon",
      "records": [
-      "20261205T112834-8fbf4640/hippowdon",
-      "20261228T014838-10b91ab8/hippowdon"
+      "20261205T112834-8fbf4640/hippowdon"
      ],
      "confirmed": {
       "moves": [],
@@ -16870,15 +16863,12 @@
     {
      "species": "Salamence",
      "records": [
-      "20261205T112834-8fbf4640/salamence",
-      "20261228T014838-10b91ab8/salamence"
+      "20261205T112834-8fbf4640/salamence"
      ],
      "confirmed": {
       "moves": [
        "doubleedge",
-       "earthquake",
-       "dragondance",
-       "thrash"
+       "earthquake"
       ],
       "item": "salamencite",
       "ability": "intimidate",
@@ -16911,35 +16901,9 @@
       4,
       5
      ]
-    },
-    {
-     "battle_id": "20261228T014838-10b91ab8",
-     "date": "2026-12-28",
-     "run": "20261228-011711-run",
-     "our_team": "Team 10",
-     "outcome": "loss",
-     "outcome_source": "log",
-     "rating_before": 1940.987,
-     "turns": 10,
-     "brought": [
-      1,
-      5
-     ],
-     "lead": 1,
-     "ruled_out": {},
-     "preview": [
-      3,
-      4,
-      1,
-      2,
-      5,
-      0
-     ]
     }
    ],
-   "notes": [
-    "Salamence: no build holds every battle's confirmed parts and items; kept 20261228T014838-10b91ab8/salamence"
-   ]
+   "notes": []
   },
   {
    "id": "archaludon-golisopod-greninja-heatran-latias-primarina",
@@ -311929,6 +311893,123 @@
       1
      ],
      "lead": 0,
+     "ruled_out": {},
+     "preview": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "golisopod-heatran-hippowdon-latios-primarina-salamence~2",
+   "stats": {
+    "appearances": 1,
+    "wins": 0,
+    "losses": 1,
+    "forfeits": 0,
+    "first": "2026-12-28",
+    "last": "2026-12-28"
+   },
+   "members": [
+    {
+     "species": "Primarina",
+     "records": [
+      "20261228T014838-10b91ab8/primarina"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Hippowdon",
+     "records": [
+      "20261228T014838-10b91ab8/hippowdon"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Heatran",
+     "records": [
+      "20261228T014838-10b91ab8/heatran"
+     ],
+     "confirmed": {
+      "moves": [
+       "flashcannon"
+      ],
+      "item": "leftovers",
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Latios",
+     "records": [
+      "20261228T014838-10b91ab8/latios"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    },
+    {
+     "species": "Salamence",
+     "records": [
+      "20261228T014838-10b91ab8/salamence"
+     ],
+     "confirmed": {
+      "moves": [
+       "dragondance",
+       "thrash"
+      ],
+      "item": "salamencite",
+      "ability": "intimidate",
+      "mega": "salamencemega"
+     }
+    },
+    {
+     "species": "Golisopod",
+     "records": [
+      "20261228T014838-10b91ab8/golisopod"
+     ],
+     "confirmed": {
+      "moves": [],
+      "item": null,
+      "ability": null,
+      "mega": null
+     }
+    }
+   ],
+   "battles": [
+    {
+     "battle_id": "20261228T014838-10b91ab8",
+     "date": "2026-12-28",
+     "run": "20261228-011711-run",
+     "our_team": "Team 10",
+     "outcome": "loss",
+     "outcome_source": "log",
+     "rating_before": 1940.987,
+     "turns": 10,
+     "brought": [
+      2,
+      4
+     ],
+     "lead": 2,
      "ruled_out": {},
      "preview": [
       0,

@@ -59,7 +59,9 @@ def contradicts(acc: dict[str, dict], recs: list[dict], ruled: Ruled) -> bool:
             return True
         if have["item"] in _ids(ruled.get(sp)) or c["item"] in have["ruled_out"]:
             return True
-    return False
+    # Item Clause: an item this battle confirmed on one member, already confirmed on another member of the team
+    held = {v["item"]: sp for sp, v in acc.items() if v["item"]}
+    return any(c["item"] and held.get(c["item"], rec["_sid"]) != rec["_sid"] for rec in recs for c in [confirmed_of(rec)])
 
 
 def accumulate(acc: dict[str, dict], recs: list[dict], ruled: Ruled | None = None) -> None:

@@ -75115,6 +75115,651 @@
  {
   "date": "2026-12-05",
   "source": "pcsa-ladder",
+  "id": "golisopod-heatran-hippowdon-latios-primarina-salamence",
+  "battles": [
+   {
+    "battle": "20261205T112834-8fbf4640",
+    "date": "2026-12-05",
+    "outcome": "opponent_forfeit",
+    "our_team": "Team 1",
+    "rating": 1670.189
+   }
+  ],
+  "brings": [
+   {
+    "battle": "20261205T112834-8fbf4640",
+    "brought": [
+     3,
+     4,
+     5
+    ],
+    "lead": 3
+   }
+  ],
+  "team": [
+   {
+    "species": "Golisopod",
+    "builds": [
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "First Impression",
+       "Leech Life",
+       "Iron Head",
+       "Sucker Punch"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.4
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "U-turn",
+       "First Impression",
+       "Sucker Punch",
+       "Iron Head"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.25
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Sucker Punch",
+       "Leech Life",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.2
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "First Impression",
+       "Iron Head",
+       "Sucker Punch",
+       "Close Combat"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.15
+     }
+    ],
+    "confirmed": {
+     "moves": [],
+     "item": null,
+     "ability": null
+    }
+   },
+   {
+    "species": "Heatran",
+    "builds": [
+     {
+      "species": "Heatran",
+      "item": "Air Balloon",
+      "ability": "Flash Fire",
+      "nature": "Modest",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Flash Cannon",
+       "Magma Storm",
+       "Earth Power",
+       "Dark Pulse"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.5625
+     },
+     {
+      "species": "Heatran",
+      "item": "Air Balloon",
+      "ability": "Flash Fire",
+      "nature": "Calm",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 0,
+       "spd": 32,
+       "spe": 0
+      },
+      "moves": [
+       "Magma Storm",
+       "Earth Power",
+       "Stealth Rock",
+       "Taunt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.1875
+     },
+     {
+      "species": "Heatran",
+      "item": "Air Balloon",
+      "ability": "Flash Fire",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Magma Storm",
+       "Earth Power",
+       "Flash Cannon",
+       "Stealth Rock"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.15
+     },
+     {
+      "species": "Heatran",
+      "item": "Air Balloon",
+      "ability": "Flash Fire",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Magma Storm",
+       "Earth Power",
+       "Flash Cannon",
+       "Dragon Pulse"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.05
+     },
+     {
+      "species": "Heatran",
+      "item": "Heatranite",
+      "ability": "Flash Fire",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Magma Storm",
+       "Earth Power",
+       "Flash Cannon",
+       "Stealth Rock"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.05
+     }
+    ],
+    "confirmed": {
+     "moves": [],
+     "item": null,
+     "ability": null
+    }
+   },
+   {
+    "species": "Latios",
+    "builds": [
+     {
+      "species": "Latios",
+      "item": "Choice Specs",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Thunderbolt",
+       "Draco Meteor",
+       "Luster Purge",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.3
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Luster Purge",
+       "Thunderbolt",
+       "Draco Meteor",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.3
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Luster Purge",
+       "Mystical Fire",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.12
+     },
+     {
+      "species": "Latios",
+      "item": "Focus Sash",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Mystical Fire",
+       "Draco Meteor",
+       "Luster Purge",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.1
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Calm Mind",
+       "Luster Purge",
+       "Dragon Pulse",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.07
+     },
+     {
+      "species": "Latios",
+      "item": "Latiosite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Luster Purge",
+       "Draco Meteor",
+       "Aura Sphere",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.06
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Specs",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Luster Purge",
+       "Mystical Fire",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.05
+     }
+    ],
+    "confirmed": {
+     "moves": [],
+     "item": null,
+     "ability": null
+    }
+   },
+   {
+    "species": "Primarina",
+    "builds": [
+     {
+      "species": "Primarina",
+      "item": "Leftovers",
+      "ability": "Liquid Voice",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Calm Mind",
+       "Moonblast",
+       "Encore",
+       "Sparkling Aria"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.9
+     },
+     {
+      "species": "Primarina",
+      "item": "Leftovers",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Calm Mind",
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.1
+     }
+    ],
+    "confirmed": {
+     "moves": [
+      "Calm Mind",
+      "Moonblast"
+     ],
+     "item": "Leftovers",
+     "ability": null
+    }
+   },
+   {
+    "species": "Hippowdon",
+    "builds": [
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.5
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Earthquake",
+       "Stealth Rock",
+       "Whirlwind",
+       "Yawn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.25
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Rock Tomb",
+       "Stealth Rock",
+       "Yawn",
+       "Earthquake"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.25
+     }
+    ],
+    "confirmed": {
+     "moves": [],
+     "item": "Sitrus Berry",
+     "ability": "Sand Stream"
+    }
+   },
+   {
+    "species": "Salamence",
+    "builds": [
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 1,
+       "atk": 32,
+       "def": 1,
+       "spa": 0,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Double-Edge",
+       "Earthquake",
+       "Roost",
+       "Dragon Dance"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.75
+     },
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Double-Edge",
+       "Earthquake",
+       "Roost",
+       "Dragon Dance"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.15
+     },
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Double-Edge",
+       "Earthquake",
+       "Roost",
+       "Draco Meteor"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.1
+     }
+    ],
+    "confirmed": {
+     "moves": [
+      "Double-Edge",
+      "Earthquake"
+     ],
+     "item": "Salamencite",
+     "ability": "Intimidate"
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "source": "pcsa-ladder",
   "id": "archaludon-golisopod-greninja-heatran-latias-primarina",
   "battles": [
    {
@@ -3963809,6 +3964454,3041 @@
        "Solar Beam",
        "Dragon Pulse",
        "Flame Charge"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     }
+    ],
+    "confirmed": {
+     "moves": [],
+     "item": null,
+     "ability": null
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "source": "pcsa-ladder",
+  "id": "golisopod-heatran-hippowdon-latios-primarina-salamence~2",
+  "battles": [
+   {
+    "battle": "20261228T014838-10b91ab8",
+    "date": "2026-12-28",
+    "outcome": "loss",
+    "our_team": "Team 10",
+    "rating": 1940.987
+   }
+  ],
+  "brings": [
+   {
+    "battle": "20261228T014838-10b91ab8",
+    "brought": [
+     2,
+     4
+    ],
+    "lead": 2
+   }
+  ],
+  "team": [
+   {
+    "species": "Primarina",
+    "builds": [
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.186
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 20,
+       "spa": 14,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.159
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 20,
+       "spa": 14,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.149
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Quiet",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.102
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Sparkling Aria",
+       "Moonblast",
+       "Aqua Jet",
+       "Encore"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.068
+     },
+     {
+      "species": "Primarina",
+      "item": "Chesto Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Calm Mind",
+       "Moonblast",
+       "Rest",
+       "Sparkling Aria"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.051
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 20,
+       "spa": 14,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.042
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.027
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 18,
+       "spa": 16,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.025
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Calm",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 14,
+       "spd": 20,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.025
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Encore"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.023
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Calm Mind",
+       "Moonblast",
+       "Rest",
+       "Sparkling Aria"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.022
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 20,
+       "spa": 14,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Encore"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.018
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Quiet",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.014
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Energy Ball",
+       "Psychic Noise"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.013
+     },
+     {
+      "species": "Primarina",
+      "item": "Mystic Water",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Encore"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.011
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Aqua Jet",
+       "Sparkling Aria",
+       "Moonblast",
+       "Calm Mind"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.011
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Moonblast",
+       "Encore",
+       "Surf",
+       "Sparkling Aria"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.007
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Surf",
+       "Aqua Jet",
+       "Encore"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.007
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Quiet",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 20,
+       "spa": 14,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Sparkling Aria",
+       "Moonblast",
+       "Flip Turn",
+       "Aqua Jet"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Calm Mind",
+       "Moonblast",
+       "Sparkling Aria",
+       "Protect"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Flip Turn",
+       "Aqua Jet",
+       "Moonblast",
+       "Sparkling Aria"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.005
+     },
+     {
+      "species": "Primarina",
+      "item": "Sitrus Berry",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Calm Mind",
+       "Encore",
+       "Moonblast",
+       "Sparkling Aria"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.005
+     },
+     {
+      "species": "Primarina",
+      "item": "Choice Specs",
+      "ability": "Torrent",
+      "nature": "Bold",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 20,
+       "spa": 14,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Primarina",
+      "item": "Choice Specs",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Energy Ball",
+       "Psychic Noise"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.003
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 20,
+       "spa": 14,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Surf",
+       "Aqua Jet",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.003
+     },
+     {
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Psychic Noise",
+       "Moonblast",
+       "Sparkling Aria",
+       "Aqua Jet"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.002
+     },
+     {
+      "species": "Primarina",
+      "item": "Choice Specs",
+      "ability": "Torrent",
+      "nature": "Quiet",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 32,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Moonblast",
+       "Sparkling Aria",
+       "Energy Ball",
+       "Psychic Noise"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.002
+     }
+    ],
+    "confirmed": {
+     "moves": [],
+     "item": null,
+     "ability": null
+    }
+   },
+   {
+    "species": "Hippowdon",
+    "builds": [
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.252
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Careful",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 0,
+       "spd": 32,
+       "spe": 0
+      },
+      "moves": [
+       "Stealth Rock",
+       "Yawn",
+       "Earthquake",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.178
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.165
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Careful",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 0,
+       "spd": 32,
+       "spe": 0
+      },
+      "moves": [
+       "Stealth Rock",
+       "Earthquake",
+       "Yawn",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.079
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Careful",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 0,
+       "spd": 32,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Whirlwind"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.061
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Careful",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 12,
+       "spa": 0,
+       "spd": 22,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.032
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Yawn",
+       "Slack Off",
+       "Protect",
+       "Earthquake"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.028
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Relaxed",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.028
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 22,
+       "spa": 0,
+       "spd": 12,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Stealth Rock",
+       "Yawn",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.021
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Careful",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 12,
+       "spa": 0,
+       "spd": 22,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.02
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Relaxed",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.018
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Whirlwind",
+       "Stealth Rock",
+       "Yawn",
+       "Protect"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.017
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 0,
+       "spd": 32,
+       "spe": 0
+      },
+      "moves": [
+       "Stealth Rock",
+       "Yawn",
+       "Earthquake",
+       "Ice Fang"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.013
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Rock Tomb",
+       "Stealth Rock",
+       "Yawn",
+       "Earthquake"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.011
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Stealth Rock",
+       "Whirlwind"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.008
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Fire Fang",
+       "Earthquake",
+       "Yawn",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.007
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Yawn",
+       "Protect",
+       "Earthquake",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.007
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Earthquake",
+       "Slack Off",
+       "Stealth Rock",
+       "Yawn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 2,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Slack Off",
+       "Stealth Rock",
+       "Yawn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Protect",
+       "Earthquake",
+       "Stealth Rock",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Earthquake",
+       "Slack Off",
+       "Stealth Rock",
+       "Yawn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.005
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 22,
+       "spa": 0,
+       "spd": 12,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Slack Off",
+       "Stealth Rock"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.005
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Slack Off",
+       "Whirlwind",
+       "Yawn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.005
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Yawn",
+       "Earthquake",
+       "Slack Off",
+       "Ice Fang"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Stealth Rock",
+       "Slack Off",
+       "Whirlwind"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Yawn",
+       "Whirlwind",
+       "Slack Off"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Earthquake",
+       "Stealth Rock",
+       "Whirlwind",
+       "Yawn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 32,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Fire Fang",
+       "Earthquake",
+       "Stealth Rock",
+       "Yawn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.003
+     },
+     {
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 2,
+       "spa": 0,
+       "spd": 32,
+       "spe": 0
+      },
+      "moves": [
+       "Earthquake",
+       "Slack Off",
+       "Yawn",
+       "Stealth Rock"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.003
+     }
+    ],
+    "confirmed": {
+     "moves": [],
+     "item": null,
+     "ability": null
+    }
+   },
+   {
+    "species": "Heatran",
+    "builds": [
+     {
+      "species": "Heatran",
+      "item": "Leftovers",
+      "ability": "Flash Fire",
+      "nature": "Calm",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 0,
+       "spd": 18,
+       "spe": 16
+      },
+      "moves": [
+       "Flash Cannon",
+       "Magma Storm",
+       "Earth Power",
+       "Stealth Rock"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.5
+     },
+     {
+      "species": "Heatran",
+      "item": "Leftovers",
+      "ability": "Flash Fire",
+      "nature": "Timid",
+      "evs": {
+       "hp": 32,
+       "atk": 0,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 32
+      },
+      "moves": [
+       "Flash Cannon",
+       "Magma Storm",
+       "Earth Power",
+       "Stealth Rock"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.5
+     }
+    ],
+    "confirmed": {
+     "moves": [
+      "Flash Cannon"
+     ],
+     "item": "Leftovers",
+     "ability": null
+    }
+   },
+   {
+    "species": "Latios",
+    "builds": [
+     {
+      "species": "Latios",
+      "item": "Choice Specs",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Thunderbolt",
+       "Draco Meteor",
+       "Luster Purge",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.472
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Luster Purge",
+       "Thunderbolt",
+       "Draco Meteor",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.121
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Luster Purge",
+       "Mystical Fire",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.069
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Luster Purge",
+       "Thunderbolt",
+       "Draco Meteor",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.053
+     },
+     {
+      "species": "Latios",
+      "item": "Focus Sash",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Mystical Fire",
+       "Draco Meteor",
+       "Luster Purge",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.037
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Calm Mind",
+       "Luster Purge",
+       "Dragon Pulse",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.026
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Luster Purge",
+       "Aura Sphere",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.02
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Thunderbolt",
+       "Draco Meteor",
+       "Luster Purge",
+       "Shadow Ball"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.02
+     },
+     {
+      "species": "Latios",
+      "item": "Latiosite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Light Screen",
+       "Reflect",
+       "Memento",
+       "Luster Purge"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.02
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Specs",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Luster Purge",
+       "Mystical Fire",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.019
+     },
+     {
+      "species": "Latios",
+      "item": "Latiosite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Thunderbolt",
+       "Draco Meteor",
+       "Luster Purge",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.018
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Light Screen",
+       "Reflect",
+       "Memento",
+       "Luster Purge"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.018
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Luster Purge",
+       "Ice Beam",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.015
+     },
+     {
+      "species": "Latios",
+      "item": "Latiosite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Luster Purge",
+       "Draco Meteor",
+       "Aura Sphere",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.013
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Specs",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Luster Purge",
+       "Aura Sphere",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.012
+     },
+     {
+      "species": "Latios",
+      "item": "Focus Sash",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Calm Mind",
+       "Luster Purge",
+       "Dragon Pulse",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.011
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Calm Mind",
+       "Luster Purge",
+       "Draco Meteor",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.009
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Protect",
+       "Luster Purge",
+       "Dragon Pulse",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.009
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Mystical Fire",
+       "Luster Purge",
+       "Draco Meteor",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Latios",
+      "item": "Latiosite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Thunderbolt",
+       "Draco Meteor",
+       "Luster Purge",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.005
+     },
+     {
+      "species": "Latios",
+      "item": "Latiosite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Luster Purge",
+       "Draco Meteor",
+       "Ice Beam",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Mystical Fire",
+       "Luster Purge",
+       "Draco Meteor",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Protect",
+       "Luster Purge",
+       "Draco Meteor",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Scarf",
+      "ability": "Levitate",
+      "nature": "Modest",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Luster Purge",
+       "Draco Meteor",
+       "Shadow Ball",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.003
+     },
+     {
+      "species": "Latios",
+      "item": "Latiosite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Flip Turn",
+       "Luster Purge",
+       "Aura Sphere"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.003
+     },
+     {
+      "species": "Latios",
+      "item": "Focus Sash",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Luster Purge",
+       "Draco Meteor",
+       "Ice Beam",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.002
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Draco Meteor",
+       "Luster Purge",
+       "Trick",
+       "Flip Turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.002
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Specs",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Flip Turn",
+       "Draco Meteor",
+       "Luster Purge",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.001
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Specs",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Ice Beam",
+       "Draco Meteor",
+       "Luster Purge",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.001
+     },
+     {
+      "species": "Latios",
+      "item": "Choice Specs",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Luster Purge",
+       "Draco Meteor",
+       "Surf",
+       "Thunderbolt"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.001
+     },
+     {
+      "species": "Latios",
+      "item": "Focus Sash",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Protect",
+       "Luster Purge",
+       "Dragon Pulse",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.001
+     },
+     {
+      "species": "Latios",
+      "item": "Life Orb",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "evs": {
+       "hp": 2,
+       "atk": 0,
+       "def": 0,
+       "spa": 32,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Dragon Dance",
+       "Luster Purge",
+       "Dragon Pulse",
+       "Recover"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.001
+     }
+    ],
+    "confirmed": {
+     "moves": [],
+     "item": null,
+     "ability": null
+    }
+   },
+   {
+    "species": "Salamence",
+    "builds": [
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 2,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Thrash",
+       "Earthquake",
+       "Dragon Dance",
+       "Roost"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.413
+     },
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 1,
+       "atk": 32,
+       "def": 1,
+       "spa": 0,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Dragon Dance",
+       "Thrash",
+       "Hydro Pump",
+       "Earthquake"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.259
+     },
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Naive",
+      "evs": {
+       "hp": 2,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Thrash",
+       "Earthquake",
+       "Fire Blast",
+       "Dragon Dance"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.152
+     },
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 1,
+       "atk": 32,
+       "def": 1,
+       "spa": 0,
+       "spd": 0,
+       "spe": 32
+      },
+      "moves": [
+       "Thrash",
+       "Earthquake",
+       "Substitute",
+       "Dragon Dance"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.113
+     },
+     {
+      "species": "Salamence",
+      "item": "Salamencite",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 2,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Thrash",
+       "Draco Meteor",
+       "Dragon Dance",
+       "Earthquake"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.063
+     }
+    ],
+    "confirmed": {
+     "moves": [
+      "Dragon Dance",
+      "Thrash"
+     ],
+     "item": "Salamencite",
+     "ability": "Intimidate"
+    }
+   },
+   {
+    "species": "Golisopod",
+    "builds": [
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Leech Life",
+       "Sucker Punch",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.235
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 31,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 3,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Leech Life",
+       "Sucker Punch",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.113
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Leech Life",
+       "First Impression",
+       "Iron Head",
+       "Sucker Punch"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.098
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Brave",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Leech Life",
+       "Sucker Punch",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.067
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 2,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Leech Life",
+       "Sucker Punch",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.055
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Iron Head",
+       "First Impression",
+       "U-turn",
+       "Close Combat"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.053
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "U-turn",
+       "First Impression",
+       "Sucker Punch",
+       "Iron Head"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.053
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Leech Life",
+       "Sucker Punch",
+       "Aqua Jet"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.049
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "Swords Dance",
+       "Sucker Punch",
+       "Leech Life",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.036
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 31,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 3
+      },
+      "moves": [
+       "Swords Dance",
+       "Leech Life",
+       "Sucker Punch",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.034
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Brave",
+      "evs": {
+       "hp": 31,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 3,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Leech Life",
+       "Sucker Punch",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.028
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 31,
+       "atk": 32,
+       "def": 3,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Leech Life",
+       "Sucker Punch",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.025
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Brave",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Leech Life",
+       "First Impression",
+       "Iron Head",
+       "Sucker Punch"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.025
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "First Impression",
+       "Iron Head",
+       "Sucker Punch",
+       "Close Combat"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.018
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "First Impression",
+       "Leech Life",
+       "U-turn",
+       "Close Combat"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.011
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Sucker Punch",
+       "Swords Dance",
+       "Drill Run",
+       "Aqua Jet"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.01
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Close Combat",
+       "U-turn",
+       "Iron Head",
+       "Sucker Punch"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.01
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "First Impression",
+       "Close Combat",
+       "Sucker Punch",
+       "U-turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.009
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "First Impression",
+       "Iron Head",
+       "Aqua Jet",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.008
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Close Combat",
+       "Sucker Punch",
+       "First Impression"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.008
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 20,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 12
+      },
+      "moves": [
+       "Swords Dance",
+       "Sucker Punch",
+       "Leech Life",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Iron Head",
+       "Close Combat",
+       "Sucker Punch",
+       "Swords Dance"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "First Impression",
+       "Drill Run",
+       "U-turn",
+       "Sucker Punch"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Sucker Punch",
+       "Leech Life",
+       "Iron Head"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.006
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Bulk Up",
+       "Leech Life",
+       "Iron Head",
+       "Sucker Punch"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.005
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Leech Life",
+       "First Impression",
+       "Drill Run",
+       "Sucker Punch"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.005
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Sucker Punch",
+       "U-turn",
+       "Drill Run"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.005
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 2
+      },
+      "moves": [
+       "First Impression",
+       "Iron Head",
+       "Sucker Punch",
+       "U-turn"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "First Impression",
+       "Drill Run",
+       "U-turn",
+       "Leech Life"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "Leech Life",
+       "Iron Head",
+       "First Impression"
+      ],
+      "level": 50,
+      "gender": "M",
+      "share": 0.004
+     },
+     {
+      "species": "Golisopod",
+      "item": "Golisopite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "evs": {
+       "hp": 32,
+       "atk": 32,
+       "def": 0,
+       "spa": 0,
+       "spd": 2,
+       "spe": 0
+      },
+      "moves": [
+       "Swords Dance",
+       "First Impression",
+       "Iron Head",
+       "Sucker Punch"
       ],
       "level": 50,
       "gender": "M",
