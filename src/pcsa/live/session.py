@@ -18,7 +18,7 @@ from pcsa.common.config import AgentConfig, Config
 from pcsa.common.errors import Recoverable, SafetyStop, Transient
 from pcsa.common.types import IN_BATTLE, Flag, Observation, Screen
 from pcsa.decide.runner import Runner
-from pcsa.live import handlers, reconnect
+from pcsa.live import handlers, reconnect, team_switch
 from pcsa.live.log_save import rewrite_rank_after
 from pcsa.live.midturn import own_faint_since
 from pcsa.live.phone import LivePhone as Phone
@@ -158,6 +158,7 @@ class Session:
         else:
             handlers.drop_pending(self)
         self.carry_previous_rank()
+        team_switch.check_start(self, obs)
         if obs.screen not in IN_BATTLE and obs.screen not in (Screen.LOBBY, Screen.OPTIONS, Screen.MATCHMAKING):
             self.phone.navigator.reach(Screen.LOBBY, Deadline.after(self.clock, 240))
 

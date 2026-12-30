@@ -1,0 +1,34 @@
+{
+ "lobby-team5.jpg": {
+  "source": "20261229-153813-run/frames/00004-team-read-lobby.jpg",
+  "screen": "lobby"
+ },
+ "lobby-team1.jpg": {
+  "source": "20261227-144733-run/frames/00003-team-read-lobby.jpg",
+  "screen": "lobby"
+ },
+ "lobby-team3.jpg": {
+  "source": "20261229-145544-run/frames/00003-team-read-lobby.jpg",
+  "screen": "lobby"
+ },
+ "list-team5.jpg": {
+  "source": "20261229-153813-run/frames/00006-team-read-team_list.jpg",
+  "screen": "team_list"
+ },
+ "list-team1.jpg": {
+  "source": "20261227-144733-run/frames/00005-team-read-team_list.jpg",
+  "screen": "team_list"
+ },
+ "list-team3.jpg": {
+  "source": "20261229-145544-run/frames/00005-team-read-team_list.jpg",
+  "screen": "team_list"
+ },
+ "menu-team5.jpg": {
+  "source": "20261229-153813-run/frames/00007-team-read-team_menu.jpg",
+  "screen": "team_menu"
+ },
+ "menu-team1.jpg": {
+  "source": "20261227-144733-run/frames/00006-team-read-team_menu.jpg",
+  "screen": "team_menu"
+ }
+}

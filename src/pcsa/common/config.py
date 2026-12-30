@@ -54,6 +54,17 @@ class RunConfig(Strict):
     max_restarts_per_hour: int
     restart_backoff_s: tuple[float, ...] = Field(min_length=1)  # the nth restart within the hour; the last repeats
     rank_carry_s: float  # the previous run's last rank read is carried over when it is this recent
+    team: str | None  # the team slot selected before matchmaking ("Team 3"); None: the game's selection
+
+    @field_validator("team")
+    @classmethod
+    def _team(cls, value: str | None) -> str | None:
+        if value is None or not str(value).strip():
+            return None
+        match = re.fullmatch(r"team\s*(\d+)", str(value).strip(), re.IGNORECASE)
+        if match is None:
+            raise ValueError('must name a team slot like "Team 3", or be empty')
+        return f"Team {int(match[1])}"
 
 
 class TimingConfig(Strict):

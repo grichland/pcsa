@@ -13,11 +13,12 @@ from pcsa.common import log
 from pcsa.common.clock import Deadline
 from pcsa.common.types import Observation, Screen, jsonable
 from pcsa.decide.api import OUTCOMES, TeamPreviewRequest
+from pcsa.live import team_switch
 from pcsa.live.decision_record import EVENT_LIST_LIMIT, preview_cg
 from pcsa.live.log_save import write_log
 from pcsa.live.midturn import outcome_since
 from pcsa.live.move_confirm import finish_move, taps_pending
-from pcsa.live.team_read import TeamReadSession, adopt_previous_team, own_team, roster_unread, tap_lineup
+from pcsa.live.team_read import adopt_previous_team, own_team, roster_unread, tap_lineup
 from pcsa.phone.log_merge import BattleLog
 from pcsa.phone.texts import Texts
 from pcsa.run.battle_state import BattleRecord, reconcile_roster
@@ -39,12 +40,12 @@ def on_lobby(s, obs: Observation) -> None:
         log.warning("left_competition", reason="the lobby reached is not the competition's")
         s.finished = True
         return
-    if s.team is None:
+    if s.team is None or team_switch.needed(s, obs):
         if s.previous is not None and s.previous.screen in (Screen.OPTIONS, Screen.MATCHMAKING):
             s.pause()  # Continue Battling started matchmaking: no menu taps; a second lobby poll is a real lobby
             return
-        if not competition_lobby(obs):
-            sheet, team = TeamReadSession(s.phone, s.agent.timing).read()
+        if s.agent.run.team or not competition_lobby(obs):  # run.team: selected and confirmed, or the run ends
+            sheet, team = team_switch.read_selected(s)
             s.team = team
             s.state.team_record = team.record()
             s.rec.write_json("own_team.json", {"sheet": sheet.record(), "team": team.record()})
@@ -360,6 +361,7 @@ def on_options(s, obs: Observation) -> None:
     if s.state.done():
         s.finished = True
         return
+    team_switch.check_continue(s)
     s.continue_taps += 1
     if s.continue_taps > s.agent.navigator.max_continue_taps:
         log.warning("continue_not_accepted", taps=s.continue_taps)

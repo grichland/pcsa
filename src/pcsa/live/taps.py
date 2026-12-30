@@ -32,7 +32,7 @@ MAX_PARTY_ROW = 2
 ALLOWED: dict[Screen, frozenset[str]] = {
     Screen.LOBBY: frozenset({"begin_matchmaking", "team_details_back", "team_selector"}),
     Screen.TEAM_LIST: frozenset({"team_details_back", "team_header"}),
-    Screen.TEAM_MENU: frozenset({"team_details_back", "view_details", "cancel"}),
+    Screen.TEAM_MENU: frozenset({"team_details_back", "view_details", "select_team", "cancel"}),
     Screen.TEAM_DETAILS: frozenset({"team_details_back", "stats_tab"}),
     Screen.TEAM_STATS: frozenset({"team_details_back"}),
     Screen.TEAM_SELECT: frozenset({"team_rows", "team_done"}),
