@@ -109,6 +109,8 @@ class LeagueConfig:
     group_focus: bool = False  # shares by group: snapshot_share (snapshots, fixed), exploiter_share, clone_share, the
     # rest the builtin players; PFSP inside the snapshot and scripted groups (builtin weights unused); an empty group's
     # share goes to the others in proportion
+    share_focus: bool = False  # the shares as given (clone_share, snapshot_share, builtin weights), each then times
+    # (1 - the learner's win rate against that opponent) ** alpha, floored and normalised: equal rates keep the shares
     exploiter: str = ""  # a checkpoint the exploiter starts from: trained in the run against the learner; empty: none
     exploiter_share: float = 0.0  # with an exploiter: its share of the learner's games
     lr_hours: float = 0.0  # >0 with lr_end: the rate falls linearly to lr_end over this many hours of training time
@@ -272,6 +274,13 @@ class League:
             left = max(1.0 - cfg.self_share - cfg.snapshot_share - clone - ex, 0.0)
             out += [(n, left * w / total) for n, w in cfg.builtin]
         out = [(n, w) for n, w in out if w > 0]
+        if cfg.share_focus:
+            rest = [(n, w) for n, w in out if n != LEARNER]
+            if rest:
+                f = pfsp(np.asarray([self.rate(n) for n, _ in rest]), cfg.alpha, cfg.floor)
+                scale = sum(w for _, w in rest) / sum(w * float(x) for (_, w), x in zip(rest, f, strict=True))
+                rest = [(n, w * float(x) * scale) for (n, w), x in zip(rest, f, strict=True)]
+            out = [(n, w) for n, w in out if n == LEARNER] + rest
         whole = sum(w for _, w in out)
         return tuple((n, w / whole) for n, w in out)
 
@@ -552,8 +561,8 @@ def run(net: Net, cfg: LeagueConfig, out_dir: Path | str, data_dir: Path | str, 
     out_dir.mkdir(parents=True, exist_ok=True)
     if cfg.exploiter and cfg.exploiter_share <= 0:
         raise ValueError("an exploiter needs exploiter_share above 0")
-    if cfg.group_focus and cfg.focus_all:
-        raise ValueError("group_focus and focus_all: give one")
+    if cfg.group_focus + cfg.focus_all + cfg.share_focus > 1:
+        raise ValueError("group_focus, focus_all, share_focus: give one")
     torch.manual_seed(cfg.seed)
     optimizer = train.optimizer_for(net, cfg)
     full = [g["lr"] for g in optimizer.param_groups]  # each group's rate before any decay

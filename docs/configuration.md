@@ -43,7 +43,7 @@ Champions Gym and the player it runs (pcsa.cg)
 | `cg.player_args` |  | lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root |
 | `cg.player_args.brings` | `assets/sets/lookahead_brings.json` | the opponent's bring rates at team preview |
 | `cg.player_args.scorer` | `pcsa.network.scorer:Scorer` |  |
-| `cg.player_args.scorer_args` | `{checkpoint: assets/models/live-1221-iter-00040-live-1226q.pt, device: cpu, threads: 12, history: 15}` | Time limits |
+| `cg.player_args.scorer_args` | `{checkpoint: assets/models/cg-1.3.0-pretrain.pt, device: cpu, threads: 12, history: 15}` | Time limits |
 | `cg.timeout_s` | `30.0` | per call: budget_ms plus the scorer call under way, which CG never cuts; never past the decision's deadline less the tap reserve |
 | `cg.preview_timeout_s` | `50.0` | the team preview call: previewms plus a margin, still capped by the selection timer. If it runs out, the first three in box order are brought |
 | `cg.margin_s` | `0.5` | the answer must be back this long before the runner stops waiting |
@@ -83,6 +83,7 @@ how long a run lasts and how it recovers
 | `run.battles` | `100` | battles with a decided outcome before the run finishes |
 | `run.max_battles_total` | `120` | limit on battles started, opponent forfeits included |
 | `run.stop_rating` | `2050` | the run ends at the lobby once a rating read reaches this; null: off |
+| `run.team` | `null` | the team slot selected from the lobby before matchmaking, e.g. "Team 3"; null or empty: the team the game has selected. Set, the run must start on the lobby or a menu before it |
 | `run.count_forfeits` | `false` | whether opponent forfeits count towards battles |
 | `run.max_restarts_per_hour` | `20` |  |
 | `run.restart_backoff_s` | `[5.0, 15.0, 30.0, 60.0]` | wait before the nth restart within the hour; the last repeats |

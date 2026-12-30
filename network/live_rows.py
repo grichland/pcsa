@@ -11,6 +11,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import os
 import sys
 import tempfile
 import time
@@ -64,11 +65,23 @@ class Keeper:
         return answer
 
 
+def _player() -> tuple[str, dict]:
+    """The live player; with PCSA_ROWS_CHECKPOINT set, its scorer reads that checkpoint instead."""
+    path = os.environ.get("PCSA_ROWS_CHECKPOINT")
+    if not path:
+        return rv.live_player()
+    cfg = rv.load_config(rv.ROOT / "config" / "agent.yaml", environ={}).agent.cg
+    args = dict(cfg.player_args or {})
+    args["scorer_args"] = {**args["scorer_args"], "checkpoint": str(Path(path).resolve())}
+    cfg = rv.startup.resolved(cfg.model_copy(update={"player_args": args}))
+    return str(cfg.player), json.loads(json.dumps(cfg.player_args))
+
+
 def load_scorer() -> Keeper:
     """The live player's scorer (config/agent.yaml), on the CPU, inside a Keeper."""
     from champions_gym.scorer import load_scorer as load
 
-    _, args = rv.live_player()
+    _, args = _player()
     return Keeper(load(args["scorer"], {**args["scorer_args"], "device": "cpu"}))
 
 
@@ -382,7 +395,7 @@ def _made_with() -> str:
     settings and checkpoint: the kept odds and the window's length are its own)."""
     import champions_gym as cg
 
-    scorer = rv.live_player()[1]
+    scorer = _player()[1]
     h = hashlib.sha256(f"{VERSION}|{PLAYER}|{WINDOW}|{cg.__version__}|".encode())
     h.update(json.dumps({k: scorer.get(k) for k in ("scorer", "scorer_args")}, sort_keys=True, default=str).encode())
     for path in (BUILDS, Path(str((scorer.get("scorer_args") or {}).get("checkpoint") or ""))):
@@ -469,12 +482,17 @@ def _fill(folder: str) -> tuple[str, int | str]:
     return folder, len(packed["label"])
 
 
-def prefill(workers: int, runs: Path = RUNS, limit: int | None = None, log: Any = print) -> dict:
+def _newest(folders: list, last: int | None) -> list:
+    """The last `last` battle folders; None: all."""
+    return folders[-last:] if last else folders
+
+
+def prefill(workers: int, runs: Path = RUNS, limit: int | None = None, log: Any = print, last: int | None = None) -> dict:
     """Bring the cache up to date in `workers` processes, so build() then only reads it. Counts by outcome."""
     from multiprocessing import Pool
 
     CACHE.mkdir(parents=True, exist_ok=True)
-    folders = [str(p) for p in _folders(runs)[:limit]]
+    folders = [str(p) for p in _newest(_folders(runs)[:limit], last)]
     counts = {"built": 0, "rows": 0, "cached": 0, "not in the store": 0, "errors": 0}
     began = time.time()
     with Pool(workers, initializer=_start_worker) as pool:
@@ -492,7 +510,7 @@ def prefill(workers: int, runs: Path = RUNS, limit: int | None = None, log: Any 
     return counts
 
 
-def build(runs: Path = RUNS, limit: int | None = None, log: Any = print) -> tuple[dict[str, np.ndarray], dict]:
+def build(runs: Path = RUNS, limit: int | None = None, log: Any = print, last: int | None = None) -> tuple[dict[str, np.ndarray], dict]:  # fmt: skip
     """(every clean row of every recorded battle as arrays, the counts): cached battles are read, the others
     replayed. Rows keep the order of the battles."""
     store_bytes = gzip.decompress(STORE.read_bytes())
@@ -501,7 +519,7 @@ def build(runs: Path = RUNS, limit: int | None = None, log: Any = print) -> tupl
     keeper, parts, counts = None, [], {"battles": 0, "battles with rows": 0, "rows": 0, "left out": {}}
     folders = _folders(runs)
     with tempfile.TemporaryDirectory() as tmp:
-        for battle in folders[:limit]:
+        for battle in _newest(folders[:limit], last):
             battle_id = json.loads((battle / "battle_id.json").read_text(encoding="utf-8")).get("battle_id")
             if not _records_of(store_bytes, battle_id):
                 continue
@@ -538,11 +556,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--runs", type=Path, default=RUNS)
     ap.add_argument("--out", type=Path, default=HERE / "data" / "live" / "rows.npz")
     ap.add_argument("--limit", type=int, default=None, help="only the first N battle folders")
+    ap.add_argument("--last", type=int, default=None, help="only the last N battle folders")
     ap.add_argument("--workers", type=int, default=1, help="processes rebuilding stale cache entries first (1: none)")
     a = ap.parse_args(argv)
     if a.workers > 1:
-        prefill(a.workers, a.runs, a.limit)
-    rows, counts = build(a.runs, a.limit)
+        prefill(a.workers, a.runs, a.limit, last=a.last)
+    rows, counts = build(a.runs, a.limit, last=a.last)
     if rows:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(a.out, **rows)

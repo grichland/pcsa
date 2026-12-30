@@ -131,3 +131,15 @@ def test_a_small_run_with_the_recipe_and_its_resume(tmp_path, net):
                       "cpu", log=lambda *_: None, resume=True)  # fmt: skip
     assert [h["iteration"] for h in more] == [3] and more[0]["hours"] >= hist[-1]["hours"] and more[0]["exploiter"]["optimizer_steps"] > 0
     assert sum(r["games"] for r in json.loads((run / "team_rates.json").read_text())) > games
+
+
+def test_share_focus_starts_at_the_given_shares_and_moves_toward_trouble():
+    kw = dict(share_focus=True, snapshot_share=0.35, clone="c.pt", clone_share=0.35, alpha=1.5, floor=0.05,
+              builtin=(("tower", 1.0), ("max_damage", 1.0), ("best_matchup_max_damage", 1.0)))  # fmt: skip
+    lg = _league(**kw)
+    lg.nets = {}
+    s = dict(lg.players())
+    assert abs(s["live"] - 0.35) < 1e-9 and abs(s[league.CLONE] - 0.35) < 1e-9 and abs(s["tower"] - 0.1) < 1e-9
+    lg.records = {"tower": [1.0] * 300, league.CLONE: [0.0] * 300}
+    s = dict(lg.players())
+    assert abs(sum(s.values()) - 1) < 1e-9 and s[league.CLONE] > 0.35 and s["tower"] < s["max_damage"] < 0.1

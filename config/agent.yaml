@@ -27,7 +27,7 @@ cg:                       # Champions Gym and the player it runs (pcsa.cg)
   player_args:            # lookahead's files (tools/lookahead_files.py) and its scorer; relative: the repo root
     brings: assets/sets/lookahead_brings.json   # the opponent's bring rates at team preview
     scorer: pcsa.network.scorer:Scorer
-    scorer_args: {checkpoint: assets/models/live-1221-iter-00040-live-1226q.pt, device: cpu, threads: 12, history: 15}
+    scorer_args: {checkpoint: assets/models/cg-1.3.0-pretrain.pt, device: cpu, threads: 12, history: 15}
   # Time limits
   timeout_s: 30.0         # per call: budget_ms plus the scorer call under way, which CG never cuts; never past the
                           # decision's deadline less the tap reserve
@@ -59,6 +59,8 @@ run:                      # how long a run lasts and how it recovers
   battles: 100            # battles with a decided outcome before the run finishes
   max_battles_total: 120  # limit on battles started, opponent forfeits included
   stop_rating: 2050       # the run ends at the lobby once a rating read reaches this; null: off
+  team: null              # the team slot selected from the lobby before matchmaking, e.g. "Team 3"; null or empty:
+                          # the team the game has selected. Set, the run must start on the lobby or a menu before it
   count_forfeits: false   # whether opponent forfeits count towards battles
   max_restarts_per_hour: 20
   restart_backoff_s: [5.0, 15.0, 30.0, 60.0]  # wait before the nth restart within the hour; the last repeats

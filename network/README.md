@@ -87,6 +87,16 @@ so live play moved to `live-1221-iter-00040-live-1226q.pt`: iteration 40 with on
 1.48 to 1.29; value and matrix unchanged, our first action changed in 7.5% of the rows. Replayed on that turn it
 picks the knockout, as the 22 Dec model does.
 
+Since 29 Dec live play uses `cg-1.3.0-pretrain.pt`, the pre-train refreshed for Champions Gym 1.3.0
+(`.claude/skills/pretrain-refresh`). It starts from `cg-1.1.0-pretrain.pt` (iteration 40 of the live-1221 run) and
+played 16 of 30 planned iterations of 9,000 games on the swept teams, stopped there on the owner's word: tower, max
+damage and max damage best matchup at 10% each, the frozen base 35%, the human clone 35%, shares moving toward the
+opponents it loses to (`--share-focus`), 10% of games copied, learning rate 1e-4 falling toward 1e-6 (5e-5 at the
+stop). The clone (`clone-cg-1.3.0.pt`) is the base with every part trained for 10 epochs on the last 1,000 battles:
+6,954 rows from 990 battles, top-1 85.9%, top-3 98.7% on those rows. In training games the win rate against the
+base went from 50.3% (iteration 1) to 52.9% (iteration 16), against the clone 68.6% to 68.3%. No opponent parts were
+tuned on live games, and it was not gated or measured in play before the switch.
+
 ## Search teams by play
 
 ```

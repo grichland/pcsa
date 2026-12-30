@@ -180,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--gpu-share", type=float, default=0.5, help="the share of the GPU's memory this may take")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--limit", type=int, default=None, help="only the first N battle folders (a trial)")
+    ap.add_argument("--last", type=int, default=None, help="only the last N battle folders")
     ap.add_argument("--name", default=None, help="the checkpoint's name (default: <start>-live-<rows>)")
     ap.add_argument("--holdout", type=float, default=0.0,
                     help="the most recent share of the battles held out; the best network is then the one that names "
@@ -193,8 +194,8 @@ def main(argv: list[str] | None = None) -> int:
         torch.cuda.set_per_process_memory_fraction(a.gpu_share)
     start = a.start or Path(live_rows.rv.live_player()[1]["scorer_args"]["checkpoint"])
     if a.workers > 1:
-        live_rows.prefill(a.workers, limit=a.limit)
-    rows, counts = live_rows.build(limit=a.limit)
+        live_rows.prefill(a.workers, limit=a.limit, last=a.last)
+    rows, counts = live_rows.build(limit=a.limit, last=a.last)
     if not rows:
         raise SystemExit(f"no clean rows: {counts}")
     rows, held = split(rows, a.holdout)
